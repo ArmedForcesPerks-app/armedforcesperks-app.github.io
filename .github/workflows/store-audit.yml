@@ -23,7 +23,9 @@ jobs:
     steps:
       # The last step pushes with the checkout's sign-in, so it stays set up. Nothing is uploaded
       # as an artifact and no packages are installed.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4 # zizmor: ignore[artipacked]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked]
       # Report-only, so a hiccup never fails the run (or emails anyone).
       - name: Pull our chains out of the latest All the Places run
         continue-on-error: true
