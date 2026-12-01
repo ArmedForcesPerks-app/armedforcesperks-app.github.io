@@ -292,7 +292,11 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
         ok(now.rows > 0, `${label}: the store list shows stores near here`, `${now.rows} stores`);
         ok(!now.mapError && now.credits, `${label}: no map error, and the map credits show`);
         await picture(page, outDir, 'phone-light-2-near-you');
-        await page.locator('#list-title').scrollIntoViewIfNeeded();
+        // The store list, scrolled up to the top of the screen.
+        await page.evaluate(() => {
+          const top = document.getElementById('list-title').getBoundingClientRect().top + window.scrollY - 12;
+          window.scrollTo({ top, behavior: 'instant' });
+        });
         await page.waitForTimeout(500);
         await picture(page, outDir, 'phone-light-3-store-list');
         if (await pickStore(page, log, label)) await picture(page, outDir, 'phone-light-4-store-picked');

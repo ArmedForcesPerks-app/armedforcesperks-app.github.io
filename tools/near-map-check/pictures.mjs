@@ -32,7 +32,8 @@ if (mode === 'print' && from) {
   let name = null;
   let parts = [];
   for (const raw of text.split(/\r?\n/)) {
-    const line = raw.replace(/^\d{4}-\d\d-\d\dT[\d:.]+Z /, '').trim();
+    // trim() first: GitHub's saved logs start some lines with an invisible byte-order mark.
+    const line = raw.trim().replace(/^\d{4}-\d\d-\d\dT[\d:.]+Z /, '');
     const begin = line.match(/^===== screenshot ([a-z0-9-]+\.png) begin =====$/);
     if (begin) {
       [name, parts] = [begin[1], []];
