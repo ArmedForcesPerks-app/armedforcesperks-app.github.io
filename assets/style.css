@@ -1,7 +1,8 @@
 /* Armed Forces Perks: site styles, matching the app's look (app repo src/constants/theme.ts):
    the black logo band with a thin red, white and blue stripe, Plus Jakarta Sans for text, the
    Graduate logo lettering for titles, deal blue for discounts and picked filters, green for
-   "Verified", orange for "Needs review". Light or dark follows the device's setting.
+   "Verified", orange for "Needs review", gold for saved deals and green for money saved. Light or
+   dark follows the device's setting.
    Every text color meets WCAG AA contrast (4.5:1) on its background, and outlines and icons 3:1.
    Fonts, icons and images are the site's own files: nothing loads from other websites. */
 
@@ -23,7 +24,8 @@
   --verified:#0b6b2e; --verified-bg:#e3f4e8;
   --link:#1046d6; --link-hover:#0a2c8c;
   --warn:#a84400; --warn-bg:#ffeadb;
-  --gold:#9a6700; --gold-bg:#fff0c2;
+  --gold:#9a6700; --gold-bg:#fff0c2; --gold-glow:rgba(154,103,0,.33);
+  --money:#0b6b2e; --money-bg:#e3f4e8;
   --info-bg:#e9effd;
   --primary:#1046d6; --primary-hover:#0b37ad;
   --selected:#1046d6; --on-selected:#fff;
@@ -45,7 +47,8 @@
     --verified:#7cd69b; --verified-bg:#13281b;
     --link:#8fb4ff; --link-hover:#c3d6ff;
     --warn:#ff9f66; --warn-bg:#2e1a0e;
-    --gold:#ffc83d; --gold-bg:#3a2f12;
+    --gold:#ffc83d; --gold-bg:#3a2f12; --gold-glow:rgba(255,200,61,.33);
+    --money:#7cd69b; --money-bg:#13281b;
     --info-bg:#16203a;
     --primary:#3567ec; --primary-hover:#2a5ff0;
     --selected:#2a5ff0;
@@ -132,6 +135,9 @@ section>.wrap>h2{font-family:var(--display);font-weight:400;text-transform:upper
 .btn-hero-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1);color:#fff}
 .btn-block{display:flex;width:100%}
 .btn[hidden]{display:none}
+.btn:disabled,.btn:disabled:hover{opacity:.5;cursor:not-allowed}
+.btn-primary:disabled:hover{background:var(--primary);border-color:var(--primary)}
+.btn-secondary:disabled:hover{background:var(--surface)}
 
 /* Tags: the app's filter buttons. Picked ones are blue with a check mark, never color alone. */
 .tag{display:inline-flex;align-items:center;gap:.3rem;min-height:40px;min-width:48px;padding:.35rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:inherit;font-size:.94rem;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none;cursor:pointer}
@@ -276,7 +282,8 @@ fieldset.group>legend+*{clear:both}
 .group-title{font-size:15px;letter-spacing:1.4px;line-height:1.4;color:var(--text-2);margin:0 0 8px}
 .deal-item:not(:first-child) .group-title{margin-top:12px}
 .deal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:1rem}
-.deal-main{display:grid;grid-template-columns:88px minmax(0,1fr)}
+.deal-main{display:grid;grid-template-columns:88px minmax(0,1fr) 52px}
+.no-save .deal-main{grid-template-columns:88px minmax(0,1fr)}
 .deal-amt{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;background:var(--deal);color:var(--on-deal);text-align:center;font-weight:800;line-height:1.05}
 .amt-big{font-size:26px;letter-spacing:-.5px}
 .amt-big.amt-mid{font-size:20px}
@@ -284,7 +291,8 @@ fieldset.group>legend+*{clear:both}
 .amt-small{font-size:12px;letter-spacing:1px;margin-top:2px}
 .amt-small:first-child{margin:0 0 3px}
 .deal-amt .ic{width:30px;height:30px}
-.deal-body{min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px 12px 12px}
+.deal-body{min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 0 12px 12px}
+.no-save .deal-body{padding-right:14px}
 .deal-name{margin:0;font-size:1.06rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 .deal-sum{margin:0;color:var(--text-2);font-size:.94rem;line-height:1.35}
 .badges{list-style:none;display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 0;padding:0}
@@ -343,6 +351,95 @@ table.elig td .ic{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .legal-notes li{margin:.15rem 0}
 .deal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 
+/* Save: the app's bookmark. An outline when not saved; a solid gold bookmark with a soft gold
+   glow when saved, so the shape changes too, never only the color. */
+.save-btn{display:flex;justify-content:center;align-items:flex-start;align-self:start;height:56px;padding:6px 0 0;border:0;background:none;color:var(--text-2);cursor:pointer}
+.save-halo{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.save-btn .ic{width:24px;height:24px}
+.save-btn:hover .save-halo{background:var(--surface-strong)}
+.save-btn:focus-visible{outline:none}
+.save-btn:focus-visible .save-halo{outline:3px solid var(--link);outline-offset:2px}
+.save-btn[aria-pressed="true"]{color:var(--gold)}
+.save-btn[aria-pressed="true"] .save-halo{background:var(--gold-bg);box-shadow:0 0 12px 2px var(--gold-glow)}
+[data-save] .ic-on,[data-save][aria-pressed="true"] .ic-off{display:none}
+[data-save][aria-pressed="true"] .ic-on{display:block}
+/* Save and "I used this" under a deal's button, like the app's deal page. */
+.deal-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.deal-pair .btn{min-height:48px;padding:.45rem .6rem}
+.save-pair[aria-pressed="true"] .ic{color:var(--gold)}
+.added{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:.88rem;text-align:center}
+.added .ic{width:18px;height:18px;color:var(--verified)}
+.added a{font-weight:700}
+
+/* "How much did you save?": the app's savings sheet, as a dialog. On phones it sits near the
+   top of the screen so the keyboard never covers the amount box. */
+.sheet{width:min(520px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+html:has(.sheet[open]){overflow:hidden}
+.sheet-body{display:flex;flex-direction:column;gap:8px;padding:20px 20px 16px}
+.sheet-title{margin:0;font-size:1.25rem;font-weight:900;line-height:1.3}
+.sheet-sub{margin:0 0 4px;color:var(--text-2);font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}
+.sheet-form{display:flex;flex-direction:column;gap:8px;margin:0}
+.amount-box{display:flex;align-items:center;gap:4px;min-height:58px;padding:0 14px;border:2px solid var(--money);border-radius:var(--r-sm)}
+.amount-box.invalid{border-color:var(--no)}
+.amount-box:focus-within{outline:3px solid var(--link);outline-offset:2px}
+.amount-cur{font-size:1.65rem;font-weight:800;color:var(--text-2)}
+.amount-input{flex:1;min-width:0;padding:8px 0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:1.65rem;font-weight:800}
+.amount-input::placeholder{color:var(--text-2);opacity:1}
+.sheet-small{margin:0;font-size:.88rem;line-height:1.4;color:var(--text-2)}
+.sheet-small[hidden]{display:none}
+.sheet-error{color:var(--no);font-weight:700}
+.sheet-error:empty{margin-top:-8px}
+.sheet-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sheet-buttons .btn{flex:1 1 140px}
+.sheet-privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px}
+.sheet-privacy .ic{width:16px;height:16px}
+
+/* ----- Saved page: the app's Saved tab ----- */
+.screen-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.8px;font-size:1.65rem;line-height:1.2;margin:4px 0 12px}
+.view-tabs{display:flex;gap:8px;margin:0 0 4px}
+.view-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border:2px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text-2);font-size:.94rem;font-weight:800;line-height:1.25;text-align:center;text-decoration:none}
+.view-tab:hover{color:var(--text);background:var(--surface-strong)}
+.view-tab .ic{width:20px;height:20px}
+.view-tab .ic-on,.view-tab[aria-current="page"] .ic-off{display:none}
+.view-tab[aria-current="page"] .ic-on{display:block}
+.view-deals[aria-current="page"]{background:var(--gold-bg);border-color:var(--gold);color:var(--text)}
+.view-deals[aria-current="page"] .ic{color:var(--gold)}
+.view-savings[aria-current="page"]{background:var(--money-bg);border-color:var(--money);color:var(--text)}
+.view-savings[aria-current="page"] .ic{color:var(--money)}
+.saved-view{padding:0}
+.saved-view[hidden],.saved-view [hidden]{display:none}
+.saved-sub{margin:8px 0;color:var(--text-2);font-size:.94rem;line-height:1.45}
+.saved-missing{margin:0 0 8px;color:var(--warn);font-size:.94rem;font-weight:600}
+.saved-view .deal-list{margin-top:12px}
+.empty-icon{align-self:center;width:48px;height:48px;color:var(--text-2)}
+.empty-title:focus{outline:none}
+.empty-title:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+.total{margin:0;color:var(--money);font-size:2.75rem;font-weight:900;letter-spacing:-1px;line-height:1.15;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 0;border:1px solid var(--border);border-radius:var(--r-lg)}
+.stat{min-width:0;padding:8px 12px}
+.stat+.stat{border-left:1px solid var(--border)}
+.stat dt{color:var(--text-2);font-size:.75rem;font-weight:600;line-height:1.4}
+.stat dd{margin:0;color:var(--text);font-size:1.25rem;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+#entries-title:focus{outline:none}
+.entries{list-style:none;margin:0;padding:0}
+.entry{display:flex;align-items:center;border-bottom:1px solid var(--border)}
+.entry-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:60px;color:var(--text);text-decoration:none}
+a.entry-main:hover .entry-name{text-decoration:underline}
+.entry-amt{flex:none;min-width:84px;color:var(--money);font-size:1.06rem;font-weight:900}
+.entry-text{flex:1;min-width:0}
+.entry-name{display:block;overflow:hidden;font-weight:700;line-height:1.35;white-space:nowrap;text-overflow:ellipsis}
+.entry-date{display:block;color:var(--text-2);font-size:.82rem;line-height:1.35;margin-top:2px}
+.icon-btn{display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:var(--r-md);background:none;color:var(--text-2);cursor:pointer}
+.icon-btn:hover{background:var(--surface-strong);color:var(--text)}
+.icon-btn .ic{width:20px;height:20px}
+.saved-note{display:flex;gap:8px;margin:20px 0 0;padding:12px 14px;border-radius:var(--r-md);background:var(--info-bg);color:var(--text);font-size:.88rem;line-height:1.45}
+.saved-note .ic{width:18px;height:18px;margin-top:1px;color:var(--text-2)}
+.clear-data{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.clear-data[hidden]{display:none}
+.clear-data h2{font-size:1.25rem;font-weight:800;margin:0 0 .5rem}
+.clear-data p{color:var(--text-2);font-size:.94rem;margin:0 0 1rem}
+
 /* Nothing found */
 .empty{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:24px 0;text-align:center}
 .empty[hidden]{display:none}
@@ -384,12 +481,14 @@ table.elig td .ic{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
   .note.disclose{font-size:.88rem;padding:.75rem .9rem}
   .note.disclose p{margin:.2rem 0}
   .badge-row .btn{flex:1 1 100%}
+  .sheet{margin-top:max(16px,6vh)}
+  .sheet-body{padding:16px 16px 14px}
 }
 @media (prefers-reduced-motion:reduce){
   .deal-more>summary .ic,.switch,.switch::before{transition:none}
 }
 @media print{
-  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.spotlight{display:none}
+  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.spotlight,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data{display:none}
   .hero-card{background:none;color:#000;border:1px solid #888}
   .hero-card *{color:#000!important}
   a{color:inherit}
