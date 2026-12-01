@@ -440,6 +440,69 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .clear-data h2{font-size:1.25rem;font-weight:800;margin:0 0 .5rem}
 .clear-data p{color:var(--text-2);font-size:.94rem;margin:0 0 1rem}
 
+/* ----- Near me page: the app's Near me tab ----- */
+.near-wrap{padding-top:1rem;padding-bottom:2rem}
+.near-wrap [hidden]{display:none!important}
+#title:focus{outline:none}
+.near-intro{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.intro-icon{width:32px;height:32px;color:var(--link)}
+.near-intro .intro-title{margin:0;font-size:1.25rem;font-weight:800;line-height:1.3}
+.near-intro p{margin:0}
+.near-intro .intro-body{color:var(--text)}
+.near-intro .intro-privacy{color:var(--text-2);font-size:.94rem;line-height:1.5}
+.text-btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:48px;padding:0 2px;border:0;background:none;color:var(--link);font:inherit;font-size:.94rem;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.text-btn:hover{color:var(--link-hover)}
+.text-btn .ic{width:20px;height:20px}
+.near-chips{margin:0 -3px 10px}
+.map-box{position:relative;height:42vh;height:42svh;min-height:240px;max-height:560px;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-strong)}
+/* The map library's own stylesheet loads later and sets .maplibregl-map to position:relative. */
+.map-box>.map{position:absolute;inset:0}
+.map .maplibregl-canvas:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+.map-buttons{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px}
+.map-btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--border-strong);border-radius:50%;background:var(--surface);color:var(--link);box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
+.map-btn:hover{background:var(--surface-strong)}
+.map-btn .ic{width:24px;height:24px}
+.map-status{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;margin:0;padding:8px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-size:.94rem;font-weight:600;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.map-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:var(--surface-strong);color:var(--text);text-align:center}
+.map-error p{margin:0;max-width:30em}
+.spinner{flex:none;width:18px;height:18px;border:3px solid var(--border);border-top-color:var(--link);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.map-credits{margin:0;padding:4px 2px 6px;border-bottom:1px solid var(--border);color:var(--text-2);font-size:.75rem;line-height:1.5}
+.near-list-col{display:flex;flex-direction:column;gap:12px;min-width:0;padding-top:12px}
+.near-list-col .notice p{margin:0}
+.near-status{display:flex;align-items:center;gap:8px;margin:0;color:var(--text-2)}
+.near-hint{margin:0;color:var(--text-2);font-size:.94rem;line-height:1.45}
+.list-title{margin:0;color:var(--text-2);font-size:.94rem;font-weight:700}
+.list-title:focus,#list-empty:focus{outline:none}
+.list-title:focus-visible,#list-empty:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.store-list{list-style:none;margin:0;padding:0}
+/* position and overflow keep the screen-reader-only commas inside the row on narrow screens. */
+.store-row{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 6px;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.store-row:hover{background:var(--surface-strong)}
+.store-row[aria-current="true"]{background:var(--info-bg)}
+.store-row:focus-visible{outline-offset:-3px}
+.store-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.store-name,.store-deal,.store-addr{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.store-name{font-weight:800;line-height:1.35}
+.store-deal{color:var(--deal-text);font-size:.88rem;font-weight:700;line-height:1.35}
+.store-addr{color:var(--text-2);font-size:.82rem;line-height:1.35}
+.store-miles{flex:none;color:var(--text-2);font-size:.88rem;font-weight:700}
+.store-card{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px;background:var(--surface);border:2px solid var(--link);border-radius:var(--r-lg)}
+.store-card .badges{margin:0}
+.sel-head{display:flex;gap:8px;align-items:flex-start}
+.sel-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sel-name{margin:0;font-size:1.15rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.sel-name:focus{outline:none}
+.sel-name:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.store-card p{margin:0}
+.sel-line{color:var(--text-2);font-size:.94rem;line-height:1.45}
+.sel-deal{color:var(--deal-text);font-weight:700;line-height:1.45}
+.sel-head .icon-btn{margin:-6px -8px 0 0}
+.sel-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sel-buttons .btn{flex:1 1 140px;min-height:48px}
+.near-foot{margin-top:8px;color:var(--text-2);font-size:.88rem;line-height:1.5}
+.near-foot p{margin:0 0 6px}
+
 /* Nothing found */
 .empty{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:24px 0;text-align:center}
 .empty[hidden]{display:none}
@@ -462,6 +525,12 @@ a.entry-main:hover .entry-name{text-decoration:underline}
   .hero-home .promise{font-size:1.55rem}
   .hero-home h1{font-size:clamp(1.9rem,4.6vw,2.9rem)}
   .hero-home .lead,.hero-home .no-catch{font-size:1.2rem}
+}
+@media (min-width:960px){
+  .near-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+  .near-map-col{position:sticky;top:12px}
+  .map-box{height:calc(100vh - 140px);height:calc(100svh - 140px);min-height:420px;max-height:900px}
+  .near-list-col{padding-top:0}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -486,9 +555,10 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){
   .deal-more>summary .ic,.switch,.switch::before{transition:none}
+  .spinner{animation-duration:3s}
 }
 @media print{
-  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.spotlight,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data{display:none}
+  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.spotlight,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data,.map-buttons,.near-chips{display:none}
   .hero-card{background:none;color:#000;border:1px solid #888}
   .hero-card *{color:#000!important}
   a{color:inherit}

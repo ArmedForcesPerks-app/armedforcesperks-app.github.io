@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; img-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Military Discounts Near Me | Armed Forces Perks</title>
+  <meta name="description" content="A free map of stores, restaurants and theaters with a military discount near you. Your location stays in your browser and is never sent to us. No account, no ads.">
+  <link rel="canonical" href="https://armedforcesperks.com/near.html">
+  <meta property="og:title" content="Military Discounts Near Me | Armed Forces Perks">
+  <meta property="og:description" content="A free map of stores, restaurants and theaters with a military discount near you. Your location stays in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://armedforcesperks.com/near.html">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Graduate.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/vendor/maplibre-gl/maplibre-gl.css">
+  <script src="/assets/deals-check.js" defer></script>
+  <script type="module" src="/assets/near.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap band">
+      <a class="brand" href="/" aria-label="Armed Forces Perks home">
+        <img src="/assets/wordmark.png" alt="Armed Forces Perks" width="1600" height="106">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/deals.html">Deals</a>
+        <a href="/near.html" aria-current="page">Near me</a>
+        <a href="/saved.html">Saved</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="stripe"></div>
+  </header>
+  <main id="main">
+    <div class="wrap near-wrap">
+      <h1 class="screen-title" id="title" tabindex="-1">Near me</h1>
+      <p class="visually-hidden" id="announce" aria-live="polite"></p>
+
+      <noscript>
+        <div class="box"><p>The Near me map needs JavaScript, which looks turned off in your browser. Turn it on and reload this page, or browse every deal on the <a href="/deals.html">Deals page</a>.</p></div>
+      </noscript>
+      <div class="box" id="load-error" hidden>
+        <p><strong>This page couldn't load.</strong> Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let us know</a>.</p>
+      </div>
+
+      <section class="card near-intro" id="intro" aria-labelledby="intro-title" hidden>
+        <span data-icon="location" class="intro-icon"></span>
+        <h2 class="intro-title" id="intro-title">Find military discounts near you</h2>
+        <p class="intro-body">See stores, restaurants and theaters around you that have a military discount on our deal list.</p>
+        <p class="intro-privacy">Your location stays in this browser. This page uses your approximate location only to show nearby stores while you're on it. It isn't saved, and it's never sent to us or anyone else. Map images come from OpenFreeMap, which sees the general area on screen but not your exact location or who you are.</p>
+        <button type="button" class="btn btn-primary" id="use-location" aria-describedby="use-location-hint"><span data-icon="location"></span>Use my location</button>
+        <p class="visually-hidden" id="use-location-hint">Your browser will ask before it shares your location.</p>
+        <button type="button" class="text-btn" id="browse">Browse the map without location</button>
+      </section>
+
+      <div class="near-app" id="near-app" hidden>
+        <div class="chips near-chips" id="cats" role="group" aria-label="Category" hidden></div>
+        <div class="near-grid">
+          <div class="near-map-col">
+            <div class="map-box" id="map-box">
+              <div class="map" id="map"></div>
+              <p class="map-status" id="locating" role="status" hidden><span class="spinner" aria-hidden="true"></span>Finding your area&hellip;</p>
+              <div class="map-error" id="map-error" hidden>
+                <p id="map-error-text"></p>
+                <button type="button" class="btn btn-secondary" id="map-retry"><span data-icon="reset"></span>Try again</button>
+              </div>
+              <div class="map-buttons" id="map-buttons" hidden>
+                <button type="button" class="map-btn" id="zoom-in" aria-label="Zoom in"><span data-icon="zoomIn"></span></button>
+                <button type="button" class="map-btn" id="zoom-out" aria-label="Zoom out"><span data-icon="zoomOut"></span></button>
+                <button type="button" class="map-btn" id="recenter" aria-label="Center the map on my area" hidden><span data-icon="location"></span></button>
+              </div>
+            </div>
+            <p class="map-credits">Map: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap<span class="visually-hidden"> (opens in a new tab)</span></a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles<span class="visually-hidden"> (opens in a new tab)</span></a> Data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+
+          <div class="near-list-col">
+            <div class="notice" id="notice" hidden>
+              <p id="notice-text"></p>
+              <button type="button" class="text-btn" id="notice-retry"><span data-icon="location"></span>Try again</button>
+            </div>
+            <div id="selected"></div>
+            <p class="near-status" id="loading" role="status" hidden><span class="spinner" aria-hidden="true"></span>Loading stores&hellip;</p>
+            <div class="notice" id="list-error" hidden>
+              <p>Couldn't load the store list. Check your internet connection.</p>
+              <button type="button" class="btn btn-secondary" id="list-retry"><span data-icon="reset"></span>Try again</button>
+            </div>
+            <p class="near-hint" id="zoom-hint" hidden></p>
+            <h2 class="list-title" id="list-title" tabindex="-1" hidden></h2>
+            <div class="notice" id="list-empty" tabindex="-1" hidden>
+              <p>No stores from our list within 25 miles of here.</p>
+              <p class="near-hint" id="list-empty-hint"></p>
+              <button type="button" class="text-btn" id="show-all">Show all categories</button>
+            </div>
+            <ul class="store-list" id="stores"></ul>
+            <div class="near-foot">
+              <p>Store locations come from OpenStreetMap, a free map anyone can edit, and from the businesses' own store locators (via All the Places). Some stores may be missing, closed or in the wrong spot, and some businesses don't offer the discount at every location. Local businesses' offers were read on each business's own website on the date shown. Check with the store before you go.<span id="updated"></span></p>
+              <p><a class="icon-link" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener"><span data-icon="edit"></span>Fix a store on OpenStreetMap<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul class="links">
+        <li><a href="/deals.html">Deals</a></li>
+        <li><a href="/near.html">Near me</a></li>
+        <li><a href="/saved.html">Saved</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Use</a></li>
+        <li><a href="/disclosures.html">Affiliate disclosure</a></li>
+        <li><a href="/sources.html">Official sources</a></li>
+        <li><a href="/delete-account.html">Your data</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <p><strong>Independent app.</strong> Armed Forces Perks is not affiliated with, endorsed by, or sponsored by the U.S. Department of Defense (also called the Department of War), the Department of Veterans Affairs, the Department of Homeland Security, the U.S. Coast Guard, any branch of the U.S. Armed Forces, or any other government agency. No government endorsement is stated or implied.</p>
+      <p>General information only, not legal, financial, tax, medical or official benefits advice. We do not help with VA claims or disability ratings and take no responsibility for them. For free help, go to <a href="https://www.va.gov/get-help-from-accredited-representative/">VA.gov</a> or a VA-accredited representative.</p>
+      <p>Some deals in the app use affiliate links: if you buy after tapping one, the business pays us a commission, and you are never charged anything extra. These links are labeled "Paid link" in the app. Deal links on this website go straight to each business. <a href="/disclosures.html">Learn more</a>. Business names and trademarks belong to their owners and do not mean those businesses endorse or partner with us.</p>
+      <p>Armed Forces Perks is operated by Armed Forces Perks LLC, a Kentucky limited liability company.</p>
+      <p>&copy; 2026 Armed Forces Perks LLC. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
