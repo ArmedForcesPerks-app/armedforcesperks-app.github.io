@@ -236,6 +236,9 @@ async function common(page, log, label, { dark }) {
 }
 
 async function picture(page, dir, name) {
+  // Pointer out of the way first, so no row or button shows its hover color in the picture.
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(300);
   await page.screenshot({ path: join(dir, `${name}.png`) });
   console.log(`     picture: ${name}.png`);
 }
