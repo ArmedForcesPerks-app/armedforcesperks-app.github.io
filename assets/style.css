@@ -158,6 +158,14 @@ section>.wrap>h2{font-family:var(--display);font-weight:400;text-transform:upper
 .box>p:first-child{margin-top:0}
 .box>p:last-child{margin-bottom:0}
 .contact-email{font-size:1.15rem;margin:0}
+/* Contact page Suggestion Box: the app's four choices as email links, laid out as cards. */
+.suggest-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:10px}
+.doc .suggest-list li{margin:0}
+.suggest{display:flex;align-items:flex-start;gap:12px;height:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);color:var(--text);text-decoration:none}
+.suggest:hover{border-color:var(--border-strong);color:var(--text)}
+.suggest>.ic{width:24px;height:24px;color:var(--link);margin-top:1px}
+.suggest-title{display:block;font-weight:800;color:var(--link)}
+.suggest-hint{display:block;color:var(--text-2);font-size:.94rem;line-height:1.4;margin-top:2px}
 .toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1rem 1.25rem;margin:0 0 1.5rem}
 .toc ol{margin:.3rem 0 0;padding-left:1.25rem}
 table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem;background:var(--surface)}
@@ -348,6 +356,7 @@ table.elig td .ic{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .deals-foot h2{font-size:1.25rem;font-weight:800}
 
 @media (min-width:720px){
+  .suggest-list{grid-template-columns:1fr 1fr}
   .chips{flex-wrap:wrap;overflow:visible}
   .hero-card{padding:1.25rem 1.4rem 1.35rem}
   .hero-card h1{font-size:2rem}
