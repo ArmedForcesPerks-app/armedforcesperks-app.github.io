@@ -1,4 +1,4 @@
-// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit 23d1a1b)
+// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit ef8be56)
 // with only the TypeScript types removed, so the website uses exactly the same rules as the app.
 /**
  * Deal data model, validation, compliance text filters and search/filter logic.
@@ -177,8 +177,8 @@ export function checkDealsFile(raw         , notOlderThan        )              
 /**
  * "Show deals and perks for" choices, in the same order as all the app's, website's and store
  * listing's wording: active duty, Guard and Reserve, veterans, retirees, then spouses and families.
- * Button labels use title case so every option reads the same way ("Guard" and "Reserve" are
- * proper names, so they are capitalized in sentences too).
+ * Button labels use title case so every option reads the same way. In sentences they are all
+ * lowercase, guard and reserve included, so no group stands out from the rest.
  */
 export const STATUS_OPTIONS                                                     = [
   { key: 'activeDuty', label: 'Active Duty', short: 'Active Duty' },
@@ -607,13 +607,30 @@ export function audiencesOf(deals        )                {
   return AUDIENCE_TAGS.filter((a) => deals.some((d) => d.audience.includes(a)));
 }
 
-/** Alphabetical, with confirmed ("live") deals before "Needs review" when a query isn't typed. */
+let nameCollator                                  ;
+
+/**
+ * A to Z by name, ignoring case and accents. One shared Intl.Collator is many times faster than
+ * localeCompare with options, which sets up a new one for every pair it compares.
+ */
+function compareNames(a        , b        )         {
+  if (nameCollator === undefined) {
+    try {
+      nameCollator = new Intl.Collator('en', { sensitivity: 'base' });
+    } catch {
+      nameCollator = null;
+    }
+  }
+  return nameCollator ? nameCollator.compare(a, b) : a.localeCompare(b, 'en', { sensitivity: 'base' });
+}
+
+/** A to Z, with ended deals last (Saved still shows them, marked "Ended"). */
 export function sortDeals(deals        , today        )         {
   return [...deals].sort((a, b) => {
     const ea = isExpired(a, today) ? 1 : 0;
     const eb = isExpired(b, today) ? 1 : 0;
     if (ea !== eb) return ea - eb;
-    return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+    return compareNames(a.name, b.name);
   });
 }
 
@@ -642,43 +659,116 @@ export function formatMonth(iso        )         {
 
                                                       
 
+/**
+ * What a deal's headline number is, for the "Most % off" and "Most $ off" orders. A percent and a
+ * dollar amount can't be compared without the price, which we don't know ($500 off a car is a
+ * small part of it, $10 off a $60 order a big one), so each order ranks one kind and never turns
+ * one into the other.
+ */
+                                                          
+                             
+                     
+                                                                                       
+                 
+                                                                  
+                                          
+     
+                                                                                                  
+                                                                                            
+     
+                
+  
+
+                                                            
+
 const LEGAL = /\b(law|interest|cap|lease|hiring|relief act)\b/i;
 
-/**
- * Pulls the most important number out of a deal summary. Returns null when there isn't
- * a clear one (the app then shows an icon instead), so we never show a misleading number.
- */
 /** "$5,000", or "$10K" from ten thousand up so it fits the deal card. */
 function dollars(n        )         {
   return n >= 10000 ? `$${Math.round(n / 1000)}K` : `$${n.toLocaleString('en-US')}`;
 }
 
-export function headlineOf(deal                       )                  {
-  const s = deal.summary;
-  if (/^free\b/i.test(s)) return { big: 'FREE', small: '' };
+function freeReading()          {
+  return { headline: { big: 'FREE', small: '' }, value: { kind: 'free', amount: 0, qualifier: 'exact', paid: false } };
+}
+
+/**
+ * Words near a dollar amount that make it money off a price or a bill: "$500 military rebate",
+ * "$1,000 toward a new Audi", "$500 Customer Cash", "Tax credit up to $1,100", "$701 to $4,000
+ * yearly credit", "Registration fee waived (up to $150 per child)". Not "$250 per credit hour".
+ */
+const MONEY_OFF =
+  /\b(rebates?|bonus|toward a new|(customer|bonus|sam['’]s) cash|(tax|yearly|annual|onboard|parts|statement) credits?|credits? (for|toward|on)\b|waived|discount)\b/i;
+
+/** Tax-free pay or shopping isn't a free item, service or ticket. */
+const NOT_FREE = /\b(tax|duty|toll)[- ]free\b/gi;
+
+function mentionsFree(s        )          {
+  return /\bfree\b|\bno cost\b/i.test(s.replace(NOT_FREE, ''));
+}
+
+/** "30% off", "up to 30%", "10% to 15% off", "at least 10%", "15% or more off". */
+const PERCENT = /\b(up to |at least |extra )?(\d{1,2})%(\s+to\s+(\d{1,2})%)?(\s+(or more\s+)?off)?/gi;
+
+/**
+ * The first percent in a summary that is a discount. The card must never show one that isn't as
+ * if it were: VA ratings ("rated 50% or more", "30%+ disabled", "70-99%", "$400 at 10%"), shares
+ * ("55% of retired pay") and the end of a decimal ("46.7%", "1.25%").
+ */
+function discountPercent(s        )                                                {
+  PERCENT.lastIndex = 0;
+  for (let m = PERCENT.exec(s); m; m = PERCENT.exec(s)) {
+    const at = m.index + (m[1]?.length ?? 0); // where the number starts
+    const before = s.slice(Math.max(0, at - 12), at);
+    const after = s.slice(m.index + m[0].length, m.index + m[0].length + 30);
+    if (/\d[.,]$/.test(before)) continue;
+    // "20-30% off" is a range like "20% to 30% off".
+    const range = /\d\s?[-–]\s?$/.test(before);
+    if (m[1] || m[5] || /^\s*(\+|or (more|higher))?\s*off\b/i.test(after)) return { m, range };
+    if (range) continue;
+    if (/\b(rated|rating|rating of|at)\s+$/i.test(before)) continue;
+    if (/^\s*(\+|or (more|higher|above)\b|and (up|above)\b|of\b)/i.test(after)) continue;
+    if (/^\s*(disabled|disability|service[- ]connected|rating|rated|p&t)\b/i.test(after)) continue;
+    return { m, range };
+  }
+  return null;
+}
+
+/**
+ * Pulls the most important number out of a deal summary. Returns null when there isn't
+ * a clear one (the app then shows an icon instead), so we never show a misleading number.
+ */
+function readSummary(s        )                 {
+  if (/^free\b/i.test(s)) return freeReading();
   if (LEGAL.test(s) && !/\boff\b/i.test(s)) return null;
 
-  const pct = /\b(up to |at least |extra )?(\d{1,2})%(\s+to\s+(\d{1,2})%)?(\s+(or more\s+)?off)?/i.exec(s);
+  const found = discountPercent(s);
+  const pct = found ? found.m : null;
   const usd = /(up to |from |for |as low as )?\$(\d[\d,]*)(\.\d{2})?(\s+to\s+\$(\d[\d,]*))?(\s*\/|\s+(off|cash back|cash|onboard credit|credit|rebate|bonus|gift card|annual fee|fee|movie tickets|tickets|matinees))?/i.exec(s);
   const usePct = !!pct && (!usd || pct.index <= usd.index);
 
   if (usePct && pct) {
     const q = (pct[1] ?? '').trim().toLowerCase();
+    const percent = (big        , small        , amount        , qualifier                            )          => ({
+      headline: { big, small },
+      value: { kind: 'percent', amount: Number(amount), qualifier, paid: false },
+    });
     // "10% to 15% off" -> "UP TO 15%"
-    if (pct[4]) return { big: `${pct[4]}%`, small: 'UP TO' };
-    if (q === 'up to') return { big: `${pct[2]}%`, small: 'UP TO' };
-    if (q === 'at least' || /or more/i.test(pct[5] ?? '')) return { big: `${pct[2]}%+`, small: 'OFF' };
-    return { big: `${pct[2]}%`, small: pct[5] || /\boff\b/i.test(s) ? 'OFF' : '' };
+    if (pct[4]) return percent(`${pct[4]}%`, 'UP TO', pct[4], 'upTo');
+    if (q === 'up to' || found?.range) return percent(`${pct[2]}%`, 'UP TO', pct[2], 'upTo');
+    if (q === 'at least' || /or more/i.test(pct[5] ?? '')) return percent(`${pct[2]}%+`, 'OFF', pct[2], 'atLeast');
+    return percent(`${pct[2]}%`, pct[5] || /\boff\b/i.test(s) ? 'OFF' : '', pct[2], 'exact');
   }
   if (usd) {
     const q = (usd[1] ?? '').trim().toLowerCase();
     const tail = (usd[6] ?? '').trim().toLowerCase();
     const word = (usd[7] ?? '').toLowerCase();
+    const before = s.slice(0, usd.index);
+    const after = s.slice(usd.index + usd[0].length);
     // A price or a fee ("for $25", "$7.99/month", "$325 annual fee", "$8.50 movie tickets")
     // is not a saving, so don't headline it.
     // Also a price: "$28 a month", "$278 season pass", "Ikon Pass ($899)". Not "Up to $4,500 a year",
     // which is money you get.
-    const after = s.slice(usd.index + usd[0].length);
     const isPrice =
       q !== 'up to' &&
       (/^\s*(a|per|each)\s+(month|year|night|day|week)\b/i.test(after) ||
@@ -693,11 +783,42 @@ export function headlineOf(deal                       )                  {
       /fee|tickets|matinees/.test(word) ||
       isPrice
     ) {
-      return /\bfree\b|\bno cost\b/i.test(s) ? { big: 'FREE', small: '' } : null;
+      return mentionsFree(s) ? freeReading() : null;
     }
+    // More prices: "Military Gold Pass $59", "$12 for 3 years of hunting and fishing",
+    // "$20 hunting and fishing license (normally $100)".
+    if (
+      !word &&
+      q !== 'up to' &&
+      (/\bpass(es)?\s*$/i.test(before) ||
+        /^\s*for\s+(\d+|a|an|one|two|three)\s+(years?|months?|weeks?|days?|nights?)\b/i.test(after) ||
+        /^[^;(.]{0,60}?\b(licen[cs]es?|permits?)\b/i.test(after) ||
+        /\b(normally|regularly|usually)\s+\$\d|\breg\.\s*\$\d/i.test(after))
+    ) {
+      return null;
+    }
+    // Part of a home's value, income or purchases that a tax break covers, or an amount of insurance,
+    // isn't money off: "$445,000 off your home's assessed value", "exclude up to $31,110",
+    // "life insurance up to $40,000". What a tax break saves depends on the local tax rate.
+    if (
+      /^\s*(exemption\s+)?((off|of)\s+)?(the\s+)?(first\s+)?(your\s+)?(home['’]?s?\s+)?((assessed|taxable|market)\s+)?value\b/i.test(after) ||
+      /^\s*(property\s+tax\s+)?exemption\b/i.test(after) ||
+      /^\s*of\s+(purchases|income|pay|retired pay)\b/i.test(after) ||
+      /\b(exclude[sd]?|deduct(s|ed)?|insurance|coverage)\s+$/i.test(before)
+    ) {
+      return null;
+    }
+    // Off a price or a bill ("$500 off", "$100 onboard credit", "$500 bonus toward a new Hyundai"),
+    // or aid and payments (grants, scholarships, pensions, money paid back).
+    const near = s.slice(Math.max(0, usd.index - 25), usd.index + usd[0].length + 40);
+    const paid = !word && !MONEY_OFF.test(near);
     // "$500 to $5,000" -> "UP TO $5,000"
     if (usd[5]) {
-      return { big: dollars(Number(usd[5].replace(/,/g, ''))), small: 'UP TO' };
+      const top = Number(usd[5].replace(/,/g, ''));
+      return {
+        headline: { big: dollars(top), small: 'UP TO' },
+        value: { kind: 'dollars', amount: top, qualifier: 'upTo', paid },
+      };
     }
     let small = '';
     if (word === 'off') small = 'OFF';
@@ -709,8 +830,78 @@ export function headlineOf(deal                       )                  {
     if (q === 'up to') small = 'UP TO';
     const n = Number(usd[2].replace(/,/g, ''));
     if (!Number.isFinite(n) || n <= 0) return null;
-    return { big: dollars(n), small };
+    return {
+      headline: { big: dollars(n), small },
+      value: { kind: 'dollars', amount: n, qualifier: q === 'up to' ? 'upTo' : 'exact', paid },
+    };
   }
-  if (/\bfree\b|\bno cost\b/i.test(s)) return { big: 'FREE', small: '' };
+  if (mentionsFree(s)) return freeReading();
   return null;
+}
+
+export function headlineOf(deal                       )                  {
+  return readSummary(deal.summary)?.headline ?? null;
+}
+
+/** The headline's number and kind, or null when the card shows no number (an icon instead). */
+export function discountOf(deal                       )                       {
+  return readSummary(deal.summary)?.value ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// "Most % off" and "Most $ off" orders
+// ---------------------------------------------------------------------------
+
+/** "percent": Most % off. "dollars": Most $ off. */
+                                                 
+
+/**
+ * The groups these orders show, in order: percents off (Most % off); dollars off a price or bill,
+ * then grants, aid and payments (Most $ off); then everything else, in the list's own order.
+ */
+                                                                          
+const RANK_GROUPS              = ['percent', 'dollarsOff', 'dollarsPaid', 'rest'];
+
+const QUALIFIER_ORDER                                             = { atLeast: 0, exact: 1, upTo: 2 };
+
+function rankGroup(v                      , by              )            {
+  if (v && by === 'percent' && v.kind === 'percent') return 'percent';
+  if (v && by === 'dollars' && v.kind === 'dollars') return v.paid ? 'dollarsPaid' : 'dollarsOff';
+  return 'rest';
+}
+
+/**
+ * Most % off or Most $ off, going only by the number on each card (never by whether a deal has
+ * a paid link). The ranked deals come first, biggest number first; on a tie a sure amount comes
+ * before an "up to" one ("30%+", then "30%", then "UP TO 30%"), then confirmed ("live") before
+ * "Needs review". Everything else (free things, the other kind, deals with no number) follows in
+ * the order it came in: A to Z, or best match first while searching. Ended deals go last.
+ * Returns each deal with its group, so the list can show where each group starts.
+ */
+export function rankDeals(deals        , by              , today        )                                     {
+  const keyed = deals.map((deal, index) => {
+    const v = discountOf(deal);
+    const group = rankGroup(v, by);
+    const ranked = group !== 'rest' && v !== null;
+    return {
+      deal,
+      group,
+      index,
+      expired: isExpired(deal, today) ? 1 : 0,
+      order: RANK_GROUPS.indexOf(group),
+      amount: ranked ? v.amount : 0,
+      qualifier: ranked ? QUALIFIER_ORDER[v.qualifier] : 0,
+      review: ranked && deal.status !== 'live' ? 1 : 0,
+    };
+  });
+  keyed.sort(
+    (a, b) =>
+      a.expired - b.expired ||
+      a.order - b.order ||
+      b.amount - a.amount ||
+      a.qualifier - b.qualifier ||
+      a.review - b.review ||
+      a.index - b.index,
+  );
+  return keyed.map(({ deal, group }) => ({ deal, group }));
 }
