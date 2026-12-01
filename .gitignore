@@ -13,3 +13,5 @@ desktop.ini
 # Python caches
 __pycache__/
 *.pyc
+# Packages the Near me map check installs on GitHub's computers (tools/near-map-check)
+node_modules/
