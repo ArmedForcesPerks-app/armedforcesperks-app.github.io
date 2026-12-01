@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Official Sources | Armed Forces Perks</title>
   <meta name="description" content="The official government and military sources behind every benefit and program listed in the Armed Forces Perks app. Armed Forces Perks is independent and not a government app.">
@@ -12,18 +12,22 @@
   <meta property="og:description" content="The official government and military sources behind every benefit and program in the Armed Forces Perks app.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://armedforcesperks.com/sources.html">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#14213d">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Graduate.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
   <script type="module" src="/assets/sources.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap band">
       <a class="brand" href="/" aria-label="Armed Forces Perks home">
-        <img src="/assets/logo.svg" alt="" width="34" height="34">
-        <span>Armed Forces Perks</span>
+        <img src="/assets/wordmark.png" alt="Armed Forces Perks" width="1600" height="106">
       </a>
       <nav class="nav" aria-label="Main">
         <a href="/">Home</a>
@@ -35,6 +39,7 @@
         <a href="/contact.html">Contact</a>
       </nav>
     </div>
+    <div class="stripe"></div>
   </header>
   <main id="main">
     <!-- No tip link on this page: the app store listing links here. -->
