@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Saved Deals and My Savings | Armed Forces Perks</title>
+  <meta name="description" content="Your saved deals and your savings tracker. Kept only in this browser, never sent to us. No account needed.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Graduate.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="preload" href="/data/deals.json" as="fetch" crossorigin="anonymous">
+  <script src="/assets/deals-check.js" defer></script>
+  <script type="module" src="/assets/saved.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap band">
+      <a class="brand" href="/" aria-label="Armed Forces Perks home">
+        <img src="/assets/wordmark.png" alt="Armed Forces Perks" width="1600" height="106">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/deals.html">Deals</a>
+        <a href="/near.html">Near me</a>
+        <a href="/saved.html" aria-current="page">Saved</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="stripe"></div>
+  </header>
+  <main id="main">
+    <div class="wrap deals-wrap saved-wrap">
+      <h1 class="screen-title">Saved</h1>
+      <nav class="view-tabs" aria-label="Saved deals or My savings">
+        <a class="view-tab view-deals" id="tab-deals" href="/saved.html" aria-current="page"><span data-icon="save" class="ic-off"></span><span data-icon="saved" class="ic-on"></span><span>Saved deals</span></a>
+        <a class="view-tab view-savings" id="tab-savings" href="/saved.html?view=savings"><span data-icon="savings" class="ic-off"></span><span data-icon="savingsOn" class="ic-on"></span><span>My savings</span></a>
+      </nav>
+      <p class="visually-hidden" id="announce" aria-live="polite"></p>
+
+      <noscript>
+        <div class="box"><p>Saved deals and My savings need JavaScript, which looks turned off in your browser. Turn it on and reload this page, or <a href="/contact.html">email us</a> if you need help.</p></div>
+      </noscript>
+      <div class="box" id="load-error" hidden>
+        <p><strong>This page couldn't load.</strong> Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let us know</a>.</p>
+      </div>
+      <div class="box" id="storage-off" hidden>
+        <p><strong>This browser isn't letting our website store anything,</strong> so saved deals and My savings can't be kept here. This can happen in some private browsing modes, or when a browser setting blocks data for websites. You can still browse every deal on the <a href="/deals.html">Deals page</a>.</p>
+      </div>
+
+      <section class="saved-view" id="view-deals" aria-labelledby="deals-heading" hidden>
+        <h2 class="visually-hidden" id="deals-heading">Saved deals</h2>
+        <p class="saved-sub">Saved deals stay in this browser only. No account needed.</p>
+        <p class="saved-missing" id="missing" hidden></p>
+        <div class="box" id="list-error" hidden>
+          <p><strong>We couldn't load the deal list,</strong> so your saved deals can't be shown right now. They are still kept in this browser. Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let us know</a>.</p>
+        </div>
+        <ul class="deal-list" id="saved-list"></ul>
+        <div class="empty" id="deals-empty" hidden>
+          <span data-icon="save" class="empty-icon"></span>
+          <h3 class="empty-title" id="deals-empty-title" tabindex="-1">Nothing saved yet</h3>
+          <p class="empty-body">Tap or click the bookmark on any deal to keep it here for later.</p>
+          <a class="btn btn-primary" href="/deals.html">Browse deals</a>
+        </div>
+      </section>
+
+      <section class="saved-view" id="view-savings" aria-labelledby="savings-heading" hidden>
+        <h2 class="visually-hidden" id="savings-heading">My savings</h2>
+        <div id="savings-full" hidden>
+          <h3 class="sec-title">Total saved</h3>
+          <p class="total" id="total"></p>
+          <p class="saved-sub" id="since"></p>
+          <dl class="stats" id="stats"></dl>
+          <h3 class="sec-title" id="entries-title" tabindex="-1">All entries</h3>
+          <ul class="entries" id="entries"></ul>
+        </div>
+        <div class="empty" id="savings-empty" hidden>
+          <span data-icon="check" class="empty-icon"></span>
+          <h3 class="empty-title" id="savings-empty-title" tabindex="-1">Track what you save</h3>
+          <p class="empty-body">After you use a deal, open its details on the Deals page, choose &ldquo;I used this&rdquo; and enter how much you saved. Your total shows up here.</p>
+          <a class="btn btn-primary" href="/deals.html">Browse deals</a>
+        </div>
+        <p class="saved-note"><span data-icon="policy"></span><span>Your savings are stored in this browser only. We never see them. Clearing this browser's data for our website, or &ldquo;Clear saved data in this browser&rdquo; below, erases them. Amounts are what you enter; the website doesn't connect to any store or bank.</span></p>
+      </section>
+
+      <div class="clear-data" id="clear-data" hidden>
+        <h2>Clear saved data</h2>
+        <p>This removes your saved deals and your My savings entries from this browser. It can't be undone. The app keeps its own saved deals and savings on your phone, separate from this website.</p>
+        <button type="button" class="btn btn-secondary" id="clear-btn"><span data-icon="delete"></span>Clear saved data in this browser</button>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul class="links">
+        <li><a href="/deals.html">Deals</a></li>
+        <li><a href="/near.html">Near me</a></li>
+        <li><a href="/saved.html">Saved</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Use</a></li>
+        <li><a href="/disclosures.html">Affiliate disclosure</a></li>
+        <li><a href="/sources.html">Official sources</a></li>
+        <li><a href="/delete-account.html">Your data</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <p><strong>Independent app.</strong> Armed Forces Perks is not affiliated with, endorsed by, or sponsored by the U.S. Department of Defense (also called the Department of War), the Department of Veterans Affairs, the Department of Homeland Security, the U.S. Coast Guard, any branch of the U.S. Armed Forces, or any other government agency. No government endorsement is stated or implied.</p>
+      <p>General information only, not legal, financial, tax, medical or official benefits advice. We do not help with VA claims or disability ratings and take no responsibility for them. For free help, go to <a href="https://www.va.gov/get-help-from-accredited-representative/">VA.gov</a> or a VA-accredited representative.</p>
+      <p>Some deals in the app use affiliate links: if you buy after tapping one, the business pays us a commission, and you are never charged anything extra. These links are labeled "Paid link" in the app. Deal links on this website go straight to each business. <a href="/disclosures.html">Learn more</a>. Business names and trademarks belong to their owners and do not mean those businesses endorse or partner with us.</p>
+      <p>Armed Forces Perks is operated by Armed Forces Perks LLC, a Kentucky limited liability company.</p>
+      <p>&copy; 2026 Armed Forces Perks LLC. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

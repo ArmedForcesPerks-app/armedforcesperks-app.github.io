@@ -12,15 +12,28 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
 
 ## How the site stays safe (for anyone changing it)
 
-- The site has no accounts, forms, ads, trackers or outside scripts. Every page uses only the site's
-  own files.
+- The site has no accounts, ads, trackers or outside scripts, and nothing typed or saved on it is
+  sent anywhere. Every page uses only the site's own files, with one exception: the Near me page
+  (`near.html`) downloads map images from OpenFreeMap (`tiles.openfreemap.org`) as data, never as
+  code. `OUTSIDE_SOURCES` in `tools/site-security/check.mjs` allows that one address for that
+  one page's `connect-src`, and nothing else.
 - GitHub Pages can't send security headers, so every page starts its `<head>` with a Content
   Security Policy tag and a referrer tag. Copy both from `index.html` for a new page (pages with a
   script also need `script-src 'self'`, like `deals.html`). Inline scripts, `<style>` blocks,
   `style=""` and `onclick=""` are blocked by the policy, so use files in `/assets/`.
-- `assets/deals-lib.js` is generated from the app's deal rules. Don't edit it by hand.
+- `assets/deals-lib.js`, `assets/savings-lib.js` and `assets/locations-lib.js` are generated from
+  the app's own rules (only the TypeScript types removed). Don't edit them by hand.
+- `assets/vendor/maplibre-gl/` is the map library MapLibre GL JS, copied unchanged from its npm
+  package with its license (BSD 3-Clause). `assets/vendor/maplibre-gl/README.md` says which
+  version and how to update it.
 - The "Site security check" workflow (`tools/site-security/check.mjs`) checks all of this on every
   pull request, plus the workflows (zizmor). CodeQL also scans the code.
+- The "Near me map check" workflow (`tools/near-map-check/check.mjs`) opens the Near me page with
+  the real map in Chrome on GitHub's computers when a pull request changes the page or its map
+  library, checks that the security policy blocks nothing and that the page reaches no other
+  website, and saves pictures. Its one package, playwright-core, is pinned to an exact version and
+  hash in `tools/near-map-check/package-lock.json`. It never runs on a schedule, because
+  OpenFreeMap's terms don't allow collecting its map data automatically.
 - `/.well-known/security.txt` has to be renewed every year: the check fails 30 days before its
   `Expires:` date. Move the date forward by up to a year.
 - Workflows: pin every action to a full commit hash with a `# v4`-style comment, give each job only

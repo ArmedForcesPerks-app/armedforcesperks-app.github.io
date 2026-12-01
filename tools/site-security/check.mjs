@@ -6,7 +6,8 @@
  * Every .html page must:
  *  - start its <head> with the Content Security Policy tag, before any stylesheet or script, and
  *    the policy may only allow the site's own files ('self'): no outside scripts, styles, fonts,
- *    images or trackers, no inline code, no eval, no plain HTTP;
+ *    images or trackers, no inline code, no eval, no plain HTTP. The one exception is listed in
+ *    OUTSIDE_SOURCES below (the Near me map's images, as data, on the Near me page only);
  *  - say default-src 'none', base-uri 'none' and form-action 'none';
  *  - send only the site's address, not the page, to other websites (referrer tag);
  *  - have no inline <script> or <style> blocks, no style="" attributes and no onclick-style
@@ -24,6 +25,15 @@ import { pathToFileURL } from 'node:url';
 
 /** Referrer settings that never send the full page address to other websites. */
 const SAFE_REFERRER = new Set(['no-referrer', 'same-origin', 'strict-origin', 'strict-origin-when-cross-origin']);
+
+/**
+ * The only outside addresses a page's policy may name, by page and by directive. The Near me page
+ * downloads its map images from OpenFreeMap (free, no key, no cookies) as data (connect-src). They
+ * are never run as code, used as styles or shown as a web page, and no other page may reach them.
+ */
+export const OUTSIDE_SOURCES = {
+  'near.html': { 'connect-src': ['https://tiles.openfreemap.org'] },
+};
 
 /** Days before security.txt expires that the check starts failing, so there's time to renew it. */
 export const RENEW_DAYS = 30;
@@ -55,8 +65,9 @@ function isOwnFile(url) {
 /**
  * Returns the problems with one page (empty when it's fine).
  * @param {string} html the page
+ * @param {string} [page] its path from the site's root, like "near.html" (for OUTSIDE_SOURCES)
  */
-export function checkPage(html) {
+export function checkPage(html, page = '') {
   const problems = [];
   const tags = [...html.matchAll(/<(meta|link|script|style)\b[^>]*>/gi)];
   const cspIndex = tags.findIndex((t) => /http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(t[0]));
@@ -73,11 +84,12 @@ export function checkPage(html) {
     for (const [name, wanted] of [['default-src', "'none'"], ['base-uri', "'none'"], ['form-action', "'none'"]]) {
       if (policy.get(name)?.join(' ') !== wanted) problems.push(`The policy needs ${name} ${wanted}.`);
     }
+    const outside = Object.hasOwn(OUTSIDE_SOURCES, page) ? OUTSIDE_SOURCES[page] : {};
     for (const [name, sources] of policy) {
       for (const source of sources) {
-        if (source !== "'self'" && source !== "'none'") {
-          problems.push(`The policy allows ${source} for ${name}. Only the site's own files ('self') are allowed.`);
-        }
+        if (source === "'self'" || source === "'none'") continue;
+        if (Object.hasOwn(outside, name) && outside[name].includes(source)) continue;
+        problems.push(`The policy allows ${source} for ${name}. Only the site's own files ('self') are allowed.`);
       }
     }
   }
@@ -151,7 +163,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const problems = [];
   const pages = sitePages(root);
   for (const page of pages) {
-    for (const p of checkPage(readFileSync(join(root, page), 'utf8'))) problems.push(`${page}: ${p}`);
+    for (const p of checkPage(readFileSync(join(root, page), 'utf8'), page)) problems.push(`${page}: ${p}`);
   }
   let securityTxt = '';
   try {
@@ -165,5 +177,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     for (const p of problems) console.error(`::error::${p}`);
     process.exit(1);
   }
-  console.log(`Site security check passed: ${pages.length} pages have the security tags and load only the site's own files, and security.txt is current.`);
+  console.log(
+    `Site security check passed: ${pages.length} pages have the security tags and load only the site's own files (plus the Near me map's images), and security.txt is current.`,
+  );
 }

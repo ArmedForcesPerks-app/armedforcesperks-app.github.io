@@ -1,0 +1,86 @@
+# Near me map check. Free (GitHub Actions minutes are free for public repositories).
+#
+# The page's other tests can't load the real map images, so this opens the Near me page
+# (near.html) in Chrome on GitHub's computers with the real OpenFreeMap map, on a phone-size and a
+# computer-size screen, in light and dark, and checks that:
+#   1. the map, the store pins, the numbers on the circles, the "you are here" dot and the store
+#      list all show up, and picking a store marks it on the map;
+#   2. the page's security policy blocks nothing the map needs, and the page reaches no website
+#      but this one and OpenFreeMap;
+#   3. nothing about the map loads before you choose, and the page has no script errors.
+# It saves a picture of each screen (on the run's page, under Artifacts, kept 14 days, and as text
+# in the last step's log).
+#
+# It runs only on pull requests that change the Near me page, its map program or this check, and
+# when started by hand (Actions > Near me map check > Run workflow; tick the box there to check
+# the live website instead). Never on a schedule: OpenFreeMap's terms don't allow collecting its
+# map data automatically, so this check only loads the map a handful of times, like a person
+# looking at it, and tells OpenFreeMap who it is. If OpenFreeMap itself is down, the check warns
+# instead of failing. What the check does, step by step: tools/near-map-check/check.mjs.
+name: Near me map check
+
+on:
+  pull_request:
+    paths:
+      - 'near.html'
+      - 'assets/near.js'
+      - 'assets/locations-lib.js'
+      - 'assets/vendor/maplibre-gl/**'
+      - 'tools/near-map-check/**'
+      - '.github/workflows/near-map-check.yml'
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Check the live website (armedforcesperks.com) instead of this copy'
+        type: boolean
+        default: false
+
+# Nothing by default; the job below can only read this repo.
+permissions: {}
+
+# A newer push to the same pull request replaces a check that's still running.
+concurrency:
+  group: near-map-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Near me page with the real map
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      # The exact version in package-lock.json, checked against its hash. The browser itself is the
+      # Google Chrome that GitHub's computers already have.
+      - name: Install the browser remote control (playwright-core)
+        working-directory: tools/near-map-check
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Open the Near me page with the real map
+        env:
+          NEAR_CHECK_SITE: ${{ inputs.live && 'https://armedforcesperks.com' || '' }}
+        run: node tools/near-map-check/check.mjs "$RUNNER_TEMP/near-me-pictures"
+
+      - name: Save the pictures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: near-me-pictures
+          path: ${{ runner.temp }}/near-me-pictures
+          retention-days: 14
+          if-no-files-found: ignore
+
+      # The same pictures as text in this step's log, for tools that can read a run's log but not
+      # its Artifacts. To turn a saved log back into pictures:
+      #   node tools/near-map-check/pictures.mjs read <saved log> <folder>
+      - name: Print the pictures into the log
+        if: ${{ !cancelled() }}
+        run: node tools/near-map-check/pictures.mjs print "$RUNNER_TEMP/near-me-pictures"

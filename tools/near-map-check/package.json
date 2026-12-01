@@ -1,0 +1,9 @@
+{
+  "name": "near-map-check",
+  "private": true,
+  "description": "Opens the Near me page in Chrome with the real OpenFreeMap map and checks it. Run by .github/workflows/near-map-check.yml.",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

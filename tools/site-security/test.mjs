@@ -14,7 +14,7 @@ const deals = read('deals.html');
 test('every page of the site passes', () => {
   const pages = sitePages(fileURLToPath(root));
   assert.ok(pages.includes('index.html') && pages.includes('deals.html') && pages.includes('404.html'));
-  for (const page of pages) assert.deepEqual(checkPage(read(page)), [], page);
+  for (const page of pages) assert.deepEqual(checkPage(read(page), page), [], page);
 });
 
 test('a page without the security tags fails', () => {
@@ -32,6 +32,26 @@ test('a policy that lets in outside or inline code fails', () => {
   assert.match(checkPage(deals.replace("script-src 'self';", "script-src 'self'; style-src 'self' 'unsafe-inline';")).join('\n'), /style-src twice/);
   assert.match(checkPage(index.replace("default-src 'none'", "default-src 'self'")).join('\n'), /default-src 'none'/);
   assert.match(checkPage(index.replace(" base-uri 'none';", '')).join('\n'), /base-uri 'none'/);
+});
+
+test('only the Near me page may reach the map images, and only as data', () => {
+  const near = read('near.html');
+  const map = 'https://tiles.openfreemap.org';
+  assert.ok(near.includes(`connect-src 'self' ${map};`));
+  assert.deepEqual(checkPage(near, 'near.html'), []);
+  // The same address anywhere else fails: another page, another directive, or a page with no name.
+  assert.match(checkPage(near).join('\n'), /Only the site's own files/);
+  assert.match(checkPage(near, 'deals.html').join('\n'), /Only the site's own files/);
+  assert.match(checkPage(deals.replace("connect-src 'self'", `connect-src 'self' ${map}`), 'deals.html').join('\n'), /Only the site's own files/);
+  for (const directive of ['script-src', 'style-src', 'img-src', 'worker-src', 'font-src']) {
+    assert.ok(near.includes(`${directive} 'self';`), directive);
+    const page = near.replace(`${directive} 'self';`, `${directive} 'self' ${map};`);
+    assert.match(checkPage(page, 'near.html').join('\n'), /Only the site's own files/, directive);
+  }
+  // Only that exact address: a lookalike, a wildcard or plain HTTP fails.
+  for (const other of ['https://tiles.openfreemap.org.example.com', 'https://*.openfreemap.org', 'http://tiles.openfreemap.org', 'https:']) {
+    assert.match(checkPage(near.replace(map, other), 'near.html').join('\n'), /Only the site's own files/, other);
+  }
 });
 
 test('the policy tag has to come before the stylesheet', () => {

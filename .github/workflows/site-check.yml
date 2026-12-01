@@ -2,7 +2,8 @@
 #
 # On every pull request, on every change to main, and every Monday this checks that:
 #   1. every page keeps its security tags (Content Security Policy and referrer), loads only the
-#      site's own files, and has no inline code or plain HTTP links (tools/site-security/check.mjs).
+#      site's own files (the Near me page may also download map images from OpenFreeMap), and has
+#      no inline code or plain HTTP links (tools/site-security/check.mjs).
 #      It also fails 30 days before /.well-known/security.txt expires, so the Monday run emails in
 #      time to move its Expires: date forward.
 #   2. the workflows in .github have no unsafe settings, like an action that isn't pinned to an
