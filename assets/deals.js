@@ -52,7 +52,7 @@ const SUGGESTIONS_EMAIL = 'armedforcesperks+suggestions@gmail.com';
 const ELIG_TEXT = { yes: 'Yes', no: 'No', unknown: 'Not stated' };
 const STATUS_WORDS = {
   activeDuty: 'active duty',
-  guardReserve: 'Guard and Reserve',
+  guardReserve: 'guard and reserve',
   veteran: 'veterans',
   retiree: 'retirees',
   family: 'spouses and families',
@@ -529,7 +529,7 @@ function openFromHash() {
 // ---------------------------------------------------------------------------
 
 function fillSelects() {
-  // "Everyone" first, then each status (veterans first). Pick all that apply.
+  // "Everyone" first, then each status in the app's order. Pick all that apply.
   for (const o of [{ key: '', label: 'Everyone' }, ...STATUS_OPTIONS]) {
     els.forBox.append(
       el('label', { class: 'check' }, el('input', { type: 'checkbox', value: o.key }), ' ', el('span', { text: o.label })),
