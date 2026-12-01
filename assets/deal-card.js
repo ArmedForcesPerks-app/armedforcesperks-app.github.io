@@ -52,7 +52,8 @@ const SAVINGS_PAGE = '/saved.html?view=savings';
 /** "Up to 15 percent off", for screen readers. */
 function headlineLabel(h) {
   if (!h) return '';
-  const big = h.big.replace('%+', ' percent or more').replace('%', ' percent');
+  // Every "%" becomes a word (a string pattern would only change the first one).
+  const big = h.big.replace(/%\+/g, ' percent or more').replace(/%/g, ' percent');
   if (h.small === 'UP TO') return `Up to ${big}`;
   return [big, h.small.toLowerCase()].filter(Boolean).join(' ');
 }
