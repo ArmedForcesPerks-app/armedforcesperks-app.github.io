@@ -950,6 +950,13 @@ function weaponsPlace(tags) {
 }
 /** A shop whose offer page hasn't shown the offer this many monthly checks in a row leaves the map. */
 const LOCAL_MAX_MISSES = 2;
+/**
+ * A shop that isn't on OpenStreetMap has its own ID ("addr:joes-diner") instead of an OSM ID, and
+ * its pin stays at its street address (the lat/lon in shops.json).
+ */
+const ADDRESS_ID = /^addr:[a-z0-9]+(-[a-z0-9]+)*$/;
+/** The key a shop goes by (its offer checks are saved under it): its OSM ID, or its addr: ID. */
+export const shopKey = (s) => s.osm ?? s.id;
 
 export function loadLocalShops(raw) {
   const list = raw?.shops;
@@ -958,9 +965,15 @@ export function loadLocalShops(raw) {
   return list.map((s, i) => {
     const where = `shops[${i}] (${s?.name})`;
     const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
-    if (!s || typeof s.osm !== 'string' || !/^[nwr]\d+$/.test(s.osm)) throw new Error(`${where}: bad osm id`);
-    if (ids.has(s.osm)) throw new Error(`${where}: listed twice`);
-    ids.add(s.osm);
+    if (!s) throw new Error(`${where}: bad osm id`);
+    if (s.osm !== undefined) {
+      if (typeof s.osm !== 'string' || !/^[nwr]\d+$/.test(s.osm)) throw new Error(`${where}: bad osm id`);
+      if (s.id !== undefined) throw new Error(`${where}: has an osm id and an addr: id; keep one`);
+    } else if (typeof s.id !== 'string' || !ADDRESS_ID.test(s.id) || s.id.length > 60) {
+      throw new Error(`${where}: bad osm id (a shop that isn't on OpenStreetMap needs an id like "addr:joes-diner")`);
+    }
+    if (ids.has(shopKey(s))) throw new Error(`${where}: listed twice`);
+    ids.add(shopKey(s));
     if (!str(s.name, 80) || !str(s.offer, 170) || !str(s.quote, 300) || !str(s.label, 100)) throw new Error(`${where}: name, offer, quote and label are required`);
     if (!LOCAL_CATEGORIES.includes(s.category)) throw new Error(`${where}: unknown category ${s.category}`);
     if (mentionsWeapons(s.name) || mentionsWeapons(s.offer) || mentionsWeapons(s.quote)) throw new Error(`${where}: firearms wording (not allowed on Google Play)`);
@@ -971,9 +984,9 @@ export function loadLocalShops(raw) {
   });
 }
 
-/** Overpass query for the shops' current OSM entries, by ID. */
+/** Overpass query for the shops' current OSM entries, by ID (shops placed by street address aren't asked for). */
 export function localQuery(shops) {
-  const ids = (t) => shops.filter((s) => s.osm[0] === t).map((s) => s.osm.slice(1));
+  const ids = (t) => shops.filter((s) => s.osm?.[0] === t).map((s) => s.osm.slice(1));
   const part = (t, name) => (ids(t).length ? `  ${name}(id:${ids(t).join(',')});\n` : '');
   return `[out:json][timeout:180];\n(\n${part('n', 'node')}${part('w', 'way')}${part('r', 'relation')});\nout center tags;`;
 }
@@ -993,7 +1006,8 @@ function nameWords(n) {
 /**
  * Published rows for the local shops: [lat, lon, name, label, category, offer, source, checked].
  * elements: this run's OSM entries for them (null if that download failed: the saved positions
- * are used). status: data/local-shops-status.json from the monthly offer check.
+ * are used). status: data/local-shops-status.json from the monthly offer check. A shop placed by
+ * its street address (not on OpenStreetMap) keeps its saved position; only the offer check applies.
  */
 export function localRows(shops, elements, status) {
   const byId = new Map();
@@ -1001,13 +1015,14 @@ export function localRows(shops, elements, status) {
   const rows = [];
   const dropped = [];
   for (const s of shops) {
-    const misses = status?.shops?.[s.osm]?.misses ?? 0;
+    const checks = status?.shops?.[shopKey(s)];
+    const misses = checks?.misses ?? 0;
     if (misses >= LOCAL_MAX_MISSES) {
       dropped.push(`${s.name}, ${s.label}: the offer is no longer on its website (${misses} monthly checks)`);
       continue;
     }
     let at = [s.lat, s.lon];
-    if (elements) {
+    if (elements && s.osm) {
       const el = byId.get(s.osm);
       if (!el) {
         dropped.push(`${s.name}, ${s.label}: no longer on OpenStreetMap`);
@@ -1031,7 +1046,7 @@ export function localRows(shops, elements, status) {
     }
     // The date shown in the app: the last time the offer was seen on the shop's page (the monthly
     // recheck), or the date it was first checked by hand, whichever is later.
-    const seen = status?.shops?.[s.osm]?.seen;
+    const seen = checks?.seen;
     const checked = typeof seen === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(seen) && seen > s.checked ? seen : s.checked;
     rows.push([at[0], at[1], s.name, s.label, s.category, s.offer, s.source, checked]);
   }
