@@ -26,17 +26,17 @@ BBOX = '32.53,-117.65,33.51,-116.08'  # San Diego County
 
 def overpass(query):
     errors = []
-    for attempt in range(3):
+    for attempt in range(2):
         for url in ENDPOINTS:
             try:
                 req = urllib.request.Request(url, data=urllib.parse.urlencode({'data': query}).encode(),
                                              headers={'User-Agent': UA})
-                with urllib.request.urlopen(req, timeout=200) as r:
+                with urllib.request.urlopen(req, timeout=120) as r:
                     return json.load(r)
             except Exception as e:  # busy server: try the next one
                 errors.append(f'{url}: {e}')
                 time.sleep(10)
-        time.sleep(60)
+        time.sleep(30)
     raise RuntimeError('; '.join(errors))
 
 
@@ -68,9 +68,9 @@ ADDRESSES = [
 def osm_part():
     print('=' * 100)
     print('PART 1: OpenStreetMap')
-    q = f'[out:json][timeout:180];\n(\n  nwr["name"~"{NAMES}",i]({BBOX});\n'
+    q = f'[out:json][timeout:90];\n(\n  nwr["name"~"{NAMES}",i]({BBOX});\n'
     for num, street in ADDRESSES:
-        q += f'  nwr["addr:housenumber"~"^{num}"]["addr:street"~"{street}",i]({BBOX});\n'
+        q += f'  nwr["addr:housenumber"="{num}"]({BBOX});\n'
     q += ');\nout center tags;'
     try:
         data = overpass(q)
@@ -84,7 +84,7 @@ def osm_part():
         print('  ', show(el))
     time.sleep(5)
     # Every named gym, studio, dojo and sports centre in the county (to catch other spellings).
-    q2 = (f'[out:json][timeout:180];\n(\n'
+    q2 = (f'[out:json][timeout:90];\n(\n'
           f'  nwr["leisure"~"^(fitness_centre|sports_centre|sports_hall|dance)$"]["name"]({BBOX});\n'
           f'  nwr["amenity"~"^(dojo|gym|community_centre)$"]["name"]({BBOX});\n'
           f'  nwr["sport"~"yoga|pilates|crossfit|martial|gymnastics|fitness|boxing|jiu|judo|karate|mma|muay|kickboxing|taekwondo|bjj",i]["name"]({BBOX});\n'
@@ -212,5 +212,5 @@ def pages_part():
 
 
 if __name__ == '__main__':
-    osm_part()
     pages_part()
+    osm_part()
