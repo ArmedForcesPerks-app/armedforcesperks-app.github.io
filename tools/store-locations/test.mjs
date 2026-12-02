@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { addFromLocators, addressGuessed, applyCorrections, addressKey, buildQuery, choosePoint, guardAgainstDrops, isClosed, labelFor, loadBrands, loadLocalShops, localQuery, localRows, locatorLabel, toStores, brandFor } from './build.mjs';
+import { addFromLocators, addressGuessed, applyCorrections, addressKey, buildQuery, choosePoint, guardAgainstDrops, isClosed, labelFor, loadBrands, loadLocalShops, localQuery, localRows, locatorLabel, planRun, shopKey, shopsFingerprint, toStores, brandFor } from './build.mjs';
 
 const brands = loadBrands(JSON.parse(readFileSync(new URL('./brands.json', import.meta.url), 'utf8')));
 const idx = (key) => brands.findIndex((b) => b.key === key);
@@ -611,4 +611,55 @@ test('local shops leave the map when closed, renamed, gone from OpenStreetMap or
   const offline = localRows(shops, null, status);
   assert.equal(offline.rows.length, 6);
   assert.deepEqual(offline.rows.find((r) => r[2] === 'Big City Diner').slice(0, 2), [21.3, -157.8]);
+});
+
+test('the daily run: a full download once the list is old, else the missing chains, else only the local shops if shops.json changed', () => {
+  const full = { run: true, fill: false, localOnly: false, chains: true };
+  const today = { haveList: true, ageDays: 5, minAge: 27, missing: [], localChanged: false };
+  assert.deepEqual(planRun(today), { run: false, fill: false, localOnly: false, chains: false });
+  // New shops added by hand: one small query for the local shops, no chain downloads.
+  assert.deepEqual(planRun({ ...today, localChanged: true }), { run: true, fill: false, localOnly: true, chains: false });
+  // A chain the last run missed: fill it in (the local shops come along if they changed).
+  assert.deepEqual(planRun({ ...today, missing: ['scheels'] }), { run: true, fill: true, localOnly: false, chains: true });
+  assert.deepEqual(planRun({ ...today, missing: ['scheels'], localChanged: true }), { run: true, fill: true, localOnly: false, chains: true });
+  assert.deepEqual(planRun({ ...today, ageDays: 27 }), full);
+  assert.deepEqual(planRun({ ...today, ageDays: Infinity }), full);
+  assert.deepEqual(planRun({ ...today, haveList: false }), full);
+  // Without --if-older-than (a run started by hand, or a pull request's trial): always the full download.
+  assert.deepEqual(planRun({ ...today, minAge: 0, localChanged: true }), full);
+});
+
+test('shops.json fingerprint: changes with any edit, none without the file', () => {
+  const text = readFileSync(new URL('../local-shops/shops.json', import.meta.url), 'utf8');
+  assert.match(shopsFingerprint(text), /^[0-9a-f]{16}$/);
+  assert.equal(shopsFingerprint(text), shopsFingerprint(String(text)));
+  assert.notEqual(shopsFingerprint(text), shopsFingerprint(text.replace('"shops"', '"shops" ')));
+  assert.equal(shopsFingerprint(''), null);
+});
+
+test('local shops not on OpenStreetMap: placed at their street address, kept off the map only by the offer check', () => {
+  const good = { osm: 'n1', name: 'Joe\'s Gym', category: 'Outdoors and Fitness', offer: '10% off for military', source: 'https://joesgym.example.com/military', quote: '10% off for military', checked: '2026-12-01', lat: 32.75, lon: -117.15, label: '1 Main Street, San Diego, CA' };
+  const { osm, ...noOsm } = good;
+  const placed = { ...noOsm, id: 'addr:joes-gym-main-street', name: 'Joe\'s Gym Downtown', lat: 32.7, lon: -117.16 };
+  assert.equal(loadLocalShops({ shops: [good, placed] }).length, 2);
+  assert.equal(shopKey(placed), 'addr:joes-gym-main-street');
+  assert.equal(shopKey(good), 'n1');
+  assert.throws(() => loadLocalShops({ shops: [noOsm] }), /needs an id like/);
+  assert.throws(() => loadLocalShops({ shops: [{ ...placed, id: 'joes-gym' }] }), /needs an id like/);
+  assert.throws(() => loadLocalShops({ shops: [{ ...placed, id: 'addr:Joes Gym' }] }), /needs an id like/);
+  assert.throws(() => loadLocalShops({ shops: [{ ...good, id: 'addr:joes-gym' }] }), /keep one/);
+  assert.throws(() => loadLocalShops({ shops: [placed, { ...placed }] }), /listed twice/);
+  // Never asked for on OpenStreetMap.
+  assert.equal(localQuery([good, placed]), localQuery([good]));
+  // Kept at its saved position while OpenStreetMap entries are checked (it has none to check)...
+  const elements = [{ type: 'node', id: 1, lat: 32.751, lon: -117.151, tags: { leisure: 'fitness_centre', name: "Joe's Gym" } }];
+  const { rows, dropped } = localRows([good, placed], elements, null);
+  assert.deepEqual(rows.map((r) => [r[2], r[0], r[1]]), [["Joe's Gym Downtown", 32.7, -117.16], ["Joe's Gym", 32.751, -117.151]]);
+  assert.deepEqual(dropped, []);
+  // ...and leaves the map like any shop once its page stops showing the offer, with the date it was last seen.
+  const status = { shops: { 'addr:joes-gym-main-street': { seen: '2027-01-02', misses: 1 } } };
+  assert.equal(localRows([placed], elements, status).rows[0][7], '2027-01-02');
+  const gone = localRows([placed], elements, { shops: { 'addr:joes-gym-main-street': { seen: '2026-12-01', misses: 2 } } });
+  assert.equal(gone.rows.length, 0);
+  assert.match(gone.dropped[0], /no longer on its website/);
 });
