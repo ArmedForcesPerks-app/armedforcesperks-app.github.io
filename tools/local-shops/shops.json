@@ -1,5 +1,5 @@
 {
-  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from an OpenStreetMap address point or the U.S. Census Bureau's geocoder); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
+  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from OpenStreetMap, the U.S. Census Bureau's geocoder or the map on the business's own website); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
   "shops": [
     {
       "osm": "w303850827",
@@ -4118,6 +4118,30 @@
       "label": "924 Center Street, Apex, NC"
     },
     {
+      "osm": "w755199262",
+      "name": "Currituck Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.3902995,
+      "lon": -76.013042,
+      "label": "130 Community Way, Barco, NC"
+    },
+    {
+      "osm": "n10083937600",
+      "name": "Fit4Life Cameron",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.245465,
+      "lon": -79.0261827,
+      "label": "2680 NC Highway 24-87, Cameron, NC"
+    },
+    {
       "osm": "w217908957",
       "name": "Atlantic Tire",
       "category": "Auto",
@@ -4166,6 +4190,30 @@
       "label": "3700 South Boulevard, Charlotte, NC"
     },
     {
+      "id": "addr:fit4life-clayton-cleveland-road",
+      "name": "Fit4Life Clayton Cleveland Road",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.567985,
+      "lon": -78.531694,
+      "label": "9162 Cleveland Road, Clayton, NC"
+    },
+    {
+      "osm": "w221413419",
+      "name": "Fit4Life Clayton US-70",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.6556691,
+      "lon": -78.474502,
+      "label": "11694 Clayton Boulevard, Clayton, NC"
+    },
+    {
       "osm": "n5928836578",
       "name": "Ken Thomas Photography",
       "category": "Retail",
@@ -4190,6 +4238,90 @@
       "label": "5412 South Miami Boulevard, Durham, NC"
     },
     {
+      "osm": "n6340319841",
+      "name": "Fit4Life Durham",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.9092873,
+      "lon": -78.9396624,
+      "label": "105 West NC Highway 54, Durham, NC"
+    },
+    {
+      "osm": "n14365486098",
+      "name": "Albemarle Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.3275515,
+      "lon": -76.2228574,
+      "label": "1240 North Road Street, Elizabeth City, NC"
+    },
+    {
+      "osm": "w435857990",
+      "name": "Cape Fear Valley HealthPlex",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discount on memberships (ask HealthPlex for the amount)",
+      "source": "https://www.capefearvalley.com/healthplex-cape-fear-valley-health",
+      "quote": "We also offer discounts for many local business employees, military members, Cumberland County teachers, and CFVH Cape Fear Valley Health employees.",
+      "checked": "2026-12-01",
+      "lat": 35.0646064,
+      "lon": -78.9698739,
+      "label": "Fayetteville, NC"
+    },
+    {
+      "id": "addr:fit4life-fayetteville-all-american",
+      "name": "Fit4Life Fayetteville All American",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.04226,
+      "lon": -78.934491,
+      "label": "210 Owen Drive, Fayetteville, NC"
+    },
+    {
+      "id": "addr:fit4life-gillis-hill",
+      "name": "Fit4Life Gillis Hill",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.030098,
+      "lon": -79.061668,
+      "label": "7835 Good Middling Drive, Fayetteville, NC"
+    },
+    {
+      "id": "addr:fit4life-hope-mills",
+      "name": "Fit4Life Hope Mills",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 34.992175,
+      "lon": -78.967502,
+      "label": "2820 Hope Mills Road, Fayetteville, NC"
+    },
+    {
+      "id": "addr:fit4life-garner",
+      "name": "Fit4Life Garner",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.685071,
+      "lon": -78.574817,
+      "label": "1400 Timber Drive East, Garner, NC"
+    },
+    {
       "osm": "n13540998669",
       "name": "Super Trucks NC",
       "category": "Auto",
@@ -4200,6 +4332,66 @@
       "lat": 35.70712,
       "lon": -78.61872,
       "label": "515 Village Court, Garner, NC"
+    },
+    {
+      "id": "addr:fit4life-jacksonville",
+      "name": "Fit4Life Jacksonville",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 34.784671,
+      "lon": -77.399647,
+      "label": "1250 Western Boulevard, Jacksonville, NC"
+    },
+    {
+      "id": "addr:fit4life-mt-olive",
+      "name": "Fit4Life Mt. Olive",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.209532,
+      "lon": -78.062756,
+      "label": "205 Talton Street, Mount Olive, NC"
+    },
+    {
+      "osm": "w178456245",
+      "name": "Outer Banks Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 35.9758023,
+      "lon": -75.6436723,
+      "label": "3000 South Croatan Highway, Nags Head, NC"
+    },
+    {
+      "id": "addr:crossfit-raeford",
+      "name": "CrossFit Raeford",
+      "category": "Outdoors and Fitness",
+      "offer": "Unlimited CrossFit for $150 a month instead of $170 for active duty, guard and reserve, retirees and military families (military ID)",
+      "source": "https://www.crossfitraeford.com/pricing-2",
+      "quote": "Unlimited - $170 Unlimited military, LEO, EMS, Teacher, Student Discount* $150",
+      "checked": "2026-12-01",
+      "lat": 35.0311628,
+      "lon": -79.1236382,
+      "label": "242 CrossFit Lane, Raeford, NC"
+    },
+    {
+      "osm": "n10302618962",
+      "name": "Fit4Life Raeford",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.0056685,
+      "lon": -79.1733127,
+      "label": "4550 Fayetteville Road, Raeford, NC"
     },
     {
       "osm": "n14118320501",
@@ -4226,6 +4418,42 @@
       "label": "981 Trinity Road, Raleigh, NC"
     },
     {
+      "id": "addr:fit4life-raleigh",
+      "name": "Fit4Life Raleigh",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.896616,
+      "lon": -78.723169,
+      "label": "9101 Leesville Road, Raleigh, NC"
+    },
+    {
+      "osm": "n10778689990",
+      "name": "Fit4Life Richlands",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 34.9039874,
+      "lon": -77.5578266,
+      "label": "9009 Richlands Highway, Richlands, NC"
+    },
+    {
+      "id": "addr:fit4life-spring-lake",
+      "name": "Fit4Life Spring Lake",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 35.194224,
+      "lon": -78.959008,
+      "label": "650 Shell Drive, Spring Lake, NC"
+    },
+    {
       "osm": "n13598154239",
       "name": "Dairy Depot",
       "category": "Food and Restaurants",
@@ -4236,6 +4464,42 @@
       "lat": 35.95057,
       "lon": -78.5105,
       "label": "3433 Rogers Road, Wake Forest, NC"
+    },
+    {
+      "id": "addr:fit4life-mayfaire",
+      "name": "Fit4Life Mayfaire",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 34.241261,
+      "lon": -77.832629,
+      "label": "980 Town Center Drive, Wilmington, NC"
+    },
+    {
+      "id": "addr:fit4life-murraysville",
+      "name": "Fit4Life Murraysville",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 34.288564,
+      "lon": -77.871323,
+      "label": "2307 North College Road, Wilmington, NC"
+    },
+    {
+      "id": "addr:fit4life-wilmington-shipyard",
+      "name": "Fit4Life Wilmington Shipyard",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership rates for military members and veterans (mention your service when you sign up)",
+      "source": "https://fit4lifehealthclubs.com/memberships/",
+      "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
+      "checked": "2026-12-01",
+      "lat": 34.200114,
+      "lon": -77.889348,
+      "label": "4310 Shipyard Boulevard, Wilmington, NC"
     },
     {
       "osm": "w984094576",
@@ -6794,6 +7058,66 @@
       "label": "9413 Old Burke Lake Road, Burke, VA"
     },
     {
+      "id": "addr:crossfit-krypton",
+      "name": "CrossFit Krypton",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off the Individual Unlimited membership for military ($170 a month before the discount)",
+      "source": "https://www.crossfitkrypton.com/memberships",
+      "quote": "*10% off Individual Unlimited memberships for Military, First Responders, Teachers, and Students.",
+      "checked": "2026-12-01",
+      "lat": 36.685422,
+      "lon": -76.230443,
+      "label": "105 Bruton Court, Chesapeake, VA"
+    },
+    {
+      "osm": "w660360272",
+      "name": "Great Bridge/Hickory Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.7033199,
+      "lon": -76.2341906,
+      "label": "633 South Battlefield Boulevard, Chesapeake, VA"
+    },
+    {
+      "osm": "n4360860925",
+      "name": "Greenbrier Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.7613922,
+      "lon": -76.2236869,
+      "label": "1033 Greenbrier Parkway, Chesapeake, VA"
+    },
+    {
+      "osm": "w710592110",
+      "name": "Taylor Bend Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.8505965,
+      "lon": -76.4229593,
+      "label": "4626 Taylor Road, Chesapeake, VA"
+    },
+    {
+      "osm": "n9558317684",
+      "name": "YMCA at Edinburgh",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.6526813,
+      "lon": -76.2310777,
+      "label": "1933 Edwin Drive, Chesapeake, VA"
+    },
+    {
       "osm": "n11673332745",
       "name": "Puzzle Room Live",
       "category": "Entertainment",
@@ -6804,6 +7128,18 @@
       "lat": 38.47026,
       "lon": -77.99645,
       "label": "Culpeper, VA"
+    },
+    {
+      "osm": "w388341845",
+      "name": "Fort Monroe YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.0036449,
+      "lon": -76.3106716,
+      "label": "8 Ruckman Road, Fort Monroe, VA"
     },
     {
       "osm": "n2311206366",
@@ -6830,6 +7166,30 @@
       "label": "10193 Washington Highway, Glen Allen, VA"
     },
     {
+      "osm": "w388481474",
+      "name": "Hampton Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.0322142,
+      "lon": -76.3615464,
+      "label": "1 YMCA Way, Hampton, VA"
+    },
+    {
+      "id": "addr:ymca-health-and-wellness-center-hampton",
+      "name": "YMCA Health & Wellness Center",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.058355,
+      "lon": -76.392822,
+      "label": "4001 Coliseum Drive, Hampton, VA"
+    },
+    {
       "osm": "w363038286",
       "name": "Hanover Tavern",
       "category": "Food and Restaurants",
@@ -6842,6 +7202,30 @@
       "label": "13181 Hanover Courthouse Road, Hanover, VA"
     },
     {
+      "osm": "w908425840",
+      "name": "Middlesex Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.5518715,
+      "lon": -76.439188,
+      "label": "11487 General Puller Highway, Hartfield, VA"
+    },
+    {
+      "osm": "w1366383682",
+      "name": "Northumberland Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.9209405,
+      "lon": -76.4825565,
+      "label": "6348 Northumberland Highway, Heathsville, VA"
+    },
+    {
       "osm": "w802265651",
       "name": "Meadows Farms Nurseries and Landscape",
       "category": "Home",
@@ -6852,6 +7236,18 @@
       "lat": 38.99557,
       "lon": -77.3353,
       "label": "11254 Leesburg Pike, Herndon, VA"
+    },
+    {
+      "id": "addr:mathews-family-ymca",
+      "name": "Mathews Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.471259,
+      "lon": -76.325706,
+      "label": "33 Cricket Hill Road, Hudgins, VA"
     },
     {
       "osm": "w365916546",
@@ -6938,6 +7334,18 @@
       "label": "14359 Old Courthouse Way, Newport News, VA"
     },
     {
+      "osm": "w333001759",
+      "name": "Tom & Ann Hunnicutt Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.0183578,
+      "lon": -76.4520372,
+      "label": "7827 Warwick Boulevard, Newport News, VA"
+    },
+    {
       "osm": "w333001785",
       "name": "Virginia War Museum",
       "category": "Theme Parks and Attractions",
@@ -6948,6 +7356,18 @@
       "lat": 37.01935,
       "lon": -76.45366,
       "label": "9285 Warwick Boulevard, Newport News, VA"
+    },
+    {
+      "osm": "w407401693",
+      "name": "Blocker Norfolk Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.8531834,
+      "lon": -76.2940688,
+      "label": "312 West Bute Street, Norfolk, VA"
     },
     {
       "osm": "n10762156286",
@@ -6962,6 +7382,42 @@
       "label": "9529 Shore Drive, Norfolk, VA"
     },
     {
+      "osm": "w407224463",
+      "name": "Salvation Army Kroc Center Hampton Roads",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discounts may be available for eligible military (ask the Welcome Desk for details)",
+      "source": "https://southernusa.salvationarmy.org/KrocHamptonRoads/membership",
+      "quote": "Military and First Responder Discounts Discounts may be available to eligible military members and first responders.",
+      "checked": "2026-12-01",
+      "lat": 36.8587435,
+      "lon": -76.2506054,
+      "label": "1401 Ballentine Boulevard, Norfolk, VA"
+    },
+    {
+      "osm": "w407314982",
+      "name": "YMCA on Granby",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.8736504,
+      "lon": -76.2829604,
+      "label": "2901 Granby Street, Norfolk, VA"
+    },
+    {
+      "osm": "w223958781",
+      "name": "Effingham Street Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.8309739,
+      "lon": -76.306319,
+      "label": "1013 Effingham Street, Portsmouth, VA"
+    },
+    {
       "osm": "n12497418228",
       "name": "LeMans Karting",
       "category": "Outdoors and Fitness",
@@ -6972,6 +7428,18 @@
       "lat": 36.8102,
       "lon": -76.36918,
       "label": "2882 Airline Boulevard, Portsmouth, VA"
+    },
+    {
+      "osm": "w647673202",
+      "name": "YMCA of Portsmouth",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.8517441,
+      "lon": -76.377301,
+      "label": "4900 High Street West, Portsmouth, VA"
     },
     {
       "osm": "n3751094145",
@@ -7082,6 +7550,18 @@
       "label": "303 Norfolk Avenue Southwest, Roanoke, VA"
     },
     {
+      "osm": "n4188541099",
+      "name": "Luter Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 36.9833268,
+      "lon": -76.6390115,
+      "label": "259 James Street, Smithfield, VA"
+    },
+    {
       "osm": "w331437336",
       "name": "Potomac Point Winery",
       "category": "Food and Restaurants",
@@ -7104,6 +7584,18 @@
       "lat": 39.04379,
       "lon": -77.43312,
       "label": "45275 Knowledge Drive, Sterling, VA"
+    },
+    {
+      "osm": "w383995281",
+      "name": "Suffolk Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.7740103,
+      "lon": -76.5847993,
+      "label": "2769 Godwin Boulevard, Suffolk, VA"
     },
     {
       "osm": "n10932018011",
@@ -7154,6 +7646,54 @@
       "label": "338 Constitution Drive, Virginia Beach, VA"
     },
     {
+      "osm": "n12341422763",
+      "name": "F45 Training Kings Grant",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discount (ask the studio for the amount)",
+      "source": "https://f45training.com/studio/kingsgrant/",
+      "quote": "Ask about our military and first responder discounts",
+      "checked": "2026-12-01",
+      "lat": 36.8435906,
+      "lon": -76.0728916,
+      "label": "2929 Virginia Beach Boulevard, Virginia Beach, VA"
+    },
+    {
+      "osm": "n7946395272",
+      "name": "Hilltop Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.8537733,
+      "lon": -76.0160656,
+      "label": "1536 Laskin Road, Virginia Beach, VA"
+    },
+    {
+      "osm": "n4562405190",
+      "name": "Indian River Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.8057872,
+      "lon": -76.1888761,
+      "label": "5660 Indian River Road, Virginia Beach, VA"
+    },
+    {
+      "osm": "w402431657",
+      "name": "Mt. Trashmore Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.832108,
+      "lon": -76.1288614,
+      "label": "4441 South Boulevard, Virginia Beach, VA"
+    },
+    {
       "osm": "n12349846858",
       "name": "Pelon's Baja Grill",
       "category": "Food and Restaurants",
@@ -7164,6 +7704,30 @@
       "lat": 36.86464,
       "lon": -75.98031,
       "label": "3619 Pacific Avenue, Virginia Beach, VA"
+    },
+    {
+      "osm": "w850568283",
+      "name": "Princess Anne Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee (save up to $100) and a $40 program voucher for active duty (bring your military ID to the Welcome Desk)",
+      "source": "https://www.ymcashr.org/page/military-membership",
+      "quote": "NEVER PAY A JOINING FEE A savings of up to $100 (to have this waived, please stop by the Welcome Desk at any facility with your military ID)",
+      "checked": "2026-12-01",
+      "lat": 36.7715223,
+      "lon": -76.0951984,
+      "label": "2121 Landstown Road, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:simon-family-jcc",
+      "name": "Simon Family JCC",
+      "category": "Outdoors and Fitness",
+      "offer": "25% off month-to-month memberships for eligible military households",
+      "source": "https://jcc.jewishva.org/military-membership",
+      "quote": "Eligible military households save 25% on month-to-month memberships.",
+      "checked": "2026-12-01",
+      "lat": 36.8350527,
+      "lon": -76.1554829,
+      "label": "5000 Corporate Woods Drive, Virginia Beach, VA"
     },
     {
       "osm": "n7946399822",
@@ -7226,6 +7790,18 @@
       "label": "4919 Courthouse Street, Williamsburg, VA"
     },
     {
+      "id": "addr:rf-wilkinson-family-ymca",
+      "name": "R.F. Wilkinson Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.334808,
+      "lon": -76.73964,
+      "label": "301 Sentara Circle, Williamsburg, VA"
+    },
+    {
       "osm": "n11989144546",
       "name": "Studio 360 Brazilian Jiu-Jitsu",
       "category": "Outdoors and Fitness",
@@ -7248,6 +7824,18 @@
       "lat": 39.19766,
       "lon": -78.14844,
       "label": "210 Fort Collier Road, Winchester, VA"
+    },
+    {
+      "osm": "w370113555",
+      "name": "Victory Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee (save up to $100) for active duty and veterans, plus lower monthly rates for active duty E1 to E5",
+      "source": "https://www.ymcavp.org/military-membership",
+      "quote": "military personnel (active duty E1-E5) are eligible for a special discounted membership rate. The join fees will also be waived, saving you up to $100. Additonally, all active duty members and veterans will receive a waived join fee on all membership types.",
+      "checked": "2026-12-01",
+      "lat": 37.1122411,
+      "lon": -76.4446368,
+      "label": "101 Long Green Boulevard, Yorktown, VA"
     },
     {
       "osm": "n10597839416",
