@@ -19,4 +19,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Run
-        run: python3 -u research-zufv67/job2.py
+        run: python3 -u research-zufv67/job3.py
