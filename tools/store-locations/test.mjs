@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { addFromLocators, addressGuessed, applyCorrections, addressKey, buildQuery, choosePoint, guardAgainstDrops, isClosed, labelFor, loadBrands, loadLocalShops, localQuery, localRows, locatorLabel, toStores, brandFor } from './build.mjs';
+import { addFromLocators, addressGuessed, applyCorrections, addressKey, buildQuery, choosePoint, guardAgainstDrops, isClosed, labelFor, loadBrands, loadLocalShops, localQuery, localRows, locatorLabel, planRun, shopsFingerprint, toStores, brandFor } from './build.mjs';
 
 const brands = loadBrands(JSON.parse(readFileSync(new URL('./brands.json', import.meta.url), 'utf8')));
 const idx = (key) => brands.findIndex((b) => b.key === key);
@@ -611,4 +611,28 @@ test('local shops leave the map when closed, renamed, gone from OpenStreetMap or
   const offline = localRows(shops, null, status);
   assert.equal(offline.rows.length, 6);
   assert.deepEqual(offline.rows.find((r) => r[2] === 'Big City Diner').slice(0, 2), [21.3, -157.8]);
+});
+
+test('the daily run: a full download once the list is old, else the missing chains, else only the local shops if shops.json changed', () => {
+  const full = { run: true, fill: false, localOnly: false, chains: true };
+  const today = { haveList: true, ageDays: 5, minAge: 27, missing: [], localChanged: false };
+  assert.deepEqual(planRun(today), { run: false, fill: false, localOnly: false, chains: false });
+  // New shops added by hand: one small query for the local shops, no chain downloads.
+  assert.deepEqual(planRun({ ...today, localChanged: true }), { run: true, fill: false, localOnly: true, chains: false });
+  // A chain the last run missed: fill it in (the local shops come along if they changed).
+  assert.deepEqual(planRun({ ...today, missing: ['scheels'] }), { run: true, fill: true, localOnly: false, chains: true });
+  assert.deepEqual(planRun({ ...today, missing: ['scheels'], localChanged: true }), { run: true, fill: true, localOnly: false, chains: true });
+  assert.deepEqual(planRun({ ...today, ageDays: 27 }), full);
+  assert.deepEqual(planRun({ ...today, ageDays: Infinity }), full);
+  assert.deepEqual(planRun({ ...today, haveList: false }), full);
+  // Without --if-older-than (a run started by hand, or a pull request's trial): always the full download.
+  assert.deepEqual(planRun({ ...today, minAge: 0, localChanged: true }), full);
+});
+
+test('shops.json fingerprint: changes with any edit, none without the file', () => {
+  const text = readFileSync(new URL('../local-shops/shops.json', import.meta.url), 'utf8');
+  assert.match(shopsFingerprint(text), /^[0-9a-f]{16}$/);
+  assert.equal(shopsFingerprint(text), shopsFingerprint(String(text)));
+  assert.notEqual(shopsFingerprint(text), shopsFingerprint(text.replace('"shops"', '"shops" ')));
+  assert.equal(shopsFingerprint(''), null);
 });
