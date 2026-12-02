@@ -17,7 +17,8 @@ for (const variant of ['before', 'after']) {
     const page = await ctx.newPage();
     page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log('console:', m.text().slice(0, 300)); });
     await page.goto(`${BASE}/near.html`, { waitUntil: 'networkidle' });
-    await page.locator('#use-location').click({ timeout: 30000 });
+    // With location already allowed, the page skips its intro and goes straight to your area.
+    if (await page.locator('#use-location').isVisible()) await page.locator('#use-location').click();
     await page.waitForFunction(() => window.__afpMap && window.__afpMap.getSource('stores'), null, { timeout: 90000 });
     await page.waitForSelector('#stores li', { timeout: 90000 });
     await page.waitForFunction(() => { const m = window.__afpMap; return m.loaded() && m.areTilesLoaded() && !m.isMoving(); }, null, { timeout: 90000 });
