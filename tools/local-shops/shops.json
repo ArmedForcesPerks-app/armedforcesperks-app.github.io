@@ -1,5 +1,5 @@
 {
-  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from an OpenStreetMap address point or the U.S. Census Bureau's geocoder); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
+  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from OpenStreetMap, the U.S. Census Bureau's geocoder or the map on the business's own website); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
   "shops": [
     {
       "osm": "w303850827",
@@ -4293,8 +4293,8 @@
       "source": "https://fit4lifehealthclubs.com/memberships/",
       "quote": "Yes. We proudly offer special discounted rates for military members, veterans, and first responders. Please mention your service when you sign up or contact us so we can apply the appropriate discount.",
       "checked": "2026-12-01",
-      "lat": 35.0272,
-      "lon": -79.059,
+      "lat": 35.030098,
+      "lon": -79.061668,
       "label": "7835 Good Middling Drive, Fayetteville, NC"
     },
     {

@@ -21,14 +21,18 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: Killeen gym pin, page check (quotes read the way the monthly check reads them)
-        run: python3 -u research-zufv67/job9.py
-      - name: Tests
-        if: always()
-        run: node --test tools/store-locations/test.mjs
-      - name: Local-shops-only rebuild with live OpenStreetMap (dry run, nothing is written)
-        if: always()
+      - name: Store list the daily run would publish after PR 31 (built here only, nothing is published)
         run: |
-          node tools/store-locations/build.mjs --should-run --if-older-than 27
-          node tools/store-locations/build.mjs --if-older-than 27 --dry-run --report report.md || true
-          echo ======== REPORT; cat report.md || true
+          cp data/locations.json /tmp/before.json
+          node tools/store-locations/build.mjs --if-older-than 27 --report report.md
+          cp data/locations.json /tmp/after.json
+          python3 -c "import json;[print(n, len(json.load(open('/tmp/'+n+'.json'))['local']), 'local shops') for n in ('before','after')]"
+      - name: Map pictures around San Diego, before and after
+        run: |
+          sed -i 's|^  map.touchZoomRotate.disableRotation();|  window.__afpMap = map;\n  map.touchZoomRotate.disableRotation();|' assets/near.js
+          grep -n "__afpMap" assets/near.js
+          npm i --no-save --no-audit --no-fund playwright-core@1.63.0
+          (python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/http.log 2>&1 &)
+          sleep 2
+          node research-zufv67/shots.mjs
+          for f in /tmp/shot-*.png; do echo "PNG-BEGIN $(basename $f)"; base64 -w 120 "$f"; echo "PNG-END"; done
