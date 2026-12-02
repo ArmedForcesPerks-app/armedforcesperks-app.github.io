@@ -1,4 +1,4 @@
-# TEMPORARY research runner (never merged into main): finds the San Diego, Hampton Roads and Fayetteville gyms on
+# TEMPORARY research runner (never merged into main): finds the San Diego, Hampton Roads, Fayetteville and Killeen gyms on
 # OpenStreetMap and checks that the monthly offer recheck can read each gym's page. Results go to the job log only.
 name: Gym map research (temporary)
 
@@ -21,8 +21,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: Gym pins, page checks (quotes read the way the monthly check reads them)
-        run: python3 -u research-zufv67/job8.py
+      - name: Killeen gym pin, page check (quotes read the way the monthly check reads them)
+        run: python3 -u research-zufv67/job9.py
       - name: Tests
         if: always()
         run: node --test tools/store-locations/test.mjs
