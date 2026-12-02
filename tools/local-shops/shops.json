@@ -1,5 +1,5 @@
 {
-  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
+  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from an OpenStreetMap address point or the U.S. Census Bureau's geocoder); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
   "shops": [
     {
       "osm": "w303850827",
@@ -674,6 +674,18 @@
       "label": "4414 East Speedway Boulevard, Tucson, AZ"
     },
     {
+      "id": "addr:blong-pilates-carlsbad",
+      "name": "b.long Pilates Carlsbad",
+      "category": "Outdoors and Fitness",
+      "offer": "10% military discount (email the studio to get it)",
+      "source": "https://blongpilates.com/carlsbad",
+      "quote": "We proudly offer a 10% military discount.",
+      "checked": "2026-12-01",
+      "lat": 33.16133,
+      "lon": -117.34964,
+      "label": "2832 State Street, Carlsbad, CA"
+    },
+    {
       "osm": "n14275416762",
       "name": "Elevate Training",
       "category": "Outdoors and Fitness",
@@ -696,6 +708,78 @@
       "lat": 36.53763,
       "lon": -121.90889,
       "label": "111 Crossroads Boulevard, Carmel, CA"
+    },
+    {
+      "id": "addr:namaste-fitness-eastlake",
+      "name": "Namaste Fitness Eastlake",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off yoga memberships and packages for military personnel (contact the studio)",
+      "source": "https://www.namastefitness.com/eastlake-location",
+      "quote": "10% military personnel, students, health care providers, teachers, seniors (over 55), contact studio if you qualify under these categories.",
+      "checked": "2026-12-01",
+      "lat": 32.66049,
+      "lon": -116.97032,
+      "label": "2334 Proctor Valley Road, Chula Vista, CA"
+    },
+    {
+      "osm": "n6312015625",
+      "name": "Namaste Fitness Otay Ranch",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off yoga memberships and packages for military personnel (contact the studio)",
+      "source": "https://www.namastefitness.com/pricing",
+      "quote": "10% military personnel, students, health care providers, teachers, seniors (over 55), contact studio if you qualify under these categories.",
+      "checked": "2026-12-01",
+      "lat": 32.62371,
+      "lon": -116.96942,
+      "label": "2015 Birch Road, Chula Vista, CA"
+    },
+    {
+      "osm": "w669037332",
+      "name": "South Bay Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.63994,
+      "lon": -117.01193,
+      "label": "1201 Paseo Magda, Chula Vista, CA"
+    },
+    {
+      "id": "addr:yoga-box-chula-vista",
+      "name": "Yoga Box Chula Vista",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.64231,
+      "lon": -117.08024,
+      "label": "269 Third Avenue, Chula Vista, CA"
+    },
+    {
+      "id": "addr:yoga-lab-san-diego",
+      "name": "Yoga Lab San Diego",
+      "category": "Outdoors and Fitness",
+      "offer": "5% off memberships and class packs for military (redeem in the studio with ID)",
+      "source": "https://www.yogalabsd.com/pricing-full",
+      "quote": "Military, first responders, teacher, and senior (55+) 5% discount applies (must redeem in studio with ID)",
+      "checked": "2026-12-01",
+      "lat": 32.61934,
+      "lon": -116.96629,
+      "label": "1685 Metro Avenue, Chula Vista, CA"
+    },
+    {
+      "id": "addr:blong-pilates-coronado",
+      "name": "b.long Pilates Coronado",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for active duty, reserve and veteran service members (email proof of service)",
+      "source": "https://blongpilates.com/coronado",
+      "quote": "We proudly offer a 10% discount on membership for active duty, reserve, and veteran service members.",
+      "checked": "2026-12-01",
+      "lat": 32.68259,
+      "lon": -117.17908,
+      "label": "1300 Orange Avenue, Coronado, CA"
     },
     {
       "osm": "w363141082",
@@ -744,6 +828,54 @@
       "lat": 38.43847,
       "lon": -121.41413,
       "label": "7615 Sheldon Road, Elk Grove, CA"
+    },
+    {
+      "osm": "r15848340",
+      "name": "Magdalena Ecke Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 33.05177,
+      "lon": -117.2865,
+      "label": "200 Saxony Road, Encinitas, CA"
+    },
+    {
+      "osm": "w1283782902",
+      "name": "Yoga Box Encinitas",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 33.03526,
+      "lon": -117.28379,
+      "label": "425 1/2 Santa Fe Drive, Encinitas, CA"
+    },
+    {
+      "id": "addr:escondido-combat-academy",
+      "name": "Escondido Combat Academy",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discounts for military and veterans (ask staff for the amount)",
+      "source": "https://escondidocombatacademy.com/memberships",
+      "quote": "Membership Discounts Available Military & Veterans",
+      "checked": "2026-12-01",
+      "lat": 33.11455,
+      "lon": -117.08038,
+      "label": "701 South Escondido Boulevard, Escondido, CA"
+    },
+    {
+      "osm": "w167966918",
+      "name": "Escondido YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 33.1354,
+      "lon": -117.08628,
+      "label": "1050 North Broadway, Escondido, CA"
     },
     {
       "osm": "n12411532624",
@@ -806,6 +938,18 @@
       "label": "262 South Auburn Street, Grass Valley, CA"
     },
     {
+      "osm": "w995648277",
+      "name": "Dan McKinney Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.85824,
+      "lon": -117.2425,
+      "label": "8355 Cliffridge Avenue, La Jolla, CA"
+    },
+    {
       "osm": "n5483048438",
       "name": "La Jolla Cosmetic Surgery Centre",
       "category": "Health",
@@ -818,6 +962,18 @@
       "label": "9850 Genesee Avenue, La Jolla, CA"
     },
     {
+      "id": "addr:shepherd-ymca-firehouse",
+      "name": "Shepherd YMCA Firehouse",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.84657,
+      "lon": -117.27308,
+      "label": "7877 Herschel Avenue, La Jolla, CA"
+    },
+    {
       "osm": "w1388145907",
       "name": "Trilogy Sanctuary",
       "category": "Outdoors and Fitness",
@@ -828,6 +984,42 @@
       "lat": 32.84292,
       "lon": -117.27389,
       "label": "La Jolla, CA"
+    },
+    {
+      "id": "addr:yoga-box-la-jolla",
+      "name": "Yoga Box La Jolla",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.84579,
+      "lon": -117.27413,
+      "label": "7843 Girard Avenue, La Jolla, CA"
+    },
+    {
+      "id": "addr:dr-pilates-la-mesa",
+      "name": "dr pilates",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off in the studio for active, reserve, veteran and retired military and spouses and dependents of active military",
+      "source": "https://drpilates.com/?loc=sd",
+      "quote": "In appreciation of our service members, we offer a 10% discount (in studio) to all active, reservist, veteran, and retired U.S. military personnel, as well as all active First Responders and the spouses and dependents of both First Responders and active military personnel",
+      "checked": "2026-12-01",
+      "lat": 32.76428,
+      "lon": -117.02055,
+      "label": "8239 La Mesa Boulevard, La Mesa, CA"
+    },
+    {
+      "id": "addr:john-a-davis-family-ymca",
+      "name": "John A. Davis Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.79083,
+      "lon": -117.0068,
+      "label": "8881 Dallas Street, La Mesa, CA"
     },
     {
       "osm": "w504641197",
@@ -938,6 +1130,18 @@
       "label": "1921 Roosevelt Ave, National City, CA"
     },
     {
+      "id": "addr:the-oceanside-gym",
+      "name": "The Oceanside Gym",
+      "category": "Outdoors and Fitness",
+      "offer": "Military membership for $54 a month instead of $59 (valid military ID required)",
+      "source": "https://theoceansidegym.com/memberships",
+      "quote": "Military / First Responder Service discount. $ 54 / mo",
+      "checked": "2026-12-01",
+      "lat": 33.1959,
+      "lon": -117.37906,
+      "label": "505 Mission Avenue, Oceanside, CA"
+    },
+    {
       "osm": "n14081094378",
       "name": "Pin Lu",
       "category": "Health",
@@ -998,6 +1202,18 @@
       "label": "818 6th Avenue, San Diego, CA"
     },
     {
+      "id": "addr:atos-jiu-jitsu-hq",
+      "name": "Atos Jiu-Jitsu HQ",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discounts for military and their immediate family (ask Atos HQ for the amount)",
+      "source": "https://atosjiujitsuhq.com/faq/",
+      "quote": "offering membership discounts to military personnel and their immediate family members.",
+      "checked": "2026-12-01",
+      "lat": 32.82931,
+      "lon": -117.1489,
+      "label": "4810 Mercury Street, San Diego, CA"
+    },
+    {
       "osm": "n5441347599",
       "name": "Barra Barra Saloon",
       "category": "Food and Restaurants",
@@ -1008,6 +1224,18 @@
       "lat": 32.75509,
       "lon": -117.19772,
       "label": "4016 Wallace Street, San Diego, CA"
+    },
+    {
+      "osm": "w791281427",
+      "name": "Border View Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.57821,
+      "lon": -117.05709,
+      "label": "3601 Arey Drive, San Diego, CA"
     },
     {
       "osm": "w522274417",
@@ -1022,6 +1250,18 @@
       "label": "San Diego, CA"
     },
     {
+      "osm": "w381012089",
+      "name": "Copley-Price Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.75559,
+      "lon": -117.10135,
+      "label": "4300 El Cajon Boulevard, San Diego, CA"
+    },
+    {
       "osm": "w31801921",
       "name": "Corner Wash",
       "category": "Retail",
@@ -1032,6 +1272,18 @@
       "lat": 32.76315,
       "lon": -117.11712,
       "label": "3501 Adams Avenue, San Diego, CA"
+    },
+    {
+      "id": "addr:crossfit-fortius-hq",
+      "name": "CrossFit Fortius HQ",
+      "category": "Outdoors and Fitness",
+      "offer": "Unlimited CrossFit for $149 to $179 a month for military instead of $199",
+      "source": "https://www.crossfitfortius.com/",
+      "quote": "Military, first responders, teachers, nurses, students, and couples who join together pay $149 to $179.",
+      "checked": "2026-12-01",
+      "lat": 32.75389,
+      "lon": -117.2058,
+      "label": "3760 Riley Street, San Diego, CA"
     },
     {
       "osm": "n5567726400",
@@ -1058,6 +1310,42 @@
       "label": "7319 Clairemont Mesa Boulevard, San Diego, CA"
     },
     {
+      "osm": "w699506096",
+      "name": "Jackie Robinson Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.70512,
+      "lon": -117.0975,
+      "label": "151 YMCA Way, San Diego, CA"
+    },
+    {
+      "id": "addr:legacy-gymnastics-academy",
+      "name": "Legacy Gymnastics Academy",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off monthly gymnastics enrollments for active military families (show an active military ID)",
+      "source": "https://lgagymnastics.com/military-supporters/",
+      "quote": "Active Military Discount: 15% off monthly enrollments",
+      "checked": "2026-12-01",
+      "lat": 32.56751,
+      "lon": -117.06015,
+      "label": "1602 Precision Park Lane, San Diego, CA"
+    },
+    {
+      "id": "addr:legion-american-jiu-jitsu-san-diego",
+      "name": "Legion American Jiu-Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Big membership discount for active duty and veterans (prices at the free orientation)",
+      "source": "https://legionsandiego.com/legion-jiu-jitsu-membership-pricing/",
+      "quote": "A big discount for active duty military, veterans and first responders.",
+      "checked": "2026-12-01",
+      "lat": 32.8843,
+      "lon": -117.15299,
+      "label": "7550 Miramar Road, San Diego, CA"
+    },
+    {
       "osm": "n2993393933",
       "name": "Medarts Weight Loss Specialists",
       "category": "Health",
@@ -1068,6 +1356,18 @@
       "lat": 32.71893,
       "lon": -117.16052,
       "label": "450 A Street, San Diego, CA"
+    },
+    {
+      "osm": "n12644661701",
+      "name": "Mission Valley YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.76349,
+      "lon": -117.19241,
+      "label": "5505 Friars Road, San Diego, CA"
     },
     {
       "osm": "n11043798646",
@@ -1082,6 +1382,18 @@
       "label": "4122 Sorrento Valley Boulevard, San Diego, CA"
     },
     {
+      "osm": "n11907519773",
+      "name": "Odyssey Training Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discount on memberships (contact the gym for details)",
+      "source": "https://odysseytcsd.com/membership",
+      "quote": "Military Discount",
+      "checked": "2026-12-01",
+      "lat": 32.83183,
+      "lon": -117.12996,
+      "label": "9240 Clairemont Mesa Boulevard, San Diego, CA"
+    },
+    {
       "osm": "n4690314280",
       "name": "Performance Automotive Of San Diego",
       "category": "Auto",
@@ -1092,6 +1404,18 @@
       "lat": 32.88336,
       "lon": -117.15772,
       "label": "7629 Carroll Road, San Diego, CA"
+    },
+    {
+      "osm": "w565170851",
+      "name": "Rancho Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.95806,
+      "lon": -117.12381,
+      "label": "9410 Fairgrove Lane, San Diego, CA"
     },
     {
       "osm": "n10113857462",
@@ -1118,6 +1442,18 @@
       "label": "San Diego, CA"
     },
     {
+      "id": "addr:salvation-army-kroc-center-san-diego",
+      "name": "Salvation Army Kroc Center",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a selected membership and no joiner's fee with a valid military ID (in person, not online)",
+      "source": "https://sd.kroccenter.org/kroc-san-diego/membership",
+      "quote": "Please enjoy a waived joiners fee plus 10% off selected membership package.",
+      "checked": "2026-12-01",
+      "lat": 32.75507,
+      "lon": -117.05047,
+      "label": "6845 University Avenue, San Diego, CA"
+    },
+    {
       "osm": "n13726574103",
       "name": "Seaside Buffet",
       "category": "Food and Restaurants",
@@ -1128,6 +1464,42 @@
       "lat": 32.89455,
       "lon": -117.13154,
       "label": "8998 Miramar Road, San Diego, CA"
+    },
+    {
+      "osm": "w1511068806",
+      "name": "South Park Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discounts for military (ask at the gym for the amount)",
+      "source": "https://southparkfitness.com/pricing/",
+      "quote": "We offer discounts for military and students.",
+      "checked": "2026-12-01",
+      "lat": 32.72894,
+      "lon": -117.12994,
+      "label": "2211 30th Street, San Diego, CA"
+    },
+    {
+      "id": "addr:stay-classy-crossfit",
+      "name": "Stay Classy CrossFit",
+      "category": "Outdoors and Fitness",
+      "offer": "Special membership pricing for military members (contact the gym for details)",
+      "source": "https://www.stayclassycrossfit.com/memberships",
+      "quote": "We proudly offer special pricing for military members and first responders.",
+      "checked": "2026-12-01",
+      "lat": 32.7053,
+      "lon": -117.12595,
+      "label": "3167 Commercial Street, San Diego, CA"
+    },
+    {
+      "osm": "n4707747089",
+      "name": "T. Claude and Gladys B. Ryan Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.74932,
+      "lon": -117.23294,
+      "label": "4390 Valeta Street, San Diego, CA"
     },
     {
       "osm": "n6026181609",
@@ -1164,6 +1536,114 @@
       "lat": 32.71202,
       "lon": -117.16088,
       "label": "San Diego, CA"
+    },
+    {
+      "osm": "w105569042",
+      "name": "Toby Wells YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.82978,
+      "lon": -117.1303,
+      "label": "5105 Overland Avenue, San Diego, CA"
+    },
+    {
+      "id": "addr:yoga-box-college-area",
+      "name": "Yoga Box College Area",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.76169,
+      "lon": -117.06465,
+      "label": "6161 El Cajon Boulevard, San Diego, CA"
+    },
+    {
+      "id": "addr:yoga-box-downtown",
+      "name": "Yoga Box Downtown",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.7137,
+      "lon": -117.15445,
+      "label": "1120 F Street, San Diego, CA"
+    },
+    {
+      "id": "addr:yoga-box-hillcrest",
+      "name": "Yoga Box Hillcrest",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.75045,
+      "lon": -117.16802,
+      "label": "430 West Washington Street, San Diego, CA"
+    },
+    {
+      "osm": "n14221061950",
+      "name": "Yoga Box Normal Heights",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.76349,
+      "lon": -117.12192,
+      "label": "3342 Adams Avenue, San Diego, CA"
+    },
+    {
+      "osm": "w31803931",
+      "name": "Yoga Box North Park",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.74969,
+      "lon": -117.13048,
+      "label": "3964 30th Street, San Diego, CA"
+    },
+    {
+      "id": "addr:yoga-box-ocean-beach",
+      "name": "Yoga Box Ocean Beach",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.75026,
+      "lon": -117.24316,
+      "label": "2204 Sunset Cliffs Boulevard, San Diego, CA"
+    },
+    {
+      "id": "addr:yoga-box-pacific-beach",
+      "name": "Yoga Box Pacific Beach",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.79485,
+      "lon": -117.25255,
+      "label": "909 Grand Avenue, San Diego, CA"
+    },
+    {
+      "osm": "n6636260774",
+      "name": "Yoga Box Tierrasanta",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off the unlimited membership for active military (contact Yoga Box to set it up)",
+      "source": "https://www.yogabox.com/faq/",
+      "quote": "We currently offer 20% off our unlimited membership for the all Active military, students, police and fire.",
+      "checked": "2026-12-01",
+      "lat": 32.82183,
+      "lon": -117.10183,
+      "label": "10615 Tierrasanta Boulevard, San Diego, CA"
     },
     {
       "osm": "n6493825931",
@@ -1214,6 +1694,18 @@
       "label": "2500 Main Street, Santa Ana, CA"
     },
     {
+      "osm": "w374994574",
+      "name": "Cameron Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.85058,
+      "lon": -116.97763,
+      "label": "10123 Riverwalk Drive, Santee, CA"
+    },
+    {
       "osm": "n12029173088",
       "name": "American Martial Arts Academy",
       "category": "Outdoors and Fitness",
@@ -1236,6 +1728,18 @@
       "lat": 34.2823,
       "lon": -118.69448,
       "label": "5040 Barnard Street, Simi Valley, CA"
+    },
+    {
+      "osm": "w97576538",
+      "name": "McGrath Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
+      "source": "https://www.ymcasd.org/membership",
+      "quote": "In appreciation for those who serve our country, we will waive the join fee and provide 10% off monthly membership dues to active, veteran and retired military who join the YMCA.",
+      "checked": "2026-12-01",
+      "lat": 32.73593,
+      "lon": -116.94039,
+      "label": "12006 Campo Road, Spring Valley, CA"
     },
     {
       "osm": "w1371008035",

@@ -22,6 +22,7 @@
  *
  * No npm packages needed (Node 22+).
  */
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +35,10 @@ const CORRECTIONS = join(HERE, 'corrections.json');
 // Local businesses with a military discount, checked by hand (see tools/local-shops/).
 const LOCAL_SHOPS = join(ROOT, 'tools', 'local-shops', 'shops.json');
 const LOCAL_STATUS = join(ROOT, 'data', 'local-shops-status.json');
-/** Which chains the last run couldn't download (or got from an out-of-date server); filled in daily. */
+/**
+ * Which chains the last run couldn't download (or got from an out-of-date server); filled in daily.
+ * Also the fingerprint of the shops.json the published local shops came from ("localShops").
+ */
 const STATUS = join(ROOT, 'data', 'locations-status.json');
 /** A server whose map data is older than this is a stale copy; its answers are not used. */
 const MAX_DATA_AGE_DAYS = 14;
@@ -59,6 +63,37 @@ function missingChains() {
   } catch {
     return [];
   }
+}
+
+/** Short fingerprint of shops.json's text (null if there's no file), to notice when the hand-checked list changes. */
+export function shopsFingerprint(text) {
+  return text ? createHash('sha256').update(text).digest('hex').slice(0, 16) : null;
+}
+
+/** Fingerprint of the shops.json the published local shops were built from (status file), or null. */
+function publishedShopsFingerprint() {
+  try {
+    const f = JSON.parse(readFileSync(STATUS, 'utf8')).localShops;
+    return typeof f === 'string' ? f : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * What today's run does. haveList: a published list exists; ageDays: its age; minAge: --if-older-than
+ * (0: always a full run); missing: chains the last run couldn't get; localChanged: shops.json isn't the
+ * one the published local shops came from.
+ *  - run: there's something to do
+ *  - fill: keep the published chains and download only the missing ones
+ *  - localOnly: no chain to download; only the local shops are rebuilt (one small query by ID)
+ *  - chains: some chain is downloaded, so the chains' store-locator data is needed
+ */
+export function planRun({ haveList, ageDays, minAge, missing, localChanged }) {
+  if (!haveList || !(minAge > 0) || !(ageDays < minAge)) return { run: true, fill: false, localOnly: false, chains: true };
+  if (missing.length) return { run: true, fill: true, localOnly: false, chains: true };
+  if (localChanged) return { run: true, fill: false, localOnly: true, chains: false };
+  return { run: false, fill: false, localOnly: false, chains: false };
 }
 
 /** Days since the published file was made, or Infinity if there isn't one. */
@@ -915,6 +950,13 @@ function weaponsPlace(tags) {
 }
 /** A shop whose offer page hasn't shown the offer this many monthly checks in a row leaves the map. */
 const LOCAL_MAX_MISSES = 2;
+/**
+ * A shop that isn't on OpenStreetMap has its own ID ("addr:joes-diner") instead of an OSM ID, and
+ * its pin stays at its street address (the lat/lon in shops.json).
+ */
+const ADDRESS_ID = /^addr:[a-z0-9]+(-[a-z0-9]+)*$/;
+/** The key a shop goes by (its offer checks are saved under it): its OSM ID, or its addr: ID. */
+export const shopKey = (s) => s.osm ?? s.id;
 
 export function loadLocalShops(raw) {
   const list = raw?.shops;
@@ -923,9 +965,15 @@ export function loadLocalShops(raw) {
   return list.map((s, i) => {
     const where = `shops[${i}] (${s?.name})`;
     const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
-    if (!s || typeof s.osm !== 'string' || !/^[nwr]\d+$/.test(s.osm)) throw new Error(`${where}: bad osm id`);
-    if (ids.has(s.osm)) throw new Error(`${where}: listed twice`);
-    ids.add(s.osm);
+    if (!s) throw new Error(`${where}: bad osm id`);
+    if (s.osm !== undefined) {
+      if (typeof s.osm !== 'string' || !/^[nwr]\d+$/.test(s.osm)) throw new Error(`${where}: bad osm id`);
+      if (s.id !== undefined) throw new Error(`${where}: has an osm id and an addr: id; keep one`);
+    } else if (typeof s.id !== 'string' || !ADDRESS_ID.test(s.id) || s.id.length > 60) {
+      throw new Error(`${where}: bad osm id (a shop that isn't on OpenStreetMap needs an id like "addr:joes-diner")`);
+    }
+    if (ids.has(shopKey(s))) throw new Error(`${where}: listed twice`);
+    ids.add(shopKey(s));
     if (!str(s.name, 80) || !str(s.offer, 170) || !str(s.quote, 300) || !str(s.label, 100)) throw new Error(`${where}: name, offer, quote and label are required`);
     if (!LOCAL_CATEGORIES.includes(s.category)) throw new Error(`${where}: unknown category ${s.category}`);
     if (mentionsWeapons(s.name) || mentionsWeapons(s.offer) || mentionsWeapons(s.quote)) throw new Error(`${where}: firearms wording (not allowed on Google Play)`);
@@ -936,9 +984,9 @@ export function loadLocalShops(raw) {
   });
 }
 
-/** Overpass query for the shops' current OSM entries, by ID. */
+/** Overpass query for the shops' current OSM entries, by ID (shops placed by street address aren't asked for). */
 export function localQuery(shops) {
-  const ids = (t) => shops.filter((s) => s.osm[0] === t).map((s) => s.osm.slice(1));
+  const ids = (t) => shops.filter((s) => s.osm?.[0] === t).map((s) => s.osm.slice(1));
   const part = (t, name) => (ids(t).length ? `  ${name}(id:${ids(t).join(',')});\n` : '');
   return `[out:json][timeout:180];\n(\n${part('n', 'node')}${part('w', 'way')}${part('r', 'relation')});\nout center tags;`;
 }
@@ -958,7 +1006,8 @@ function nameWords(n) {
 /**
  * Published rows for the local shops: [lat, lon, name, label, category, offer, source, checked].
  * elements: this run's OSM entries for them (null if that download failed: the saved positions
- * are used). status: data/local-shops-status.json from the monthly offer check.
+ * are used). status: data/local-shops-status.json from the monthly offer check. A shop placed by
+ * its street address (not on OpenStreetMap) keeps its saved position; only the offer check applies.
  */
 export function localRows(shops, elements, status) {
   const byId = new Map();
@@ -966,13 +1015,14 @@ export function localRows(shops, elements, status) {
   const rows = [];
   const dropped = [];
   for (const s of shops) {
-    const misses = status?.shops?.[s.osm]?.misses ?? 0;
+    const checks = status?.shops?.[shopKey(s)];
+    const misses = checks?.misses ?? 0;
     if (misses >= LOCAL_MAX_MISSES) {
       dropped.push(`${s.name}, ${s.label}: the offer is no longer on its website (${misses} monthly checks)`);
       continue;
     }
     let at = [s.lat, s.lon];
-    if (elements) {
+    if (elements && s.osm) {
       const el = byId.get(s.osm);
       if (!el) {
         dropped.push(`${s.name}, ${s.label}: no longer on OpenStreetMap`);
@@ -996,7 +1046,7 @@ export function localRows(shops, elements, status) {
     }
     // The date shown in the app: the last time the offer was seen on the shop's page (the monthly
     // recheck), or the date it was first checked by hand, whichever is later.
-    const seen = status?.shops?.[s.osm]?.seen;
+    const seen = checks?.seen;
     const checked = typeof seen === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(seen) && seen > s.checked ? seen : s.checked;
     rows.push([at[0], at[1], s.name, s.label, s.category, s.offer, s.source, checked]);
   }
@@ -1094,24 +1144,27 @@ async function overpass(query) {
 
 async function main() {
   // --if-older-than N: the daily schedule only does a real run once the list is N days old.
-  // Until then, it only fills in chains the last run couldn't get (from data/locations-status.json).
-  // --fill does that on demand.
+  // Until then, it only fills in chains the last run couldn't get (from data/locations-status.json),
+  // and rebuilds just the local shops when tools/local-shops/shops.json has changed since they were
+  // published, so a shop added by hand shows up the next day. --fill does the chains part on demand.
   const minAge = Number(argValue('--if-older-than') ?? 0);
-  let fill = args.includes('--fill') && existsSync(OUT);
-  if (minAge > 0 && fileAgeDays() < minAge) {
-    if (!missingChains().length || !existsSync(OUT)) {
-      console.log(`The store list is under ${minAge} days old and complete. Nothing to do today.`);
-      return;
-    }
-    fill = true;
-  }
-  // --should-run: only say whether today's run has anything to do (for the workflow).
+  const shopsText = existsSync(LOCAL_SHOPS) ? readFileSync(LOCAL_SHOPS, 'utf8') : '';
+  const shopsPrint = shopsFingerprint(shopsText);
+  const localChanged = shopsPrint !== publishedShopsFingerprint();
+  const plan = planRun({ haveList: existsSync(OUT), ageDays: fileAgeDays(), minAge, missing: missingChains(), localChanged });
+  // --should-run: only say whether today's run has anything to do, and whether it downloads any
+  // chain (for the workflow, which skips the chains' store-locator data when none is).
   if (args.includes('--should-run')) {
-    const run = !(minAge > 0 && fileAgeDays() < minAge && (!missingChains().length || !existsSync(OUT)));
-    console.log(`run=${run}`);
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\n`);
+    console.log(`run=${plan.run}\nchains=${plan.chains}`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `run=${plan.run}\nchains=${plan.chains}\n`);
     return;
   }
+  if (!plan.run) {
+    console.log(`The store list is under ${minAge} days old and complete. Nothing to do today.`);
+    return;
+  }
+  if (plan.localOnly) return localOnlyRun(shopsText, shopsPrint);
+  const fill = (args.includes('--fill') && existsSync(OUT)) || plan.fill;
   const allBrands = loadBrands(JSON.parse(readFileSync(BRANDS_FILE, 'utf8')));
   // --only a,b,c: a quick trial with a few chains (pull requests use this). Never publishes.
   const only = argValue('--only')?.split(',').filter(Boolean);
@@ -1232,22 +1285,11 @@ async function main() {
   // in the site's current deal list (data/deals.json) instead of trusting brands.json.
   const dealIds = currentDealIds(brands, result.warnings);
 
-  // Local shops: their current OSM entries (by ID) and last month's offer check.
+  // Local shops: their current OSM entries (by ID) and last month's offer check. A fill-in run keeps
+  // the published ones unless shops.json has changed since.
   let local = { rows: previous?.local ?? [], dropped: [] };
-  const shops = existsSync(LOCAL_SHOPS) ? loadLocalShops(JSON.parse(readFileSync(LOCAL_SHOPS, 'utf8'))) : [];
-  if (shops.length && !(fill && previous?.local)) {
-    const status = existsSync(LOCAL_STATUS) ? JSON.parse(readFileSync(LOCAL_STATUS, 'utf8')) : null;
-    let elements = null;
-    if (!input) {
-      try {
-        elements = (await overpass(localQuery(shops))).json.elements;
-        log(`Local shops: ${elements.length} of ${shops.length} found on OpenStreetMap`);
-      } catch (e) {
-        log(`Local shops: OpenStreetMap download failed (${e.message}); using their saved positions.`);
-      }
-    }
-    local = localRows(shops, elements, status);
-  }
+  const shops = shopsText ? loadLocalShops(JSON.parse(shopsText)) : [];
+  if (shops.length && !(fill && previous?.local && !localChanged)) local = await buildLocal(shops, !input);
 
   const file = {
     schema: 1,
@@ -1311,15 +1353,11 @@ async function main() {
     lines.push('', '### Left off: not on a participating-locations list', '', ...notListed.sort().map((n) => `- ${n}`));
   }
   if (progress.length) lines.push('', '### Download log', '', '```', ...progress, '```');
-  const summary = lines.join('\n');
-  console.log(summary);
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
-  const reportFile = argValue('--report');
-  if (reportFile) writeFileSync(reportFile, summary + '\n');
+  report(lines.join('\n'));
 
   if (DRY_RUN) return;
   // Chains still missing get another try on the next daily run.
-  writeFileSync(STATUS, JSON.stringify({ missing: [...failed].sort() }, null, 2) + '\n');
+  writeStatus([...failed].sort(), shopsPrint);
   // Only rewrite the file when the stores actually changed, so unchanged months don't make commits.
   const same =
     previous &&
@@ -1329,7 +1367,74 @@ async function main() {
     console.log('No store changes. File left as is.');
     return;
   }
-  // One store per line keeps git diffs readable; still small once gzipped by GitHub Pages.
+  writeList(file);
+}
+
+/**
+ * The daily run when only shops.json has changed (the chains are recent and complete): rebuilds the
+ * local shops with one small query by ID and keeps everything else as published, including the
+ * list's date (phones still take it, since it isn't older than their copy).
+ */
+async function localOnlyRun(shopsText, shopsPrint) {
+  const previous = JSON.parse(readFileSync(OUT, 'utf8'));
+  const shops = shopsText ? loadLocalShops(JSON.parse(shopsText)) : [];
+  log('The hand-checked local shops list (tools/local-shops/shops.json) changed, so only the local shops are rebuilt.');
+  const local = shops.length ? await buildLocal(shops, true) : { rows: previous.local ?? [], dropped: [], downloaded: true };
+  // Nothing here is urgent, so rather than publish without OpenStreetMap's positions and closed or
+  // renamed checks, wait for the next daily run (a quiet stop, not a failure email).
+  if (!local.downloaded) throw new RetryLater('OpenStreetMap servers are not answering. The local shops will be rebuilt on the next daily run.');
+  const lines = [
+    '## Store locations',
+    '',
+    `Local shops only: tools/local-shops/shops.json changed. The ${previous.stores?.length ?? 0} chain stores stay as published (list of ${previous.generated}).`,
+    '',
+    `### Local shops: ${local.rows.length} on the map (was ${previous.local?.length ?? 0})`,
+  ];
+  if (local.dropped.length) lines.push('', 'Left off this time:', '', ...local.dropped.map((m) => `- ${m}`));
+  if (progress.length) lines.push('', '### Download log', '', '```', ...progress, '```');
+  report(lines.join('\n'));
+  if (DRY_RUN) return;
+  writeStatus(missingChains(), shopsPrint);
+  if (JSON.stringify(previous.local ?? []) === JSON.stringify(local.rows)) {
+    console.log('No store changes. File left as is.');
+    return;
+  }
+  writeList({ ...previous, local: local.rows });
+}
+
+/**
+ * Local shops' published rows: their current OSM entries by ID (if download; their saved positions
+ * if that fails) and last month's offer check. downloaded: the OSM entries were used.
+ */
+async function buildLocal(shops, download) {
+  const status = existsSync(LOCAL_STATUS) ? JSON.parse(readFileSync(LOCAL_STATUS, 'utf8')) : null;
+  let elements = null;
+  if (download) {
+    try {
+      elements = (await overpass(localQuery(shops))).json.elements;
+      log(`Local shops: ${elements.length} of ${shops.length} found on OpenStreetMap`);
+    } catch (e) {
+      log(`Local shops: OpenStreetMap download failed (${e.message}); using their saved positions.`);
+    }
+  }
+  return { ...localRows(shops, elements, status), downloaded: elements !== null };
+}
+
+/** The run report: printed, added to the GitHub run summary, and saved for --report. */
+function report(summary) {
+  console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+  const reportFile = argValue('--report');
+  if (reportFile) writeFileSync(reportFile, summary + '\n');
+}
+
+/** data/locations-status.json: chains to fill in on the next daily run, and which shops.json was used. */
+function writeStatus(missing, shopsPrint) {
+  writeFileSync(STATUS, JSON.stringify({ missing, ...(shopsPrint ? { localShops: shopsPrint } : {}) }, null, 2) + '\n');
+}
+
+/** Writes data/locations.json. One store per line keeps git diffs readable; still small once gzipped by GitHub Pages. */
+function writeList(file) {
   const json =
     JSON.stringify({ ...file, stores: undefined }, null, 0).replace(/}$/, ',"stores":[\n') +
     file.stores.map((s) => JSON.stringify(s)).join(',\n') +

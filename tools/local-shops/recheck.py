@@ -5,7 +5,8 @@ sentence is still there, so the map stops showing an offer the business no longe
 Polite: honors robots.txt, reads each page once, one request at a time per website, with a pause.
 
 Writes data/local-shops-status.json:
-  {"checked": "YYYY-MM-DD", "shops": {"<osm id>": {"seen": "YYYY-MM-DD" or null, "misses": N}}}
+  {"checked": "YYYY-MM-DD", "shops": {"<key>": {"seen": "YYYY-MM-DD" or null, "misses": N}}}
+where <key> is the shop's OpenStreetMap ID ("osm"), or its own "id" (addr:...) if it isn't on OpenStreetMap.
 "misses" counts monthly checks in a row that didn't find the sentence (or couldn't read the page);
 the store-list build leaves a shop off the map at 2.
 
@@ -111,6 +112,11 @@ def page_text(url):
         return None
 
 
+def shop_key(s):
+    """The key a shop goes by: its OpenStreetMap ID, or its own addr: ID if it isn't on OpenStreetMap (same as build.mjs)."""
+    return s.get('osm') or s['id']
+
+
 def main():
     shops = json.load(open(SHOPS, encoding='utf-8'))['shops']
     try:
@@ -137,13 +143,14 @@ def main():
         return
     out, gone = {}, []
     for s in shops:
+        key = shop_key(s)
         text = texts.get(s['source'])
-        prev = old.get(s['osm'], {})
+        prev = old.get(key, {})
         if text is not None and norm(s['quote']) in text:
-            out[s['osm']] = {'seen': today, 'misses': 0}
+            out[key] = {'seen': today, 'misses': 0}
         else:
-            out[s['osm']] = {'seen': prev.get('seen') or s.get('checked'), 'misses': int(prev.get('misses', 0)) + 1}
-            gone.append(f"{s['name']} ({s['osm']}): {'page not readable' if text is None else 'offer sentence not found'}, {out[s['osm']]['misses']} check(s) in a row")
+            out[key] = {'seen': prev.get('seen') or s.get('checked'), 'misses': int(prev.get('misses', 0)) + 1}
+            gone.append(f"{s['name']} ({key}): {'page not readable' if text is None else 'offer sentence not found'}, {out[key]['misses']} check(s) in a row")
     os.makedirs(os.path.dirname(STATUS), exist_ok=True)
     with open(STATUS, 'w', encoding='utf-8') as f:
         json.dump({'checked': today, 'shops': dict(sorted(out.items()))}, f, indent=1, sort_keys=True)
