@@ -1,0 +1,22 @@
+# TEMPORARY research runner (never merged into main): finds the San Diego gyms on OpenStreetMap and
+# checks that the monthly offer recheck can read each gym's page. Results go to the job log only.
+name: San Diego gyms research (temporary)
+
+on:
+  push:
+    branches: ['claude/project-thread-zufv67-research']
+    paths: ['research-zufv67/**']
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run
+        run: python3 research-zufv67/job.py
