@@ -21,5 +21,14 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: Norfolk and Fayetteville gyms, loose ends
-        run: python3 -u research-zufv67/job7.py
+      - name: Gym pins, page checks (quotes read the way the monthly check reads them)
+        run: python3 -u research-zufv67/job8.py
+      - name: Tests
+        if: always()
+        run: node --test tools/store-locations/test.mjs
+      - name: Local-shops-only rebuild with live OpenStreetMap (dry run, nothing is written)
+        if: always()
+        run: |
+          node tools/store-locations/build.mjs --should-run --if-older-than 27
+          node tools/store-locations/build.mjs --if-older-than 27 --dry-run --report report.md || true
+          echo ======== REPORT; cat report.md || true
