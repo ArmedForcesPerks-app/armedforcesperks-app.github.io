@@ -1406,7 +1406,7 @@
       "label": "7629 Carroll Road, San Diego, CA"
     },
     {
-      "osm": "w565170851",
+      "id": "addr:rancho-family-ymca",
       "name": "Rancho Family YMCA",
       "category": "Outdoors and Fitness",
       "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
@@ -1538,7 +1538,7 @@
       "label": "San Diego, CA"
     },
     {
-      "osm": "w105569042",
+      "id": "addr:toby-wells-ymca",
       "name": "Toby Wells YMCA",
       "category": "Outdoors and Fitness",
       "offer": "10% off monthly dues and no join fee for active duty, veterans and retirees who join the YMCA",
