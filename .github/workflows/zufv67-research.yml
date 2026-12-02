@@ -1,4 +1,4 @@
-# TEMPORARY research runner (never merged into main): finds the San Diego and Hampton Roads gyms on
+# TEMPORARY research runner (never merged into main): finds the San Diego, Hampton Roads and Fayetteville gyms on
 # OpenStreetMap and checks that the monthly offer recheck can read each gym's page. Results go to the job log only.
 name: Gym map research (temporary)
 
@@ -13,7 +13,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,3 +23,6 @@ jobs:
           node-version: 22
       - name: Hampton Roads gyms (Norfolk), locations, quotes and positions
         run: python3 -u research-zufv67/job5.py
+      - name: Fayetteville gyms, locations, quotes and positions
+        if: always()
+        run: python3 -u research-zufv67/job6.py

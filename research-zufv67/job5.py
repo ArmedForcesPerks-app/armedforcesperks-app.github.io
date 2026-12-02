@@ -45,7 +45,7 @@ def windows(text, pat, before=200, after=200, limit=3):
 
 
 # ---------------------------------------------------------------------------
-def association(name, hub, pattern):
+def association(name, hub, pattern, fallback=r'ymca|branch|location|center|centre|family|club', limit=60):
     print('=' * 100)
     print(f'PART A: {name} locations ({hub})')
     try:
@@ -61,13 +61,22 @@ def association(name, hub, pattern):
         if re.search(pattern, u) and u.rstrip('/') != hub.rstrip('/') and u not in links:
             links.append(u)
     print('   location links:', len(links))
-    if len(links) < 5:  # the site may use another address pattern: show what the hub links to
+    if len(links) < 5:  # the site may use another address pattern: show what the hub links to, and read likely ones
         seen = []
         for l in p['links']:
             u = urllib.parse.urljoin(hub, l).split('#')[0]
             if u not in seen:
                 seen.append(u)
         print('   all hub links:', seen[:150])
+        host = urllib.parse.urlsplit(hub).hostname
+        for u in seen:
+            u2 = u.split('?')[0]
+            if (urllib.parse.urlsplit(u2).hostname == host and u2 not in links and u2.rstrip('/') != hub.rstrip('/')
+                    and re.search(fallback, urllib.parse.urlsplit(u2).path, re.I)
+                    and not re.search(r'donat|career|job|privacy|news|blog|event|contact|login|account|policy|terms', u2, re.I)):
+                links.append(u2)
+        links = links[:limit]
+        print('   fallback links:', len(links))
     for u in links:
         print('-' * 100)
         try:
@@ -85,7 +94,7 @@ def association(name, hub, pattern):
         words = sorted({m.group(0).lower() for m in re.finditer(
             r'fitness cent(?:er|re)|wellness cent(?:er|re)|group (?:fitness|exercise)|weight room|cardio|pool|gymnasium|child watch|'
             r'locker|coming soon|now open|temporarily closed|permanently closed|closed for|camp|child care|childcare|preschool|'
-            r'early learning|before and after school|teen center', q['full'], re.I)})
+            r'early learning|before and after school|teen center|pre-?sale|grand opening|opening soon|relocat|moved to', q['full'], re.I)})
         print('   words:', words)
         print('   main text start:', q['text'][:500])
 
