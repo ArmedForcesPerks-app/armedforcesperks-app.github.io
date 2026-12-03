@@ -14,6 +14,8 @@
 # - Local shops (tools/local-shops/shops.json, hand-checked) are rechecked about once a month:
 #   each shop's own offer page is read again, and a shop whose page stops showing the offer two
 #   months running leaves the map (data/local-shops-status.json keeps the count).
+# - When shops.json changes (for example new shops added by hand), the next daily run rebuilds just
+#   the local shops with one small query and publishes them; the chains stay as they are.
 name: Store locations
 
 on:
@@ -115,8 +117,9 @@ jobs:
         run: node tools/store-locations/build.mjs --should-run $IF_OLDER
       # Each chain's own store-locator data (All the Places), used to add stores OpenStreetMap is
       # missing and to check pins. If it's unavailable, the list is built from OpenStreetMap alone.
+      # Not needed when today's run only rebuilds the local shops.
       - name: Get store-locator data
-        if: steps.due.outputs.run == 'true'
+        if: steps.due.outputs.run == 'true' && steps.due.outputs.chains == 'true'
         continue-on-error: true
         timeout-minutes: 100
         run: python3 tools/store-locations/atp-extract.py atp-stores.geojson
