@@ -17,6 +17,11 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
   (`near.html`) downloads map images from OpenFreeMap (`tiles.openfreemap.org`) as data, never as
   code. `OUTSIDE_SOURCES` in `tools/site-security/check.mjs` allows that one address for that
   one page's `connect-src`, and nothing else.
+- Only the homepage (`index.html`) may link to a tip site such as Ko-fi. The Android app opens the
+  Privacy, Terms, Disclosures and Contact pages, and Google Play's Payments policy doesn't let a
+  page an app opens lead to another way to pay. `TIP_SITES` and `TIP_PAGES` in
+  `tools/site-security/check.mjs` make the check fail if any other page links to one. Naming Ko-fi
+  in plain text is fine; don't link it.
 - GitHub Pages can't send security headers, so every page starts its `<head>` with a Content
   Security Policy tag and a referrer tag. Copy both from `index.html` for a new page (pages with a
   script also need `script-src 'self'`, like `deals.html`). Inline scripts, `<style>` blocks,
