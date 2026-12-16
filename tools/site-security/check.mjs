@@ -12,7 +12,10 @@
  *  - send only the site's address, not the page, to other websites (referrer tag);
  *  - have no inline <script> or <style> blocks, no style="" attributes and no onclick-style
  *    attributes (the policy blocks them, so they would silently stop working);
- *  - load scripts and stylesheets only from this site, and use no http:// links.
+ *  - load scripts and stylesheets only from this site, and use no http:// links;
+ *  - link to a tip or donation site (Ko-fi and similar) only from the pages in TIP_PAGES. The
+ *    Android app opens the Privacy, Terms, Disclosures and Contact pages, and Google Play's
+ *    Payments policy doesn't let a page the app opens lead to another way to pay.
  *
  * /.well-known/security.txt must exist, name a contact, and not expire within 30 days.
  *
@@ -34,6 +37,17 @@ const SAFE_REFERRER = new Set(['no-referrer', 'same-origin', 'strict-origin', 's
 export const OUTSIDE_SOURCES = {
   'near.html': { 'connect-src': ['https://tiles.openfreemap.org'] },
 };
+
+/**
+ * Tip and donation sites. Chris's rule (Nov 27, 2026): a page the Android app opens must not link to
+ * one, because Google Play's Payments policy doesn't let an app lead people to another way to pay.
+ * The app repo's tests/store-policy.test.mjs lists the pages the app opens. Add a site here if a new
+ * tip service is ever used.
+ */
+export const TIP_SITES = ['ko-fi.com', 'buymeacoffee.com', 'patreon.com', 'paypal.me', 'opencollective.com', 'liberapay.com', 'cash.app', 'venmo.com'];
+
+/** The only pages that may link to a tip site. The app never opens the homepage. */
+export const TIP_PAGES = ['index.html'];
 
 /** Days before security.txt expires that the check starts failing, so there's time to renew it. */
 export const RENEW_DAYS = 30;
@@ -62,10 +76,21 @@ function isOwnFile(url) {
   return !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url.trim());
 }
 
+/** True when the address goes to a tip site or one of its subdomains, like more.ko-fi.com. */
+function isTipLink(url) {
+  let host;
+  try {
+    host = new URL(url.trim(), 'https://armedforcesperks.com/').hostname.toLowerCase().replace(/\.$/, '');
+  } catch {
+    return false;
+  }
+  return TIP_SITES.some((site) => host === site || host.endsWith(`.${site}`));
+}
+
 /**
  * Returns the problems with one page (empty when it's fine).
  * @param {string} html the page
- * @param {string} [page] its path from the site's root, like "near.html" (for OUTSIDE_SOURCES)
+ * @param {string} [page] its path from the site's root, like "near.html" (for OUTSIDE_SOURCES and TIP_PAGES)
  */
 export function checkPage(html, page = '') {
   const problems = [];
@@ -121,6 +146,13 @@ export function checkPage(html, page = '') {
     if (handler) problems.push(`An ${handler[1]}="" attribute. Add the behavior in a script file instead.`);
     for (const url of tag.matchAll(/\s(?:href|src|action|formaction|srcset|poster|data)\s*=\s*["']\s*(http:[^"']*)/gi)) {
       problems.push(`Plain HTTP link: ${url[1]}`);
+    }
+    if (!TIP_PAGES.includes(page)) {
+      for (const url of tag.matchAll(/\s(?:href|src|action|formaction|poster|data)\s*=\s*["']\s*([^"']*)/gi)) {
+        if (isTipLink(url[1])) {
+          problems.push(`A link to a tip site (${url[1]}). Pages the Android app opens must not link to one: Google Play's Payments policy. Only ${TIP_PAGES.join(', ')} may.`);
+        }
+      }
     }
   }
   return problems;
@@ -178,6 +210,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   console.log(
-    `Site security check passed: ${pages.length} pages have the security tags and load only the site's own files (plus the Near me map's images), and security.txt is current.`,
+    `Site security check passed: ${pages.length} pages have the security tags and load only the site's own files (plus the Near me map's images), only the homepage links to a tip site, and security.txt is current.`,
   );
 }
