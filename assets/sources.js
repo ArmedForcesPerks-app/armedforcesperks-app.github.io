@@ -55,7 +55,9 @@ async function start() {
           ': ',
           el('a', { class: 'src', href: d.sourceUrl, rel: 'noopener' }, hostOf(d.sourceUrl)),
           el('span', { class: 'muted', text: ` (checked ${formatDate(d.lastConfirmed)}) ` }),
-          el('a', { href: `/deals.html#${d.id}`, 'aria-label': `${d.name} on the Deals page` }, 'Details'),
+          // The spoken name starts with the visible word "Details" (WCAG 2.5.3, Label in Name), so
+          // voice-control users can say "click Details" and screen reader users know which program it is.
+          el('a', { href: `/deals.html#${d.id}`, 'aria-label': `Details for ${d.name} on the Deals page` }, 'Details'),
         ),
       );
     }
