@@ -1,45 +1,66 @@
 // Deals page for armedforcesperks.com.
 //
-// Reads the same public deal list the app downloads (/data/deals.json, refreshed nightly from
-// the master sheet) and uses the app's own rules to check, filter, search, sort and label deals
-// (deals-lib.js and search.js are copied from the app). It looks and works like the app's Deals
-// tab: the "Show deals & perks for" grid, category buttons, More filters, Sort by, and the same
-// deal cards (deal-card.js), with Save and "I used this". Everything runs in the browser: no
-// cookies, no trackers, nothing sent anywhere. Filter choices live only in the page address, so a
-// filtered list or a single deal can be shared as a link. Saved deals and My savings stay in this
-// browser only (store.js).
+// Reads the same public deal list the app downloads (/data/deals.json, refreshed from the master
+// sheet) and uses the app's own rules to check, filter, search, sort and label deals (deals-lib.js,
+// search.js and moments-lib.js are copied from the app). It looks and works like the app's Home
+// tab: search, "Showing: ... Change" for who the deals are for, the eight Categories, Life moments,
+// Ending soon, the sort buttons and the same deal cards (deal-card.js), with Save and "I used this".
+// Two more views of the same page, like the app's own screens: a life moment (?moment=pcs) and the
+// whole Ending soon list (?ending=1).
+//
+// Everything runs in the browser: no cookies, no trackers, nothing sent anywhere. Filter choices
+// live only in the page address, so a filtered list or a single deal can be shared as a link. Saved
+// deals and My savings stay in this browser only (store.js).
 
 import {
-  AUDIENCE_TAGS,
   audiencesOf,
   categoriesOf,
-  checkDealsFile,
+  CATEGORY_GROUPS,
   EMPTY_FILTERS,
+  ENDING_SOON_DAYS,
+  endingSoonFor,
+  endsParts,
   filterDeals,
   formatDate,
+  headlineOf,
   rankDeals,
   sortDeals,
-  STATUS_OPTIONS,
+  statusChoicesOf,
   todayIso,
+  whoFilters,
 } from './deals-lib.js';
+import { carryWho, loadDeals, pageLink, pager, readWho, statusBlock, writeWho } from './browse.js';
 import { dealCard, SUGGESTIONS_EMAIL, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { categoryIcon, icon } from './icons.js';
-import { buildIndex, searchDeals } from './search.js';
+import { dealsForMoment, momentOf, momentsWithDeals } from './moments-lib.js';
+import { groupIcon, momentIcon } from './phosphor.js';
+import { createSearcher } from './search-client.js';
 import { onSavedChange, savedIds, storageWorks } from './store.js';
 import { el, fillIcons, plural } from './ui.js';
 
 window.afpDealsStarted = true;
 
-const PAGE_SIZE = 40;
+// The old "Free for veterans" link (?free=1) now lives on the Free page, with the same choices.
+const params = new URLSearchParams(location.search);
+const toFree = params.get('free') === '1';
+if (toFree) {
+  const keep = new URLSearchParams();
+  for (const k of ['for', 'audience', 'confirmed']) if (params.has(k)) keep.set(k, params.get(k));
+  const qs = keep.toString();
+  location.replace(`/free.html${qs ? `?${qs}` : ''}${location.hash}`);
+}
+
+// In sentences every group is lowercase (the app's wording), so no group stands out from the rest.
 const STATUS_WORDS = {
   activeDuty: 'active duty',
   guardReserve: 'guard and reserve',
   veteran: 'veterans',
   retiree: 'retirees',
   family: 'spouses and families',
+  goldStar: 'gold star families and survivors',
+  efmp: 'EFMP families',
 };
-// "Family and deployment" tags, the same labels as the app.
-const AUDIENCE_LABELS = { Deployed: 'Deployed', Kids: 'Kids', Spouse: 'Spouses', Family: 'Families' };
+const AUDIENCE_WORDS = { Deployed: 'deployed', Kids: 'kids', Spouse: 'spouses', Family: 'families' };
 // Sort by: "standard" is A to Z, or best match first while searching. "percent" and "dollars" are
 // Most % off and Most $ off (rankDeals in deals-lib.js). They go only by the size of the
 // discount, never by paid links.
@@ -54,28 +75,30 @@ const GROUP_TITLES = {
 // When nothing in the list has that kind of number, so the order stays the same.
 const NONE_TITLES = { percent: 'No % off deals here', dollars: 'No $ off deals here' };
 const DEAL_HASH = /^#(AFP-\d{4,})$/;
+/** How many deals Ending soon's swipe row shows before "See all" (the See all page lists every one). */
+const ENDING_SHOWN = 8;
 
 const $ = (id) => document.getElementById(id);
 const els = {
+  intro: $('intro'),
+  head: $('view-head'),
+  title: $('view-title'),
+  sub: $('view-sub'),
+  back: $('back-link'),
   filters: $('filters'),
+  searchBox: $('search-box'),
   q: $('q'),
   qClear: $('q-clear'),
-  forBox: $('for'),
-  cats: $('cats'),
-  moreToggle: $('more-toggle'),
-  moreLabel: $('more-label'),
-  morePanel: $('more-panel'),
-  audGroup: $('aud-group'),
-  aud: $('aud'),
-  free: $('free'),
-  confirmed: $('confirmed'),
-  confirmedRow: $('confirmed-row'),
-  confirmedHint: $('confirmed-hint'),
-  hideReview: $('hide-review'),
-  sortBox: $('sort'),
+  statusSlot: $('status-slot'),
+  catBlock: $('cat-block'),
+  tiles: $('tiles'),
+  catPicked: $('cat-picked'),
+  momentsBlock: $('moments-block'),
+  moments: $('moments'),
+  endingBlock: $('ending-block'),
+  ending: $('ending'),
+  sortBox: $('sort-box'),
   sortStandard: $('sort-standard'),
-  vetFree: $('vet-free'),
-  vetFreeBody: $('vet-free-body'),
   clear: $('clear'),
   count: $('count'),
   updated: $('updated'),
@@ -83,29 +106,34 @@ const els = {
   list: $('deal-list'),
   empty: $('empty'),
   more: $('more'),
+  foot: $('view-foot'),
   error: $('load-error'),
 };
 
 let deals = [];
 let byId = new Map();
 let categories = [];
+let choices = [];
 let audienceTags = [];
-let index = null;
+let moments = [];
+let searcher = null;
+let searchTicket = 0;
 let results = [];
 let groupStarts = null;
-let shown = 0;
 let sort = 'standard';
 let today = todayIso();
+// Which page this is: the Deals home, one life moment, or the whole Ending soon list.
+let view = { kind: 'home' };
+let status = null;
+let pages = null;
 // Save and "I used this" show only when this browser lets the site store them.
 const canSave = storageWorks();
 let saved = canSave ? savedIds() : new Set();
 const filters = { ...EMPTY_FILTERS };
 /** Everything except the search words, back to "show everything". */
-const NO_FILTERS = { statuses: [], category: null, audiences: [], freeOnly: false, confirmedOnly: false, hideNeedsReview: false };
-/** The "Free for veterans" shortcut: free things that clearly include veterans. */
-const VET_FREE = { ...EMPTY_FILTERS, statuses: ['veteran'], freeOnly: true, confirmedOnly: true };
-const vetFreeOn = () =>
-  filters.freeOnly && filters.confirmedOnly && filters.statuses.length === 1 && filters.statuses[0] === 'veteran';
+const NO_FILTERS = { statuses: [], category: null, group: null, audiences: [], freeOnly: false, confirmedOnly: false };
+
+const who = () => ({ statuses: filters.statuses, audiences: filters.audiences, confirmedOnly: filters.confirmedOnly });
 
 /** Opens the visitor's own email app with a "Missing deal" suggestion, like the app's Suggestion Box. */
 function suggestMailto(query) {
@@ -130,6 +158,7 @@ function dealItem(deal) {
       today,
       saved: canSave ? saved.has(deal.id) : undefined,
       dealLink: `#${deal.id}`,
+      showEnds: view.kind === 'ending',
     }),
   );
 }
@@ -138,15 +167,18 @@ function dealItem(deal) {
 // Filtering, sorting, rendering, address bar
 // ---------------------------------------------------------------------------
 
-function compute() {
+/** The list for the current view. `search` is the answer to the search words, when there are some. */
+function compute(search) {
+  if (view.kind === 'moment') {
+    const forMoment = dealsForMoment(deals, view.moment);
+    return { list: sortDeals(filterDeals(forMoment, whoFilters(filters), today), today), search: null, starts: null, total: forMoment.length };
+  }
+  if (view.kind === 'ending') return { list: endingSoonFor(deals, filters, today), search: null, starts: null };
   const filtered = filterDeals(deals, filters, today);
-  const q = filters.query.trim();
   let list = null;
-  let search = null;
-  if (!q) list = sortDeals(filtered, today);
+  if (!search) list = sortDeals(filtered, today);
   else {
     // Search order is best match first; filters still apply.
-    search = searchDeals(index, q);
     const ok = new Map(filtered.map((d) => [d.id, d]));
     list = search.ids.map((id) => ok.get(id)).filter(Boolean);
   }
@@ -161,55 +193,119 @@ function compute() {
   return { list: ranked.map((r) => r.deal), search, starts };
 }
 
+/**
+ * Shows the list. With search words, the search runs first (in a worker, so the page never freezes), and
+ * the list is drawn when the answer comes; a newer change cancels an answer that is still on its way.
+ */
 function render({ keepShown = false } = {}) {
-  const { list, search, starts } = compute();
-  results = list;
-  groupStarts = starts;
-  const target = keepShown ? Math.max(shown, PAGE_SIZE) : PAGE_SIZE;
-  shown = Math.min(target, results.length);
-  els.list.replaceChildren(...results.slice(0, shown).map(dealItem));
-  updateMore();
-  updateCount();
-  updateSearchNote(search);
-  updateEmpty(search);
-  els.clear.hidden = activeCount() === 0;
+  const ticket = ++searchTicket;
+  const q = view.kind === 'home' ? filters.query.trim() : '';
+  if (!q) {
+    paint(compute(null), keepShown);
+    return;
+  }
+  // Say so only when it takes a moment: most searches answer at once.
+  const slow = setTimeout(() => setCount('Searching…', 'Searching'), 150);
+  searcher.search(q).then((search) => {
+    clearTimeout(slow);
+    if (ticket === searchTicket) paint(compute(search), keepShown);
+  });
 }
 
-/** Filters "Clear filters" resets, the same as the app (the "for" picks stay). */
+function paint({ list, search, starts, total }, keepShown) {
+  results = list;
+  groupStarts = starts;
+  pages.set(list, keepShown);
+  renderRows();
+  updateCount();
+  updateSearchNote(search);
+  updateEmpty(search, total);
+  els.clear.hidden = view.kind !== 'home' || activeCount() === 0;
+  els.foot.hidden = view.kind !== 'moment' || list.length === 0;
+}
+
+/** Life moments and Ending soon: only while browsing (no search words, no category picked). */
+function renderRows() {
+  const browsing = view.kind === 'home' && !filters.query.trim() && !filters.group && !filters.category;
+  els.momentsBlock.hidden = !(browsing && moments.length);
+  if (!els.momentsBlock.hidden && !els.moments.childElementCount) {
+    els.moments.append(
+      ...moments.map((m) => el('a', { class: 'moment', 'data-moment': m.key, href: '#', title: m.hint }, momentIcon(m.key), el('span', { text: m.label }))),
+    );
+  }
+  for (const a of els.moments.children) a.setAttribute('href', pageLink('/deals.html', who(), { moment: a.dataset.moment }));
+
+  // Ending soon also needs something to be ending, so the row never says "nothing".
+  const ending = browsing ? endingSoonFor(deals, filters, today) : [];
+  els.endingBlock.hidden = ending.length === 0;
+  if (ending.length) {
+    els.ending.replaceChildren(
+      ...ending.slice(0, ENDING_SHOWN).map(endingCard),
+      el(
+        'a',
+        { class: 'end-card end-all', href: pageLink('/deals.html', who(), { ending: '1' }) },
+        el('span', { class: 'end-all-title', text: 'See all' }),
+        el('span', { class: 'end-all-count', text: `${ending.length} ending soon` }),
+        icon('chevron'),
+      ),
+    );
+  }
+}
+
+/** One small card in the Ending soon row: the last day first, then the deal and its headline. */
+function endingCard(deal) {
+  const h = headlineOf(deal);
+  const headline = h ? [h.small === 'UP TO' ? 'UP TO' : '', h.big, h.small === 'UP TO' ? '' : h.small].filter(Boolean).join(' ') : '';
+  const { lead, when } = endsParts(deal.expires, today);
+  return el(
+    'a',
+    { class: 'end-card', href: `#${deal.id}`, 'data-open': deal.id },
+    el('p', { class: 'end-date' }, icon('calendar'), el('span', null, `${lead} `, el('b', { text: when }))),
+    el('p', { class: 'end-name', text: deal.name }),
+    headline ? el('p', { class: 'end-headline', text: headline }) : null,
+  );
+}
+
+/** Filters "Clear filters" resets, the same as the app (the "who is it for" picks stay). */
 function activeCount() {
   return (
+    (filters.group ? 1 : 0) +
     (filters.category ? 1 : 0) +
     (filters.audiences.length ? 1 : 0) +
-    (filters.freeOnly ? 1 : 0) +
     (filters.confirmedOnly ? 1 : 0) +
-    (filters.hideNeedsReview ? 1 : 0) +
     (filters.query ? 1 : 0)
   );
 }
 
-function updateMore() {
-  const left = results.length - shown;
-  els.more.hidden = left <= 0;
-  els.more.textContent = `Show more deals (${left.toLocaleString('en-US')} more)`;
+/** The count: seen as "962 DEALS", like the app; heard as the whole sentence, so screen readers know what changed. */
+function setCount(seen, heard, ending = false) {
+  els.count.className = ending ? 'count count-ending' : 'count';
+  els.count.replaceChildren(
+    ...(ending ? [el('span', { class: 'ending-mark', 'aria-hidden': 'true', text: '!' })] : []),
+    el('span', { 'aria-hidden': 'true', text: seen }),
+    el('span', { class: 'visually-hidden', text: heard }),
+  );
 }
 
 function updateCount() {
   const total = results.length;
+  const seen = total === 1 ? '1 deal' : `${total.toLocaleString('en-US')} deals`;
+  if (view.kind === 'ending') {
+    setCount(`${seen} ending soon`, `${plural(total, 'deal', 'deals')} ending in the next ${ENDING_SOON_DAYS} days`, true);
+    return;
+  }
   const parts = [];
-  if (filters.freeOnly) parts.push('that are free');
+  if (view.kind === 'moment') parts.push(`for ${view.moment.label}`);
   if (filters.statuses.length) {
     const words = filters.statuses.map((k) => STATUS_WORDS[k]);
     parts.push(`for ${words.length > 1 ? words.slice(0, -1).join(', ') + ' or ' + words[words.length - 1] : words[0]}`);
   }
+  if (filters.group) parts.push(`in ${CATEGORY_GROUPS.find((g) => g.key === filters.group).label}`);
   if (filters.category) parts.push(`in ${filters.category}`);
-  if (filters.audiences.length) parts.push(`tagged ${filters.audiences.map((a) => AUDIENCE_LABELS[a]).join(' or ')}`);
+  if (filters.audiences.length) parts.push(`tagged ${filters.audiences.map((a) => AUDIENCE_WORDS[a]).join(' or ')}`);
   if (filters.query.trim()) parts.push(`matching "${filters.query.trim()}"`);
   const order = sort === 'percent' ? ', most percent off first' : sort === 'dollars' ? ', most dollars off first' : '';
-  // Seen: "962 DEALS", like the app. Heard: the whole sentence, so screen readers know what changed.
-  els.count.replaceChildren(
-    el('span', { 'aria-hidden': 'true', text: total === 1 ? '1 deal' : `${total.toLocaleString('en-US')} deals` }),
-    el('span', { class: 'visually-hidden', text: `${plural(total, 'deal', 'deals')}${parts.length ? ' ' + parts.join(' ') : ''}${order}` }),
-  );
+  setCount(seen, `${plural(total, 'deal', 'deals')}${parts.length ? ' ' + parts.join(' ') : ''}${order}`);
 }
 
 function updateSearchNote(search) {
@@ -223,11 +319,26 @@ function updateSearchNote(search) {
   els.note.hidden = false;
 }
 
-/** When nothing shows: the app's two messages, with a way forward. */
-function updateEmpty(search) {
+/** When nothing shows: the app's messages, with a way forward. */
+function updateEmpty(search, total) {
   els.empty.replaceChildren();
   els.empty.hidden = results.length > 0;
   if (results.length) return;
+  if (view.kind === 'ending') {
+    els.empty.append(el('p', { class: 'empty-body', text: `Nothing is ending in the next ${ENDING_SOON_DAYS} days.` }));
+    return;
+  }
+  if (view.kind === 'moment') {
+    els.empty.append(
+      el('h3', { class: 'empty-title', text: total ? 'None of these include the groups you picked' : 'No deals here yet' }),
+      el('p', {
+        class: 'empty-body',
+        text: total ? 'There are perks for this moment, but not for the groups you picked.' : 'We only list what we’ve checked with the business or agency, so we won’t guess.',
+      }),
+      total ? el('button', { type: 'button', class: 'btn btn-primary', 'data-action': 'every-group' }, 'Show every group') : null,
+    );
+    return;
+  }
   const q = filters.query.trim();
   if (search && !search.ids.length) {
     const cats = search.suggestions.length ? search.suggestions : categories;
@@ -261,81 +372,86 @@ function updateEmpty(search) {
 
 function readUrl() {
   const p = new URLSearchParams(location.search);
+  Object.assign(filters, readWho(p, choices, audienceTags));
+  const moment = momentOf(p.get('moment') || '');
+  if (moment && moments.some((m) => m.key === moment.key)) view = { kind: 'moment', moment };
+  else if (p.get('ending') === '1') view = { kind: 'ending' };
+  else view = { kind: 'home' };
+  if (view.kind !== 'home') return;
   filters.query = (p.get('q') || '').slice(0, 80);
-  // ?for=veteran,family (several allowed; the old single value still works).
-  const wanted = (p.get('for') || '').split(',');
-  filters.statuses = STATUS_OPTIONS.map((o) => o.key).filter((k) => wanted.includes(k));
-  filters.freeOnly = p.get('free') === '1';
+  const g = p.get('group');
+  filters.group = CATEGORY_GROUPS.some((x) => x.key === g) ? g : null;
   const c = p.get('category');
   filters.category = c && categories.includes(c) ? c : null;
-  const aud = (p.get('audience') || '').split(',');
-  filters.audiences = audienceTags.filter((a) => aud.includes(a));
-  filters.confirmedOnly = filters.statuses.length > 0 && p.get('confirmed') === '1';
-  filters.hideNeedsReview = p.get('hidereview') === '1';
   const s = p.get('sort');
   sort = SORTS.includes(s) ? s : 'standard';
 }
 
 function writeUrl() {
   const p = new URLSearchParams();
-  if (filters.query.trim()) p.set('q', filters.query.trim());
-  if (filters.statuses.length) p.set('for', filters.statuses.join(','));
-  if (filters.freeOnly) p.set('free', '1');
-  if (filters.category) p.set('category', filters.category);
-  if (filters.audiences.length) p.set('audience', filters.audiences.join(','));
-  if (filters.confirmedOnly) p.set('confirmed', '1');
-  if (filters.hideNeedsReview) p.set('hidereview', '1');
-  if (sort !== 'standard') p.set('sort', sort);
+  if (view.kind === 'moment') p.set('moment', view.moment.key);
+  else if (view.kind === 'ending') p.set('ending', '1');
+  else {
+    if (filters.query.trim()) p.set('q', filters.query.trim());
+    if (filters.group) p.set('group', filters.group);
+    if (filters.category) p.set('category', filters.category);
+    if (sort !== 'standard') p.set('sort', sort);
+  }
+  writeWho(p, who());
   const qs = p.toString();
   history.replaceState(null, '', `${location.pathname}${qs ? '?' + qs : ''}${location.hash}`);
-}
-
-/** On phones the category row scrolls sideways: bring the picked category into view. */
-function revealCategory() {
-  const b = els.cats.querySelector('[aria-pressed="true"]');
-  if (!b || els.cats.scrollWidth <= els.cats.clientWidth) return;
-  const row = els.cats.getBoundingClientRect();
-  const r = b.getBoundingClientRect();
-  if (r.left < row.left || r.right > row.right) els.cats.scrollLeft += r.left - row.left - 16;
-}
-
-function setMorePanel(open) {
-  els.morePanel.hidden = !open;
-  els.moreToggle.setAttribute('aria-expanded', String(open));
-  els.moreLabel.textContent = open ? 'Fewer filters' : 'More filters';
 }
 
 function syncControls() {
   if (els.q.value !== filters.query) els.q.value = filters.query;
   els.qClear.hidden = !els.q.value;
-  for (const box of els.forBox.querySelectorAll('input')) {
-    box.checked = box.value ? filters.statuses.includes(box.value) : filters.statuses.length === 0;
-  }
-  for (const b of els.cats.querySelectorAll('button')) {
-    b.setAttribute('aria-pressed', String((b.dataset.cat || null) === filters.category));
-  }
-  for (const b of els.aud.querySelectorAll('button')) b.setAttribute('aria-pressed', String(filters.audiences.includes(b.dataset.aud)));
-  els.free.checked = filters.freeOnly;
-  const on = vetFreeOn();
-  els.vetFree.classList.toggle('on', on);
-  // Screen readers hear that the "Free for veterans" shortcut is the view being shown.
-  if (on) els.vetFree.setAttribute('aria-current', 'true');
-  else els.vetFree.removeAttribute('aria-current');
-  const picked = filters.statuses.length > 0;
-  els.confirmed.disabled = !picked;
-  els.confirmed.checked = filters.confirmedOnly;
-  els.confirmedRow.classList.toggle('disabled', !picked);
-  els.confirmedHint.textContent = picked ? 'Hides deals where the business does not say.' : 'Pick who the deals are for above first.';
-  els.hideReview.checked = filters.hideNeedsReview;
+  for (const b of els.tiles.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.group === filters.group));
+  // A category picked from a search suggestion ("Try browsing"): shown so it can be taken off again.
+  els.catPicked.replaceChildren(
+    ...(filters.category
+      ? [
+          el(
+            'button',
+            { type: 'button', class: 'tag', 'aria-pressed': 'true', 'data-cat-off': '' },
+            icon('check', 'ic-on'),
+            el('span', { text: filters.category }),
+            el('span', { class: 'visually-hidden', text: ' (shows every category again)' }),
+          ),
+        ]
+      : []),
+  );
   for (const r of els.sortBox.querySelectorAll('input')) r.checked = r.value === sort;
   els.sortStandard.textContent = filters.query.trim() ? 'Best match' : 'A to Z';
+  status.update(who());
+  carryWho(who());
+  els.back.setAttribute('href', pageLink('/deals.html', who()));
+  els.foot.querySelector('a')?.setAttribute('href', pageLink('/deals.html', who()));
 }
 
 function changed() {
-  filters.confirmedOnly = filters.statuses.length > 0 && filters.confirmedOnly;
   syncControls();
   writeUrl();
   render();
+}
+
+/** Which page is this? Shows only what belongs to it, and gives a life moment or Ending soon its own heading. */
+function showView() {
+  const home = view.kind === 'home';
+  els.intro.hidden = !home;
+  els.head.hidden = home;
+  els.searchBox.hidden = !home;
+  els.catBlock.hidden = !home;
+  els.sortBox.hidden = !home;
+  if (view.kind === 'moment') {
+    els.title.textContent = view.moment.label;
+    els.sub.textContent = view.moment.about;
+    els.foot.replaceChildren('Perks for one state or city aren’t mixed in here. Search a state or city name on the ', el('a', { href: pageLink('/deals.html', who()) }, 'Deals page'), ' to find them.');
+    document.title = `${view.moment.label} | Armed Forces Perks`;
+  } else if (view.kind === 'ending') {
+    els.title.textContent = 'Ending soon';
+    els.sub.textContent = `Deals whose last day is in the next ${ENDING_SOON_DAYS} days, soonest first.`;
+    document.title = 'Ending soon | Armed Forces Perks';
+  }
 }
 
 /** Opens a deal from a link like /deals.html#AFP-0001, clearing filters if they hide it. */
@@ -345,26 +461,19 @@ function openFromHash() {
   const id = m[1];
   if (!results.some((d) => d.id === id)) {
     Object.assign(filters, { query: '', ...NO_FILTERS });
-    syncControls();
-    writeUrl();
-    render();
+    changed();
   }
-  let at = results.findIndex((d) => d.id === id);
+  const at = results.findIndex((d) => d.id === id);
   if (at === -1) {
     // Ended deals are hidden from the list; show the one that was linked at the top.
-    results = [byId.get(id), ...results];
-    at = 0;
-    els.list.prepend(dealItem(byId.get(id)));
-    shown += 1;
+    pages.prepend(byId.get(id));
+    results = pages.items;
     els.empty.hidden = true;
-  } else if (at >= shown) {
-    els.list.append(...results.slice(shown, at + 1).map(dealItem));
-    shown = at + 1;
-    updateMore();
+  } else {
+    pages.reveal(at);
   }
   const card = document.getElementById(id);
-  const details = card.querySelector('details');
-  details.open = true;
+  card.querySelector('details').open = true;
   card.scrollIntoView({ block: 'start' });
   card.querySelector('summary').focus({ preventScroll: true });
 }
@@ -373,48 +482,37 @@ function openFromHash() {
 // Start
 // ---------------------------------------------------------------------------
 
-function fillControls() {
+function buildControls() {
   fillIcons(document);
-  // "Everyone" first, then each status in the app's order. Pick all that apply.
-  for (const o of [{ key: '', short: 'Everyone' }, ...STATUS_OPTIONS]) {
-    els.forBox.append(
-      el(
-        'label',
-        { class: 'cell' },
-        el('input', { type: 'checkbox', value: o.key }),
-        el('span', { class: 'cell-face' }, icon('check'), el('span', { text: o.short })),
-      ),
+  // The eight category groups, as pictures with their words. Tap one to see only those deals.
+  for (const g of CATEGORY_GROUPS) {
+    els.tiles.append(
+      el('button', { type: 'button', class: 'tile', 'aria-pressed': 'false', 'data-group': g.key }, groupIcon(g.key), el('span', { text: g.label }), icon('check', 'tile-check')),
     );
   }
-  // One category at a time; "All" shows every category. Each has the app's icon.
-  const catButton = (cat, label, iconName) =>
-    el('button', { type: 'button', class: 'tag', 'aria-pressed': 'false', 'data-cat': cat }, icon(iconName, 'ic-off'), icon('check', 'ic-on'), el('span', { text: label }));
-  els.cats.append(catButton('', 'All', 'all'), ...categories.map((c) => catButton(c, c, categoryIcon(c))));
-  // A tag only shows once at least one deal has it, so it never leads to an empty list.
-  if (audienceTags.length) {
-    els.aud.append(
-      ...audienceTags.map((a) =>
-        el('button', { type: 'button', class: 'tag', 'aria-pressed': 'false', 'data-aud': a }, icon('check', 'ic-on'), el('span', { text: AUDIENCE_LABELS[a] })),
-      ),
-    );
-    els.audGroup.hidden = false;
-  }
-  const vetFree = filterDeals(deals, VET_FREE, today).length;
-  if (vetFree) {
-    els.vetFreeBody.textContent = `${plural(vetFree, 'free item, service or benefit', 'free items, services and benefits')} from the VA and from businesses`;
-    els.vetFree.prepend(icon('gift', 'spot-icon'));
-    els.vetFree.append(icon('chevron', 'spot-end ic-chevron'), icon('close', 'spot-end ic-close'));
-    els.vetFree.hidden = false;
-  }
+  status = statusBlock({
+    id: 'status',
+    choices,
+    // Like the app, the family and deployment tags are a Home choice; a moment page follows them.
+    tags: view.kind === 'home' ? audienceTags : [],
+    who: who(),
+    onChange: (next) => {
+      takeQuery();
+      Object.assign(filters, next);
+      changed();
+    },
+  });
+  els.statusSlot.append(status.root);
+}
+
+let timer = 0;
+/** Any change also picks up words still being typed, so a quick filter change never loses them. */
+function takeQuery() {
+  clearTimeout(timer);
+  if (view.kind === 'home') filters.query = els.q.value.slice(0, 80);
 }
 
 function wire() {
-  let timer = 0;
-  // Any change also picks up words still being typed, so a quick filter change never loses them.
-  const takeQuery = () => {
-    clearTimeout(timer);
-    filters.query = els.q.value.slice(0, 80);
-  };
   els.q.addEventListener('input', () => {
     els.qClear.hidden = !els.q.value;
     clearTimeout(timer);
@@ -435,61 +533,31 @@ function wire() {
     changed();
     els.q.focus();
   });
-  els.forBox.addEventListener('change', (e) => {
-    takeQuery();
-    const key = e.target.value;
-    if (!key) filters.statuses = [];
-    else {
-      const next = e.target.checked ? [...filters.statuses, key] : filters.statuses.filter((k) => k !== key);
-      filters.statuses = STATUS_OPTIONS.map((o) => o.key).filter((k) => next.includes(k));
-    }
-    changed();
-  });
-  els.cats.addEventListener('click', (e) => {
+  els.tiles.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     takeQuery();
-    const cat = b.dataset.cat || null;
-    filters.category = cat && filters.category !== cat ? cat : null;
+    filters.group = filters.group === b.dataset.group ? null : b.dataset.group;
+    filters.category = null;
     changed();
   });
-  els.moreToggle.addEventListener('click', () => setMorePanel(els.morePanel.hidden));
-  els.aud.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
+  els.catPicked.addEventListener('click', (e) => {
+    if (!e.target.closest('button')) return;
     takeQuery();
-    const a = b.dataset.aud;
-    const next = filters.audiences.includes(a) ? filters.audiences.filter((x) => x !== a) : [...filters.audiences, a];
-    filters.audiences = AUDIENCE_TAGS.filter((x) => next.includes(x));
+    filters.category = null;
     changed();
   });
-  els.free.addEventListener('change', () => {
-    takeQuery();
-    filters.freeOnly = els.free.checked;
-    changed();
-  });
-  els.confirmed.addEventListener('change', () => {
-    takeQuery();
-    filters.confirmedOnly = els.confirmed.checked;
-    changed();
-  });
-  els.hideReview.addEventListener('change', () => {
-    takeQuery();
-    filters.hideNeedsReview = els.hideReview.checked;
-    changed();
+  els.ending.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-open]');
+    if (!a) return;
+    // Opens the deal in the list below, even when the address already points at it.
+    e.preventDefault();
+    history.replaceState(null, '', `${location.pathname}${location.search}#${a.dataset.open}`);
+    openFromHash();
   });
   els.sortBox.addEventListener('change', (e) => {
     takeQuery();
     sort = SORTS.includes(e.target.value) ? e.target.value : 'standard';
-    changed();
-  });
-  els.vetFree.addEventListener('click', (e) => {
-    e.preventDefault();
-    clearTimeout(timer);
-    const turnOn = !vetFreeOn();
-    Object.assign(filters, turnOn ? { ...VET_FREE } : { query: '', ...NO_FILTERS });
-    // Like the app: show the switches that the shortcut turned on.
-    if (turnOn) setMorePanel(true);
     changed();
   });
   els.clear.addEventListener('click', () => {
@@ -505,27 +573,21 @@ function wire() {
     if (b.dataset.cat) {
       filters.query = '';
       filters.category = b.dataset.cat;
-    } else if (b.dataset.action === 'show-all') {
-      Object.assign(filters, NO_FILTERS);
+      filters.group = null;
+    } else if (b.dataset.action === 'show-all' || b.dataset.action === 'every-group') {
+      Object.assign(filters, b.dataset.action === 'every-group' ? { statuses: [], audiences: [], confirmedOnly: false } : NO_FILTERS);
     } else if (b.dataset.action === 'clear') {
       Object.assign(filters, { ...EMPTY_FILTERS, statuses: filters.statuses });
     }
     changed();
-    revealCategory();
-    els.q.focus();
+    if (view.kind === 'home') els.q.focus();
   });
-  els.more.addEventListener('click', () => {
-    const first = shown;
-    shown = Math.min(shown + PAGE_SIZE, results.length);
-    els.list.append(...results.slice(first, shown).map(dealItem));
-    updateMore();
-    // Keep keyboard and screen reader users in place: move focus to the first new deal.
-    const next = els.list.children[first];
-    if (next) next.querySelector('summary').focus();
-  });
+  els.more.addEventListener('click', () => pages.more());
   window.addEventListener('hashchange', openFromHash);
+  // Save, "I used this" and "Show at the register" on every card. Save and "I used this" need this
+  // browser to allow storage; the register page doesn't.
+  wireDealActions(els.list, { dealById: (id) => byId.get(id) });
   if (canSave) {
-    wireDealActions(els.list, { dealById: (id) => byId.get(id) });
     // Saved or unsaved here, on the Saved page or in another tab: every Save button follows.
     onSavedChange(() => {
       saved = savedIds();
@@ -535,34 +597,35 @@ function wire() {
 }
 
 async function start() {
+  let file;
   try {
-    const res = await fetch('/data/deals.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const file = checkDealsFile(await res.json(), '2000-01-01');
-    if (!file) throw new Error('Deal list failed its checks');
-    deals = file.deals;
-    byId = new Map(deals.map((d) => [d.id, d]));
-    categories = categoriesOf(deals);
-    audienceTags = audiencesOf(deals);
-    index = buildIndex(deals);
-    today = todayIso();
-    els.updated.textContent = `List updated ${formatDate(file.generated)}`;
+    file = await loadDeals();
   } catch (err) {
     console.error('Deals page:', err);
     els.count.textContent = '';
     els.error.hidden = false;
     return;
   }
-  fillControls();
+  deals = file.deals;
+  byId = new Map(deals.map((d) => [d.id, d]));
+  categories = categoriesOf(deals);
+  choices = statusChoicesOf(deals);
+  audienceTags = audiencesOf(deals);
+  moments = momentsWithDeals(deals);
+  today = todayIso();
+  els.updated.textContent = `List updated ${formatDate(file.generated)}`;
   readUrl();
-  // Open More filters when the link turned one of its filters on, so it's clear why the list is shorter.
-  if (filters.audiences.length || filters.freeOnly || filters.confirmedOnly || filters.hideNeedsReview) setMorePanel(true);
+  // Search runs in a worker that builds its index while the page gets ready. Only the Deals home searches.
+  if (view.kind === 'home') searcher = createSearcher(file.text, deals);
+  file.text = null;
+  pages = pager({ list: els.list, button: els.more, render: dealItem, noun: 'deals' });
+  buildControls();
+  showView();
   syncControls();
   wire();
   els.filters.hidden = false;
   render();
-  revealCategory();
   openFromHash();
 }
 
-start();
+if (!toFree) start();

@@ -1,8 +1,9 @@
 /* Armed Forces Perks: site styles, matching the app's look (app repo src/constants/theme.ts):
    the black logo band with a thin red, white and blue stripe, Plus Jakarta Sans for text, the
-   Graduate logo lettering for titles, deal blue for discounts and picked filters, green for
-   "Verified", orange for "Needs review", gold for saved deals and green for money saved. Light or
-   dark follows the device's setting.
+   Graduate logo lettering for titles, navy for the big areas (discount blocks, buttons, picked
+   filters), gold only as a small accent (saved deals, the open page in the menu, the Ending soon
+   heading and dates), green for "Verified" and money saved, orange for "Ended". Light or dark
+   follows the device's setting.
    Every text color meets WCAG AA contrast (4.5:1) on its background, and outlines and icons 3:1.
    Fonts, icons and images are the site's own files: nothing loads from other websites. */
 
@@ -20,22 +21,23 @@
   color-scheme:light dark;
   --text:#16181d; --text-2:#4a5160; --bg:#f6f7f9; --surface:#fff; --surface-strong:#e8ebf0;
   --border:#d5dae3; --border-strong:#80868f;
-  --deal:#1046d6; --on-deal:#fff; --deal-text:#1046d6;
+  --deal:#0a3161; --on-deal:#fff; --deal-text:#0a3161;
   --verified:#0b6b2e; --verified-bg:#e3f4e8;
-  --link:#1046d6; --link-hover:#0a2c8c;
+  --link:#0a3161; --link-hover:#06224a;
   --warn:#a84400; --warn-bg:#ffeadb;
-  --gold:#9a6700; --gold-bg:#fff0c2; --gold-glow:rgba(154,103,0,.33);
+  --gold:#9a6700; --gold-bg:#fff0c2; --gold-glow:rgba(154,103,0,.33); --gold-fill:#f2b705; --on-gold:#0a3161;
+  --ending:#d62828; --on-ending:#fff;
   --money:#0b6b2e; --money-bg:#e3f4e8;
-  --info-bg:#e9effd;
-  --primary:#1046d6; --primary-hover:#0b37ad;
-  --selected:#1046d6; --on-selected:#fff;
+  --info-bg:#e8eef8;
+  --primary:#0a3161; --primary-hover:#06224a;
+  --selected:#0a3161; --on-selected:#fff;
   --no:#9b1c22;
   --header:#121212; --on-header:#fff; --on-header-2:#c9ccd3;
-  --hero:#1046d6; --hero-end:#0a2c8c; --on-hero:#fff; --on-hero-2:#dce4ff;
+  --hero:#0a3161; --hero-end:#06224a; --on-hero:#fff; --on-hero-2:#d6e2f7;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.08);
   --red:#e31b23; --white:#fff; --blue:#1452f5;
   --r-sm:4px; --r-md:6px; --r-lg:8px;
-  --max:1080px; --narrow:760px;
+  --max:1080px; --narrow:760px; --gutter:1.25rem;
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --display:"Graduate","Plus Jakarta Sans",system-ui,sans-serif;
 }
@@ -43,23 +45,25 @@
   :root{
     --text:#e6e6e6; --text-2:#aeb3bd; --bg:#121212; --surface:#1b1c20; --surface-strong:#26282d;
     --border:#2e3138; --border-strong:#6c717c;
-    --deal:#2a5ff0; --deal-text:#8fb4ff;
+    --deal:#3b66c4; --deal-text:#8fb4ff;
     --verified:#7cd69b; --verified-bg:#13281b;
     --link:#8fb4ff; --link-hover:#c3d6ff;
     --warn:#ff9f66; --warn-bg:#2e1a0e;
-    --gold:#ffc83d; --gold-bg:#3a2f12; --gold-glow:rgba(255,200,61,.33);
+    --gold:#d4b15e; --gold-bg:#2b2615; --gold-glow:rgba(212,177,94,.33); --gold-fill:#d4b15e;
     --money:#7cd69b; --money-bg:#13281b;
     --info-bg:#16203a;
-    --primary:#3567ec; --primary-hover:#2a5ff0;
-    --selected:#2a5ff0;
+    --primary:#3b66c4; --primary-hover:#3157ae;
+    --selected:#3b66c4;
     --no:#ff8a8e;
     --header:#000;
-    --hero:#1a3c9e; --hero-end:#0d1f5c; --on-hero-2:#c9d6ff;
+    --hero:#17356b; --hero-end:#0e2147; --on-hero-2:#c9d6ff;
     --shadow:none;
   }
 }
 
 *{box-sizing:border-box}
+/* A hidden element stays hidden, whatever display its own class sets. */
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px}
 img{max-width:100%;height:auto}
@@ -76,6 +80,8 @@ h3{font-size:1.15rem;margin:1.5rem 0 .5rem}
 p{margin:.75rem 0}
 /* Icons (Material Symbols, the same ones the app shows), drawn in the text color. */
 .ic{width:1.25em;height:1.25em;fill:currentColor;flex:none}
+/* Pictures for the category tiles and life moments (Phosphor Duotone), drawn in the text color. */
+.pic{width:1.5em;height:1.5em;fill:currentColor;flex:none}
 /* Titles in the logo lettering, like the app's section titles. */
 .title-font,.sec-title,.promise,.count,.group-title,.sec-label{font-family:var(--display);font-weight:400;text-transform:uppercase}
 
@@ -87,7 +93,7 @@ p{margin:.75rem 0}
 .nav{display:flex;flex-wrap:wrap;gap:.1rem .2rem}
 .nav a{display:inline-flex;align-items:center;min-height:36px;padding:.25rem .65rem;border-radius:999px;color:var(--on-header-2);text-decoration:none;font-size:.94rem;font-weight:600}
 .nav a:hover{color:var(--on-header);background:rgba(255,255,255,.1)}
-.nav a[aria-current="page"]{color:var(--on-header);background:rgba(255,255,255,.16)}
+.nav a[aria-current="page"]{color:var(--on-gold);background:var(--gold-fill)}
 .stripe{height:8px;background:linear-gradient(to bottom,var(--red) 0 3px,var(--white) 3px 5px,var(--blue) 5px 8px)}
 
 /* Welcome card: a blue gradient with a faint star, like the top of the app's Deals tab. */
@@ -201,18 +207,6 @@ ol.steps li{margin:.6rem 0}
 .deals-wrap{max-width:calc(var(--narrow) + 2.5rem);padding-top:1rem;padding-bottom:2rem}
 .note.disclose{margin:.75rem 0 0;font-size:.94rem;line-height:1.5}
 
-/* "Free for veterans": the app's gold shortcut card. */
-.spotlight{display:flex;align-items:center;gap:12px;margin:.75rem 0 0;padding:12px;background:var(--gold-bg);border:2px solid var(--gold-bg);border-radius:var(--r-lg);color:var(--text);text-decoration:none}
-.spotlight[hidden]{display:none}
-.spotlight:hover,.spotlight.on{border-color:var(--gold);color:var(--text)}
-.spotlight .spot-icon{width:30px;height:30px;color:var(--gold)}
-.spot-text{flex:1;min-width:0}
-.spot-title{display:block;font-weight:800;font-size:1.06rem;line-height:1.3}
-.spot-body{display:block;font-size:.82rem;line-height:1.4;color:var(--text-2);margin-top:2px}
-.spotlight .spot-end{width:22px;height:22px;color:var(--text-2)}
-.spotlight .ic-close,.spotlight.on .ic-chevron{display:none}
-.spotlight.on .ic-close{display:block}
-
 .filters{display:flex;flex-direction:column;gap:8px}
 .filters[hidden]{display:none}
 .search{display:flex;align-items:center;gap:8px;min-height:52px;margin-top:12px;padding-left:12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-sm)}
@@ -227,16 +221,16 @@ ol.steps li{margin:.6rem 0}
 .sec-title{font-size:15px;letter-spacing:1.4px;line-height:1.4;color:var(--text-2);margin:12px 0 2px}
 .hint{font-size:.82rem;color:var(--text-2)}
 fieldset.group{border:0;margin:0;padding:0;min-width:0}
-fieldset.group>legend{float:left;width:100%;padding:0;margin:12px 0 8px}
+fieldset.group>legend:not(.visually-hidden){float:left;width:100%;padding:0;margin:12px 0 8px}
 fieldset.group>legend.sec-title{margin:12px 0 8px}
 fieldset.group>legend+*{clear:both}
 .title-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .title-row .sec-title{margin:0}
-/* "Show deals & perks for": the app's two-column grid. */
-.cells{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md);overflow:hidden}
-.cell{position:relative;display:block;cursor:pointer}
-.cell:nth-child(odd){border-right:1px solid var(--border-strong)}
-.cell:nth-child(-n+4){border-bottom:1px solid var(--border-strong)}
+/* "Show deals and perks for": the app's two-column grid. The lines are 1px gaps, so they stay right for
+   any number of groups, and a last group left on its own takes the whole row. */
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border-strong);border:1px solid var(--border-strong);border-radius:var(--r-md);overflow:hidden}
+.cell{position:relative;display:block;background:var(--surface);cursor:pointer}
+.cell:last-child:nth-child(odd){grid-column:1/-1}
 .cell input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .cell-face{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:6px 4px;font-weight:700;font-size:.94rem;line-height:1.25;text-align:center;color:var(--text)}
 .cell-face .ic{display:none;width:18px;height:18px}
@@ -249,12 +243,7 @@ fieldset.group>legend+*{clear:both}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 6px;margin:0 -3px;scrollbar-width:thin}
 .chips>.tag{flex:none}
 .wrap-chips{display:flex;flex-wrap:wrap;gap:8px}
-.more-toggle{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:48px;padding:0 2px;border:0;background:none;color:var(--link);font:inherit;font-size:.94rem;font-weight:700;cursor:pointer}
-.more-toggle .ic{width:20px;height:20px}
-.more-toggle:hover{color:var(--link-hover)}
-.more-panel{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
-.more-panel[hidden],.aud-group[hidden]{display:none}
-.group-label{font-size:.94rem;font-weight:700;margin:0 0 8px}
+.aud-group[hidden]{display:none}
 /* On/off switches, like the app's. */
 .switch-row{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
 .switch-row.disabled{opacity:.55;cursor:not-allowed}
@@ -268,8 +257,65 @@ fieldset.group>legend+*{clear:both}
 .switch:disabled{cursor:not-allowed}
 .switch:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 
+/* "Showing: Veterans  Change": the app's "Your status" line, and the groups it opens. */
+.status{display:flex;flex-direction:column;gap:8px}
+.status-line{display:flex;align-items:center;gap:8px;min-height:48px;padding-left:12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-sm)}
+.status-text{flex:1;min-width:0;margin:0;padding:6px 0;color:var(--text-2);font-size:.94rem;line-height:1.35}
+.status-text strong{color:var(--text);font-weight:800}
+.status-change{display:inline-flex;align-items:center;gap:2px;min-height:48px;padding:0 12px;border:0;background:none;color:var(--link);font:inherit;font-size:.94rem;font-weight:800;cursor:pointer}
+.status-change:hover{color:var(--link-hover)}
+.status-change .ic{width:20px;height:20px;transition:transform .15s}
+.status-change[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.status-panel{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
+.status-panel[hidden]{display:none}
+.panel-title{margin:0;font-size:.94rem;font-weight:800}
+.panel-hint{margin:-8px 0 0;color:var(--text-2);font-size:.82rem}
+
+/* Categories: the app's eight pictures with their words, two rows of four. A picked one is filled
+   navy with a check mark, so it never depends on color alone. */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:88px;padding:10px 4px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;font-size:.82rem;font-weight:700;line-height:1.25;text-align:center;cursor:pointer}
+.tile:hover{background:var(--surface-strong)}
+.tile .pic{width:34px;height:34px;color:var(--deal-text)}
+.tile .tile-check{display:none;position:absolute;top:4px;right:4px;width:14px;height:14px}
+.tile[aria-pressed="true"],.tile[aria-pressed="true"]:hover{background:var(--selected);border-color:var(--selected);color:var(--on-selected)}
+.tile[aria-pressed="true"] .pic{color:var(--on-selected)}
+.tile[aria-pressed="true"] .tile-check{display:block}
+
+/* Life moments: one row of buttons you swipe sideways. It runs out to the screen's edges so the next
+   button peeks in. */
+.moments,.end-row{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1 * var(--gutter));padding:2px var(--gutter) 6px;scrollbar-width:thin}
+.moment{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-size:.94rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.moment:hover{background:var(--surface-strong);color:var(--text)}
+.moment .pic{width:26px;height:26px;color:var(--deal-text)}
+
+/* Ending soon: the one bit of red (the "!" mark), the title and the dates in gold. */
+.ending-title,.count-ending{display:flex;align-items:center;gap:8px;color:var(--gold)}
+.ending-mark{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--ending);color:var(--on-ending);font-family:var(--font);font-size:.8rem;font-weight:900;line-height:1}
+.end-card{flex:none;display:flex;flex-direction:column;gap:4px;width:176px;min-height:96px;padding:12px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-decoration:none}
+.end-card:hover{border-color:var(--border-strong);color:var(--text)}
+.end-date{display:flex;align-items:center;gap:4px;margin:0;color:var(--text-2);font-size:.82rem;font-weight:800}
+.end-date .ic{width:15px;height:15px}
+.end-date b{color:var(--gold)}
+.end-name{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.94rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.end-headline{margin:auto 0 0;overflow:hidden;color:var(--deal-text);font-size:.94rem;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.end-all{width:128px;align-items:center;justify-content:center;gap:2px;border-color:var(--border-strong);text-align:center}
+.end-all-title{color:var(--link);font-size:1.06rem;font-weight:800}
+.end-all-count{color:var(--text-2);font-size:.82rem}
+.end-all .ic{width:22px;height:22px;color:var(--link)}
+
+/* A list's own heading, like the app's Ending soon and life moment screens. */
+.view-head{margin:0 0 4px}
+.back-link{display:inline-flex;align-items:center;gap:2px;min-height:48px;font-weight:700;text-decoration:none}
+.back-link .ic{width:20px;height:20px;transform:rotate(180deg)}
+.view-head .screen-title{margin:0 0 4px}
+.view-sub{margin:0;color:var(--text-2);font-size:.94rem;line-height:1.5}
+.list-foot{margin:24px 0 0;color:var(--text-2);font-size:.82rem;line-height:1.5;text-align:center}
+.list-foot strong{display:block;font-weight:800}
+
 .count-row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;margin-top:12px}
-.count{font-size:15px;letter-spacing:1.4px;color:var(--deal-text);margin:0}
+.count{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:1.4px;color:var(--deal-text);margin:0}
+.count.count-ending{color:var(--gold)}
 .clear-btn{min-height:48px;padding:0 2px;border:0;background:none;color:var(--link);font:inherit;font-size:.94rem;font-weight:700;cursor:pointer}
 .clear-btn[hidden]{display:none}
 .clear-btn:hover{color:var(--link-hover)}
@@ -291,6 +337,7 @@ fieldset.group>legend+*{clear:both}
 .amt-small{font-size:12px;letter-spacing:1px;margin-top:2px}
 .amt-small:first-child{margin:0 0 3px}
 .deal-amt .ic{width:30px;height:30px}
+.deal-amt .pic{width:38px;height:38px}
 .deal-body{min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 0 12px 12px}
 .no-save .deal-body{padding-right:14px}
 .deal-name{margin:0;font-size:1.06rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
@@ -302,6 +349,12 @@ fieldset.group>legend+*{clear:both}
 .badge-warn{color:var(--warn);background:var(--warn-bg)}
 .badge-neutral{color:var(--text-2);background:var(--surface-strong)}
 .badge-info{color:var(--link);background:var(--info-bg)}
+/* Quiet gray words, no colored label: a card only shows color for something that needs a second look
+   (an ended deal on the Saved page), like the app's cards. */
+.badge-quiet{padding:0;background:none;color:var(--text-2);font-weight:600}
+.badge-quiet .ic{width:14px;height:14px}
+.badge-quiet b{font-weight:800}
+.badge-quiet .gold{color:var(--gold)}
 
 /* "Details and how to get it": what the app shows on a deal's own page. */
 .deal-more{border-top:1px solid var(--border)}
@@ -394,6 +447,26 @@ html:has(.sheet[open]){overflow:hidden}
 .sheet-buttons .btn{flex:1 1 140px}
 .sheet-privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px}
 .sheet-privacy .ic{width:16px;height:16px}
+
+/* "Show at the register": the app's plain, large-print page, as a dialog. Words only, with no seal,
+   barcode or code, so it never looks like an ID or a coupon. */
+.sheet.register{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg)}
+.reg-body{display:flex;flex-direction:column;gap:12px;padding:20px}
+.reg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-8px -8px 0 0}
+.reg-head .sec-title{margin:0}
+.reg-name{margin:0;font-size:1.65rem;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.reg-offer{margin:0;font-size:1.25rem;font-weight:700;line-height:1.45}
+.reg-groups{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.reg-groups li{display:flex;align-items:center;gap:12px;font-size:1.06rem;font-weight:700}
+.reg-groups .ic{width:24px;height:24px;color:var(--verified)}
+.reg-bring{display:flex;align-items:flex-start;gap:12px}
+.reg-bring .ic{width:26px;height:26px;margin-top:2px;color:var(--text-2)}
+.reg-bring p{margin:0}
+.reg-bring-title{font-size:1.25rem;font-weight:800}
+.reg-text{margin:0;font-size:1.06rem;line-height:1.55}
+.reg-fact{margin:0;color:var(--text-2)}
+.reg-small{margin:0;color:var(--text-2);font-size:.82rem;line-height:1.5}
+.reg-body .sec-title{margin:8px 0 0}
 
 /* ----- Saved page: the app's Saved tab ----- */
 .screen-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.8px;font-size:1.65rem;line-height:1.2;margin:4px 0 12px}
@@ -517,6 +590,8 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 
 @media (min-width:720px){
   .suggest-list{grid-template-columns:1fr 1fr}
+  /* With room to spare, the life moments wrap instead of swiping. */
+  .moments{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 6px}
   .chips{flex-wrap:wrap;overflow:visible}
   .hero-card{padding:1.25rem 1.4rem 1.35rem}
   .hero-card h1{font-size:2rem}
@@ -533,6 +608,7 @@ a.entry-main:hover .entry-name{text-decoration:underline}
   .near-list-col{padding-top:0}
 }
 @media (max-width:640px){
+  :root{--gutter:1rem}
   body{font-size:16px}
   .wrap{padding:0 1rem}
   .band{justify-content:center;padding-top:.8rem;padding-bottom:.55rem;gap:.45rem}
@@ -558,7 +634,7 @@ a.entry-main:hover .entry-name{text-decoration:underline}
   .spinner{animation-duration:3s}
 }
 @media print{
-  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.spotlight,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data,.map-buttons,.near-chips{display:none}
+  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data,.map-buttons,.near-chips{display:none}
   .hero-card{background:none;color:#000;border:1px solid #888}
   .hero-card *{color:#000!important}
   a{color:inherit}
