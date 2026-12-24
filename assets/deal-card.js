@@ -1,22 +1,30 @@
-// Deal cards for the website, shared by the Deals and Saved pages. They look and read like the
+// Deal cards for the website, shared by the Deals, Free and Saved pages. They look and read like the
 // app's deal cards (src/components/deal-card.tsx), and "Details and how to get it" opens what the
-// app shows on a deal's own page (src/app/deal/[id].tsx), with Save and "I used this".
+// app shows on a deal's own page (src/app/deal/[id].tsx), with Save, "I used this", "Show at the
+// register" and "Deal not honored?".
 //
 // Every value from the deal list is put on the page as plain text (textContent), never as HTML,
 // and only plain https:// links are used (checked by parseDeal in deals-lib.js).
 
 import {
   eligibilityFor,
+  eligibilityOf,
+  endsParts,
   formatDate,
   formatMonth,
+  groupOfCategory,
   headlineOf,
   hostOf,
   isExpired,
   isVaClaimRelated,
   STATUS_OPTIONS,
+  STATUS_TAG,
   todayIso,
 } from './deals-lib.js';
 import { categoryIcon, icon } from './icons.js';
+import { groupIcon } from './phosphor.js';
+import { openRegister } from './register-dialog.js';
+import { hasRegister } from './register-lib.js';
 import { formatMoney } from './savings-lib.js';
 import { openSavingsDialog } from './savings-dialog.js';
 import { addSaving, savedIds, toggleSaved } from './store.js';
@@ -69,6 +77,28 @@ function ctaLabel(deal, host) {
   return `Get ${amount}${rest} at ${host}`;
 }
 
+/**
+ * "Deal not honored?": the visitor's own email app, addressed to the suggestions inbox, with the deal's
+ * name and number already filled in, so the only thing left to write is what happened. Worded like the
+ * app's (src/lib/suggestion.ts). Nothing about the visitor is added, and the site sends nothing.
+ */
+function notHonoredMailto(deal) {
+  const name = deal.name.replace(/\s+/g, ' ').trim().slice(0, 120);
+  const subject = `[AFP Suggestion] Deal not honored (${deal.id})`;
+  const body = [
+    'Type: Deal not honored',
+    `Deal: ${name} (${deal.id})`,
+    `Last verified on the website: ${deal.lastConfirmed}`,
+    '',
+    'What happened? (Which store or website, what they said, and when.)',
+    '',
+    '',
+    '—',
+    'Sent from the deal page on armedforcesperks.com',
+  ].join('\n');
+  return `mailto:${SUGGESTIONS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 // The website never uses affiliate links: every deal button goes straight to the business's own
 // page, even when the deal list has an affiliate link for the app. GitHub Pages isn't meant for
 // sites built around commercial transactions, so affiliate links stay in the app (rule 7 in
@@ -86,14 +116,16 @@ function usesAffiliate(deal) {
 // ---------------------------------------------------------------------------
 
 /**
- * The discount, white on the blue block, like the app. A deal with no clear number shows its
- * category's icon (a government building for programs) instead of a misleading figure.
+ * The discount, white on the navy block, like the app. A deal with no clear number shows its category
+ * group's picture (a burger for restaurants), or a government building for programs, instead of a
+ * misleading figure.
  */
 function discountBlock(deal) {
   const h = headlineOf(deal);
   const block = el('div', { class: 'deal-amt', 'aria-hidden': 'true' });
   if (!h) {
-    block.append(icon(deal.government ? 'gov' : categoryIcon(deal.category)));
+    const group = deal.government ? null : groupOfCategory(deal.category);
+    block.append((group && groupIcon(group)) || icon(deal.government ? 'gov' : categoryIcon(deal.category)));
     return block;
   }
   const top = h.small === 'UP TO';
@@ -108,6 +140,11 @@ function discountBlock(deal) {
 /** Icon and words, never color alone. */
 function badge(tone, iconName, text) {
   return el('li', { class: `badge badge-${tone}` }, iconName ? icon(iconName) : null, el('span', { text }));
+}
+
+/** Quiet gray words with a small icon, no colored label: how the app's cards say "Verified". */
+function quiet(iconName, ...parts) {
+  return el('li', { class: 'badge badge-quiet' }, icon(iconName), ...parts);
 }
 
 /**
@@ -127,7 +164,8 @@ function bookmark(deal, saved) {
  * One deal card.
  * opts: level (heading level of the deal's name), statuses (the "Show deals for" picks), today,
  * saved (true or false; leave out when this browser can't store anything, to hide Save and
- * "I used this"), dealLink (the address of "Link to this deal").
+ * "I used this"), dealLink (the address of "Link to this deal"), showEnds (adds the last day, for the
+ * Ending soon list).
  */
 export function dealCard(deal, opts) {
   const { level, statuses, today } = opts;
@@ -143,14 +181,16 @@ export function dealCard(deal, opts) {
   const headingId = `${deal.id}-name`;
   const canSave = typeof opts.saved === 'boolean';
 
+  // Like the app's cards: quiet gray "Verified Nov 2026". Color only for something that needs a second look
+  // (an ended deal on the Saved page). Only the Ending soon list adds the last day, with its date in gold.
   const badges = el('ul', { class: 'badges', 'aria-label': 'Deal labels' });
-  if (deal.status === 'live') badges.append(badge('ok', 'check', `Verified ${formatMonth(deal.lastConfirmed)}`));
-  else badges.append(badge('warn', 'warning', 'Needs review'));
+  if (opts.showEnds && deal.expires) {
+    const { lead, when } = endsParts(deal.expires, today);
+    badges.append(quiet('calendar', el('span', null, `${lead} `, el('b', { class: 'gold', text: when }))));
+  }
+  badges.append(quiet('check', el('span', { text: `Verified ${formatMonth(deal.lastConfirmed)}` })));
   if (deal.expires && isExpired(deal, today)) badges.append(badge('warn', 'calendar', `Ended ${formatDate(deal.expires)}`));
-  else if (deal.expires) badges.append(badge('neutral', 'calendar', `Ends ${formatDate(deal.expires)}`));
   if (notStated) badges.append(badge('neutral', 'unknown', notStated));
-  if (deal.seasonal) badges.append(badge('neutral', 'calendar', 'Seasonal'));
-  if (deal.government) badges.append(badge('info', 'gov', 'Government program'));
   if (usesAffiliate(deal)) badges.append(badge('neutral', null, PAID_LINK_BADGE));
 
   const details = el(
@@ -191,28 +231,22 @@ function dealDetails(deal, level, opts) {
   const { today } = opts;
   const heading = (text) => el(`h${Math.min(level, 6)}`, { class: 'sec-label', text });
   const fact = (iconName, text) => el('li', null, icon(iconName), el('span', { text }));
-  const live = deal.status === 'live';
   const host = hostOf(deal.sourceUrl);
   const affiliate = usesAffiliate(deal);
   const url = affiliate ? deal.affiliateUrl : deal.sourceUrl;
   const box = el('div', { class: 'deal-detail' });
 
-  // When it was checked and where, right under the offer.
+  // When it was checked and where, right under the offer. Only Live deals are on the site.
   box.append(
     el(
       'div',
-      { class: live ? 'trust' : 'trust trust-warn' },
-      icon(live ? 'verified' : 'warning'),
+      { class: 'trust' },
+      icon('verified'),
       el(
         'div',
         null,
-        el('p', { class: 'trust-title', text: live ? `Verified ${formatDate(deal.lastConfirmed)}` : 'Needs review' }),
-        el('p', {
-          class: 'trust-body',
-          text: live
-            ? `Checked against ${host}. Offers can change, so confirm before you buy.`
-            : `We couldn't confirm every detail on ${host} (last checked ${formatDate(deal.lastConfirmed)}). Check with the business before you rely on it.`,
-        }),
+        el('p', { class: 'trust-title', text: `Verified ${formatDate(deal.lastConfirmed)}` }),
+        el('p', { class: 'trust-body', text: `Last checked against ${host}, the official page. Offers can change, so confirm before you buy.` }),
       ),
     ),
   );
@@ -236,7 +270,10 @@ function dealDetails(deal, level, opts) {
   table.append(el('caption', { class: 'visually-hidden', text: 'Who qualifies' }));
   const body = el('tbody');
   for (const o of STATUS_OPTIONS) {
-    const e = deal.eligibility[o.key];
+    // The five groups from the sheet always show. Gold Star and EFMP show only on a deal made for them.
+    const tag = STATUS_TAG[o.key];
+    if (tag && !deal.audience.includes(tag)) continue;
+    const e = eligibilityOf(deal, o.key);
     body.append(
       el('tr', null, el('th', { scope: 'row', text: o.label }), el('td', { class: `elig-${e}` }, icon(ELIG_ICON[e]), ELIG_TEXT[e])),
     );
@@ -268,6 +305,10 @@ function dealDetails(deal, level, opts) {
       { class: 'panel' },
       el('p', { class: deal.howToClaim ? 'deal-text' : 'deal-text muted', text: deal.howToClaim || "See the business's page." }),
       facts.childElementCount ? facts : null,
+      // A plain, large-print page for the counter: the offer, which ID to bring and the business's own page.
+      hasRegister(deal)
+        ? el('button', { type: 'button', class: 'btn btn-secondary btn-block', 'data-register': deal.id, 'aria-haspopup': 'dialog' }, icon('store'), 'Show at the register')
+        : null,
     ),
   );
 
@@ -371,6 +412,8 @@ function dealDetails(deal, level, opts) {
     el(
       'div',
       { class: 'deal-actions' },
+      // Opens the visitor's own email app with the deal filled in. The site sends and stores nothing.
+      el('a', { class: 'btn btn-secondary', href: notHonoredMailto(deal) }, icon('mail'), 'Deal not honored?'),
       el(
         'a',
         { class: 'btn btn-secondary', href: `mailto:${SUGGESTIONS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}` },
@@ -403,11 +446,17 @@ export function syncSaveButtons(root) {
 }
 
 /**
- * Handles the Save buttons and "I used this" on every card inside root.
+ * Handles the Save buttons, "I used this" and "Show at the register" on every card inside root.
  * dealById: the deal for an ID. onToggle(deal, savedNow, button): optional, after a save or unsave.
  */
 export function wireDealActions(root, { dealById, onToggle }) {
   root.addEventListener('click', (e) => {
+    const register = e.target.closest('[data-register]');
+    if (register) {
+      const deal = dealById(register.dataset.register);
+      if (deal) openRegister(deal);
+      return;
+    }
     const save = e.target.closest('[data-save]');
     if (save) {
       const deal = dealById(save.dataset.save);

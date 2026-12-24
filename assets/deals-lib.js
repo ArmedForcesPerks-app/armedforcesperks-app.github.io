@@ -1,4 +1,4 @@
-// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit ef8be56)
+// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit e490bf9)
 // with only the TypeScript types removed, so the website uses exactly the same rules as the app.
 /**
  * Deal data model, validation, compliance text filters and search/filter logic.
@@ -12,9 +12,16 @@
 
                                                    
 
-                                                                                         
+/** The five groups the master sheet has a Yes / No / Unknown column for. */
+                                                                                              
 
-                                                                    
+/**
+ * Everything a person can pick under "Your status". The last two have no column in the sheet: a
+ * deal is for them when it carries the audience tag "Gold Star" or "EFMP" (see STATUS_TAG).
+ */
+                                                             
+
+                                                                                           
 
                     
              
@@ -22,7 +29,7 @@
                    
                   
                   
-                                              
+                                                   
                      
                                                
                                                     
@@ -30,7 +37,10 @@
                               
                                                                                      
                         
-                                                                                
+     
+                                                                                                     
+                                                                                             
+     
                             
                     
                           
@@ -149,6 +159,15 @@ export function defaultRecheckTier(deal                                         
 export const DEALS_SCHEMA = 1;
 /** A downloaded list smaller than this is treated as a mistake (e.g. a half-finished upload). */
 export const MIN_REMOTE_DEALS = 25;
+/**
+ * Largest deal list file the app reads, in characters (about the same as bytes: the list is
+ * almost all plain English text). Phones ignore a bigger file and keep the list they have, and
+ * the nightly sync won't publish one. Dec 5, 2026: 2,490 deals were about 3 MB, so this leaves
+ * room for roughly 16,000 deals. The sync's weekly reminder warns once the list passes three
+ * quarters of it: raise it in an app update well before the list gets there, because phones
+ * that haven't updated still use the old limit.
+ */
+export const MAX_DEALS_FILE_CHARS = 20_000_000;
 
 /**
  * Checks a downloaded (or cached) deals file. Returns null if it shouldn't replace the list
@@ -175,10 +194,11 @@ export function checkDealsFile(raw         , notOlderThan        )              
   
 
 /**
- * "Show deals and perks for" choices, in the same order as all the app's, website's and store
- * listing's wording: active duty, Guard and Reserve, veterans, retirees, then spouses and families.
- * Button labels use title case so every option reads the same way. In sentences they are all
- * lowercase, guard and reserve included, so no group stands out from the rest.
+ * "Your status" choices, in the same order as all the app's, website's and store listing's
+ * wording: active duty, Guard and Reserve, veterans, retirees, then spouses and families, with
+ * Gold Star families and survivors last. Button labels use title case so every option reads the
+ * same way. In sentences they are all lowercase, guard and reserve included, so no group stands
+ * out from the rest.
  */
 export const STATUS_OPTIONS                                                     = [
   { key: 'activeDuty', label: 'Active Duty', short: 'Active Duty' },
@@ -186,9 +206,77 @@ export const STATUS_OPTIONS                                                     
   { key: 'veteran', label: 'Veterans', short: 'Veterans' },
   { key: 'retiree', label: 'Retirees', short: 'Retirees' },
   { key: 'family', label: 'Spouses & Families', short: 'Spouses & Families' },
+  { key: 'goldStar', label: 'Gold Star & Survivors', short: 'Gold Star & Survivors' },
+  { key: 'efmp', label: 'EFMP Family', short: 'EFMP Family' },
 ];
 
-export const AUDIENCE_TAGS                = ['Deployed', 'Kids', 'Spouse', 'Family'];
+/** The two choices that go by an audience tag instead of a sheet column. */
+export const STATUS_TAG                                          = { goldStar: 'Gold Star', efmp: 'EFMP' };
+
+/** Every audience tag the sheet may use. The importer and the app accept exactly these. */
+export const AUDIENCE_TAGS                = ['Deployed', 'Kids', 'Spouse', 'Family', 'Gold Star', 'EFMP'];
+
+/** The tags that are "More filters" chips. Gold Star and EFMP are "Your status" choices instead. */
+export const FILTER_TAGS                = ['Deployed', 'Kids', 'Spouse', 'Family'];
+
+/** Reads one audience cell word ("gold star", "EFMP") as the exact tag, or null when it isn't one. */
+export function parseAudienceTag(word         )                     {
+  const w = typeof word === 'string' ? word.trim().replace(/\s+/g, ' ').toLowerCase() : '';
+  return AUDIENCE_TAGS.find((t) => t.toLowerCase() === w) ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// The eight category groups on Home (Chris picked 8 icons in two rows)
+// ---------------------------------------------------------------------------
+
+                                                                                                           
+
+/**
+ * The 24 sheet categories in eight groups, in the order they show on Home. A category that is in
+ * no group still shows under "All" (nothing is ever lost), and tests/deals.test.mjs fails when a
+ * category the sheet uses has no group, so a new one is never forgotten.
+ */
+export const CATEGORY_GROUPS                                                           = [
+  { key: 'food', label: 'Food', categories: ['Food and Restaurants'] },
+  {
+    key: 'shopping',
+    label: 'Shopping',
+    categories: ['Clothing and Shoes', 'Electronics', 'Jewelry and Watches', 'Retail'],
+  },
+  { key: 'travel', label: 'Travel', categories: ['Travel'] },
+  {
+    key: 'fun',
+    label: 'Fun',
+    categories: ['Entertainment', 'Sports and Event Tickets', 'Theme Parks and Attractions'],
+  },
+  { key: 'health', label: 'Health & Fitness', categories: ['Health', 'Outdoors and Fitness'] },
+  {
+    key: 'homeAuto',
+    label: 'Home & Auto',
+    categories: ['Home', 'Auto', 'Moving and Storage', 'Pets', 'Phone and Internet'],
+  },
+  {
+    key: 'money',
+    label: 'Money & Benefits',
+    categories: ['Government Benefits', 'Money and Insurance', 'Aid and Grants'],
+  },
+  {
+    key: 'family',
+    label: 'Family, School & Work',
+    categories: [
+      'Baby and Kids',
+      'Child Care and Family',
+      'Education and Scholarships',
+      'Career and Jobs',
+      'Deployment Support',
+    ],
+  },
+];
+
+/** The group a category belongs to, or null for a category that isn't in any (it shows under All). */
+export function groupOfCategory(category        )                  {
+  return CATEGORY_GROUPS.find((g) => g.categories.includes(category))?.key ?? null;
+}
 
 // ---------------------------------------------------------------------------
 // Small helpers
@@ -510,13 +598,18 @@ export function parseDeal(input         )              {
   return deal;
 }
 
+/**
+ * Valid deals from a list, without duplicates. Only Live deals come through: "Needs review" rows stay
+ * in the master sheet (until they are checked) but are never shown in the app, whatever list the
+ * phone has, even an older one that still holds them.
+ */
 export function parseDeals(list         )         {
   if (!Array.isArray(list)) return [];
   const seen = new Set        ();
   const out         = [];
   for (const item of list) {
     const d = parseDeal(item);
-    if (d && !seen.has(d.id)) {
+    if (d && d.status === 'live' && !seen.has(d.id)) {
       seen.add(d.id);
       out.push(d);
     }
@@ -530,7 +623,10 @@ export function parseDeals(list         )         {
 
                            
                 
+                                                                                       
                           
+                                                                    
+                         
                                                                                                                        
                         
                                                                                   
@@ -539,18 +635,16 @@ export function parseDeals(list         )         {
                     
                                                                                        
                          
-                                           
-                           
   
 
 export const EMPTY_FILTERS              = {
   query: '',
   category: null,
+  group: null,
   statuses: [],
   audiences: [],
   freeOnly: false,
   confirmedOnly: false,
-  hideNeedsReview: false,
 };
 
 export function isExpired(deal      , today        )          {
@@ -565,6 +659,17 @@ export function todayIso(now = new Date())         {
 }
 
 /**
+ * What one status says about a deal. The five sheet groups use the sheet's Yes / No / Unknown
+ * column. Gold Star and EFMP have no column: a deal is "yes" for them only when it carries that
+ * audience tag, and "no" otherwise, so picking one shows just the deals made for that group.
+ */
+export function eligibilityOf(deal      , status           )              {
+  const tag = STATUS_TAG[status];
+  if (tag) return deal.audience.includes(tag) ? 'yes' : 'no';
+  return deal.eligibility[status                  ];
+}
+
+/**
  * For several picked statuses, the best answer wins: someone who is both a veteran and a
  * military spouse qualifies if either one does. "yes" beats "unknown" beats "no".
  */
@@ -572,11 +677,21 @@ export function eligibilityFor(deal      , statuses             )               
   if (!statuses.length) return null;
   let best              = 'no';
   for (const k of statuses) {
-    const e = deal.eligibility[k];
+    const e = eligibilityOf(deal, k);
     if (e === 'yes') return 'yes';
     if (e === 'unknown') best = 'unknown';
   }
   return best;
+}
+
+/**
+ * The groups a deal's own record marks "Yes", in the app's usual order (active duty first), for the
+ * short checklist on the "Show at the register" screen. "No" and "Not stated" are left out, and
+ * Gold Star and EFMP appear only on a deal that carries that tag. The deal page still lists every
+ * group with Yes / No / Not stated.
+ */
+export function qualifyingGroups(deal      )           {
+  return STATUS_OPTIONS.filter((o) => eligibilityOf(deal, o.key) === 'yes').map((o) => o.label);
 }
 
 /** True when the deal's headline is FREE (free items, free admission, free services...). */
@@ -591,8 +706,8 @@ export function isFree(deal                       )          {
 export function filterDeals(deals        , filters             , today        )         {
   return deals.filter((d) => {
     if (isExpired(d, today)) return false;
-    if (filters.hideNeedsReview && d.status !== 'live') return false;
     if (filters.category && d.category !== filters.category) return false;
+    if (filters.group && groupOfCategory(d.category) !== filters.group) return false;
     if (filters.audiences.length && !filters.audiences.some((a) => d.audience.includes(a))) return false;
     if (filters.freeOnly && !isFree(d)) return false;
     const e = eligibilityFor(d, filters.statuses);
@@ -602,9 +717,61 @@ export function filterDeals(deals        , filters             , today        ) 
   });
 }
 
-/** Tags that at least one current deal has, in display order. Empty tags are hidden in the app. */
+/** The tags that are "More filters" chips and have at least one deal. Empty tags stay hidden. */
 export function audiencesOf(deals        )                {
-  return AUDIENCE_TAGS.filter((a) => deals.some((d) => d.audience.includes(a)));
+  return FILTER_TAGS.filter((a) => deals.some((d) => d.audience.includes(a)));
+}
+
+/**
+ * The "Your status" choices to show: the five sheet groups always, then Gold Star and EFMP once at
+ * least one deal carries that tag (a choice with no deals behind it would only lead to an empty list).
+ */
+export function statusChoicesOf(deals        )              {
+  return STATUS_OPTIONS.map((o) => o.key).filter((k) => {
+    const tag = STATUS_TAG[k];
+    return !tag || deals.some((d) => d.audience.includes(tag));
+  });
+}
+
+/**
+ * The words on the "Showing: ..." line under the search box: all deals, one group, two groups
+ * ("Veterans and Retirees") or, for three or more, the count ("3 groups"; the full list is read
+ * aloud and shows in the picker). Short enough for one line on the narrowest phone.
+ */
+export function statusSummary(statuses             )         {
+  const names = STATUS_OPTIONS.filter((o) => statuses.includes(o.key)).map((o) => o.short);
+  if (names.length === 0) return 'All deals';
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.length} groups`;
+}
+
+/** The same picks as a sentence for screen readers: "Veterans, Retirees and Spouses & Families". */
+export function statusSpoken(statuses             )         {
+  const names = STATUS_OPTIONS.filter((o) => statuses.includes(o.key)).map((o) => o.short);
+  if (names.length === 0) return 'All deals';
+  if (names.length === 1) return names[0];
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+/** The date `days` days after an ISO date (YYYY-MM-DD), as an ISO date. */
+export function addDaysIso(iso        , days        )         {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/** How many days Home's "Ending soon" row looks ahead (Chris: the next 14 days). */
+export const ENDING_SOON_DAYS = 14;
+
+/**
+ * Deals that end today or within the next `days` days, soonest first (A to Z on the same day).
+ * The caller passes the already filtered deals (the person's status applies; ended ones are gone).
+ */
+export function endingSoon(deals        , today        , days = ENDING_SOON_DAYS)         {
+  const last = addDaysIso(today, days);
+  return deals
+    .filter((d) => d.expires !== null && d.expires >= today && d.expires <= last)
+    .sort((a, b) => (a.expires          ).localeCompare(b.expires          ) || compareNames(a.name, b.name));
 }
 
 let nameCollator                                  ;
@@ -622,6 +789,29 @@ function compareNames(a        , b        )         {
     }
   }
   return nameCollator ? nameCollator.compare(a, b) : a.localeCompare(b, 'en', { sensitivity: 'base' });
+}
+
+/**
+ * What Home's "Ending soon" row and its See all page show: the deals ending in the next 14 days
+ * for the groups the person picked (their "Your status" choices and family tags apply; search
+ * words, a category and "Free only" don't, so the row stays the same while they browse).
+ */
+export function endingSoonFor(deals        , filters             , today        )         {
+  return endingSoon(filterDeals(deals, whoFilters(filters), today), today);
+}
+
+/**
+ * Only the "who is it for" part of the filters: the person's status picks, the clear-matches-only
+ * switch and the family tags. Search words, a category and "Free only" are left out, so a list that is
+ * about something else (Ending soon, a life moment) still follows the groups the person picked.
+ */
+export function whoFilters(filters             )              {
+  return {
+    ...EMPTY_FILTERS,
+    statuses: filters.statuses,
+    confirmedOnly: filters.confirmedOnly,
+    audiences: filters.audiences,
+  };
 }
 
 /** A to Z, with ended deals last (Saved still shows them, marked "Ended"). */
@@ -643,6 +833,30 @@ export function formatDate(iso        )         {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   if (!y || !m || !d) return iso;
   return `${months[m - 1]} ${d}, ${y}`;
+}
+
+/** "Dec 31", with no year: the short end date on Ending soon cards. */
+export function formatShortDate(iso        )         {
+  const [y, m, d] = iso.split('-').map(Number);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if (!y || !m || !d) return iso;
+  return `${months[m - 1]} ${d}`;
+}
+
+/**
+ * The two halves of the "Ends ..." line: the word "Ends" and when ("today", "tomorrow" or "Dec 31"),
+ * so a screen can color the date alone.
+ */
+export function endsParts(expires        , today        )                                 {
+  if (expires === today) return { lead: 'Ends', when: 'today' };
+  if (expires === addDaysIso(today, 1)) return { lead: 'Ends', when: 'tomorrow' };
+  return { lead: 'Ends', when: formatShortDate(expires) };
+}
+
+/** "Ends today", "Ends tomorrow" or "Ends Dec 31": when a deal's last day is, relative to today. */
+export function endsLabel(expires        , today        )         {
+  const { lead, when } = endsParts(expires, today);
+  return `${lead} ${when}`;
 }
 
 /** "Nov 2026" */
