@@ -12,7 +12,7 @@
 //               and { type: 'failed' } when the list can't be loaded or doesn't pass its checks.
 
 import { audiencesOf, checkDealsFile, EMPTY_FILTERS, endingSoonFor, endsParts, filterDeals, headlineOf, statusChoicesOf } from './deals-lib.js';
-import { momentsWithDeals } from './moments-lib.js';
+import { momentsWithDeals } from './moments.js';
 
 /** How many Ending soon cards the home page shows before "See all". */
 const SHOWN = 8;

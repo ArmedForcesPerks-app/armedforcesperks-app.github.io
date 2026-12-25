@@ -12,11 +12,15 @@
 //  - The map library and the map images load only after "Use my location" or "Browse the map
 //    without location". Map images come from OpenFreeMap, which sees the area on screen, like any
 //    online map. This page's security policy lets it, and only it, reach tiles.openfreemap.org.
+//  - A city or ZIP code can be typed instead (assets/place-search.js). It is worked out here: after
+//    "Search" the page downloads one small public file of Census place points, picked by the first
+//    two letters or digits typed and the same for everyone. What is typed is never saved and never
+//    put in the address bar, and the file is never asked for before a search.
 //  - No brand logos on the map (the logo permissions cover the app only).
 //
 // Every value from the store and deal lists is put on the page as plain text, never as HTML.
 
-import { checkDealsFile, formatDate, headlineOf, isExpired, todayIso } from './deals-lib.js';
+import { CATEGORY_GROUPS, checkDealsFile, formatDate, groupOfCategory, headlineOf, isExpired, todayIso } from './deals-lib.js';
 import { icon } from './icons.js';
 import {
   businessKey,
@@ -29,6 +33,8 @@ import {
   storeId,
   US_BOUNDS,
 } from './locations-lib.js';
+import { allIcon, groupIcon } from './phosphor.js';
+import { findPlace, parseQuery, STATES } from './place-search.js';
 import { announce, el, fillIcons, plural } from './ui.js';
 
 window.afpDealsStarted = true;
@@ -54,6 +60,12 @@ const MAX_BYTES = 12_000_000;
 const LOCATE_GIVE_UP_MS = 45_000;
 /** Pins and numbered circles count as tapped within this many pixels, so they're easy to hit. */
 const HIT_PX = 14;
+/** A place file is a few KB to about 50 KB; anything much bigger isn't ours. */
+const MAX_PLACE_BYTES = 400_000;
+/** The one category local businesses use that the Deals page doesn't have (barbers, salons, tattoo). */
+const EXTRA_GROUPS = new Map([['Personal Care', 'health']]);
+/** The category group a category belongs to, or null when it is in none (it then shows under All). */
+const groupOf = (category) => groupOfCategory(category) ?? EXTRA_GROUPS.get(category) ?? null;
 
 const NOTICES = {
   denied:
@@ -64,13 +76,33 @@ const NOTICES = {
   unsupported: 'This browser can’t share your location, so the map starts on the whole country. Zoom in to your area.',
 };
 
+/** What the page says about a search that didn't find a place. */
+const PLACE_TEXT = {
+  empty: 'Type a city or a 5-digit ZIP code.',
+  short: 'Type the full name of a city or town, or a 5-digit ZIP code.',
+  badzip: 'A ZIP code has 5 digits. Check what you typed, or type a city name instead.',
+  noneZip: 'We couldn’t find that ZIP code. Check the 5 digits, or type the city name instead.',
+  nonePlace: 'We couldn’t find that place. Check the spelling, add the state (like Norfolk, VA), or try a ZIP code.',
+  military:
+    'ZIP codes that start with 09, 340 or 962 to 966 are for APO, FPO and DPO military mail, so they don’t point to one place. Type the city or town instead.',
+  failed: 'We couldn’t look that up just now. Check your connection and try again.',
+};
+
 const $ = (id) => document.getElementById(id);
 const els = {
   title: $('title'),
   intro: $('intro'),
+  form: $('place-form'),
+  placeInput: $('place-input'),
+  placeGo: $('place-go'),
+  placeStatus: $('place-status'),
+  placeAlts: $('place-alts'),
+  placeAltsTitle: $('place-alts-title'),
+  placeAltsList: $('place-alts-list'),
   useLocation: $('use-location'),
   browse: $('browse'),
   app: $('near-app'),
+  catsBox: $('cats-box'),
   cats: $('cats'),
   mapBox: $('map-box'),
   map: $('map'),
@@ -99,6 +131,13 @@ const els = {
 };
 
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+/** A dark map or a light one: the Appearance choice if the visitor made one, otherwise the device's. */
+function isDark() {
+  const mode = document.documentElement.getAttribute('data-mode');
+  if (mode === 'dark') return true;
+  if (mode === 'light') return false;
+  return darkQuery.matches;
+}
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 /** Same width as the stylesheet's two-column layout (map beside the list). */
 const twoColumns = matchMedia('(min-width: 960px)');
@@ -110,6 +149,16 @@ let notice = null;
 let locating = false;
 /** Your rounded location, once you share it. Kept only in this page's memory. */
 let me = null;
+/** The city or ZIP code you searched for: { label, lat, lon }. Kept only in this page's memory. */
+let searched = null;
+/** What the last search found: the places it could mean, and which one is showing (-1 for none). */
+let found = { picks: [], at: -1 };
+/** The point distances are measured from: the place you searched for, otherwise you. */
+const anchor = () => searched ?? me;
+/** Counts searches, so an answer that arrives late for an older search is ignored. */
+let searchToken = 0;
+/** Place files already downloaded, by address. Kept only in this page's memory. */
+const placeFiles = new Map();
 /** What the map shows: its center, its edges [west, south, east, north] and its zoom. */
 let view = { center: { lat: 39.5, lon: -98.35 }, bounds: US_BOUNDS, zoom: 3 };
 /** null until loaded: { stores: the checked store list, deals: deal by ID } */
@@ -117,9 +166,13 @@ let data = null;
 let loadState = 'idle'; // 'idle' | 'loading' | 'failed' | 'done'
 /** For each chain on the store list: the deal to show, or null. */
 let brandDeals = [];
-let categories = [];
-let category = null;
-/** Every store that matches the category (the map groups them into numbered circles). */
+/** For each chain: its category group (a key of CATEGORY_GROUPS), or null when its category is in none. */
+let brandGroup = [];
+/** The category groups that have at least one store on the list, in the Deals page's order. */
+let shownGroups = [];
+/** The category groups that are on. None on means All. */
+const picked = new Set();
+/** Every store that matches the picked categories (the map groups them into numbered circles). */
 let mapStores = [];
 let selectedId = null;
 /** The MapLibre map once it's up, and the library itself. */
@@ -185,20 +238,20 @@ function pickDeals() {
     }
     return null;
   });
-  categories = [
-    ...new Set([
-      ...brandDeals.filter(Boolean).map((d) => d.category),
-      ...data.stores.brands.flatMap((b) => (b.local ? [b.local.category] : [])),
-    ]),
-  ].sort();
+  brandGroup = data.stores.brands.map((b, i) => groupOf(b.local ? b.local.category : brandDeals[i]?.category));
+  // Only the groups that have stores get a tile, so no tile ever leads to an empty map.
+  const used = new Set();
+  for (const s of data.stores.stores) {
+    const g = brandGroup[s.brand];
+    if (g && (data.stores.brands[s.brand].local || brandDeals[s.brand])) used.add(g);
+  }
+  shownGroups = CATEGORY_GROUPS.filter((g) => used.has(g.key));
 }
 
-/** Does this brand's store show, with the picked category? */
+/** Does this brand's store show, with the picked category groups? (None picked is All.) */
 function include(b) {
-  const local = data.stores.brands[b]?.local;
-  if (local) return !category || local.category === category;
-  const d = brandDeals[b];
-  return !!d && (!category || d.category === category);
+  if (!data.stores.brands[b]?.local && !brandDeals[b]) return false;
+  return !picked.size || (brandGroup[b] !== null && picked.has(brandGroup[b]));
 }
 
 /** Works out which stores go on the map, then hands them to the map. */
@@ -242,6 +295,8 @@ function locate() {
         return;
       }
       me = p;
+      searched = null;
+      clearPlace();
       notice = null;
       const d = 0.25;
       view = { center: p, bounds: [p.lon - d, p.lat - d, p.lon + d, p.lat + d], zoom: NEAR_ZOOM };
@@ -266,7 +321,21 @@ function locate() {
 // The map
 // ---------------------------------------------------------------------------
 
-const styleUrl = () => (darkQuery.matches ? MAP_STYLES.dark : MAP_STYLES.light);
+const styleUrl = () => (isDark() ? MAP_STYLES.dark : MAP_STYLES.light);
+/** Whether the map was last drawn dark, so it is redrawn only when that really changes. */
+let mapDark = isDark();
+
+/** (Re)draws the map's own look in light or dark. The stores and the "you are here" dot are added again after. */
+function applyStyle() {
+  mapDark = isDark();
+  styleLoaded = false;
+  map.setStyle(styleUrl(), { diff: false });
+}
+
+/** The Appearance setting or the device's mode changed: switch the map between light and dark. */
+function restyleMap() {
+  if (map && isDark() !== mapDark) applyStyle();
+}
 
 function showMapError(text, canRetry) {
   els.mapErrorText.textContent = text;
@@ -282,12 +351,14 @@ async function createMap() {
     showMapError('The map couldn’t load. Check your connection and reload the page.', false);
     return;
   }
+  mapDark = isDark();
   try {
     map = new mapLib.Map({
       container: els.map,
       style: styleUrl(),
-      // Your area if you shared it, otherwise the lower 48 states, whatever the screen size.
-      ...(me ? { center: [me.lon, me.lat], zoom: NEAR_ZOOM } : { bounds: US_BOUNDS, fitBoundsOptions: { padding: 8 } }),
+      // The place you searched for, or your area if you shared it, otherwise the lower 48 states,
+      // whatever the screen size.
+      ...(anchor() ? { center: [anchor().lon, anchor().lat], zoom: NEAR_ZOOM } : { bounds: US_BOUNDS, fitBoundsOptions: { padding: 8 } }),
       minZoom: 2,
       maxZoom: 18,
       // MapLibre's own credits box would put the map service's credit HTML into the page and uses
@@ -330,7 +401,7 @@ async function createMap() {
 
 /** Our layers on top of the map style: you, the stores, and the store you picked. Like the app's. */
 function addLayers() {
-  const dark = darkQuery.matches;
+  const dark = mapDark;
   const pin = dark ? '#8FB4FF' : '#1046D6';
   const onPin = dark ? '#121212' : '#FFFFFF';
   const ring = onPin;
@@ -497,7 +568,8 @@ function openMap() {
 function render() {
   if (phase !== 'map') return;
   els.locating.hidden = !locating;
-  els.recenter.hidden = !me || !map;
+  els.recenter.hidden = !anchor() || !map;
+  els.recenter.setAttribute('aria-label', searched ? `Center the map on ${searched.label}` : 'Center the map on my area');
   els.notice.hidden = !notice;
   if (notice) {
     els.noticeText.textContent = NOTICES[notice];
@@ -505,23 +577,31 @@ function render() {
   }
   els.loading.hidden = loadState !== 'loading';
   els.listError.hidden = loadState !== 'failed';
-  renderCategories();
+  renderTiles();
   renderSelected();
   renderList();
   if (data) els.updated.textContent = ` Store list updated ${formatDate(data.stores.osmDate ?? data.stores.generated)}.`;
 }
 
-/** "All" and one button per category, like the app. Shown once there's more than one. */
-function renderCategories() {
-  const show = categories.length > 1;
-  els.cats.hidden = !show;
+/** The labels of the picked groups, in the Deals page's order ("Food, Fun"). */
+const pickedLabels = () => shownGroups.filter((g) => picked.has(g.key)).map((g) => g.label).join(', ');
+
+/**
+ * "All" and one tile for each category group that has stores, like the Deals page. Pick one or
+ * more; "All" is on when none of the others are.
+ */
+function renderTiles() {
+  const show = !!data && shownGroups.length > 0;
+  els.catsBox.hidden = !show;
   if (!show) return;
   if (!els.cats.childElementCount) {
-    const tag = (value, label) =>
-      el('button', { type: 'button', class: 'tag', 'aria-pressed': 'false', 'data-cat': value }, icon('check', 'ic-on'), el('span', { text: label }));
-    els.cats.append(tag('', 'All'), ...categories.map((c) => tag(c, c)));
+    const tile = (attrs, pic, label) =>
+      el('button', { type: 'button', class: 'tile', 'aria-pressed': 'false', ...attrs }, pic, el('span', { text: label }), icon('check', 'tile-check'));
+    els.cats.append(tile({ 'data-all': '' }, allIcon(), 'All'), ...shownGroups.map((g) => tile({ 'data-group': g.key }, groupIcon(g.key), g.label)));
   }
-  for (const b of els.cats.querySelectorAll('[data-cat]')) b.setAttribute('aria-pressed', String((b.dataset.cat || null) === category));
+  for (const b of els.cats.querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', String(b.dataset.group ? picked.has(b.dataset.group) : picked.size === 0));
+  }
 }
 
 function renderSelected() {
@@ -574,7 +654,9 @@ function renderSelected() {
           { class: 'sel-info' },
           el('h2', { class: 'sel-name', id: 'sel-name', tabindex: '-1', text: brand.name }),
           s.label ? el('p', { class: 'sel-line', text: s.label }) : null,
-          me ? el('p', { class: 'sel-line', text: `About ${formatMiles(distanceMiles(me, s))} away` }) : null,
+          anchor()
+            ? el('p', { class: 'sel-line', text: `About ${formatMiles(distanceMiles(anchor(), s))} ${searched ? `from ${searched.label}` : 'away'}` })
+            : null,
         ),
         el('button', { type: 'button', class: 'icon-btn', id: 'sel-close', 'aria-label': 'Close' }, icon('close')),
       ),
@@ -604,13 +686,14 @@ function badges(...items) {
   );
 }
 
-/** The stores near the middle of the map (or near you), closest first. */
+/** The stores near the middle of the map (or near the place you searched for or you), closest first. */
 function nearList() {
-  const listCenter = view.zoom >= MIN_LIST_ZOOM && map ? view.center : me;
+  const from = anchor();
+  const listCenter = view.zoom >= MIN_LIST_ZOOM && map ? view.center : from;
   if (!data || !listCenter) return { listCenter, list: [] };
   const near = nearbyStores(mapStores, listCenter, LIST_RADIUS_MILES, LIST_LIMIT, () => true);
-  // Distances from you when we know where you are.
-  const list = me ? near.map((n) => ({ ...n, miles: distanceMiles(me, n.store) })).sort((a, b) => a.miles - b.miles) : near;
+  // Distances from the place you searched for, or from you, when we know where that is.
+  const list = from ? near.map((n) => ({ ...n, miles: distanceMiles(from, n.store) })).sort((a, b) => a.miles - b.miles) : near;
   return { listCenter, list };
 }
 
@@ -631,10 +714,10 @@ function renderList() {
     els.listTitle.textContent = `${n} ${list.length === 1 ? 'store' : 'stores'} within ${LIST_RADIUS_MILES} miles${where}`;
   }
   if (showList && !list.length) {
-    els.listEmptyHint.textContent = category
-      ? 'Try “All” at the top, or zoom out on the map to find the closest ones.'
+    els.listEmptyHint.textContent = picked.size
+      ? 'Try “All” above, or zoom out on the map to find the closest ones.'
       : 'Zoom out on the map to find the closest ones.';
-    els.showAll.hidden = !category;
+    els.showAll.hidden = !picked.size;
   }
   // Keep keyboard focus on the same store when the list is drawn again.
   const focusedId = document.activeElement?.closest?.('.store-row')?.dataset.id;
@@ -670,8 +753,128 @@ function storeRow(n) {
 }
 
 // ---------------------------------------------------------------------------
+// Searching for a city or ZIP code
+// ---------------------------------------------------------------------------
+
+/** One small public file of place points, the same for everyone. Only asked for after "Search". */
+async function loadPlaceFile(path) {
+  if (placeFiles.has(path)) return placeFiles.get(path);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(path, { signal: controller.signal });
+    // No place name or ZIP code on the list starts with these two characters.
+    if (res.status === 404) {
+      placeFiles.set(path, null);
+      return null;
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = await res.text();
+    if (body.length > MAX_PLACE_BYTES) throw new Error('File too big');
+    const file = JSON.parse(body);
+    placeFiles.set(path, file);
+    return file;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function setPlaceStatus(text, tone = '') {
+  els.placeStatus.textContent = text;
+  els.placeStatus.hidden = !text;
+  if (tone) els.placeStatus.dataset.tone = tone;
+  else delete els.placeStatus.dataset.tone;
+}
+
+/** Says what went wrong with a search, on the page and to a screen reader. */
+function placeProblem(text) {
+  setPlaceStatus(text, 'problem');
+  announce(text);
+}
+
+/** Forgets the last search: what was typed, what it said, and the other places it could mean. */
+function clearPlace() {
+  els.placeInput.value = '';
+  setPlaceStatus('');
+  els.placeAlts.hidden = true;
+  els.placeAltsList.replaceChildren();
+  found = { picks: [], at: -1 };
+}
+
+/** The buttons for the other places a search could mean (every place except the one showing). */
+function renderAlts(title) {
+  const others = found.picks.map((place, i) => ({ place, i })).filter(({ i }) => i !== found.at);
+  els.placeAlts.hidden = !others.length;
+  els.placeAltsTitle.textContent = title;
+  els.placeAltsList.replaceChildren(
+    ...others.map(({ place, i }) => el('li', null, el('button', { type: 'button', class: 'tag', 'data-pick': String(i), text: place.label }))),
+  );
+}
+
+/** Shows the stores near one of the places the search found. */
+function showPlace(i) {
+  const pick = found.picks[i];
+  if (!pick) return;
+  found.at = i;
+  searched = { label: pick.label, lat: pick.lat, lon: pick.lon };
+  const d = 0.25;
+  view = { center: { lat: pick.lat, lon: pick.lon }, bounds: [pick.lon - d, pick.lat - d, pick.lon + d, pick.lat + d], zoom: NEAR_ZOOM };
+  selectedId = null;
+  openMap();
+  flyTo(searched, NEAR_ZOOM);
+  const text = `Showing stores near ${searched.label}.`;
+  setPlaceStatus(text);
+  renderAlts('Not the one you meant?');
+  render();
+  announce(text);
+}
+
+/** Looks up what was typed in the box, then shows stores near it. */
+async function searchPlace(text) {
+  const token = ++searchToken;
+  const kind = parseQuery(text).kind;
+  setPlaceStatus('');
+  els.placeAlts.hidden = true;
+  els.placeGo.disabled = true;
+  let result = null;
+  try {
+    result = await findPlace(text, loadPlaceFile);
+  } catch (err) {
+    console.error('Near me: place search', err);
+  }
+  if (token !== searchToken) return; // a newer search took over
+  els.placeGo.disabled = false;
+  if (!result) return placeProblem(PLACE_TEXT.failed);
+  switch (result.status) {
+    case 'found':
+      found = { picks: result.picks, at: 0 };
+      return showPlace(0);
+    case 'other-state':
+      found = { picks: result.picks, at: -1 };
+      renderAlts('Places with that name in other states:');
+      return placeProblem(`We couldn’t find that place in ${STATES[result.state] ?? 'that state'}.`);
+    case 'military-zip':
+      return placeProblem(PLACE_TEXT.military);
+    case 'none':
+      return placeProblem(kind === 'zip' ? PLACE_TEXT.noneZip : PLACE_TEXT.nonePlace);
+    default:
+      // Nothing typed, a single letter, or digits that aren't a ZIP code: back to the box.
+      els.placeInput.focus();
+      return placeProblem(PLACE_TEXT[result.status] ?? PLACE_TEXT.nonePlace);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Buttons
 // ---------------------------------------------------------------------------
+
+/** How much of the top of the screen the menu bar covers once the page has scrolled (it sticks there). */
+function stuckBarHeight() {
+  const bar = document.querySelector('.site-header');
+  if (!bar) return 0;
+  const style = getComputedStyle(bar);
+  return style.position === 'sticky' ? Math.max(0, bar.offsetHeight + (parseFloat(style.top) || 0)) : 0;
+}
 
 /** Picking a store in the list shows it on the map, with its card right under the map. */
 function pickFromList(id) {
@@ -686,7 +889,7 @@ function pickFromList(id) {
     els.selected.scrollIntoView({ block: 'nearest', behavior: smooth });
   } else {
     // On a phone: the map at the top of the screen, with the store's card right under it.
-    window.scrollTo({ top: els.mapBox.getBoundingClientRect().top + window.scrollY - 8, behavior: smooth });
+    window.scrollTo({ top: els.mapBox.getBoundingClientRect().top + window.scrollY - stuckBarHeight() - 8, behavior: smooth });
   }
   $('sel-name')?.focus({ preventScroll: true });
 }
@@ -701,26 +904,45 @@ function wire() {
   });
   els.mapRetry.addEventListener('click', () => {
     els.mapError.hidden = true;
-    if (map) map.setStyle(styleUrl(), { diff: false });
+    if (map) applyStyle();
     else void createMap();
   });
   els.zoomIn.addEventListener('click', () => map?.zoomIn());
   els.zoomOut.addEventListener('click', () => map?.zoomOut());
-  els.recenter.addEventListener('click', () => me && flyTo(me, NEAR_ZOOM));
+  els.recenter.addEventListener('click', () => {
+    const at = anchor();
+    if (at) flyTo(at, NEAR_ZOOM);
+  });
+  // Pick one or more category groups; "All" turns the others off.
   els.cats.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-cat]');
-    if (!b) return;
-    const next = b.dataset.cat || null;
-    category = next === category ? null : next;
+    const b = e.target.closest('button');
+    if (!b || !els.cats.contains(b)) return;
+    const group = b.dataset.group;
+    if (!group) picked.clear();
+    else if (picked.has(group)) picked.delete(group);
+    else picked.add(group);
     updateStores();
     render();
-    announce(category ? `Showing ${category}` : 'Showing all categories');
+    announce(picked.size ? `Showing ${pickedLabels()}` : 'Showing all categories');
   });
   els.showAll.addEventListener('click', () => {
-    category = null;
+    picked.clear();
     updateStores();
     render();
     (els.listTitle.hidden ? els.listEmpty : els.listTitle).focus();
+  });
+  // Search a city or ZIP code.
+  els.placeStatus.tabIndex = -1;
+  els.form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void searchPlace(els.placeInput.value);
+  });
+  els.placeAltsList.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pick]');
+    if (!b) return;
+    showPlace(Number(b.dataset.pick));
+    // The button that was pressed is gone now: keep keyboard focus on the new answer.
+    els.placeStatus.focus({ preventScroll: true });
   });
   els.stores.addEventListener('click', (e) => {
     const row = e.target.closest('.store-row');
@@ -736,12 +958,9 @@ function wire() {
     if (row) row.focus();
     else if (!els.listTitle.hidden) els.listTitle.focus();
   });
-  // Light or dark map with the device setting, like the rest of the site.
-  darkQuery.addEventListener('change', () => {
-    if (!map) return;
-    styleLoaded = false;
-    map.setStyle(styleUrl(), { diff: false });
-  });
+  // Light or dark map with the Appearance setting, or the device's, like the rest of the site.
+  darkQuery.addEventListener('change', restyleMap);
+  document.addEventListener('afp:look-change', restyleMap);
 }
 
 async function start() {
@@ -755,6 +974,9 @@ async function start() {
   } catch {
     // No way to check: show the choice.
   }
+  els.form.hidden = false;
+  // (Nothing else could have been chosen yet, but if it was, leave it be.)
+  if (phase !== 'checking') return;
   if (allowed) {
     locate();
   } else {

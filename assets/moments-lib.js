@@ -1,8 +1,8 @@
-// GENERATED, do not edit by hand. Copied from the app repo's src/lib/moments.ts (commit e490bf9)
+// GENERATED, do not edit by hand. Copied from the app repo's src/lib/moments.ts (the finished Dec 25 version, sha256 c03dd58c267d)
 // with only the TypeScript types removed, so the website uses exactly the same rules as the app.
 /**
- * Life moments: the buttons on Home ("I'm PCSing", "I'm deploying", "New baby", "I'm getting out",
- * "Going to school") that open every perk helping with that moment.
+ * Life moments: the buttons on Home ("I'm PCSing", "I'm deploying", "Getting married", "Starting a
+ * family", "I'm getting out", "Going to school") that open every perk helping with that moment.
  *
  * Nothing new goes in the master sheet for this. A deal belongs to a moment by what the sheet already
  * says about it: its category, its search words (the keywords column) and a few plain words in its name
@@ -12,7 +12,7 @@
  * "erasable" TypeScript (see lib/deals.ts).
  */
 
-                                                                        
+                                                                                       
 
                                        
 
@@ -41,6 +41,11 @@
                                                                      
                     
      
+                                                                                                   
+                                                 
+     
+                               
+     
                                                                                                         
                                                                                                               
      
@@ -52,7 +57,7 @@
 /**
  * The moments, in the order of the buttons. Each one starts from words people use, then checks the
  * data: tests/moments.test.mjs fails when a moment has fewer than three deals, or when one picks up a
- * deal that has nothing to do with it (a gaming PC for "PCS", a doll for "New baby").
+ * deal that has nothing to do with it (a gaming PC for "PCS", a doll for "Starting a family").
  */
 export const MOMENTS           = [
   {
@@ -75,10 +80,43 @@ export const MOMENTS           = [
     phrases: [/\bdeploy(ed|ing|ment|ments)?\b/i],
   },
   {
-    key: 'baby',
-    label: 'New baby',
-    hint: 'Shows perks for expecting parents and new parents',
-    about: 'Car seats, baby gear, classes and home visits for new parents, and help with feeding.',
+    key: 'marriage',
+    label: 'Getting married',
+    hint: 'Shows perks for weddings, rings, newlyweds and couples',
+    about: 'Wedding rings and bands, gowns, tuxedos and flowers, plus marriage counseling and retreats for couples.',
+    categories: [],
+    keywords: [
+      'wedding',
+      'weddings',
+      'wedding rings',
+      'wedding bands',
+      'engagement rings',
+      'bridal',
+      'wedding dress',
+      'wedding gown',
+      'tuxedo',
+      'tuxedos',
+      'honeymoon',
+      'newlyweds',
+      'marriage counseling',
+      'couples retreats',
+    ],
+    phrases: [
+      /\bweddings?\b/i,
+      /\bbrid(al|es?|esmaids?)\b/i,
+      /\bengagement (rings?|bands?)\b/i,
+      /\bnewlyweds?\b/i,
+      /\bhoneymoons?\b/i,
+      /\bpre-?marital\b/i,
+      /\bmarriage\b/i,
+      /\btuxedos?\b/i,
+    ],
+  },
+  {
+    key: 'family',
+    label: 'Starting a family',
+    hint: 'Shows perks for expecting parents, new parents, adoption and child care',
+    about: 'Baby gear and car seats, classes and home visits for new parents, help with feeding, adoption costs and grants, and child care.',
     categories: [],
     keywords: [
       'baby',
@@ -99,8 +137,26 @@ export const MOMENTS           = [
       'breastfeeding',
       'breast pump',
       'breast milk',
+      'adoption',
+      'child care',
+      'childcare',
+      'daycare',
+      'babysitting',
+      'preschool',
+      'fertility',
+      'ivf',
     ],
-    phrases: [/\b(baby|babies|newborn|maternity|new parents?)\b/i],
+    phrases: [
+      // "BABY-G" is a watch line, not a baby.
+      /\b(baby|babies)\b(?!-g\b)/i,
+      /\b(newborn|maternity|new parents?)\b/i,
+      /\badopt(ion|ive|ing)\b/i,
+      /\b(lactation|breastfeeding|breast ?pump|breast ?milk)\b/i,
+      /\bfertility\b/i,
+      /\bpregnan(t|cy)\b/i,
+    ],
+    // Pet adoption and pet daycare are not this.
+    excludeCategories: ['Pets'],
   },
   {
     key: 'out',
@@ -166,6 +222,7 @@ export function momentOf(key        )                {
  */
 export function belongsToMoment(deal               , moment        )          {
   if (deal.scope === 'Local' || deal.scope === 'Regional') return false;
+  if (moment.excludeCategories?.includes(deal.category)) return false;
   if (moment.categories.includes(deal.category) && !(moment.categoryNeedsVeteran && deal.eligibility.veteran === 'no')) {
     return true;
   }

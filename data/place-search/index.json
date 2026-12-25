@@ -1,0 +1,14 @@
+{
+  "note": "Made by tools/place-search/build.mjs from U.S. Census Bureau data (public domain). Do not edit by hand.",
+  "sources": [
+    "2026 Gazetteer: ZIP Code Tabulation Areas, places and county subdivisions",
+    "Vintage 2025 population estimates (only to put same-named places in order)"
+  ],
+  "generated": "2026-12-25",
+  "zipFiles": 99,
+  "zips": 33791,
+  "nameFiles": 279,
+  "names": 23688,
+  "places": 37897,
+  "bases": 59
+}

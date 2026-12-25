@@ -6,7 +6,10 @@
 #      no inline code or plain HTTP links (tools/site-security/check.mjs).
 #      It also fails 30 days before /.well-known/security.txt expires, so the Monday run emails in
 #      time to move its Expires: date forward.
-#   2. the workflows in .github have no unsafe settings, like an action that isn't pinned to an
+#   2. every color look is readable and the site's own logic still works (tools/site-look and
+#      tools/site-logic: the city and ZIP search and its data files, the contact form's email, the
+#      page numbers, the life moments, the calendar file, and the rule that paid links stay off).
+#   3. the workflows in .github have no unsafe settings, like an action that isn't pinned to an
 #      exact version or a token that could leak (zizmor).
 # GitHub's CodeQL scan also runs on this repo (Security tab). What to do when this fails:
 # .github/SECURITY.md.
@@ -50,6 +53,12 @@ jobs:
           node tools/site-security/check.mjs
 
       # Still runs when the page check finds something, so every problem shows at once.
+      - name: Check the colors and the site's own logic
+        if: ${{ !cancelled() }}
+        run: |
+          node --test tools/site-look/test.mjs
+          node --test tools/site-logic/test.mjs
+
       - name: Install zizmor 1.32.0 (exact file, checked by its hash)
         if: ${{ !cancelled() }}
         run: |

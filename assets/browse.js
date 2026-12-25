@@ -5,9 +5,9 @@
 
 import { checkDealsFile, STATUS_OPTIONS, statusSpoken, statusSummary } from './deals-lib.js';
 import { icon } from './icons.js';
+import { PAGE_SIZES, pageCount, pageWindow } from './page-window.js';
 import { el } from './ui.js';
 
-export const PAGE_SIZE = 40;
 
 // "Family and deployment" tags, the same labels as the app.
 export const AUDIENCE_LABELS = {
@@ -211,55 +211,138 @@ export function statusBlock({ id, choices, tags, clearSwitch = true, who, onChan
 }
 
 // ---------------------------------------------------------------------------
-// Long lists, a page at a time
+// Long lists, a numbered page at a time
 // ---------------------------------------------------------------------------
 
 /**
- * Shows a long list PAGE_SIZE deals at a time, with a "Show more" button. `render(deal)` makes one list
- * item; `noun` is what the button counts ("deals", "free perks").
+ * Shows a long list a page at a time: 25, 50 or 100 to a page (the visitor picks), a "Showing 1 to
+ * 25 of 6,944 deals" line with that choice above the list, and numbered page buttons under it (outlined
+ * in gold, the open page filled gold). Opening a page changes only the list; `href(page)` gives each
+ * button a real address, so a page can also be opened in a new tab, and `onPage(page, how)` lets the
+ * caller keep the page address up to date ("push" when the visitor picks a page, "replace" when the
+ * list moves by itself: a link to one deal, or a new number per page).
+ *
+ * opts: list (the <ul>), bar (the box above the list for the "Showing" line), nav (the <nav> for the
+ * buttons), render(deal) (one list item), noun ("deals", "free perks"), label (the nav's name for screen
+ * readers), href(page), onPage(page, how), focusTarget (where keyboard focus goes after a page change),
+ * size (the starting number per page).
  */
-export function pager({ list, button, render, noun }) {
+export function pager({ list, bar, nav, render, noun, label, href, onPage, focusTarget, size: startSize = PAGE_SIZES[0] }) {
   let items = [];
-  let shown = 0;
+  let page = 1;
+  let size = startSize;
+  const total = () => pageCount(items.length, size);
 
-  function showButton() {
-    const left = items.length - shown;
-    button.hidden = left <= 0;
-    button.textContent = `Show more ${noun} (${left.toLocaleString('en-US')} more)`;
+  // On narrow phones the pages next to the open one drop out, so the row of numbers always fits.
+  const narrow = matchMedia('(max-width: 440px)');
+  const showing = el('p', { class: 'showing', role: 'status' });
+  const perId = `per-page-${noun.replace(/\W+/g, '-')}`;
+  const per = el(
+    'select',
+    { class: 'per-page', id: perId },
+    ...PAGE_SIZES.map((n) => el('option', { value: String(n), text: String(n) })),
+  );
+  bar.replaceChildren(showing, el('label', { class: 'per-label', for: perId }, el('span', { text: 'Per page' }), per));
+  const status = el('p', { class: 'pager-status' });
+  const row = el('div', { class: 'pager-row' });
+  nav.replaceChildren(status, row);
+  nav.setAttribute('aria-label', label);
+
+  function step(kind, to, text) {
+    const inner = [kind === 'prev' ? icon('chevron') : null, el('span', { text }), kind === 'next' ? icon('chevron') : null];
+    // No page before the first or after the last: the space stays so the other buttons don't move.
+    if (to < 1 || to > total()) return el('span', { class: `pg pg-step pg-${kind} pg-off`, 'aria-hidden': 'true' }, ...inner);
+    return el('a', { class: `pg pg-step pg-${kind}`, rel: kind, href: href(to), 'data-page': to }, ...inner);
   }
+
+  function numbers() {
+    const ol = el('ol', { class: 'pager-nums' });
+    for (const item of pageWindow(page, total(), narrow.matches ? 0 : 1)) {
+      if (item === 'gap') {
+        ol.append(el('li', { class: 'pg-gap', 'aria-hidden': 'true', text: '…' }));
+        continue;
+      }
+      ol.append(
+        el(
+          'li',
+          null,
+          item === page
+            ? el('span', { class: 'pg pg-current', 'aria-current': 'page', 'aria-label': `Page ${item}, the page you are on`, text: String(item) })
+            : el('a', { class: 'pg', href: href(item), 'data-page': item, 'aria-label': `Page ${item}`, text: String(item) }),
+        ),
+      );
+    }
+    return ol;
+  }
+
+  function draw() {
+    const count = total();
+    const first = (page - 1) * size;
+    const last = Math.min(first + size, items.length);
+    const n = (x) => x.toLocaleString('en-US');
+    list.replaceChildren(...items.slice(first, last).map(render));
+    // A list that fits on one page needs neither the choice nor the buttons.
+    const paged = items.length > PAGE_SIZES[0];
+    bar.hidden = !paged;
+    nav.hidden = !paged || count <= 1;
+    per.value = String(size);
+    showing.textContent = items.length ? `Showing ${n(first + 1)} to ${n(last)} of ${n(items.length)} ${noun}` : '';
+    status.textContent = count > 1 ? `Page ${n(page)} of ${n(count)}` : '';
+    row.replaceChildren(step('prev', page - 1, 'Previous'), numbers(), step('next', page + 1, 'Next'));
+  }
+
+  /** Opens a page. `how` says what to tell the address bar: "push", "replace" or nothing. */
+  function go(next, how) {
+    page = Math.min(Math.max(next, 1), total());
+    draw();
+    if (how && onPage) onPage(page, how);
+  }
+
+  narrow.addEventListener('change', draw);
+  per.addEventListener('change', () => {
+    // Stay near the same deals: the page that now holds the first deal on this one.
+    const firstShown = (page - 1) * size;
+    size = Number(per.value);
+    go(Math.floor(firstShown / size) + 1, 'replace');
+  });
+  nav.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-page]');
+    // Let a click with Ctrl, Cmd or Shift (a new tab or window) work as a normal link.
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    go(Number(a.dataset.page), 'push');
+    // Back to the top of the list, and keep keyboard and screen reader users there.
+    (focusTarget ?? list).scrollIntoView({ block: 'start' });
+    (focusTarget ?? list).focus({ preventScroll: true });
+  });
 
   return {
     get items() {
       return items;
     },
-    /** Starts a new list. keepShown keeps what was already open (a deal was saved, a switch flipped). */
-    set(next, keepShown = false) {
+    get page() {
+      return page;
+    },
+    get size() {
+      return size;
+    },
+    /** Starts a new list on `startPage` (the first page unless told), and `newSize` to a page if given. The address bar is left alone. */
+    set(next, startPage = 1, newSize = size) {
       items = next;
-      shown = Math.min(keepShown ? Math.max(shown, PAGE_SIZE) : PAGE_SIZE, items.length);
-      list.replaceChildren(...items.slice(0, shown).map(render));
-      showButton();
+      size = newSize;
+      go(startPage);
+      // A page number past the last page lands on the last one: the address then says so too.
+      if (page !== startPage && onPage) onPage(page, 'replace');
     },
-    more() {
-      const first = shown;
-      shown = Math.min(shown + PAGE_SIZE, items.length);
-      list.append(...items.slice(first, shown).map(render));
-      showButton();
-      // Keep keyboard and screen reader users in place: move focus to the first new deal.
-      list.children[first]?.querySelector('summary')?.focus();
-    },
-    /** Makes sure the deal at this place in the list is on the page. */
+    /** Opens the page that holds the deal at this place in the list (a link to one deal). */
     reveal(at) {
-      if (at < shown) return;
-      list.append(...items.slice(shown, at + 1).map(render));
-      shown = at + 1;
-      showButton();
+      const wanted = Math.floor(at / size) + 1;
+      if (wanted !== page) go(wanted, 'replace');
     },
-    /** Puts one deal above the rest (a link to a deal that ended, which the list hides). */
+    /** Puts one deal above the rest (a link to a deal that ended, which the list hides), on the first page. */
     prepend(item) {
       items = [item, ...items];
-      list.prepend(render(item));
-      shown += 1;
-      showButton();
+      go(1, 'replace');
     },
   };
 }

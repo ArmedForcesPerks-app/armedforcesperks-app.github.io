@@ -30,9 +30,10 @@ import {
   whoFilters,
 } from './deals-lib.js';
 import { carryWho, loadDeals, pageLink, pager, readWho, statusBlock, writeWho } from './browse.js';
+import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, SUGGESTIONS_EMAIL, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { categoryIcon, icon } from './icons.js';
-import { dealsForMoment, momentOf, momentsWithDeals } from './moments-lib.js';
+import { dealsForMoment, momentOf, momentsWithDeals } from './moments.js';
 import { groupIcon, momentIcon } from './phosphor.js';
 import { createSearcher } from './search-client.js';
 import { onSavedChange, savedIds, storageWorks } from './store.js';
@@ -103,9 +104,11 @@ const els = {
   count: $('count'),
   updated: $('updated'),
   note: $('search-note'),
+  listBar: $('list-bar'),
+  listTitle: $('list-title'),
   list: $('deal-list'),
   empty: $('empty'),
-  more: $('more'),
+  pager: $('pager'),
   foot: $('view-foot'),
   error: $('load-error'),
 };
@@ -126,6 +129,12 @@ let today = todayIso();
 let view = { kind: 'home' };
 let status = null;
 let pages = null;
+// Which page of the list to open the next time the list is drawn: the page address's ?page=, then back to 1.
+// pendingSize is how many to a page (?per=), or null to keep what the visitor last picked.
+let pendingPage = 1;
+let pendingSize = null;
+// The part of the page address after the ?, as the page last set it (a change in just the #part is not a new list).
+let shownSearch = location.search;
 // Save and "I used this" show only when this browser lets the site store them.
 const canSave = storageWorks();
 let saved = canSave ? savedIds() : new Set();
@@ -197,25 +206,27 @@ function compute(search) {
  * Shows the list. With search words, the search runs first (in a worker, so the page never freezes), and
  * the list is drawn when the answer comes; a newer change cancels an answer that is still on its way.
  */
-function render({ keepShown = false } = {}) {
+function render() {
   const ticket = ++searchTicket;
   const q = view.kind === 'home' ? filters.query.trim() : '';
   if (!q) {
-    paint(compute(null), keepShown);
+    paint(compute(null));
     return;
   }
   // Say so only when it takes a moment: most searches answer at once.
   const slow = setTimeout(() => setCount('Searching…', 'Searching'), 150);
   searcher.search(q).then((search) => {
     clearTimeout(slow);
-    if (ticket === searchTicket) paint(compute(search), keepShown);
+    if (ticket === searchTicket) paint(compute(search));
   });
 }
 
-function paint({ list, search, starts, total }, keepShown) {
+function paint({ list, search, starts, total }) {
   results = list;
   groupStarts = starts;
-  pages.set(list, keepShown);
+  pages.set(list, pendingPage, pendingSize ?? pages.size);
+  pendingPage = 1;
+  pendingSize = null;
   renderRows();
   updateCount();
   updateSearchNote(search);
@@ -370,10 +381,16 @@ function updateEmpty(search, total) {
   );
 }
 
+// "New baby" became "Starting a family": a link someone saved or shared with the old word still works.
+const OLD_MOMENT_KEYS = { baby: 'family' };
+
 function readUrl() {
   const p = new URLSearchParams(location.search);
+  pendingPage = pageFromParam(p.get('page'));
+  pendingSize = sizeFromParam(p.get('per'));
   Object.assign(filters, readWho(p, choices, audienceTags));
-  const moment = momentOf(p.get('moment') || '');
+  const asked = p.get('moment') || '';
+  const moment = momentOf(OLD_MOMENT_KEYS[asked] ?? asked);
   if (moment && moments.some((m) => m.key === moment.key)) view = { kind: 'moment', moment };
   else if (p.get('ending') === '1') view = { kind: 'ending' };
   else view = { kind: 'home' };
@@ -387,7 +404,8 @@ function readUrl() {
   sort = SORTS.includes(s) ? s : 'standard';
 }
 
-function writeUrl() {
+/** The page address for the current choices, opened at `page` (the ?page= part is left off for page 1). */
+function pageUrl(page = 1) {
   const p = new URLSearchParams();
   if (view.kind === 'moment') p.set('moment', view.moment.key);
   else if (view.kind === 'ending') p.set('ending', '1');
@@ -398,8 +416,30 @@ function writeUrl() {
     if (sort !== 'standard') p.set('sort', sort);
   }
   writeWho(p, who());
+  // How many to a page and which page: the usual 25 and page 1 are left out of the address.
+  if (pages && pages.size !== sizeFromParam(null)) p.set('per', String(pages.size));
+  if (page > 1) p.set('page', String(page));
   const qs = p.toString();
-  history.replaceState(null, '', `${location.pathname}${qs ? '?' + qs : ''}${location.hash}`);
+  return `${location.pathname}${qs ? '?' + qs : ''}`;
+}
+
+/** Puts the choices in the page address, in place (no new Back step); the list starts again on page 1. */
+function writeUrl() {
+  history.replaceState(null, '', pageUrl(pendingPage) + location.hash);
+  shownSearch = location.search;
+}
+
+/**
+ * The visitor opened another page of the list: picking one adds a Back step, so Back returns to the
+ * page before. A link to one deal that moves the list to its page only changes the address in place.
+ */
+function pageChanged(page, how) {
+  if (how === 'push') {
+    history.pushState(null, '', pageUrl(page));
+  } else {
+    history.replaceState(null, '', pageUrl(page) + location.hash);
+  }
+  shownSearch = location.search;
 }
 
 function syncControls() {
@@ -429,8 +469,20 @@ function syncControls() {
 }
 
 function changed() {
+  pendingPage = 1;
   syncControls();
   writeUrl();
+  render();
+}
+
+/** Back and Forward between pages of the list (and between different choices): read the address again. */
+function onPopState() {
+  // A change in only the #part (a link to one deal) isn't a new list; hashchange handles it.
+  if (location.search === shownSearch) return;
+  shownSearch = location.search;
+  clearTimeout(timer);
+  readUrl();
+  syncControls();
   render();
 }
 
@@ -582,7 +634,7 @@ function wire() {
     changed();
     if (view.kind === 'home') els.q.focus();
   });
-  els.more.addEventListener('click', () => pages.more());
+  window.addEventListener('popstate', onPopState);
   window.addEventListener('hashchange', openFromHash);
   // Save, "I used this" and "Show at the register" on every card. Save and "I used this" need this
   // browser to allow storage; the register page doesn't.
@@ -618,7 +670,18 @@ async function start() {
   // Search runs in a worker that builds its index while the page gets ready. Only the Deals home searches.
   if (view.kind === 'home') searcher = createSearcher(file.text, deals);
   file.text = null;
-  pages = pager({ list: els.list, button: els.more, render: dealItem, noun: 'deals' });
+  pages = pager({
+    list: els.list,
+    bar: els.listBar,
+    nav: els.pager,
+    render: dealItem,
+    noun: 'deals',
+    label: 'Deal pages',
+    href: (n) => pageUrl(n),
+    onPage: pageChanged,
+    focusTarget: els.listTitle,
+    size: pendingSize ?? sizeFromParam(null),
+  });
   buildControls();
   showView();
   syncControls();

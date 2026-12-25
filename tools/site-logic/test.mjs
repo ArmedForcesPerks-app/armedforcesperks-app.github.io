@@ -1,0 +1,711 @@
+// Checks the website's own logic, the parts that are plain functions or plain data: the city and ZIP
+// code search (what is typed, and the small Census files it reads), the contact form's email, the page
+// numbers under a long list, the life moments, the "Remind me" calendar file, and what "Copy" and
+// "Report a problem" make. Also a few rules that must never be broken quietly (nothing typed is sent
+// or stored, the paid-link switch is off until someone turns it on on purpose).
+// Run:  node --test tools/site-logic/test.mjs   (from the repo root; no installs needed)
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+
+import { checkDealsFile } from '../../assets/deals-lib.js';
+import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
+import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
+import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
+import { findPlace, isMilitaryMailZip, MAX_TYPED, normalizeName, parseQuery, shardKey, STATES } from '../../assets/place-search.js';
+import { canRemind, fold, reminderFileName, reminderIcs, reminderParts } from '../../assets/reminder.js';
+import { dealPageUrl, dealShareText, reportProblemUrl } from '../../assets/share.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const read = (path) => readFileSync(join(root, path), 'utf8');
+
+// ===========================================================================================
+// City and ZIP code search
+// ===========================================================================================
+
+/** Reads a place file from this folder, the way the page downloads it. Records every path asked for. */
+const asked = [];
+function diskShard(path) {
+  asked.push(path);
+  try {
+    return JSON.parse(readFileSync(join(root, path), 'utf8'));
+  } catch {
+    return null; // like a 404: no file for those two characters
+  }
+}
+const find = (text) => findPlace(text, diskShard);
+const labels = (r) => (r.picks ?? []).map((p) => p.label);
+
+test('names are made plain the same way every time', () => {
+  assert.equal(normalizeName('St. Louis'), 'st louis');
+  assert.equal(normalizeName('Saint Louis'), 'st louis');
+  assert.equal(normalizeName('SAINT  LOUIS'), 'st louis');
+  assert.equal(normalizeName('Ste. Genevieve'), 'ste genevieve');
+  assert.equal(normalizeName('Ft. Worth'), 'fort worth');
+  assert.equal(normalizeName('Mt Vernon'), 'mount vernon');
+  assert.equal(normalizeName("O'Fallon"), 'ofallon');
+  assert.equal(normalizeName('Winston-Salem'), 'winston salem');
+  assert.equal(normalizeName('Cañon City'), 'canon city');
+  assert.equal(normalizeName('Barnes & Noble'), 'barnes and noble');
+  assert.equal(normalizeName(''), '');
+  assert.equal(normalizeName(null), '');
+});
+
+test('what is typed is read as a ZIP code, a place, or something to ask about again', () => {
+  const kinds = {
+    '': 'empty',
+    '   ': 'empty',
+    '92101': 'zip',
+    '92101-1234': 'zip',
+    '92101 1234': 'zip',
+    '  92101  ': 'zip',
+    '1234': 'badzip',
+    '123456': 'badzip',
+    '1234-5678': 'badzip',
+    x: 'short',
+    '日本': 'short',
+    '😀😀': 'short',
+    '!!!': 'short',
+    'Norfolk, VA': 'place',
+    '29 Palms': 'place',
+  };
+  for (const [typed, kind] of Object.entries(kinds)) assert.equal(parseQuery(typed).kind, kind, JSON.stringify(typed));
+  assert.equal(parseQuery(92101).kind, 'zip', 'a number is read like text');
+  assert.equal(parseQuery(undefined).kind, 'empty');
+});
+
+test('a state is read from the end of what is typed, with or without a comma', () => {
+  for (const typed of ['Norfolk, VA', 'norfolk va', 'Norfolk, Virginia', 'norfolk virginia', 'NORFOLK,VA', 'Norfolk , va']) {
+    const q = parseQuery(typed);
+    assert.deepEqual([q.name, q.state], ['norfolk', 'VA'], typed);
+  }
+  assert.deepEqual(['St. Louis, MO', 'Saint Louis MO'].map((t) => parseQuery(t).name), ['st louis', 'st louis']);
+  assert.equal(parseQuery('Ft Worth, TX').name, 'fort worth');
+  assert.equal(parseQuery('Washington, DC').state, 'DC');
+  assert.equal(parseQuery('washington d.c.').state, 'DC');
+  assert.equal(parseQuery('new york new york').name, 'new york');
+  // A state's own name alone is a place name (West Virginia, Washington), not a state.
+  assert.deepEqual([parseQuery('West Virginia').name, parseQuery('West Virginia').state], ['west virginia', null]);
+  assert.equal(parseQuery('Washington').state, null);
+  assert.equal(parseQuery('city of norfolk').name, 'norfolk');
+  assert.equal(parseQuery('Town of Kittery, ME').name, 'kittery');
+  assert.equal(parseQuery('Norfolk').state, null);
+});
+
+test('MT is Montana, not "Mount", and the St, Fort and Mount swaps still work in a name', () => {
+  for (const typed of ['Butte, MT', 'butte mt', 'Butte, Montana', 'BUTTE,MT']) {
+    const q = parseQuery(typed);
+    assert.deepEqual([q.name, q.state], ['butte', 'MT'], typed);
+  }
+  const mv = parseQuery('Mt. Vernon, WA');
+  assert.deepEqual([mv.name, mv.state], ['mount vernon', 'WA']);
+  const mt = parseQuery('Mt Pleasant MT');
+  assert.deepEqual([mt.name, mt.state], ['mount pleasant', 'MT']);
+  assert.equal(parseQuery('Ft. Collins CO').name, 'fort collins');
+  // Words that happen to be keys of every object are just words.
+  for (const word of ['constructor', 'toString', 'hasOwnProperty', 'valueOf']) assert.equal(normalizeName(word), word.toLowerCase());
+  assert.equal(normalizeName('__proto__'), 'proto');
+});
+
+test('a ZIP code inside longer text is found first; the rest is the place when it has no area', () => {
+  for (const typed of ['San Diego, CA 92101', '92101 San Diego', '123 Main St, San Diego CA 92101-1234', 'san diego ca 92101']) {
+    assert.equal(parseQuery(typed).zipInside, '92101', typed);
+  }
+  assert.equal(parseQuery('zip 92101').zipInside, '92101');
+  assert.equal(parseQuery('92101 ').kind, 'zip');
+  assert.equal(parseQuery('Atlanta, GA 30301').name, 'atlanta');
+  assert.equal(parseQuery('Atlanta, GA 30301').state, 'GA');
+  assert.equal(parseQuery('Route 66 and 1234').zipInside, null);
+  assert.equal(parseQuery('12345678').kind, 'badzip');
+});
+
+test('only the first MAX_TYPED characters are read', () => {
+  const q = parseQuery(`Norfolk, VA${' '.repeat(10)}${'x'.repeat(500)}`);
+  assert.ok(q.typed.length <= MAX_TYPED);
+});
+
+test('military mail ZIP codes (APO, FPO, DPO) are told apart from other missing ones', () => {
+  for (const zip of ['09012', '09999', '34012', '96201', '96266', '96601']) assert.equal(isMilitaryMailZip(zip), true, zip);
+  for (const zip of ['92101', '30301', '34100', '96701', '96199', '10001']) assert.equal(isMilitaryMailZip(zip), false, zip);
+});
+
+test('ZIP codes are found, with the same points the Census gives', async () => {
+  const near = (r, lat, lon) => {
+    const p = r.picks[0];
+    assert.ok(Math.abs(p.lat - lat) < 0.06 && Math.abs(p.lon - lon) < 0.06, `${r.picks[0].label} ${p.lat},${p.lon}`);
+  };
+  const sd = await find('92101');
+  assert.equal(sd.status, 'found');
+  assert.deepEqual(labels(sd), ['ZIP code 92101']);
+  near(sd, 32.72, -117.16);
+  near(await find('23511'), 36.94, -76.31);
+  near(await find('28310'), 35.13, -78.99);
+  near(await find('92101-1234'), 32.72, -117.16);
+  near(await find('96701'), 21.4, -157.9);
+  // ZIP codes with no area on the map are said so, not guessed.
+  assert.equal((await find('30301')).status, 'none', 'a PO box ZIP code');
+  assert.equal((await find('00000')).status, 'none');
+  assert.equal((await find('99999')).status, 'none');
+  assert.equal((await find('09012')).status, 'military-zip');
+  assert.equal((await find('96266')).status, 'military-zip');
+});
+
+test('a ZIP code inside an address is found; a PO box one falls back to the place', async () => {
+  assert.deepEqual(labels(await find('San Diego, CA 92101')), ['ZIP code 92101']);
+  assert.deepEqual(labels(await find('123 Main St, San Diego CA 92101-1234')), ['ZIP code 92101']);
+  assert.equal(labels(await find('Atlanta, GA 30301'))[0], 'Atlanta, GA');
+  assert.equal(labels(await find('atlanta ga 30301-0001'))[0], 'Atlanta, GA');
+});
+
+test('cities are found by name, with the state when it is typed', async () => {
+  for (const typed of ['Norfolk, VA', 'norfolk va', 'Norfolk, Virginia']) {
+    const r = await find(typed);
+    assert.equal(r.status, 'found', typed);
+    assert.deepEqual(labels(r), ['Norfolk, VA'], 'a typed state gives that state only');
+  }
+  const norfolk = (await find('Norfolk')).picks;
+  assert.equal(norfolk[0].label, 'Norfolk, VA', 'the biggest comes first');
+  assert.ok(norfolk.length > 1 && norfolk.length <= 6);
+  assert.ok(Math.abs(norfolk[0].lat - 36.92) < 0.05 && Math.abs(norfolk[0].lon + 76.24) < 0.05);
+  assert.equal((await find('Springfield')).picks[0].label, 'Springfield, MO');
+  assert.equal((await find('Springfield, IL')).picks[0].label, 'Springfield, IL');
+  assert.equal((await find('San Diego')).picks[0].label, 'San Diego, CA');
+  assert.equal((await find('Columbus, GA')).picks[0].label, 'Columbus, GA');
+  assert.equal((await find('Kittery, ME')).picks[0].label, 'Kittery, ME');
+  assert.equal((await find('Portsmouth, NH')).picks[0].label, 'Portsmouth, NH');
+  assert.equal((await find('Washington, DC')).picks[0].label, 'Washington, DC');
+  assert.equal((await find('San Juan, PR')).picks[0].label, 'San Juan, PR');
+  assert.equal((await find('Anchorage')).picks[0].label, 'Anchorage, AK');
+  assert.equal((await find('Honolulu')).picks[0].label, 'Honolulu, HI');
+});
+
+test('the same place answers to its short and long names', async () => {
+  const stLouis = (await find('St. Louis, MO')).picks[0];
+  for (const typed of ['Saint Louis, MO', 'saint louis mo', 'st louis missouri']) assert.deepEqual((await find(typed)).picks[0], stLouis, typed);
+  assert.equal((await find('Ft Worth, TX')).picks[0].label, (await find('Fort Worth, TX')).picks[0].label);
+  assert.equal((await find('Ft Worth, TX')).picks[0].label, 'Fort Worth, TX');
+  // Big places the Census files under a long name.
+  for (const [typed, want] of [
+    ['Nashville', 'Nashville, TN'],
+    ['Louisville', 'Louisville, KY'],
+    ['Augusta, GA', 'Augusta, GA'],
+    ['Athens, GA', 'Athens, GA'],
+    ['Macon, GA', 'Macon, GA'],
+    ['Lexington, KY', 'Lexington, KY'],
+    ['Indianapolis', 'Indianapolis, IN'],
+    ['Butte, MT', 'Butte, MT'],
+  ]) {
+    assert.equal((await find(typed)).picks[0].label, want, typed);
+  }
+});
+
+test('big bases are found by name, ahead of a town that shares it', async () => {
+  const bragg = labels(await find('Fort Bragg'));
+  assert.equal(bragg[0], 'Fort Bragg, NC');
+  assert.ok(bragg.includes('Fort Bragg, CA'), 'the California town is still offered');
+  assert.deepEqual(labels(await find('Fort Bragg, CA')), ['Fort Bragg, CA']);
+  assert.deepEqual(labels(await find('ft bragg nc')), ['Fort Bragg, NC']);
+  const at = async (typed, lat, lon) => {
+    const p = (await find(typed)).picks[0];
+    assert.ok(Math.abs(p.lat - lat) < 0.5 && Math.abs(p.lon - lon) < 0.5, `${typed}: ${p.label} ${p.lat},${p.lon}`);
+  };
+  await at('Camp Pendleton', 33.3, -117.4);
+  await at('Fort Hood', 31.1, -97.8);
+  await at('JBLM', 47.1, -122.6);
+  await at('Naval Station Norfolk', 36.9, -76.2);
+  await at('Pearl Harbor', 21.4, -158);
+  await at('Fort Shafter', 21.3, -157.9);
+  await at('29 Palms', 34.1, -116.1);
+  assert.equal((await find('Oceana')).picks[0].label, 'Oceana, VA', 'the base, not the West Virginia town');
+});
+
+test('a name that is not found, or found only in other states, says so', async () => {
+  assert.equal((await find('qwzxv')).status, 'none');
+  assert.equal((await find('Route 66 and 1234')).status, 'none');
+  const wrongState = await find('Kittery, VA');
+  assert.equal(wrongState.status, 'other-state');
+  assert.equal(wrongState.state, 'VA');
+  assert.deepEqual(labels(wrongState), ['Kittery, ME']);
+  for (const typed of ['', 'x', '1234', '日本']) assert.ok(['empty', 'short', 'badzip'].includes((await find(typed)).status), JSON.stringify(typed));
+});
+
+test('whatever is typed, only a zip/NN.json or name/xx.json file is ever asked for', async () => {
+  asked.length = 0;
+  const nasty = [
+    '../../etc/passwd',
+    '..%2f..%2fsecret',
+    '%2e%2e/%2e%2e',
+    '<img src=x onerror=alert(1)>',
+    'a/b\\c',
+    '__proto__',
+    'constructor',
+    'toString',
+    'hasOwnProperty',
+    '"; DROP TABLE places;--',
+    'ñandú',
+    '😀 Norfolk 😀',
+    'Norfolk\u0000, VA',
+    `${'a'.repeat(300)}`,
+    '12345\u202e',
+    'ＮＯＲＦＯＬＫ',
+  ];
+  for (const typed of nasty) {
+    const r = await find(typed);
+    assert.ok(['found', 'other-state', 'none', 'military-zip', 'short', 'empty', 'badzip'].includes(r.status), typed);
+    for (const p of r.picks ?? []) assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lon) && typeof p.label === 'string' && p.label.length <= 80, typed);
+  }
+  assert.ok(asked.length > 0);
+  for (const path of asked) assert.match(path, /^\/data\/place-search\/(zip|name)\/[a-z0-9]{2}\.json$/, path);
+  assert.equal(shardKey('st louis'), 'st');
+  assert.equal(shardKey('29 palms'), '29');
+});
+
+test('a damaged or odd file never throws: it is just not found', async () => {
+  const odd = [null, undefined, [], 'text', 7, { norfolk: 'x' }, { norfolk: [[1, 2, 3]] }, { norfolk: [['VA', 'a', 'b', 'Norfolk']] }, { norfolk: [['VA', 999, 999, 'Norfolk']] }, { norfolk: [['ZZ', 36, -76, 'Norfolk']] }];
+  for (const file of odd) {
+    const r = await findPlace('Norfolk, VA', async () => file);
+    assert.equal(r.status, 'none', JSON.stringify(file));
+  }
+  const zipOdd = [null, {}, { 92101: 'x' }, { 92101: [1] }, { 92101: [999, 999] }, { 92101: [NaN, 1] }];
+  for (const file of zipOdd) assert.equal((await findPlace('92101', async () => file)).status, 'none', JSON.stringify(file));
+});
+
+test('the place files are all there, add up, and stay small', () => {
+  const dir = join(root, 'data/place-search');
+  const index = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'));
+  const zipFiles = readdirSync(join(dir, 'zip')).sort();
+  const nameFiles = readdirSync(join(dir, 'name')).sort();
+  assert.equal(zipFiles.length, index.zipFiles);
+  assert.equal(nameFiles.length, index.nameFiles);
+  let zips = 0;
+  let names = 0;
+  let places = 0;
+  let total = 0;
+  let gz = 0;
+  let biggest = 0;
+  for (const f of zipFiles) {
+    assert.match(f, /^\d\d\.json$/);
+    const text = readFileSync(join(dir, 'zip', f), 'utf8');
+    const file = JSON.parse(text);
+    for (const [zip, at] of Object.entries(file)) {
+      assert.ok(zip.startsWith(f.slice(0, 2)) && /^\d{5}$/.test(zip), `${f} ${zip}`);
+      assert.ok(Array.isArray(at) && at.length === 2 && at[0] >= -15 && at[0] <= 72 && at[1] >= -180 && at[1] <= 180, `${f} ${zip}`);
+      zips++;
+    }
+    total += text.length;
+    gz += gzipSync(text).length;
+    biggest = Math.max(biggest, text.length);
+  }
+  for (const f of nameFiles) {
+    assert.match(f, /^[a-z0-9]{2}\.json$/);
+    const text = readFileSync(join(dir, 'name', f), 'utf8');
+    const file = JSON.parse(text);
+    for (const [name, rows] of Object.entries(file)) {
+      assert.equal(shardKey(name), f.slice(0, 2), `${f} ${name}`);
+      assert.equal(normalizeName(name), name, `${name} is already plain`);
+      assert.ok(rows.length >= 1);
+      names++;
+      for (const [state, lat, lon, display] of rows) {
+        assert.ok(STATES[state], `${name} ${state}`);
+        assert.ok(lat >= -15 && lat <= 72 && lon >= -180 && lon <= 180, `${name} ${lat},${lon}`);
+        assert.ok(typeof display === 'string' && display.length >= 2 && display.length <= 60, `${name} ${display}`);
+        places++;
+      }
+    }
+    total += text.length;
+    gz += gzipSync(text).length;
+    biggest = Math.max(biggest, text.length);
+  }
+  assert.equal(zips, index.zips);
+  assert.equal(names, index.names);
+  assert.equal(places, index.places);
+  assert.ok(zips >= 33000, `${zips} ZIP code areas`);
+  assert.ok(places >= 37000, `${places} places`);
+  // One lookup downloads one file: keep each small (a few KB to tens of KB), and the whole set modest.
+  assert.ok(biggest <= 64 * 1024, `the biggest file is ${biggest} bytes`);
+  assert.ok(total <= 3.5 * 1024 * 1024, `all files are ${total} bytes`);
+  assert.ok(gz <= 1024 * 1024, `all files together, compressed, are ${gz} bytes`);
+  // Nothing else is hiding in the folder.
+  assert.deepEqual(readdirSync(dir).sort(), ['index.json', 'name', 'zip']);
+});
+
+test('the search code stores and sends nothing about what was typed', () => {
+  const near = read('assets/near.js');
+  const search = read('assets/place-search.js');
+  for (const [name, text] of [['near.js', near], ['place-search.js', search]]) {
+    assert.doesNotMatch(text, /localStorage|sessionStorage|document\.cookie|indexedDB|sendBeacon|XMLHttpRequest|WebSocket|navigator\.share/, name);
+    assert.doesNotMatch(text, /history\.(push|replace)State|location\.(search|hash|href)\s*=|location\.(assign|replace)\(|URLSearchParams/, `${name} does not put anything in the address bar`);
+  }
+  // The only fetches are the site's own files, and the place files only run after a search.
+  const fetches = [...near.matchAll(/fetch\(([^)]*)\)/g)].map((m) => m[1].trim());
+  assert.deepEqual(fetches, ['url, { signal: controller.signal }', 'path, { signal: controller.signal }']);
+  assert.match(near, /const LOCATIONS_URL = '\/data\/locations\.json'/);
+  assert.match(near, /const DEALS_URL = '\/data\/deals\.json'/);
+  assert.match(near, /findPlace\(text, loadPlaceFile\)/);
+  assert.equal([...near.matchAll(/loadPlaceFile/g)].length, 2, 'loadPlaceFile is defined once and handed to findPlace once');
+});
+
+// ===========================================================================================
+// The contact form's email
+// ===========================================================================================
+
+test('the topic dropdown in contact.html is the same list as the form logic', () => {
+  const html = read('contact.html');
+  const options = [...html.matchAll(/<option value="([a-z]+)">([^<]+)<\/option>/g)].map((m) => [m[1], m[2].replace(/&#39;|&apos;/g, "'")]);
+  assert.deepEqual(options, TOPICS.map((t) => [t.key, t.label]));
+  assert.deepEqual(
+    TOPICS.map((t) => t.label),
+    ['Suggest a business or deal', "A deal is wrong or wasn't honored", 'Problem with the website or app', 'I own a business', 'An idea for the app', 'Something else'],
+  );
+});
+
+test('each topic goes to the right inbox with the right subject', () => {
+  const to = Object.fromEntries(TOPICS.map((t) => [t.key, t.to]));
+  assert.deepEqual(to, { deal: SUGGESTIONS_EMAIL, wrong: SUGGESTIONS_EMAIL, problem: MAIN_EMAIL, owner: MAIN_EMAIL, idea: SUGGESTIONS_EMAIL, other: SUGGESTIONS_EMAIL });
+  assert.equal(SUGGESTIONS_EMAIL, 'armedforcesperks+suggestions@gmail.com');
+  assert.equal(MAIN_EMAIL, 'armedforcesperks@gmail.com');
+  for (const t of TOPICS) {
+    // Mail to the suggestion address is filed by the "[AFP Suggestion]" subject, like the app's.
+    assert.equal(t.to === SUGGESTIONS_EMAIL, t.subject.startsWith('[AFP Suggestion] '), t.key);
+    assert.ok(t.fields.every((f) => ['business', 'website', 'deal', 'device'].includes(f)));
+  }
+  assert.equal(topicOf('nope'), null);
+});
+
+test('the email says what was typed and nothing else', () => {
+  const mail = buildMail({ topic: 'wrong', first: 'Pat', last: 'Doe', email: 'pat@example.com', deal: 'Wild Adventures', ref: 'AFP-1099', message: 'It said $45.\nIt was $50.' });
+  assert.equal(mail.to, SUGGESTIONS_EMAIL);
+  assert.equal(mail.subject, '[AFP Suggestion] Deal fix (AFP-1099)');
+  assert.equal(
+    mail.body,
+    [
+      "Type: Fix a deal, or a deal wasn't honored",
+      'Name: Pat Doe',
+      'Reply to: pat@example.com',
+      'Business or deal: Wild Adventures',
+      'Deal number: AFP-1099',
+      '',
+      'It said $45.',
+      'It was $50.',
+      '',
+      '—',
+      'Sent from the contact form on armedforcesperks.com',
+    ].join('\r\n'),
+  );
+  // The link opens the visitor's own email app, with only a subject and a body: no cc, no bcc, no extra address.
+  const url = new URL(mail.href);
+  assert.equal(url.protocol, 'mailto:');
+  assert.equal(decodeURIComponent(url.pathname), SUGGESTIONS_EMAIL);
+  assert.deepEqual([...url.searchParams.keys()].sort(), ['body', 'subject']);
+  assert.equal(url.searchParams.get('subject'), mail.subject);
+  assert.equal(url.searchParams.get('body'), mail.body);
+  assert.equal(mail.plainHref, `mailto:${SUGGESTIONS_EMAIL}?subject=${encodeURIComponent(mail.subject)}`);
+  assert.equal(mail.tooLong, false);
+  assert.match(copyTextOf(mail), /^To: armedforcesperks\+suggestions@gmail\.com\nSubject: \[AFP Suggestion\] Deal fix \(AFP-1099\)\n\nType: /);
+});
+
+test('only the topic and the message are required; empty boxes leave no line', () => {
+  assert.equal(buildMail({ topic: 'other', message: '' }), null);
+  assert.equal(buildMail({ topic: 'other', message: '   \n  ' }), null);
+  assert.equal(buildMail({ topic: 'nope', message: 'hi' }), null);
+  assert.equal(buildMail({ message: 'hi' }), null);
+  const mail = buildMail({ topic: 'idea', message: 'A dark mode' });
+  assert.equal(mail.body.split('\r\n')[0], 'Type: Idea for the app');
+  assert.doesNotMatch(mail.body, /Name:|Reply to:|Business|Deal number/);
+  // A box the topic doesn't ask for is ignored, even if something fills it in.
+  assert.doesNotMatch(buildMail({ topic: 'idea', message: 'hi', business: 'Acme', website: 'https://x.test' }).body, /Acme|x\.test/);
+  assert.match(buildMail({ topic: 'owner', message: 'hi', business: 'Acme', website: 'https://x.test' }).body, /Business: Acme\r\nWebsite: https:\/\/x\.test/);
+  assert.match(buildMail({ topic: 'problem', message: 'hi', device: 'Pixel 9, Chrome' }).body, /Device: Pixel 9, Chrome/);
+});
+
+test('a deal number comes from the report link or from what was typed, and is optional', () => {
+  assert.equal(dealNumberOf('see afp-0042 please'), 'AFP-0042');
+  assert.equal(dealNumberOf('AFP-123456'), 'AFP-123456');
+  assert.equal(dealNumberOf('AFP-12'), '');
+  assert.equal(dealNumberOf('NOTAFP-1234'), '');
+  assert.equal(dealNumberOf(undefined), '');
+  const typed = buildMail({ topic: 'wrong', deal: 'Joe\'s Diner AFP-3333', message: 'x' });
+  assert.equal(typed.subject, '[AFP Suggestion] Deal fix (AFP-3333)');
+  const none = buildMail({ topic: 'wrong', deal: "Joe's Diner", message: 'x' });
+  assert.equal(none.subject, '[AFP Suggestion] Deal fix');
+  assert.doesNotMatch(none.body, /Deal number/);
+  // Only the deal topic carries a number.
+  assert.equal(buildMail({ topic: 'idea', ref: 'AFP-1234', message: 'x' }).subject, '[AFP Suggestion] App idea');
+});
+
+test('what is typed is cleaned up, cut to length, and never breaks the link', () => {
+  const long = buildMail({ topic: 'other', message: 'a'.repeat(5000) });
+  assert.equal(long.body.split('\r\n\r\n')[1].length, 1500);
+  const control = buildMail({ topic: 'other', first: 'Pa\u0000t\n\tDoe', message: 'one\u0007two\u001b\nthree' });
+  assert.match(control.body, /Name: Pa t Doe/);
+  assert.match(control.body, /onetwo\r\nthree/);
+  const crlf = buildMail({ topic: 'other', message: 'a\r\nb\rc\nd' });
+  assert.match(crlf.body, /a\r\nb\r\nc\r\nd/);
+  // An emoji cut in half would make the link impossible to build: it is dropped, never half kept.
+  for (const cut of [1499, 1500, 1501]) {
+    const text = 'x'.repeat(cut - 1) + '😀😀😀';
+    const mail = buildMail({ topic: 'other', message: text });
+    assert.doesNotThrow(() => new URL(mail.href));
+    assert.doesNotMatch(mail.body, /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/);
+  }
+  const lone = buildMail({ topic: 'other', message: 'a\ud83dz', first: '\ude00b' });
+  assert.doesNotThrow(() => new URL(lone.href));
+  assert.equal(buildMail({ topic: 'other', first: 'x'.repeat(100), message: 'm' }).body.match(/Name: (x+)/)[1].length, 40);
+});
+
+test('a message too long for an email link is flagged, and the part that fits is found', () => {
+  const values = { topic: 'other', first: 'Pat', email: 'pat@example.com', message: '' };
+  assert.equal(messageRoom({ ...values, message: 'short' }).fits, true);
+  const big = { ...values, message: '😀 ok! & é\n'.repeat(150) };
+  assert.equal(buildMail(big).tooLong, true);
+  assert.equal(messageRoom(big).fits, false);
+  const fit = fitMessage(big);
+  assert.ok(fit.length > 0 && fit.length < big.message.length);
+  assert.equal(messageRoom({ ...values, message: fit }).fits, true);
+  assert.ok(buildMail({ ...values, message: fit }).href.length <= MAX_LINK);
+  assert.equal(fitMessage({ ...values, message: 'all of it' }), 'all of it');
+  // The room left shrinks as the message grows.
+  const sentence = 'Thanks, this is a test message. ';
+  assert.ok(messageRoom({ ...values, message: sentence.repeat(8) }).left < messageRoom({ ...values, message: sentence.repeat(2) }).left);
+});
+
+test('a text that looks like a Social Security or DoD ID number gets a notice; ordinary numbers do not', () => {
+  for (const text of ['123-45-6789', '123 45 6789', '123456789', '1234567890', 'My SSN is 123-45-6789.', 'dod 1234567890 thanks', 'x123456789', 'call 6195551234 now']) {
+    assert.equal(looksSensitive(text), true, text);
+  }
+  for (const text of ['', '619-555-1234', '(619) 828-3327', 'AFP-8121', 'ZIP 92101', '92101-1234', '92101 1234', '12345678', '12345678901', '1123-45-6789', '123-456-789', 'Open 9 to 5, call ahead']) {
+    assert.equal(looksSensitive(text), false, text);
+  }
+  // Odd values never throw.
+  for (const odd of [undefined, null, 5, {}, [], '\u0000\ud800']) assert.doesNotThrow(() => looksSensitive(odd));
+  // No "lookbehind" in the code: iPhones before iOS 16.4 can't read one, and it would break the whole page.
+  assert.ok(!/\(\?<[=!]/.test(read('assets/mail-form.js').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')), 'mail-form.js has a regular expression lookbehind');
+});
+
+test('the contact form sends and stores nothing by itself', () => {
+  for (const file of ['assets/mail-form.js', 'assets/contact.js']) {
+    const text = read(file);
+    assert.doesNotMatch(text, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|document\.cookie|indexedDB/, file);
+  }
+  const html = read('contact.html');
+  assert.match(html, /form-action 'none'/, 'the page cannot submit a form anywhere');
+  assert.doesNotMatch(html, /<form[^>]*\saction=/i);
+});
+
+// ===========================================================================================
+// Page numbers under a long list
+// ===========================================================================================
+
+test('page numbers: always the same number of slots, the first, the last and the page you are on', () => {
+  for (let count = 1; count <= 60; count++) {
+    for (let page = 1; page <= count; page++) {
+      const w = pageWindow(page, count);
+      const numbers = w.filter((x) => x !== 'gap');
+      const tag = `page ${page} of ${count}: ${w.join(' ')}`;
+      assert.equal(w.length, Math.min(count, 7), tag);
+      assert.equal(numbers[0], 1, tag);
+      assert.equal(numbers.at(-1), count, tag);
+      assert.ok(numbers.includes(page), tag);
+      assert.deepEqual(numbers, [...new Set(numbers)].sort((a, b) => a - b), tag);
+      assert.ok(!w.some((x, i) => x === 'gap' && w[i + 1] === 'gap'), tag);
+      // A gap that hides one page would be a number instead.
+      w.forEach((x, i) => {
+        if (x === 'gap') assert.ok(w[i + 1] - w[i - 1] >= 3, tag);
+      });
+    }
+  }
+  assert.deepEqual(pageWindow(1, 347), [1, 2, 3, 4, 5, 'gap', 347]);
+  assert.deepEqual(pageWindow(5, 347), [1, 'gap', 4, 5, 6, 'gap', 347]);
+  assert.deepEqual(pageWindow(347, 347), [1, 'gap', 343, 344, 345, 346, 347]);
+  assert.deepEqual(pageWindow(1, 1), [1]);
+});
+
+test('how many pages, and which one a page address asks for', () => {
+  assert.equal(pageCount(0, 25), 1);
+  assert.equal(pageCount(25, 25), 1);
+  assert.equal(pageCount(26, 25), 2);
+  assert.equal(pageCount(6944, 25), 278);
+  assert.equal(pageCount(6944, 100), 70);
+  assert.equal(pageFromParam('3'), 3);
+  assert.equal(pageFromParam('500', 21), 21);
+  for (const bad of [undefined, null, '', 'abc', '0', '-1', '1.5', '1e3', '999999', '3 ', ' 3', '٣']) assert.equal(pageFromParam(bad, 21), 1, String(bad));
+  assert.deepEqual(PAGE_SIZES, [25, 50, 100]);
+  assert.equal(sizeFromParam('50'), 50);
+  assert.equal(sizeFromParam('100'), 100);
+  for (const bad of [undefined, '', '7', '0', '-25', '25.5', 'abc', '1000000', '0x32']) assert.equal(sizeFromParam(bad), 25, String(bad));
+});
+
+// ===========================================================================================
+// Life moments
+// ===========================================================================================
+
+const deals = checkDealsFile(JSON.parse(read('data/deals.json')), '2000-01-01').deals;
+
+test('the life moments are in Chris\'s order with his names, and each one has deals behind it', () => {
+  assert.deepEqual(MOMENTS.map((m) => m.key), ['pcs', 'deploying', 'marriage', 'family', 'out', 'school']);
+  const label = Object.fromEntries(MOMENTS.map((m) => [m.key, m.label]));
+  assert.equal(label.marriage, 'Getting married');
+  assert.equal(label.family, 'Starting a family');
+  assert.ok(!MOMENTS.some((m) => /new baby/i.test(m.label)), '"New baby" was renamed');
+  assert.deepEqual(momentsWithDeals(deals).map((m) => m.key), MOMENTS.map((m) => m.key));
+  for (const m of MOMENTS) assert.ok(dealsForMoment(deals, m).length >= MIN_MOMENT_DEALS, m.key);
+});
+
+test('the deals the app added words for are in the moments they were meant for', () => {
+  const by = (key) => new Set(dealsForMoment(deals, MOMENTS.find((m) => m.key === key)).map((d) => d.id));
+  const marriage = by('marriage');
+  const family = by('family');
+  for (const id of ['AFP-1858', 'AFP-7958']) if (deals.some((d) => d.id === id)) assert.ok(marriage.has(id), `${id} is a wedding deal`);
+  for (const id of ['AFP-0448', 'AFP-0712']) if (deals.some((d) => d.id === id)) assert.ok(family.has(id), `${id} helps a new family`);
+});
+
+// ===========================================================================================
+// "Remind me" calendar file, "Copy" and "Report a problem"
+// ===========================================================================================
+
+const wild = {
+  id: 'AFP-1099',
+  name: 'Wild Adventures',
+  summary: 'Military admission $45 + tax (1 day), up to 6, through Dec 29',
+  expires: '2026-12-29',
+  sourceUrl: 'https://example.com/military?a=1&b=2',
+};
+
+test('a reminder is an all-day event on the last day', () => {
+  const p = reminderParts(wild);
+  assert.equal(p.title, 'Deal ends: Wild Adventures');
+  assert.equal(p.start, '20261229');
+  assert.equal(p.end, '20261230');
+  assert.equal(p.link, 'https://example.com/military?a=1&b=2');
+  assert.match(p.notes, /^Military admission \$45/);
+  assert.match(p.notes, /Official page: https:\/\/example\.com\/military\?a=1&b=2/);
+  assert.equal(reminderParts({ ...wild, expires: '2026-12-31' }).end, '20270101', 'the end rolls into the next year');
+  assert.equal(reminderParts({ ...wild, expires: '2028-02-29' }).end, '20280301', 'leap day');
+  for (const expires of [undefined, null, '', 'soon', '2026-02-31', '2026-13-01', '2026-00-10', '2026-12-32', '12/29/2026', '2026-12-29T10:00']) assert.equal(reminderParts({ ...wild, expires }), null, String(expires));
+  // Only a web address that starts with https:// is kept.
+  assert.equal(reminderParts({ ...wild, sourceUrl: 'http://example.com' }).link, '');
+  assert.equal(reminderParts({ ...wild, sourceUrl: 'javascript:alert(1)' }).link, '');
+  assert.equal(reminderParts({ ...wild, sourceUrl: 'https://' }).link, '');
+  assert.equal(reminderParts({ ...wild, name: ` ${'x'.repeat(300)} ` }).title.length, 'Deal ends: '.length + 100);
+});
+
+test('Remind me is offered only for a deal that has not ended', () => {
+  assert.equal(canRemind(wild, '2026-12-25'), true);
+  assert.equal(canRemind(wild, '2026-12-29'), true, 'the last day itself');
+  assert.equal(canRemind(wild, '2026-12-30'), false);
+  assert.equal(canRemind({ ...wild, expires: undefined }, '2026-12-25'), false);
+  assert.equal(canRemind({ ...wild, expires: '2026-02-31' }, '2026-01-01'), false);
+});
+
+test('the calendar file is valid: lines folded at 75 bytes, special characters escaped, a stable UID', () => {
+  const now = new Date('2026-12-25T12:34:56Z');
+  const ics = reminderIcs(wild, now);
+  assert.ok(ics.endsWith('\r\n') && !/[^\r]\n/.test(ics), 'CRLF line ends');
+  const lines = ics.trimEnd().split('\r\n');
+  assert.equal(lines[0], 'BEGIN:VCALENDAR');
+  assert.equal(lines.at(-1), 'END:VCALENDAR');
+  for (const l of lines) assert.ok(new TextEncoder().encode(l).length <= 75, `too long: ${l}`);
+  const unfolded = ics.replace(/\r\n /g, '');
+  for (const want of [
+    'VERSION:2.0',
+    'UID:afp-1099-20261229@armedforcesperks.com',
+    'DTSTAMP:20261225T123456Z',
+    'DTSTART;VALUE=DATE:20261229',
+    'DTEND;VALUE=DATE:20261230',
+    'SUMMARY:Deal ends: Wild Adventures',
+    'URL:https://example.com/military?a=1&b=2',
+    'TRANSP:TRANSPARENT',
+    'TRIGGER:-PT15H',
+    'END:VEVENT',
+  ]) {
+    assert.ok(unfolded.includes(want), want);
+  }
+  // Commas, semicolons, backslashes and line breaks in the words are escaped.
+  const tricky = reminderIcs({ ...wild, name: 'Tom, Dick; & Harry\\Co', summary: 'Line one\nLine two, with; marks' }, now).replace(/\r\n /g, '');
+  assert.match(tricky, /SUMMARY:Deal ends: Tom\\, Dick\\; & Harry\\\\Co\r\n/);
+  assert.match(tricky, /DESCRIPTION:Line one\\nLine two\\, with\\; marks\\n\\nOfficial page/);
+  // Words that can't make an event fold into it as text, never as new calendar lines.
+  const inject = reminderIcs({ ...wild, summary: 'x\r\nEND:VEVENT\r\nBEGIN:VEVENT' }, now);
+  assert.equal(inject.split('\r\n').filter((l) => l === 'END:VEVENT').length, 1);
+  assert.equal(reminderIcs({ ...wild, expires: 'nope' }), null);
+});
+
+test('folding never splits a character, and unfolding gives the text back', () => {
+  const samples = ['x'.repeat(200), 'é'.repeat(80), '😀'.repeat(40), `DESCRIPTION:${'Ünïcödé 😀 '.repeat(20)}`, 'short'];
+  for (const text of samples) {
+    const folded = fold(text);
+    for (const l of folded.split('\r\n')) assert.ok(new TextEncoder().encode(l).length <= 75, l);
+    assert.equal(folded.replace(/\r\n /g, ''), text);
+    assert.doesNotMatch(folded, /\ufffd/);
+  }
+});
+
+test('the calendar file is named after the business', () => {
+  assert.equal(reminderFileName(wild), 'deal-ends-wild-adventures.ics');
+  assert.equal(reminderFileName({ name: 'Café Münch & Sons!!' }), 'deal-ends-cafe-munch-sons.ics');
+  assert.equal(reminderFileName({ name: '日本' }), 'deal-ends-reminder.ics');
+  assert.equal(reminderFileName({ name: '../../etc/passwd' }), 'deal-ends-etc-passwd.ics');
+  assert.ok(reminderFileName({ name: 'x'.repeat(200) }).length <= 'deal-ends-.ics'.length + 40);
+});
+
+test('Copy puts the business, the deal and its address on the clipboard', () => {
+  const origin = 'https://armedforcesperks.com';
+  assert.equal(dealPageUrl(wild, origin), 'https://armedforcesperks.com/deals.html#AFP-1099');
+  assert.equal(dealShareText(wild, origin), `Wild Adventures\n${wild.summary}\nhttps://armedforcesperks.com/deals.html#AFP-1099`);
+  assert.equal(dealShareText({ ...wild, name: '  Wild\n  Adventures ', summary: ' a\n b ' }, origin), 'Wild Adventures\na b\nhttps://armedforcesperks.com/deals.html#AFP-1099');
+});
+
+test('Report a problem opens the form set to "wrong", with the deal filled in', () => {
+  const url = reportProblemUrl(wild);
+  assert.equal(url, '/contact.html?topic=wrong&deal=Wild%20Adventures&ref=AFP-1099#suggestion-box');
+  const parsed = new URL(url, 'https://armedforcesperks.com');
+  assert.equal(parsed.searchParams.get('topic'), 'wrong');
+  assert.equal(parsed.searchParams.get('ref'), 'AFP-1099');
+  const odd = reportProblemUrl({ id: 'AFP-1', name: 'A&B "Co" <b>#1?' });
+  const q = new URL(odd, 'https://armedforcesperks.com');
+  assert.equal(q.searchParams.get('deal'), 'A&B "Co" <b>#1?');
+  assert.equal(q.hash, '#suggestion-box');
+  assert.equal(new URL(reportProblemUrl({ id: 'AFP-1', name: 'x'.repeat(500) }), 'https://a.test').searchParams.get('deal').length, 100);
+});
+
+// ===========================================================================================
+// Rules that must not be broken quietly
+// ===========================================================================================
+
+test('paid links stay off on the website until someone turns them on on purpose', () => {
+  const card = read('assets/deal-card.js');
+  assert.match(
+    card,
+    /const WEBSITE_AFFILIATE_LINKS = false;/,
+    [
+      'WEBSITE_AFFILIATE_LINKS is no longer false. Before paid or ambassador links go on the website:',
+      '  1. GitHub Pages is not meant for sites built around commercial transactions (GitHub usage limits): move the website',
+      '     to a host that allows it, or accept that risk on purpose.',
+      '  2. Recheck every "No ads" line on the website and in the app (see .github/SECURITY.md, "Paid links").',
+      '  3. Then change this test.',
+    ].join('\n'),
+  );
+  assert.match(card, /!deal\.financial/, 'a paid link never goes on a financial deal');
+  assert.match(card, /rel[^;]*sponsored/, 'a paid link is marked rel="sponsored"');
+});
+
+test('the email notice keeps the link out of the page markup and only ever opens a mailto: link', () => {
+  const code = read('assets/site.js');
+  // The link used to wait in a data-href attribute and was read back from it; code scanning rightly flagged that.
+  assert.ok(!/data-href/.test(code), 'site.js keeps the email link in the page markup');
+  assert.deepEqual(code.match(/location\.href\s*=\s*[^;]+;/g), ['location.href = target;'], 'site.js navigates to something other than the checked link');
+  assert.ok(/function mailtoOnly\(/.test(code) && /\/\^mailto:\/i\.test\(/.test(code), 'the mailto: check is gone');
+});
+
+test('every page that has a way to email us shows the "before you email us" notice', () => {
+  const site = read('assets/site.js');
+  assert.match(site, /Before you email us/);
+  assert.match(site, /mailto:/);
+  for (const file of readdirSync(root).filter((f) => f.endsWith('.html'))) {
+    assert.match(read(file), /<script src="\/assets\/site\.js" defer><\/script>/, `${file} loads site.js`);
+  }
+  assert.ok(statSync(join(root, 'assets/site.js')).size > 0);
+});

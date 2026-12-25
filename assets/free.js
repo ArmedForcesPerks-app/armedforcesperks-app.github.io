@@ -9,6 +9,7 @@
 
 import { audiencesOf, EMPTY_FILTERS, filterDeals, formatDate, sortDeals, statusChoicesOf, todayIso } from './deals-lib.js';
 import { carryWho, loadDeals, pager, readWho, statusBlock, writeWho } from './browse.js';
+import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { onSavedChange, savedIds, storageWorks } from './store.js';
 import { el, plural } from './ui.js';
@@ -33,9 +34,11 @@ const els = {
   statusSlot: $('status-slot'),
   count: $('count'),
   updated: $('updated'),
+  listBar: $('list-bar'),
+  listTitle: $('list-title'),
   list: $('deal-list'),
   empty: $('empty'),
-  more: $('more'),
+  pager: $('pager'),
   error: $('load-error'),
 };
 
@@ -45,6 +48,11 @@ let who = { statuses: [], audiences: [], confirmedOnly: false };
 let today = todayIso();
 let status = null;
 let pages = null;
+// Which page of the list opens the next time it is drawn: the page address's ?page=, then back to 1.
+let pendingPage = 1;
+// How many to a page (?per=), or null to keep what the visitor last picked.
+let pendingSize = null;
+let shownSearch = location.search;
 // Save and "I used this" show only when this browser lets the site store them.
 const canSave = storageWorks();
 let saved = canSave ? savedIds() : new Set();
@@ -68,7 +76,9 @@ function render() {
   const picked = who.statuses.length > 0;
   // Like the app: with a group picked, only free things that clearly include it.
   const list = sortDeals(filterDeals(deals, { ...EMPTY_FILTERS, statuses: who.statuses, freeOnly: true, confirmedOnly: picked }, today), today);
-  pages.set(list);
+  pages.set(list, pendingPage, pendingSize ?? pages.size);
+  pendingPage = 1;
+  pendingSize = null;
 
   els.sub.textContent = `Free items, services, admission and benefits${picked ? ' that clearly include the groups you picked.' : ' for every group on this site.'}`;
   const words = who.statuses.map((k) => STATUS_WORDS[k]);
@@ -90,13 +100,42 @@ function render() {
   }
 }
 
+/** The page address for the current choices, opened at `page` (the ?page= part is left off for page 1). */
+function pageUrl(page = 1) {
+  const p = new URLSearchParams();
+  writeWho(p, who);
+  // How many to a page and which page: the usual 25 and page 1 are left out of the address.
+  if (pages && pages.size !== sizeFromParam(null)) p.set('per', String(pages.size));
+  if (page > 1) p.set('page', String(page));
+  const qs = p.toString();
+  return `${location.pathname}${qs ? '?' + qs : ''}`;
+}
+
+/** The visitor opened another page of the list: picking one adds a Back step. */
+function pageChanged(page, how) {
+  if (how === 'push') history.pushState(null, '', pageUrl(page));
+  else history.replaceState(null, '', pageUrl(page) + location.hash);
+  shownSearch = location.search;
+}
+
 function changed() {
   status.update(who);
   carryWho(who);
-  const p = new URLSearchParams();
-  writeWho(p, who);
-  const qs = p.toString();
-  history.replaceState(null, '', `${location.pathname}${qs ? '?' + qs : ''}${location.hash}`);
+  history.replaceState(null, '', pageUrl(pendingPage) + location.hash);
+  shownSearch = location.search;
+  render();
+}
+
+/** Back and Forward between pages of the list: read the address again. */
+function onPopState() {
+  if (location.search === shownSearch) return;
+  const p = new URLSearchParams(location.search);
+  who = readWho(p, statusChoicesOf(deals), audiencesOf(deals));
+  pendingPage = pageFromParam(p.get('page'));
+  pendingSize = sizeFromParam(p.get('per'));
+  status.update(who);
+  carryWho(who);
+  shownSearch = location.search;
   render();
 }
 
@@ -118,9 +157,23 @@ async function start() {
   const tags = audiencesOf(deals);
   // The page address may also carry the Deals page's other choices; they are kept so a link back to
   // Deals brings them along, but only the groups matter here.
-  who = readWho(new URLSearchParams(location.search), choices, tags);
+  const params = new URLSearchParams(location.search);
+  who = readWho(params, choices, tags);
+  pendingPage = pageFromParam(params.get('page'));
+  pendingSize = sizeFromParam(params.get('per'));
 
-  pages = pager({ list: els.list, button: els.more, render: dealItem, noun: 'free perks' });
+  pages = pager({
+    list: els.list,
+    bar: els.listBar,
+    nav: els.pager,
+    render: dealItem,
+    noun: 'free perks',
+    label: 'Free perk pages',
+    href: (n) => pageUrl(n),
+    onPage: pageChanged,
+    focusTarget: els.listTitle,
+    size: pendingSize,
+  });
   status = statusBlock({
     id: 'status',
     choices,
@@ -130,15 +183,17 @@ async function start() {
     who,
     onChange: (next) => {
       who = next;
+      pendingPage = 1;
       changed();
     },
   });
   els.statusSlot.append(status.root);
 
-  els.more.addEventListener('click', () => pages.more());
+  window.addEventListener('popstate', onPopState);
   els.empty.addEventListener('click', (e) => {
     if (!e.target.closest('[data-action="all"]')) return;
     who = { ...who, statuses: [], confirmedOnly: false };
+    pendingPage = 1;
     changed();
   });
   wireDealActions(els.list, { dealById: (id) => byId.get(id) });
