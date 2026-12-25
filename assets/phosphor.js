@@ -7,6 +7,9 @@
 // pictures are drawn in the text color (CSS `currentColor`), so light and dark mode follow the page.
 //
 // Icons are decoration next to words, never the only signal, so screen readers skip them.
+//
+// The home page (index.html) carries these same drawings inline, copied from here, so they show before
+// any script has run. If a drawing changes here, change it there too.
 
 /** The eight category groups, keyed like CATEGORY_GROUPS in deals-lib.js: [shade, outline]. */
 export const GROUP_ICONS = {
