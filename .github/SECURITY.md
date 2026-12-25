@@ -13,7 +13,9 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
 ## How the site stays safe (for anyone changing it)
 
 - The site has no accounts, ads, trackers or outside scripts, and nothing typed or saved on it is
-  sent anywhere. Every page uses only the site's own files, with one exception: the Near me page
+  sent anywhere (the one near-exception is the Near me city or ZIP search, below: only the first two
+  characters typed end up in the name of a public file). Every page uses only the site's own files,
+  with one exception: the Near me page
   (`near.html`) downloads map images from OpenFreeMap (`tiles.openfreemap.org`) as data, never as
   code. `OUTSIDE_SOURCES` in `tools/site-security/check.mjs` allows that one address for that
   one page's `connect-src`, and nothing else.
@@ -28,7 +30,9 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
   `style=""` and `onclick=""` are blocked by the policy, so use files in `/assets/`.
 - `assets/deals-lib.js`, `assets/savings-lib.js`, `assets/locations-lib.js`, `assets/search.js`,
   `assets/moments-lib.js` and `assets/register-lib.js` are generated from the app's own rules (only
-  the TypeScript types removed). Don't edit them by hand.
+  the TypeScript types removed). Don't edit them by hand. `assets/moments.js` is the small
+  hand-written wrapper around `moments-lib.js` (its `EXTRA_WORDS` can go once the deal list carries
+  the new "Getting married" and "Starting a family" deals).
 - The pictures on the Deals and Free pages are Phosphor Icons (MIT license), kept as inline SVG
   paths in `assets/phosphor.js`. The home page (`index.html`) carries the same drawings inline, so
   they show before any script runs. The license text is `assets/Phosphor-Icons-LICENSE.txt`.
@@ -42,6 +46,36 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
   only once Ending soon is on screen and never on a data saver or a very slow connection, so the
   page needs `script-src`, `connect-src` and `worker-src` `'self'`, like `deals.html`. It keeps
   nothing and sends nothing; the "who is it for" choices live only in the page address.
+- Looks: `assets/look.js` (a blocking script in every `<head>`) and `assets/site.js` (deferred, every
+  page) apply and change the color scheme (Colorful, Navy and gold, Bright blue) and Light, Dark or
+  Match my device. The choice lives only in `localStorage` under `afp.look.v1`: no cookie, nothing
+  sent. `tools/site-look/test.mjs` checks every scheme in light and dark for readable contrast, and
+  that `look.js`, `site.js` and `style.css` agree on the names.
+- Email: every `mailto:` link opens a "Before you email us" box first (`assets/site.js`) that says
+  not to send an ID or Social Security number. The Contact page form (`assets/contact.js`,
+  `assets/mail-form.js`) only fills in the visitor's own email app, so there is no Submit to a
+  server and no outside form service. Don't add one: `form-action 'none'` and the privacy
+  page both say it never happens. Suggestion-type topics go to the `+suggestions` address.
+- Calendar, copy and share on a deal card (`assets/reminder.js`, `assets/clipboard.js`,
+  `assets/share.js`) work in the browser: the calendar file is made on the spot and downloaded,
+  nothing is sent or stored.
+- Paid links: `WEBSITE_AFFILIATE_LINKS` in `assets/deal-card.js` is `false`, so no deal shows a
+  "Paid link" yet. `tools/site-logic/test.mjs` fails if the switch changes without its message
+  being updated. Before turning it on, read that message: GitHub Pages is not meant for
+  sites built around commercial transactions, and every "No ads" line on the pages (search for
+  `no ads`, `no banner`, `advertis`) must be rechecked, and the app's own wording kept in step.
+- Near me city or ZIP search: `assets/place-search.js` (pure functions) and `assets/near.js` read
+  small public files in `data/place-search/` (`zip/NN.json` by the first two digits, `name/xx.json`
+  by the first two letters). Only the file for what was typed is requested, so the typed words
+  themselves never leave the browser, and the page never contacts the Census Bureau. The files are
+  built by hand (rarely, about once a year) with `tools/place-search/build.mjs` from the Census
+  Bureau's Gazetteer files (public domain) plus a short list of military bases. That list mirrors
+  `INSTALLATIONS` in the app's `scripts/build-places.mjs`; change both together. Never hand-edit
+  `data/place-search/`. `tools/site-logic/test.mjs` runs the search against the real files and
+  fails if the script gains a network call, a storage call or a typed-text address.
+- `tools/site-logic/test.mjs` (plain `node --test`, no package to install) also covers the contact
+  form's email text, the deal page numbers, the life moments, the calendar file and the share
+  links. It runs with the color checks in the "Site security check" workflow.
 - `assets/vendor/maplibre-gl/` is the map library MapLibre GL JS, copied unchanged from its npm
   package with its license (BSD 3-Clause). `assets/vendor/maplibre-gl/README.md` says which
   version and how to update it.
@@ -49,8 +83,9 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
   pull request, plus the workflows (zizmor). CodeQL also scans the code.
 - The "Near me map check" workflow (`tools/near-map-check/check.mjs`) opens the Near me page with
   the real map in Chrome on GitHub's computers when a pull request changes the page or its map
-  library, checks that the security policy blocks nothing and that the page reaches no other
-  website, and saves pictures. Its one package, playwright-core, is pinned to an exact version and
+  library or the city search, checks that the security policy blocks nothing, that the page
+  reaches no other website and that a typed city asks only for its one place file, and saves
+  pictures. Its one package, playwright-core, is pinned to an exact version and
   hash in `tools/near-map-check/package-lock.json`. It never runs on a schedule, because
   OpenFreeMap's terms don't allow collecting its map data automatically.
 - `/.well-known/security.txt` has to be renewed every year: the check fails 30 days before its
