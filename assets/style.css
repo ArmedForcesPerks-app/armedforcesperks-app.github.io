@@ -387,6 +387,12 @@ ol.steps li{margin:.6rem 0}
 .site-footer .links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0 0 1rem;padding:0;list-style:none}
 .site-footer .links a{font-weight:600}
 .site-footer p{margin:.45rem 0;max-width:80ch}
+/* A page whose list or map is built by a script (Deals, Free, Saved, Near me) starts with <main data-building>. Until the script has drawn the
+   first screen, the footer and the "Before you buy" box wait out of sight, so they don't sit in the middle of the screen and then jump far
+   down when the list arrives (Chrome's page-jump score). The script ends the wait (ui.js, pageReady). Without script nothing is hidden (the
+   "js" class comes from look.js), and if the script never finishes the pause ends by itself after 20 seconds. */
+.js main[data-building] .deals-foot,.js main[data-building]~.site-footer{visibility:hidden;animation:afp-unhold 0s 20s forwards}
+@keyframes afp-unhold{to{visibility:visible}}
 
 /* Screen-reader-only text */
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -836,6 +842,7 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .near-list-col .notice p{margin:0}
 .near-status{display:flex;align-items:center;gap:8px;margin:0;color:var(--text-2)}
 .near-hint{margin:0;color:var(--text-2);font-size:.94rem;line-height:1.45}
+.list-cap{margin-top:10px}
 .list-title{margin:0;color:var(--text-2);font-size:.94rem;font-weight:700}
 .list-title:focus,#list-empty:focus{outline:none}
 .list-title:focus-visible,#list-empty:focus-visible{outline:3px solid var(--link);outline-offset:2px}
@@ -934,7 +941,6 @@ a.tile:hover{color:var(--text)}
 .email-sub{font-size:.94rem;line-height:1.35}
 .email-go{width:24px;height:24px}
 .about .email-address{margin:-4px 0 0;text-align:center;font-size:1.06rem;font-weight:700;overflow-wrap:anywhere}
-.about .gov-line{margin:4px 0 0;font-size:1.06rem;font-weight:800;line-height:1.45}
 .folds{display:flex;flex-direction:column;gap:12px}
 .fold{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
 .fold>summary{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 16px;list-style:none;cursor:pointer;font-size:1.06rem;font-weight:800;border-radius:var(--r-lg)}
@@ -953,6 +959,7 @@ a.tile:hover{color:var(--text)}
 .tip-card p{margin:.5rem 0}
 .tip-card>p:last-child{margin-bottom:0}
 .va-text{line-height:1.55}
+.fold-body .row-list li:last-child{border-bottom:0}
 .row-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
 .row-list li{border-bottom:1px solid var(--border)}
 .row{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 4px;color:var(--text);text-decoration:none}

@@ -12,7 +12,7 @@ import { icon } from './icons.js';
 import { formatMoney, savingsTotals } from './savings-lib.js';
 import { openSavingsDialog } from './savings-dialog.js';
 import { clearSaved, deleteSaving, onSavedChange, savedIds, savingsEntries, storageWorks, updateSaving } from './store.js';
-import { announce, el, fillIcons, plural } from './ui.js';
+import { announce, el, fillIcons, pageReady, plural } from './ui.js';
 
 window.afpDealsStarted = true;
 
@@ -280,6 +280,7 @@ async function start() {
   const view = viewFromUrl();
   if (!storageWorks()) {
     els.storageOff.hidden = false;
+    pageReady();
     return;
   }
   wireViewLinks();
@@ -302,12 +303,14 @@ async function start() {
     refreshDeals();
     renderSavings();
   });
-  els.clearBox.hidden = false;
   showView(view);
   await loadDeals();
   renderDeals();
   // Entries link to their deals only once it's known the deal is still listed.
   renderSavings();
+  // The "Clear saved data" box and the footer wait for the list, so they don't jump down when it is drawn.
+  els.clearBox.hidden = false;
+  pageReady();
 }
 
 start();

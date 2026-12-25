@@ -37,7 +37,7 @@ import { dealsForMoment, momentOf, momentsWithDeals } from './moments.js';
 import { groupIcon, momentIcon } from './phosphor.js';
 import { createSearcher } from './search-client.js';
 import { onSavedChange, savedIds, storageWorks } from './store.js';
-import { el, fillIcons, plural } from './ui.js';
+import { el, fillIcons, orList, pageReady, plural } from './ui.js';
 
 window.afpDealsStarted = true;
 
@@ -70,7 +70,7 @@ const SORTS = ['standard', 'percent', 'dollars'];
 const GROUP_TITLES = {
   percent: 'Percent off',
   dollarsOff: 'Dollars off',
-  dollarsPaid: 'Grants, aid and payments',
+  dollarsPaid: 'Grants, aid, and payments',
   rest: 'Everything else',
 };
 // When nothing in the list has that kind of number, so the order stays the same.
@@ -309,11 +309,11 @@ function updateCount() {
   if (view.kind === 'moment') parts.push(`for ${view.moment.label}`);
   if (filters.statuses.length) {
     const words = filters.statuses.map((k) => STATUS_WORDS[k]);
-    parts.push(`for ${words.length > 1 ? words.slice(0, -1).join(', ') + ' or ' + words[words.length - 1] : words[0]}`);
+    parts.push(`for ${orList(words)}`);
   }
   if (filters.group) parts.push(`in ${CATEGORY_GROUPS.find((g) => g.key === filters.group).label}`);
   if (filters.category) parts.push(`in ${filters.category}`);
-  if (filters.audiences.length) parts.push(`tagged ${filters.audiences.map((a) => AUDIENCE_WORDS[a]).join(' or ')}`);
+  if (filters.audiences.length) parts.push(`tagged ${orList(filters.audiences.map((a) => AUDIENCE_WORDS[a]))}`);
   if (filters.query.trim()) parts.push(`matching "${filters.query.trim()}"`);
   const order = sort === 'percent' ? ', most percent off first' : sort === 'dollars' ? ', most dollars off first' : '';
   setCount(seen, `${plural(total, 'deal', 'deals')}${parts.length ? ' ' + parts.join(' ') : ''}${order}`);
@@ -656,6 +656,7 @@ async function start() {
     console.error('Deals page:', err);
     els.count.textContent = '';
     els.error.hidden = false;
+    pageReady();
     return;
   }
   deals = file.deals;
@@ -688,6 +689,8 @@ async function start() {
   wire();
   els.filters.hidden = false;
   render();
+  // The list is drawn: the footer and the "Before you buy" box can show without jumping.
+  pageReady();
   openFromHash();
 }
 
