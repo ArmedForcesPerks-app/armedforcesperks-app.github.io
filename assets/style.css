@@ -588,6 +588,67 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .deals-foot{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
 .deals-foot h2{font-size:1.25rem;font-weight:800}
 
+/* ----- Home page: the app's Home and About screens, one after the other ----- */
+/* Home: the top of the page is the app's Home tab. Its pieces are links, so they work without a script. */
+.home-wrap{padding-bottom:2.5rem}
+.search input:disabled{cursor:not-allowed}
+.search-go{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:0;border-radius:var(--r-sm);background:none;color:var(--link);font:inherit;font-size:.94rem;font-weight:800;cursor:pointer}
+.search-go:hover{color:var(--link-hover)}
+a.tile{text-decoration:none}
+a.tile:hover{color:var(--text)}
+/* The Ending soon row keeps one height whether it shows the plain link or the live cards, so nothing jumps. */
+.home-wrap .end-card{min-height:112px}
+.end-see{justify-content:center;gap:2px;border-color:var(--border-strong)}
+.home-browse{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.home-browse .updated{margin:0;min-height:1.6em;text-align:center}
+.home-app{margin:4px 0 0;color:var(--text-2);font-size:.94rem;line-height:1.5;text-align:center}
+
+/* About: the app's About tab. The email button, the one-line notice, five folded sections, the VA
+   claims notice with its links, and the More list. */
+.about{display:flex;flex-direction:column;gap:12px;margin-top:2rem;padding-top:.5rem;border-top:1px solid var(--border)}
+.about .sec-title{margin:12px 0 0}
+.about p{margin:0}
+.email-card{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--r-lg);background:var(--primary);color:#fff;text-decoration:none}
+.email-card:hover{background:var(--primary-hover);color:#fff}
+.email-card:focus-visible{outline-color:var(--text)}
+.email-ic{width:28px;height:28px}
+.email-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.email-title{font-size:1.25rem;font-weight:800;line-height:1.25}
+.email-sub{font-size:.94rem;line-height:1.35}
+.email-go{width:24px;height:24px}
+.about .email-address{margin:-4px 0 0;text-align:center;font-size:1.06rem;font-weight:700;overflow-wrap:anywhere}
+.about .gov-line{margin:4px 0 0;font-size:1.06rem;font-weight:800;line-height:1.45}
+.folds{display:flex;flex-direction:column;gap:12px}
+.fold{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.fold>summary{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 16px;list-style:none;cursor:pointer;font-size:1.06rem;font-weight:800;border-radius:var(--r-lg)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:hover{background:var(--surface-strong)}
+.fold>summary:focus-visible{outline-offset:-3px}
+.fold[open]>summary{border-bottom:1px solid var(--border);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.fold-ic{width:26px;height:26px;color:var(--link)}
+.fold-title{flex:1;min-width:0}
+.fold-chev{width:24px;height:24px;color:var(--text-2);transition:transform .15s}
+.fold[open] .fold-chev{transform:rotate(180deg)}
+.fold-body{display:flex;flex-direction:column;gap:10px;padding:12px 16px 16px}
+.fold-body p{line-height:1.55}
+.tip-card{margin:4px 0}
+.tip-card h2{font-size:1.15rem;font-weight:800;margin:0 0 .5rem}
+.tip-card p{margin:.5rem 0}
+.tip-card>p:last-child{margin-bottom:0}
+.va-text{line-height:1.55}
+.row-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.row-list li{border-bottom:1px solid var(--border)}
+.row{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 4px;color:var(--text);text-decoration:none}
+.row:hover{background:var(--surface-strong);color:var(--text)}
+.row:focus-visible{outline-offset:-3px}
+.row-ic{width:26px;height:26px;color:var(--link)}
+.row-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.row-title{font-size:1.06rem;font-weight:800;line-height:1.3}
+.row-detail{color:var(--text-2);font-size:.94rem;line-height:1.4}
+.nowrap{white-space:nowrap}
+@media (max-width:300px){.nowrap{white-space:normal}}
+.row-go{width:22px;height:22px;color:var(--text-2)}
+
 @media (min-width:720px){
   .suggest-list{grid-template-columns:1fr 1fr}
   /* With room to spare, the life moments wrap instead of swiping. */
@@ -630,7 +691,7 @@ a.entry-main:hover .entry-name{text-decoration:underline}
   .sheet-body{padding:16px 16px 14px}
 }
 @media (prefers-reduced-motion:reduce){
-  .deal-more>summary .ic,.switch,.switch::before{transition:none}
+  .deal-more>summary .ic,.fold-chev,.switch,.switch::before{transition:none}
   .spinner{animation-duration:3s}
 }
 @media print{

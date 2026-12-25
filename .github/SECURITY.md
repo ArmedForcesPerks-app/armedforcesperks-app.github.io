@@ -30,11 +30,18 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
   `assets/moments-lib.js` and `assets/register-lib.js` are generated from the app's own rules (only
   the TypeScript types removed). Don't edit them by hand.
 - The pictures on the Deals and Free pages are Phosphor Icons (MIT license), kept as inline SVG
-  paths in `assets/phosphor.js`. The license text is `assets/Phosphor-Icons-LICENSE.txt`.
+  paths in `assets/phosphor.js`. The home page (`index.html`) carries the same drawings inline, so
+  they show before any script runs. The license text is `assets/Phosphor-Icons-LICENSE.txt`.
 - Searching the deal list runs in a Web Worker (`assets/search-worker.js`, used through
   `assets/search-client.js`), so a slow phone doesn't freeze while the search index is built.
   `deals.html` allows it with `worker-src 'self'`: files from this site only, never a `blob:` or
   outside worker. The deal list is still downloaded by the page, and nothing typed leaves the browser.
+- The home page (`index.html`) works as plain links without a script. Its script (`assets/home.js`)
+  adds search (which opens the Deals page), the "Showing" box and the live Ending soon row. The
+  deal list for that row is downloaded and read in its own Web Worker (`assets/home-worker.js`),
+  only once Ending soon is on screen and never on a data saver or a very slow connection, so the
+  page needs `script-src`, `connect-src` and `worker-src` `'self'`, like `deals.html`. It keeps
+  nothing and sends nothing; the "who is it for" choices live only in the page address.
 - `assets/vendor/maplibre-gl/` is the map library MapLibre GL JS, copied unchanged from its npm
   package with its license (BSD 3-Clause). `assets/vendor/maplibre-gl/README.md` says which
   version and how to update it.

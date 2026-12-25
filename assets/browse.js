@@ -67,14 +67,17 @@ export function pageLink(path, who, extra = {}) {
   return qs ? `${path}?${qs}` : path;
 }
 
+/** The menu and footer pages that read "who is it for" from their address: Home, Deals and Free. */
+const WHO_PAGES = ['/', '/deals.html', '/free.html'];
+
 /**
- * Makes the menu and footer links to Deals and Free carry the choices, so picking "Veterans" once is
- * enough when moving between the two pages. The choices are never stored: they travel in the link.
+ * Makes the menu and footer links to Home, Deals and Free carry the choices, so picking "Veterans"
+ * once is enough when moving between those pages. The choices are never stored: they travel in the link.
  */
 export function carryWho(who) {
   for (const a of document.querySelectorAll('.nav a, .site-footer .links a')) {
     a.dataset.path ??= a.getAttribute('href');
-    if (a.dataset.path === '/deals.html' || a.dataset.path === '/free.html') a.setAttribute('href', pageLink(a.dataset.path, who));
+    if (WHO_PAGES.includes(a.dataset.path)) a.setAttribute('href', pageLink(a.dataset.path, who));
   }
 }
 
