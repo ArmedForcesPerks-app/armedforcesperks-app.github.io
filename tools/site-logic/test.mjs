@@ -692,6 +692,14 @@ test('paid links stay off on the website until someone turns them on on purpose'
   assert.match(card, /rel[^;]*sponsored/, 'a paid link is marked rel="sponsored"');
 });
 
+test('the email notice keeps the link out of the page markup and only ever opens a mailto: link', () => {
+  const code = read('assets/site.js');
+  // The link used to wait in a data-href attribute and was read back from it; code scanning rightly flagged that.
+  assert.ok(!/data-href/.test(code), 'site.js keeps the email link in the page markup');
+  assert.deepEqual(code.match(/location\.href\s*=\s*[^;]+;/g), ['location.href = target;'], 'site.js navigates to something other than the checked link');
+  assert.ok(/function mailtoOnly\(/.test(code) && /\/\^mailto:\/i\.test\(/.test(code), 'the mailto: check is gone');
+});
+
 test('every page that has a way to email us shows the "before you email us" notice', () => {
   const site = read('assets/site.js');
   assert.match(site, /Before you email us/);

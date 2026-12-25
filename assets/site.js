@@ -208,6 +208,8 @@
   // ---------------------------------------------------------------------------
 
   var mailDialog = null;
+  // The email link waits here, not in the page's markup, until the visitor presses "Open my email app".
+  var pendingMail = '';
   var NEVER_SEND = [
     'Social Security number',
     'DoD ID number or military ID card',
@@ -215,6 +217,17 @@
     'Medical records or VA claim details',
     'Passwords, bank account or card numbers',
   ];
+
+  /** The link, but only if it really is an email (mailto:) link; anything else gives an empty text. */
+  function mailtoOnly(href) {
+    var text = String(href);
+    if (!/^mailto:/i.test(text)) return '';
+    try {
+      return new URL(text).protocol === 'mailto:' ? 'mailto:' + text.slice(7) : '';
+    } catch (e) {
+      return '';
+    }
+  }
 
   function buildMailDialog() {
     var list = h('ul', { class: 'never-list' });
@@ -237,10 +250,12 @@
     back.addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
     go.addEventListener('click', function () {
-      var href = dialog.getAttribute('data-href');
+      var target = mailtoOnly(pendingMail);
+      pendingMail = '';
       dialog.close();
-      document.dispatchEvent(new CustomEvent('afp:mail-open', { detail: { href: href } }));
-      window.location.href = href;
+      if (!target) return;
+      document.dispatchEvent(new CustomEvent('afp:mail-open', { detail: { href: target } }));
+      window.location.href = target;
     });
     document.body.appendChild(dialog);
     return dialog;
@@ -248,8 +263,10 @@
 
   /** Shows the notice; the visitor's own email app opens only when they press "Open my email app". */
   function showMailNotice(href) {
+    var target = mailtoOnly(href);
+    if (!target) return;
+    pendingMail = target;
     if (!mailDialog) mailDialog = buildMailDialog();
-    mailDialog.setAttribute('data-href', href);
     mailDialog.showModal();
     mailDialog.querySelector('.btn-gold').focus();
   }
