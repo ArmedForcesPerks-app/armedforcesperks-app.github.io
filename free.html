@@ -15,11 +15,13 @@
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0a1f4d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060d1f" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Graduate.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/look.js"></script>
+  <script src="/assets/site.js" defer></script>
   <link rel="preload" href="/data/deals.json" as="fetch" crossorigin="anonymous">
   <script src="/assets/deals-check.js" defer></script>
   <script type="module" src="/assets/free.js"></script>
@@ -65,12 +67,11 @@
           <p><strong>We couldn't load the list.</strong> Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let us know</a>.</p>
         </div>
 
-        <h2 class="visually-hidden">Free perks</h2>
+        <div class="list-bar" id="list-bar" hidden></div>
+        <h2 class="visually-hidden" id="list-title" tabindex="-1">Free perks</h2>
         <ul class="deal-list" id="deal-list"></ul>
         <div class="empty" id="empty" hidden></div>
-        <div class="more-row">
-          <button type="button" class="btn btn-secondary" id="more" hidden>Show more free perks</button>
-        </div>
+        <nav class="pager" id="pager" hidden></nav>
 
         <div class="deals-foot">
           <h2>Before you go</h2>

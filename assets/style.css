@@ -1,9 +1,10 @@
 /* Armed Forces Perks: site styles, matching the app's look (app repo src/constants/theme.ts):
-   the black logo band with a thin red, white and blue stripe, Plus Jakarta Sans for text, the
-   Graduate logo lettering for titles, navy for the big areas (discount blocks, buttons, picked
-   filters), gold only as a small accent (saved deals, the open page in the menu, the Ending soon
-   heading and dates), green for "Verified" and money saved, orange for "Ended". Light or dark
-   follows the device's setting.
+   the navy logo band with a thin red, white and blue stripe, Plus Jakarta Sans for text, the
+   Graduate logo lettering for titles, navy and blue for the big areas (discount blocks, buttons,
+   picked filters), gold as the accent (saved deals, the open page in the menu, the current page
+   number, the Ending soon heading and dates), green for "Verified" and money saved, orange for
+   "Ended". Visitors can pick a color scheme (Colorful, Navy and gold, Bright blue) and Light, Dark
+   or Match my device; the choice is saved only in their browser (assets/look.js, assets/site.js).
    Every text color meets WCAG AA contrast (4.5:1) on its background, and outlines and icons 3:1.
    Fonts, icons and images are the site's own files: nothing loads from other websites. */
 
@@ -17,62 +18,255 @@
    only. Served exactly as published, because its license reserves the name for unchanged copies. */
 @font-face{font-family:"Graduate";src:url(/assets/fonts/Graduate.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
 
+/* ===== Looks: color schemes, each in light and dark =====
+   Every look lists its light (--l-) and dark (--d-) colors. The three rules after them pick which set
+   shows: the visitor's Light or Dark choice (data-mode on <html>, set by /assets/look.js), else the
+   device's setting. The visitor's color scheme is data-scheme on <html> (none means Colorful).
+   To add a look: copy a block below, change its colors, add its name to look.js and site.js, and run
+   `node --test tools/site-look/test.mjs`, which checks every color pair for contrast. */
+/* Colorful (the default) and the colors the other looks start from. */
 :root{
-  color-scheme:light dark;
-  --text:#16181d; --text-2:#4a5160; --bg:#f6f7f9; --surface:#fff; --surface-strong:#e8ebf0;
-  --border:#d5dae3; --border-strong:#80868f;
-  --deal:#0a3161; --on-deal:#fff; --deal-text:#0a3161;
-  --verified:#0b6b2e; --verified-bg:#e3f4e8;
-  --link:#0a3161; --link-hover:#06224a;
-  --warn:#a84400; --warn-bg:#ffeadb;
-  --gold:#9a6700; --gold-bg:#fff0c2; --gold-glow:rgba(154,103,0,.33); --gold-fill:#f2b705; --on-gold:#0a3161;
-  --ending:#d62828; --on-ending:#fff;
-  --money:#0b6b2e; --money-bg:#e3f4e8;
-  --info-bg:#e8eef8;
-  --primary:#0a3161; --primary-hover:#06224a;
-  --selected:#0a3161; --on-selected:#fff;
-  --no:#9b1c22;
-  --header:#121212; --on-header:#fff; --on-header-2:#c9ccd3;
-  --hero:#0a3161; --hero-end:#06224a; --on-hero:#fff; --on-hero-2:#d6e2f7;
-  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.08);
-  --red:#e31b23; --white:#fff; --blue:#1452f5;
+  --l-text:#16181d; --l-text-2:#4a5160;
+  --l-bg:#f1f4fb; --l-surface:#fff; --l-surface-strong:#e3eaf7;
+  --l-border:#cdd7ec; --l-border-strong:#7589b6;
+  --l-deal:#0a3161; --l-on-deal:#fff; --l-deal-text:#0a3161;
+  --l-verified:#0b6b2e; --l-verified-bg:#e3f4e8;
+  --l-link:#0a3161; --l-link-hover:#06224a;
+  --l-warn:#a84400; --l-warn-bg:#ffeadb;
+  --l-gold:#8a5a00; --l-gold-bg:#fff0c2; --l-gold-glow:rgba(138,90,0,.33); --l-gold-fill:#ffc93c; --l-on-gold:#0a1f4d;
+  --l-ending:#d62828; --l-on-ending:#fff;
+  --l-money:#0b6b2e; --l-money-bg:#e3f4e8;
+  --l-info-bg:#e3eaf7;
+  --l-primary:#0a3161; --l-primary-hover:#06224a;
+  --l-selected:#0a3161; --l-on-selected:#fff;
+  --l-no:#9b1c22;
+  --l-header:#0a1f4d; --l-on-header:#fff; --l-on-header-2:#c9d6f2;
+  --l-hero:#1b52c4; --l-hero-end:#0a2a73; --l-on-hero:#fff; --l-on-hero-2:#dbe7ff;
+  --l-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.08);
+  --l-bg-image:none;
+  --d-text:#f2f5fb; --d-text-2:#b4c1dc;
+  --d-bg:#0b1428; --d-surface:#131f3c; --d-surface-strong:#1c2b52;
+  --d-border:#2a3e70; --d-border-strong:#5473b0;
+  --d-deal:#2f6fe0; --d-on-deal:#fff; --d-deal-text:#a9c9ff;
+  --d-verified:#7cd69b; --d-verified-bg:#13281b;
+  --d-link:#a9c9ff; --d-link-hover:#d3e4ff;
+  --d-warn:#ff9f66; --d-warn-bg:#2e1a0e;
+  --d-gold:#ffc93c; --d-gold-bg:#3a2f10; --d-gold-glow:rgba(255,201,60,.33); --d-gold-fill:#ffc93c; --d-on-gold:#0b1428;
+  --d-ending:#d62828; --d-on-ending:#fff;
+  --d-money:#7cd69b; --d-money-bg:#13281b;
+  --d-info-bg:#132a57;
+  --d-primary:#2f6fe0; --d-primary-hover:#2459c0;
+  --d-selected:#ffc93c; --d-on-selected:#0b1428;
+  --d-no:#ff8a8e;
+  --d-header:#060d1f; --d-on-header:#fff; --d-on-header-2:#c4d2ee;
+  --d-hero:#2257c9; --d-hero-end:#0d2a6b; --d-on-hero:#fff; --d-on-hero-2:#dbe7ff;
+  --d-shadow:0 2px 10px rgba(0,0,0,.35);
+  --d-bg-image:none;
   --r-sm:4px; --r-md:6px; --r-lg:8px;
   --max:1080px; --narrow:760px; --gutter:1.25rem;
+  --red:#e31b23; --white:#fff; --blue:#1452f5;
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --display:"Graduate","Plus Jakarta Sans",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --text:#e6e6e6; --text-2:#aeb3bd; --bg:#121212; --surface:#1b1c20; --surface-strong:#26282d;
-    --border:#2e3138; --border-strong:#6c717c;
-    --deal:#3b66c4; --deal-text:#8fb4ff;
-    --verified:#7cd69b; --verified-bg:#13281b;
-    --link:#8fb4ff; --link-hover:#c3d6ff;
-    --warn:#ff9f66; --warn-bg:#2e1a0e;
-    --gold:#d4b15e; --gold-bg:#2b2615; --gold-glow:rgba(212,177,94,.33); --gold-fill:#d4b15e;
-    --money:#7cd69b; --money-bg:#13281b;
-    --info-bg:#16203a;
-    --primary:#3b66c4; --primary-hover:#3157ae;
-    --selected:#3b66c4;
-    --no:#ff8a8e;
-    --header:#000;
-    --hero:#17356b; --hero-end:#0e2147; --on-hero-2:#c9d6ff;
-    --shadow:none;
-  }
+/* Only Colorful gives each of the eight categories its own color: the same eight as the app, and none is
+   green, orange, red or gold, because those mean Verified or money, Ended, Ending soon and Saved. In the
+   other looks the categories use the normal blue, because a color left out here falls back to --deal-text. */
+:root:not([data-scheme]),:root[data-scheme="colorful"]{
+  --l-cat-food:#ac3273; --l-cat-shopping:#833ea7; --l-cat-travel:#007b8d; --l-cat-fun:#5c49c9;
+  --l-cat-health:#0267c7; --l-cat-homeAuto:#6e5946; --l-cat-money:#003674; --l-cat-family:#9b2d8c;
+  --d-cat-food:#f99dc6; --d-cat-shopping:#d4a4f2; --d-cat-travel:#6dd6e6; --d-cat-fun:#adabff;
+  --d-cat-health:#65a7fa; --d-cat-homeAuto:#cfb9a7; --d-cat-money:#b4d0f5; --d-cat-family:#eda0de;
 }
+/* Navy and gold: deep navy with gold highlights, no category colors. */
+:root[data-scheme="navy"]{
+  --l-bg:#eef3fc; --l-surface-strong:#e1eaf9; --l-border:#c9d6ee; --l-info-bg:#e1eaf9;
+  --d-bg:#0a1630; --d-surface:#12234a; --d-surface-strong:#1a2f60; --d-border:#27407a; --d-info-bg:#132a57;
+  --d-header:#06102a;
+  --d-bg-image:linear-gradient(#0a1630,#0d1f45 700px,#0a1630);
+}
+/* Bright blue: crisp electric blue, glowing cards. */
+:root[data-scheme="bright"]{
+  --l-text:#0b1226; --l-bg:#eef4ff; --l-surface-strong:#dfe9ff; --l-border:#c3d3f7; --l-border-strong:#6b8bd3;
+  --l-deal:#1a56ff; --l-deal-text:#1647d6; --l-link:#1647d6; --l-link-hover:#0f35a8;
+  --l-primary:#1a56ff; --l-primary-hover:#1346d6; --l-selected:#1a56ff;
+  --l-gold-fill:#ffd23f; --l-on-gold:#06123a;
+  --l-header:#06123a; --l-hero:#1b4dff; --l-hero-end:#0a62cc; --l-on-hero-2:#eef4ff;
+  --l-info-bg:#dfe9ff;
+  --l-shadow:0 4px 14px rgba(26,86,255,.14);
+  --d-text:#f4f8ff; --d-text-2:#a9bbe0; --d-bg:#050b1c; --d-surface:#0d1731; --d-surface-strong:#14224a;
+  --d-border:#1f3470; --d-border-strong:#4468c8;
+  --d-deal:#2f68f5; --d-deal-text:#8cb4ff; --d-link:#7fb0ff; --d-link-hover:#c0d6ff;
+  --d-primary:#2f68f5; --d-primary-hover:#1f55e0; --d-selected:#2f68f5; --d-on-selected:#fff;
+  --d-gold-fill:#ffd23f; --d-on-gold:#050b1c;
+  --d-header:#030818; --d-on-header-2:#b9c9ee; --d-hero:#1b4dff; --d-hero-end:#0a62cc; --d-on-hero-2:#eef4ff;
+  --d-info-bg:#0e1d44;
+  --d-shadow:0 0 0 1px rgba(58,123,255,.3),0 6px 18px rgba(31,80,255,.2);
+  --d-bg-image:radial-gradient(900px 500px at 50% -120px,#10265e,#050b1c);
+}
+/* Which set shows: Light or Dark if the visitor picked one, else the device's setting. */
+:root{color-scheme:light dark;
+    --text:var(--l-text);
+    --text-2:var(--l-text-2);
+    --bg:var(--l-bg);
+    --surface:var(--l-surface);
+    --surface-strong:var(--l-surface-strong);
+    --border:var(--l-border);
+    --border-strong:var(--l-border-strong);
+    --deal:var(--l-deal);
+    --on-deal:var(--l-on-deal);
+    --deal-text:var(--l-deal-text);
+    --verified:var(--l-verified);
+    --verified-bg:var(--l-verified-bg);
+    --link:var(--l-link);
+    --link-hover:var(--l-link-hover);
+    --warn:var(--l-warn);
+    --warn-bg:var(--l-warn-bg);
+    --gold:var(--l-gold);
+    --gold-bg:var(--l-gold-bg);
+    --gold-glow:var(--l-gold-glow);
+    --gold-fill:var(--l-gold-fill);
+    --on-gold:var(--l-on-gold);
+    --ending:var(--l-ending);
+    --on-ending:var(--l-on-ending);
+    --money:var(--l-money);
+    --money-bg:var(--l-money-bg);
+    --info-bg:var(--l-info-bg);
+    --primary:var(--l-primary);
+    --primary-hover:var(--l-primary-hover);
+    --selected:var(--l-selected);
+    --on-selected:var(--l-on-selected);
+    --no:var(--l-no);
+    --header:var(--l-header);
+    --on-header:var(--l-on-header);
+    --on-header-2:var(--l-on-header-2);
+    --hero:var(--l-hero);
+    --hero-end:var(--l-hero-end);
+    --on-hero:var(--l-on-hero);
+    --on-hero-2:var(--l-on-hero-2);
+    --shadow:var(--l-shadow);
+    --bg-image:var(--l-bg-image);
+    --cat-food:var(--l-cat-food,var(--l-deal-text));
+    --cat-shopping:var(--l-cat-shopping,var(--l-deal-text));
+    --cat-travel:var(--l-cat-travel,var(--l-deal-text));
+    --cat-fun:var(--l-cat-fun,var(--l-deal-text));
+    --cat-health:var(--l-cat-health,var(--l-deal-text));
+    --cat-homeAuto:var(--l-cat-homeAuto,var(--l-deal-text));
+    --cat-money:var(--l-cat-money,var(--l-deal-text));
+    --cat-family:var(--l-cat-family,var(--l-deal-text));}
+@media (prefers-color-scheme:dark){
+  :root:not([data-mode="light"]){
+    --text:var(--d-text);
+    --text-2:var(--d-text-2);
+    --bg:var(--d-bg);
+    --surface:var(--d-surface);
+    --surface-strong:var(--d-surface-strong);
+    --border:var(--d-border);
+    --border-strong:var(--d-border-strong);
+    --deal:var(--d-deal);
+    --on-deal:var(--d-on-deal);
+    --deal-text:var(--d-deal-text);
+    --verified:var(--d-verified);
+    --verified-bg:var(--d-verified-bg);
+    --link:var(--d-link);
+    --link-hover:var(--d-link-hover);
+    --warn:var(--d-warn);
+    --warn-bg:var(--d-warn-bg);
+    --gold:var(--d-gold);
+    --gold-bg:var(--d-gold-bg);
+    --gold-glow:var(--d-gold-glow);
+    --gold-fill:var(--d-gold-fill);
+    --on-gold:var(--d-on-gold);
+    --ending:var(--d-ending);
+    --on-ending:var(--d-on-ending);
+    --money:var(--d-money);
+    --money-bg:var(--d-money-bg);
+    --info-bg:var(--d-info-bg);
+    --primary:var(--d-primary);
+    --primary-hover:var(--d-primary-hover);
+    --selected:var(--d-selected);
+    --on-selected:var(--d-on-selected);
+    --no:var(--d-no);
+    --header:var(--d-header);
+    --on-header:var(--d-on-header);
+    --on-header-2:var(--d-on-header-2);
+    --hero:var(--d-hero);
+    --hero-end:var(--d-hero-end);
+    --on-hero:var(--d-on-hero);
+    --on-hero-2:var(--d-on-hero-2);
+    --shadow:var(--d-shadow);
+    --bg-image:var(--d-bg-image);
+    --cat-food:var(--d-cat-food,var(--d-deal-text));
+    --cat-shopping:var(--d-cat-shopping,var(--d-deal-text));
+    --cat-travel:var(--d-cat-travel,var(--d-deal-text));
+    --cat-fun:var(--d-cat-fun,var(--d-deal-text));
+    --cat-health:var(--d-cat-health,var(--d-deal-text));
+    --cat-homeAuto:var(--d-cat-homeAuto,var(--d-deal-text));
+    --cat-money:var(--d-cat-money,var(--d-deal-text));
+    --cat-family:var(--d-cat-family,var(--d-deal-text));}
+}
+:root[data-mode="light"]{color-scheme:light}
+:root[data-mode="dark"]{color-scheme:dark;
+    --text:var(--d-text);
+    --text-2:var(--d-text-2);
+    --bg:var(--d-bg);
+    --surface:var(--d-surface);
+    --surface-strong:var(--d-surface-strong);
+    --border:var(--d-border);
+    --border-strong:var(--d-border-strong);
+    --deal:var(--d-deal);
+    --on-deal:var(--d-on-deal);
+    --deal-text:var(--d-deal-text);
+    --verified:var(--d-verified);
+    --verified-bg:var(--d-verified-bg);
+    --link:var(--d-link);
+    --link-hover:var(--d-link-hover);
+    --warn:var(--d-warn);
+    --warn-bg:var(--d-warn-bg);
+    --gold:var(--d-gold);
+    --gold-bg:var(--d-gold-bg);
+    --gold-glow:var(--d-gold-glow);
+    --gold-fill:var(--d-gold-fill);
+    --on-gold:var(--d-on-gold);
+    --ending:var(--d-ending);
+    --on-ending:var(--d-on-ending);
+    --money:var(--d-money);
+    --money-bg:var(--d-money-bg);
+    --info-bg:var(--d-info-bg);
+    --primary:var(--d-primary);
+    --primary-hover:var(--d-primary-hover);
+    --selected:var(--d-selected);
+    --on-selected:var(--d-on-selected);
+    --no:var(--d-no);
+    --header:var(--d-header);
+    --on-header:var(--d-on-header);
+    --on-header-2:var(--d-on-header-2);
+    --hero:var(--d-hero);
+    --hero-end:var(--d-hero-end);
+    --on-hero:var(--d-on-hero);
+    --on-hero-2:var(--d-on-hero-2);
+    --shadow:var(--d-shadow);
+    --bg-image:var(--d-bg-image);
+    --cat-food:var(--d-cat-food,var(--d-deal-text));
+    --cat-shopping:var(--d-cat-shopping,var(--d-deal-text));
+    --cat-travel:var(--d-cat-travel,var(--d-deal-text));
+    --cat-fun:var(--d-cat-fun,var(--d-deal-text));
+    --cat-health:var(--d-cat-health,var(--d-deal-text));
+    --cat-homeAuto:var(--d-cat-homeAuto,var(--d-deal-text));
+    --cat-money:var(--d-cat-money,var(--d-deal-text));
+    --cat-family:var(--d-cat-family,var(--d-deal-text));}
 
 *{box-sizing:border-box}
 /* A hidden element stays hidden, whatever display its own class sets. */
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:4.75rem}
+body{margin:0;font-family:var(--font);color:var(--text);background-color:var(--bg);background-image:var(--bg-image);background-repeat:no-repeat;line-height:1.6;font-size:17px}
 img{max-width:100%;height:auto}
 a{color:var(--link);text-underline-offset:3px}
 a:hover{color:var(--link-hover)}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .site-header :focus-visible,.site-footer :focus-visible,.hero-card :focus-visible{outline-color:#fff}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:1rem;top:1rem;background:var(--surface);color:var(--link);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem;background:var(--surface);color:var(--link);padding:.5rem 1rem;z-index:100}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
 h1,h2,h3,h4,h5{line-height:1.25;color:var(--text)}
 h2{font-size:1.6rem;margin:0 0 1rem}
@@ -86,7 +280,7 @@ p{margin:.75rem 0}
 .title-font,.sec-title,.promise,.count,.group-title,.sec-label{font-family:var(--display);font-weight:400;text-transform:uppercase}
 
 /* Header: the black logo band and the red, white and blue stripe, like the top of the app. */
-.site-header{background:var(--header);color:var(--on-header)}
+.site-header{position:sticky;top:0;z-index:40;background:var(--header);color:var(--on-header)}
 .band{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.5rem;padding-top:.95rem;padding-bottom:.8rem}
 .brand{display:block;flex:0 1 380px;min-width:0;line-height:0;border-radius:2px}
 .brand img{display:block;width:100%;height:auto}
@@ -98,7 +292,7 @@ p{margin:.75rem 0}
 
 /* Welcome card: a blue gradient with a faint star, like the top of the app's Deals tab. */
 .hero-card{position:relative;overflow:hidden;background-color:var(--hero);background-image:linear-gradient(135deg,var(--hero),var(--hero-end));color:var(--on-hero);border-radius:var(--r-lg);padding:1rem 1rem 1.1rem}
-.hero-card::before{content:"";position:absolute;right:-22px;top:-26px;width:150px;height:150px;background:url(/assets/star.png) center/contain no-repeat;opacity:.1;pointer-events:none}
+.hero-card::before{content:"";position:absolute;right:-22px;top:-26px;width:150px;height:150px;background:url(/assets/star.png) center/contain no-repeat;opacity:.14;pointer-events:none}
 .hero-card>*{position:relative}
 .hero-card a:not(.btn){color:#fff}
 .promise{font-size:1.25rem;letter-spacing:.6px;line-height:1.3;margin:0 0 .5rem;color:var(--on-hero)}
@@ -170,14 +364,6 @@ section>.wrap>h2{font-family:var(--display);font-weight:400;text-transform:upper
 .box>p:first-child{margin-top:0}
 .box>p:last-child{margin-bottom:0}
 .contact-email{font-size:1.15rem;margin:0}
-/* Contact page Suggestion Box: the app's four choices as email links, laid out as cards. */
-.suggest-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:10px}
-.doc .suggest-list li{margin:0}
-.suggest{display:flex;align-items:flex-start;gap:12px;height:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);color:var(--text);text-decoration:none}
-.suggest:hover{border-color:var(--border-strong);color:var(--text)}
-.suggest>.ic{width:24px;height:24px;color:var(--link);margin-top:1px}
-.suggest-title{display:block;font-weight:800;color:var(--link)}
-.suggest-hint{display:block;color:var(--text-2);font-size:.94rem;line-height:1.4;margin-top:2px}
 .toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1rem 1.25rem;margin:0 0 1.5rem}
 .toc ol{margin:.3rem 0 0;padding-left:1.25rem}
 table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem;background:var(--surface)}
@@ -202,6 +388,69 @@ ol.steps li{margin:.6rem 0}
 
 /* Screen-reader-only text */
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Contact form: one box, "What is this about?" first, then a few boxes. */
+.contact-form{display:flex;flex-direction:column;gap:1rem;margin:1.25rem 0;padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.contact-form[hidden]{display:none}
+.contact-form .note{margin:0}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field[hidden]{display:none}
+.field>label{font-size:.94rem;font-weight:700}
+.field .req{color:var(--text-2);font-size:.82rem;font-weight:600}
+.field .hint{margin:0;font-size:.88rem;line-height:1.45}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:.6rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
+.field textarea{min-height:11rem;line-height:1.5;resize:vertical}
+.field-pair{display:grid;grid-template-columns:1fr;gap:1rem}
+.fb-lines{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .9rem;margin:1rem 0}
+.fb-lines dt{font-weight:800}
+.fb-lines dd{margin:0;overflow-wrap:anywhere}
+.fb-lines .text-btn{min-height:36px}
+.fb-body{width:100%;padding:.7rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--bg);color:var(--text);font:inherit;font-size:.94rem;line-height:1.5}
+/* The one gold button: black on solid gold, in every look. */
+.btn-gold{background:var(--gold-fill);border-color:var(--gold-fill);color:#000}
+.btn-gold:hover{background:var(--gold-fill);border-color:var(--gold-fill);color:#000;box-shadow:0 0 12px 2px var(--gold-glow)}
+.never-list{margin:0 0 4px;padding-left:1.2rem}
+.never-list li{margin:.25rem 0}
+
+/* Appearance: the button in the footer and the box it opens. */
+.look-row{margin:0 0 1rem}
+.look-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:.4rem 1rem;border:1px solid var(--on-header-2);border-radius:999px;background:transparent;color:var(--on-header);font:inherit;font-size:.9rem;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.look-btn:hover{background:rgba(255,255,255,.12)}
+.look-btn .ic{width:20px;height:20px}
+.look-sheet .sheet-body{gap:10px}
+.look-group{min-width:0;margin:0;padding:0;border:0}
+.look-group>legend{float:left;width:100%;padding:0;margin:4px 0 8px}
+.look-group>legend+*{clear:both}
+.look-opt{display:flex;align-items:center;gap:12px;min-height:56px;margin:0 0 8px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);cursor:pointer}
+.look-opt:hover{background:var(--surface-strong)}
+.look-opt:has(input:checked){border-color:var(--link);background:var(--info-bg);box-shadow:inset 0 0 0 1px var(--link)}
+.look-opt:has(input:focus-visible){outline:3px solid var(--link);outline-offset:2px}
+.look-opt input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--link)}
+.look-words{display:flex;flex:1;flex-direction:column;min-width:0}
+.look-name{font-weight:800;line-height:1.3}
+.look-hint{color:var(--text-2);font-size:.82rem;line-height:1.3}
+.look-sw{display:inline-flex;flex:none;gap:3px}
+.look-sw i{display:block;width:14px;height:24px;border:1px solid rgba(128,128,128,.6);border-radius:3px}
+.sw-colorful i:nth-child(1){background:#f99dc6}
+.sw-colorful i:nth-child(2){background:#d4a4f2}
+.sw-colorful i:nth-child(3){background:#6dd6e6}
+.sw-colorful i:nth-child(4){background:#adabff}
+.sw-colorful i:nth-child(5){background:#65a7fa}
+.sw-colorful i:nth-child(6){background:#cfb9a7}
+.sw-colorful i:nth-child(7){background:#b4d0f5}
+.sw-colorful i:nth-child(8){background:#eda0de}
+.sw-navy i:nth-child(1){background:#0a1630}
+.sw-navy i:nth-child(2){background:#2257c9}
+.sw-navy i:nth-child(3){background:#ffc93c}
+.sw-navy i:nth-child(4){background:#f2f5fb}
+.sw-bright i:nth-child(1){background:#050b1c}
+.sw-bright i:nth-child(2){background:#1b4dff}
+.sw-bright i:nth-child(3){background:#0a62cc}
+.sw-bright i:nth-child(4){background:#ffd23f}
+.look-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.look-seg .look-opt{flex-direction:column;justify-content:center;gap:6px;min-height:76px;margin:0;padding:8px 6px;text-align:center}
+.look-seg .look-words{flex:none;align-items:center}
+button.row{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
 
 /* ----- Deals page: the app's Deals tab ----- */
 .deals-wrap{max-width:calc(var(--narrow) + 2.5rem);padding-top:1rem;padding-bottom:2rem}
@@ -252,7 +501,7 @@ fieldset.group>legend+*{clear:both}
 .switch-hint{display:block;font-size:.82rem;line-height:1.4;color:var(--text-2);margin-top:2px}
 .switch{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:52px;height:32px;margin:0;border-radius:16px;background:var(--border-strong);cursor:pointer;transition:background-color .15s}
 .switch::before{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .15s}
-.switch:checked{background:var(--link)}
+.switch:checked{background:var(--primary)}
 .switch:checked::before{transform:translateX(20px)}
 .switch:disabled{cursor:not-allowed}
 .switch:focus-visible{outline:3px solid var(--link);outline-offset:3px}
@@ -274,9 +523,19 @@ fieldset.group>legend+*{clear:both}
 /* Categories: the app's eight pictures with their words, two rows of four. A picked one is filled
    navy with a check mark, so it never depends on color alone. */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:88px;padding:10px 4px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;font-size:.82rem;font-weight:700;line-height:1.25;text-align:center;cursor:pointer}
+.tile{--cat:var(--deal-text);--bar:1px;--barc:var(--border-strong);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:88px;padding:10px 4px;border:1px solid var(--border-strong);border-top:var(--bar) solid var(--barc);border-radius:var(--r-md);background:var(--surface);color:var(--text);box-shadow:var(--shadow);font:inherit;font-size:.82rem;font-weight:700;line-height:1.25;text-align:center;cursor:pointer}
 .tile:hover{background:var(--surface-strong)}
-.tile .pic{width:34px;height:34px;color:var(--deal-text)}
+.tile .pic{width:34px;height:34px;color:var(--cat)}
+/* The eight category colors: only the Colorful look has them (a color left out falls back to the blue). */
+.tile[data-group="food"]{--cat:var(--cat-food)}
+.tile[data-group="shopping"]{--cat:var(--cat-shopping)}
+.tile[data-group="travel"]{--cat:var(--cat-travel)}
+.tile[data-group="fun"]{--cat:var(--cat-fun)}
+.tile[data-group="health"]{--cat:var(--cat-health)}
+.tile[data-group="homeAuto"]{--cat:var(--cat-homeAuto)}
+.tile[data-group="money"]{--cat:var(--cat-money)}
+.tile[data-group="family"]{--cat:var(--cat-family)}
+:root:not([data-scheme]) .tile,:root[data-scheme="colorful"] .tile{--bar:4px;--barc:var(--cat)}
 .tile .tile-check{display:none;position:absolute;top:4px;right:4px;width:14px;height:14px}
 .tile[aria-pressed="true"],.tile[aria-pressed="true"]:hover{background:var(--selected);border-color:var(--selected);color:var(--on-selected)}
 .tile[aria-pressed="true"] .pic{color:var(--on-selected)}
@@ -285,7 +544,7 @@ fieldset.group>legend+*{clear:both}
 /* Life moments: one row of buttons you swipe sideways. It runs out to the screen's edges so the next
    button peeks in. */
 .moments,.end-row{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1 * var(--gutter));padding:2px var(--gutter) 6px;scrollbar-width:thin}
-.moment{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-size:.94rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.moment{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);box-shadow:var(--shadow);font-size:.94rem;font-weight:700;text-decoration:none;white-space:nowrap}
 .moment:hover{background:var(--surface-strong);color:var(--text)}
 .moment .pic{width:26px;height:26px;color:var(--deal-text)}
 
@@ -445,6 +704,7 @@ html:has(.sheet[open]){overflow:hidden}
 .sheet-error:empty{margin-top:-8px}
 .sheet-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .sheet-buttons .btn{flex:1 1 140px}
+.mail-sheet .sheet-buttons .btn{flex:1 1 210px}
 .sheet-privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px}
 .sheet-privacy .ic{width:16px;height:16px}
 
@@ -584,7 +844,33 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .empty .sec-title{margin:12px 0 0}
 .empty .wrap-chips{justify-content:center}
 
-.more-row{text-align:center;margin:1.5rem 0 .5rem}
+#list-title:focus{outline:none}
+/* Above the list: "Showing 1 to 25 of 6,944 deals" and how many to a page. */
+.list-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:4px 0 12px}
+.list-bar[hidden]{display:none}
+.showing{margin:0;color:var(--text-2);font-size:.94rem}
+.per-label{display:inline-flex;align-items:center;gap:8px;font-size:.94rem;font-weight:700}
+.per-page{min-height:44px;padding:0 10px;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:inherit;font-size:.94rem;font-weight:700;cursor:pointer}
+/* Page numbers under a long list: the page you are on is gold, so it stands out. */
+.pager{display:flex;flex-direction:column;align-items:center;gap:10px;margin:1.5rem 0 .5rem}
+.pager[hidden]{display:none}
+.pager-status{margin:0;color:var(--text-2);font-size:.88rem;font-weight:600;text-align:center}
+.pager-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 6px;width:100%}
+.pager-nums{display:flex;align-items:center;justify-content:center;gap:4px;order:-1;flex:1 0 100%;margin:0;padding:0;list-style:none}
+.pg{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:44px;min-height:44px;padding:0 10px;border:2px solid var(--gold);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;font-size:.94rem;font-weight:700;line-height:1;text-decoration:none}
+a.pg:hover{background:var(--surface-strong);color:var(--text)}
+.pg .ic{width:20px;height:20px}
+/* The open page: black on solid gold, in every look (the gold fill is always bright, so never dark on dark). */
+.pg-current{background:var(--gold-fill);color:#000;box-shadow:0 0 12px 2px var(--gold-glow);font-weight:800}
+.pg-gap{min-width:22px;color:var(--text-2);font-weight:700;text-align:center}
+.pg-step{flex:1 1 40%;max-width:180px;gap:4px}
+.pg-prev .ic{transform:rotate(180deg)}
+.pg-off{visibility:hidden}
+@media (min-width:720px){
+  .pager-row{flex-wrap:nowrap;width:auto}
+  .pager-nums{order:0;flex:0 1 auto}
+  .pg-step{flex:0 0 auto;padding:0 14px}
+}
 .deals-foot{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
 .deals-foot h2{font-size:1.25rem;font-weight:800}
 
@@ -650,7 +936,7 @@ a.tile:hover{color:var(--text)}
 .row-go{width:22px;height:22px;color:var(--text-2)}
 
 @media (min-width:720px){
-  .suggest-list{grid-template-columns:1fr 1fr}
+  .field-pair{grid-template-columns:1fr 1fr}
   /* With room to spare, the life moments wrap instead of swiping. */
   .moments{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 6px}
   .chips{flex-wrap:wrap;overflow:visible}
@@ -664,7 +950,7 @@ a.tile:hover{color:var(--text)}
 }
 @media (min-width:960px){
   .near-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
-  .near-map-col{position:sticky;top:12px}
+  .near-map-col{position:sticky;top:5.5rem}
   .map-box{height:calc(100vh - 140px);height:calc(100svh - 140px);min-height:420px;max-height:900px}
   .near-list-col{padding-top:0}
 }
@@ -672,6 +958,9 @@ a.tile:hover{color:var(--text)}
   :root{--gutter:1rem}
   body{font-size:16px}
   .wrap{padding:0 1rem}
+  /* On a phone the logo scrolls away and the menu stays: the bar slides up by the logo's height
+     (its padding, the picture, half the gap) and then sticks. The picture is 106/1600 as tall as wide. */
+  .site-header{top:calc(-1 * (1.025rem + min(360px,100vw - 2rem) * .06625))}
   .band{justify-content:center;padding-top:.8rem;padding-bottom:.55rem;gap:.45rem}
   .brand{flex:0 1 100%;max-width:360px;margin:0 auto}
   .nav{justify-content:center;gap:0}
@@ -690,11 +979,18 @@ a.tile:hover{color:var(--text)}
   .sheet{margin-top:max(16px,6vh)}
   .sheet-body{padding:16px 16px 14px}
 }
+/* A short window (a phone turned sideways): a bar that follows would leave too little room to read. */
+@media (max-height:520px){
+  .site-header{position:static}
+  html{scroll-padding-top:0}
+  .near-map-col{top:12px}
+}
 @media (prefers-reduced-motion:reduce){
   .deal-more>summary .ic,.fold-chev,.switch,.switch::before{transition:none}
   .spinner{animation-duration:3s}
 }
 @media print{
+  .site-header{position:static}
   .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data,.map-buttons,.near-chips{display:none}
   .hero-card{background:none;color:#000;border:1px solid #888}
   .hero-card *{color:#000!important}
