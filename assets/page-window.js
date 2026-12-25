@@ -40,6 +40,6 @@ export const PAGE_SIZES = [25, 50, 100];
 
 /** A page size from a page address ("?per=50"): one of PAGE_SIZES, else the usual 25. */
 export function sizeFromParam(value) {
-  const n = Number(value);
+  const n = /^\d{1,3}$/.test(value ?? '') ? Number(value) : 0;
   return PAGE_SIZES.includes(n) ? n : PAGE_SIZES[0];
 }

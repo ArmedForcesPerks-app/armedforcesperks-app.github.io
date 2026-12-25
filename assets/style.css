@@ -295,6 +295,8 @@ p{margin:.75rem 0}
 .hero-card::before{content:"";position:absolute;right:-22px;top:-26px;width:150px;height:150px;background:url(/assets/star.png) center/contain no-repeat;opacity:.14;pointer-events:none}
 .hero-card>*{position:relative}
 .hero-card a:not(.btn){color:#fff}
+.for-us{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 .65rem;padding:.22rem .8rem .22rem .5rem;border:1px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.3px;line-height:1.3}
+.for-us .star-ic{flex:none;width:18px;height:18px;fill:#fff}
 .promise{font-size:1.25rem;letter-spacing:.6px;line-height:1.3;margin:0 0 .5rem;color:var(--on-hero)}
 .hero-card h1{color:var(--on-hero);margin:0 0 .5rem;font-size:1.65rem;font-weight:800;line-height:1.2}
 .hero-card .tagline{color:var(--on-hero-2);font-size:.94rem;line-height:1.45;margin:0 0 .5rem}
@@ -401,6 +403,13 @@ ol.steps li{margin:.6rem 0}
 .field input,.field select,.field textarea{width:100%;min-height:48px;padding:.6rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
 .field textarea{min-height:11rem;line-height:1.5;resize:vertical}
 .field-pair{display:grid;grid-template-columns:1fr;gap:1rem}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.form-actions .btn{flex:1 1 200px}
+.field .counter{color:var(--text-2);font-variant-numeric:tabular-nums}
+.field .limit-note:empty{display:none}
+.field .limit-note{color:var(--text);font-weight:700}
+.field .sensitive-note:empty{display:none}
+.field .sensitive-note{padding:8px 10px;border-left:4px solid var(--warn);border-radius:var(--r-sm);background:var(--warn-bg);color:var(--warn);font-weight:700}
 .fb-lines{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .9rem;margin:1rem 0}
 .fb-lines dt{font-weight:800}
 .fb-lines dd{margin:0;overflow-wrap:anywhere}
@@ -425,7 +434,8 @@ ol.steps li{margin:.6rem 0}
 .look-opt:hover{background:var(--surface-strong)}
 .look-opt:has(input:checked){border-color:var(--link);background:var(--info-bg);box-shadow:inset 0 0 0 1px var(--link)}
 .look-opt:has(input:focus-visible){outline:3px solid var(--link);outline-offset:2px}
-.look-opt input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--link)}
+.look-opt input{flex:none;appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--text-2);border-radius:50%;background:transparent}
+.look-opt input:checked{border-color:var(--link);background:radial-gradient(circle,var(--link) 0 44%,transparent 49%)}
 .look-words{display:flex;flex:1;flex-direction:column;min-width:0}
 .look-name{font-weight:800;line-height:1.3}
 .look-hint{color:var(--text-2);font-size:.82rem;line-height:1.3}
@@ -662,6 +672,8 @@ table.elig td .ic{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .legal-notes{margin:0;padding-left:1.2rem;color:var(--text-2);font-size:.82rem;line-height:1.45}
 .legal-notes li{margin:.15rem 0}
 .deal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.remind{margin-top:10px}
+.remind .small{margin:6px 0 0}
 
 /* Save: the app's bookmark. An outline when not saved; a solid gold bookmark with a soft gold
    glow when saved, so the shape changes too, never only the color. */
@@ -786,7 +798,26 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .text-btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:48px;padding:0 2px;border:0;background:none;color:var(--link);font:inherit;font-size:.94rem;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .text-btn:hover{color:var(--link-hover)}
 .text-btn .ic{width:20px;height:20px}
-.near-chips{margin:0 -3px 10px}
+.place-form{display:flex;flex-direction:column;gap:8px;max-width:640px;margin:0 0 14px;padding:14px}
+.place-label{font-weight:800;font-size:1.02rem;line-height:1.3}
+.place-row{display:flex;gap:8px;align-items:stretch}
+.place-input{flex:1;min-width:0;min-height:48px;padding:0 12px;border:2px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
+.place-input:focus-visible{outline:3px solid var(--link);outline-offset:1px;border-color:var(--link)}
+.place-go{flex:none;min-height:48px;padding:0 20px}
+.place-hint{margin:0;color:var(--text-2);font-size:.88rem;line-height:1.4}
+.place-here{align-self:flex-start}
+.place-status{margin:0;font-weight:700;line-height:1.4}
+.place-status[data-tone="problem"]{padding:8px 10px;border-left:4px solid var(--warn);border-radius:var(--r-sm);background:var(--warn-bg);color:var(--warn)}
+.place-alts{margin:0}
+.place-alts-title{margin:0 0 6px;font-size:.94rem;font-weight:700}
+.place-alts-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.near-pick{max-width:880px;margin:0 0 10px}
+.near-pick-title{margin:0 0 6px;color:var(--text-2);font-size:.94rem;font-weight:700}
+.near-tiles{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+.near-tiles .tile{min-height:80px;font-size:.78rem}
+.near-tiles .tile .pic{width:30px;height:30px}
+.places-slot:empty{display:none}
+.places-slot{margin:0 0 10px}
 .map-box{position:relative;height:42vh;height:42svh;min-height:240px;max-height:560px;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-strong)}
 /* The map library's own stylesheet loads later and sets .maplibregl-map to position:relative. */
 .map-box>.map{position:absolute;inset:0}
@@ -991,7 +1022,7 @@ a.tile:hover{color:var(--text)}
 }
 @media print{
   .site-header{position:static}
-  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data,.map-buttons,.near-chips{display:none}
+  .site-header .nav,.site-footer,.skip,.filters,.more-row,.deal-more>summary,.save-btn,.deal-pair,.view-tabs,.icon-btn,.clear-data,.map-buttons,.near-pick,.place-form{display:none}
   .hero-card{background:none;color:#000;border:1px solid #888}
   .hero-card *{color:#000!important}
   a{color:inherit}

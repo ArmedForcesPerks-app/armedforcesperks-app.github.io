@@ -21,17 +21,20 @@ import {
   STATUS_TAG,
   todayIso,
 } from './deals-lib.js';
+import { copyToClipboard } from './clipboard.js';
 import { categoryIcon, icon } from './icons.js';
 import { groupIcon } from './phosphor.js';
 import { openRegister } from './register-dialog.js';
 import { hasRegister } from './register-lib.js';
 import { formatMoney } from './savings-lib.js';
+import { canRemind, downloadReminder } from './reminder.js';
 import { openSavingsDialog } from './savings-dialog.js';
+import { dealShareText, reportProblemUrl } from './share.js';
 import { addSaving, savedIds, toggleSaved } from './store.js';
 import { announce, el } from './ui.js';
 
 const PAID_LINK_BADGE = 'Paid link';
-const PAID_LINK_NOTICE = 'Paid link: we earn a commission if you buy. You pay nothing extra.';
+const PAID_LINK_NOTICE = 'Paid link: we may earn a commission or other compensation if you buy. You pay nothing extra.';
 const GOVERNMENT_NOTICE =
   'Armed Forces Perks is not a government website and does not represent any government agency. This summary is based on the official government source linked below. Check that source for the full, current rules.';
 const FINANCIAL_NOTICE =
@@ -99,11 +102,20 @@ function notHonoredMailto(deal) {
   return `mailto:${SUGGESTIONS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-// The website never uses affiliate links: every deal button goes straight to the business's own
-// page, even when the deal list has an affiliate link for the app. GitHub Pages isn't meant for
-// sites built around commercial transactions, so affiliate links stay in the app (rule 7 in
-// the app repo's docs/LEGAL-COMPLIANCE.md). Before turning this on, move the site to a host
-// that allows commercial sites and update the privacy policy, terms, disclosures and footers.
+// Paid links on the website. A deal's data can carry a paid link (an affiliate or ambassador link) in
+// `affiliateUrl`. The website uses it only while this switch is on. It is off: every deal button goes
+// straight to the business's own page, even when the deal list has a paid link for the app.
+//
+// When it is on, a deal that has such a link is labeled "Paid link" on its card, with the line above its
+// button (PAID_LINK_NOTICE), and its button gets rel="sponsored". No page wording changes: the footers,
+// the home page, the Deals page, the disclosures, the privacy policy and the terms already cover paid
+// links, and they do not say whether any link is paid today.
+//
+// Before turning it on:
+//  1. GitHub Pages is not meant for sites built around commercial transactions (GitHub's "Usage limits"
+//     page), which is why the app repo's docs/LEGAL-COMPLIANCE.md (rule 7) kept paid links off the site.
+//     Move the site to a host that allows it, or decide to accept the risk.
+//  2. Recheck every "No ads" line on the site (listed in .github/SECURITY.md) and the privacy policy.
 const WEBSITE_AFFILIATE_LINKS = false;
 
 function usesAffiliate(deal) {
@@ -309,6 +321,15 @@ function dealDetails(deal, level, opts) {
       hasRegister(deal)
         ? el('button', { type: 'button', class: 'btn btn-secondary btn-block', 'data-register': deal.id, 'aria-haspopup': 'dialog' }, icon('store'), 'Show at the register')
         : null,
+      // A deal with a last day can go in the visitor's own calendar: a small file downloads, nothing is sent.
+      canRemind(deal, today)
+        ? el(
+            'div',
+            { class: 'remind' },
+            el('button', { type: 'button', class: 'btn btn-secondary btn-block', 'data-remind': deal.id, 'aria-describedby': `${deal.id}-remind-hint` }, icon('calendar'), 'Remind me'),
+            el('p', { class: 'small muted', id: `${deal.id}-remind-hint`, text: 'Downloads a small calendar file with the last day of this deal, so you can add it to your phone or computer\'s calendar. Nothing is sent to us.' }),
+          )
+        : null,
     ),
   );
 
@@ -404,27 +425,27 @@ function dealDetails(deal, level, opts) {
   for (const n of LEGAL_NOTES) notes.append(el('li', { text: n }));
   box.append(heading('Legal notes'), notes, el('p', null, el('a', { class: 'icon-link', href: '/terms.html' }, icon('doc'), 'Terms of Use')));
 
-  const subject = `[AFP Suggestion] Deal fix (${deal.id})`;
-  const mailBody =
-    `Type: Fix a deal\nDeal: ${deal.id}\nWhat's wrong (ended, different amount, broken link, who qualifies): \n\n` +
-    `${deal.name} (deal ${deal.id}, last verified ${deal.lastConfirmed}): `;
   box.append(
     el(
       'div',
       { class: 'deal-actions' },
+      // Puts the business, the deal and a link to it on this website on the clipboard, to send to a friend.
+      el(
+        'button',
+        { type: 'button', class: 'btn btn-secondary', 'data-copy': deal.id, 'aria-describedby': `${deal.id}-copy-hint` },
+        icon('copy'),
+        el('span', { class: 'copy-word', text: 'Copy' }),
+      ),
       // Opens the visitor's own email app with the deal filled in. The site sends and stores nothing.
       el('a', { class: 'btn btn-secondary', href: notHonoredMailto(deal) }, icon('mail'), 'Deal not honored?'),
-      el(
-        'a',
-        { class: 'btn btn-secondary', href: `mailto:${SUGGESTIONS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}` },
-        icon('flag'),
-        'Report a problem',
-      ),
+      // Opens the contact form with this deal's name filled in; its number goes along behind the scenes.
+      el('a', { class: 'btn btn-secondary', href: reportProblemUrl(deal) }, icon('flag'), 'Report a problem'),
       el('a', { href: opts.dealLink }, 'Link to this deal'),
     ),
+    el('p', { class: 'visually-hidden', id: `${deal.id}-copy-hint`, text: 'Copies the business, the deal and a link to it, to send to a friend' }),
     el('p', {
       class: 'small muted',
-      text: `Business names belong to their owners and don't mean they endorse us. Deal ID ${deal.id}.`,
+      text: 'Business names belong to their owners and do not by themselves mean the business endorses or partners with us. A link we earn money from is marked "Paid link".',
     }),
   );
   return box;
@@ -449,8 +470,32 @@ export function syncSaveButtons(root) {
  * Handles the Save buttons, "I used this" and "Show at the register" on every card inside root.
  * dealById: the deal for an ID. onToggle(deal, savedNow, button): optional, after a save or unsave.
  */
+/** "Copy": the business, the deal and a link to it on this website, to paste into a message to a friend. */
+async function copyDeal(deal, button) {
+  const word = button.querySelector('.copy-word');
+  const ok = await copyToClipboard(dealShareText(deal, location.origin));
+  if (word) word.textContent = ok ? 'Copied' : "Couldn't copy";
+  announce(ok ? `Copied ${deal.name}. Paste it into a message to send it to a friend.` : "Couldn't copy. Your browser didn't allow it.");
+  clearTimeout(button.copyTimer);
+  button.copyTimer = setTimeout(() => {
+    if (word) word.textContent = 'Copy';
+  }, 2500);
+}
+
 export function wireDealActions(root, { dealById, onToggle }) {
   root.addEventListener('click', (e) => {
+    const copy = e.target.closest('[data-copy]');
+    if (copy) {
+      const deal = dealById(copy.dataset.copy);
+      if (deal) copyDeal(deal, copy);
+      return;
+    }
+    const remind = e.target.closest('[data-remind]');
+    if (remind) {
+      const deal = dealById(remind.dataset.remind);
+      if (deal && downloadReminder(deal)) announce(`A calendar file for ${deal.name} is downloading. Open it to add the last day to your calendar.`);
+      return;
+    }
     const register = e.target.closest('[data-register]');
     if (register) {
       const deal = dealById(register.dataset.register);

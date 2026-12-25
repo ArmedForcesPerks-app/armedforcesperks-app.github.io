@@ -33,7 +33,7 @@ import { carryWho, loadDeals, pageLink, pager, readWho, statusBlock, writeWho } 
 import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, SUGGESTIONS_EMAIL, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { categoryIcon, icon } from './icons.js';
-import { dealsForMoment, momentOf, momentsWithDeals } from './moments-lib.js';
+import { dealsForMoment, momentOf, momentsWithDeals } from './moments.js';
 import { groupIcon, momentIcon } from './phosphor.js';
 import { createSearcher } from './search-client.js';
 import { onSavedChange, savedIds, storageWorks } from './store.js';
@@ -381,12 +381,16 @@ function updateEmpty(search, total) {
   );
 }
 
+// "New baby" became "Starting a family": a link someone saved or shared with the old word still works.
+const OLD_MOMENT_KEYS = { baby: 'family' };
+
 function readUrl() {
   const p = new URLSearchParams(location.search);
   pendingPage = pageFromParam(p.get('page'));
   pendingSize = sizeFromParam(p.get('per'));
   Object.assign(filters, readWho(p, choices, audienceTags));
-  const moment = momentOf(p.get('moment') || '');
+  const asked = p.get('moment') || '';
+  const moment = momentOf(OLD_MOMENT_KEYS[asked] ?? asked);
   if (moment && moments.some((m) => m.key === moment.key)) view = { kind: 'moment', moment };
   else if (p.get('ending') === '1') view = { kind: 'ending' };
   else view = { kind: 'home' };

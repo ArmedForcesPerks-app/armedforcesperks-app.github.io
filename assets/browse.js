@@ -331,6 +331,8 @@ export function pager({ list, bar, nav, render, noun, label, href, onPage, focus
       items = next;
       size = newSize;
       go(startPage);
+      // A page number past the last page lands on the last one: the address then says so too.
+      if (page !== startPage && onPage) onPage(page, 'replace');
     },
     /** Opens the page that holds the deal at this place in the list (a link to one deal). */
     reveal(at) {
