@@ -12,7 +12,7 @@ import { el } from './ui.js';
 
 const ERROR = 'Enter an amount like 12.50';
 const TIP = 'Tip: if the price was $140 and you paid $98, you saved $42.';
-const REFUSED = "Couldn't save it. This browser isn't letting the site store anything.";
+const REFUSED = "Couldn’t save it. This browser isn’t letting the site store anything.";
 
 let ui = null;
 let current = null;

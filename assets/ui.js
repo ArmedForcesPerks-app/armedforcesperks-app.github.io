@@ -21,6 +21,24 @@ export function el(tag, attrs, ...children) {
   return node;
 }
 
+/**
+ * Ends the wait that a page built by a script starts with (<main data-building>, see style.css): the
+ * footer and the notice under the list stay out of sight until the first screen is drawn, so they
+ * don't jump down the screen when the list arrives.
+ */
+export function pageReady() {
+  document.getElementById('main')?.removeAttribute('data-building');
+}
+
+/**
+ * orList(['a']) -> "a", orList(['a', 'b']) -> "a or b", orList(['a', 'b', 'c']) -> "a, b, or c": a list in a sentence,
+ * with the comma before "or" once there are three or more (the same rule the app's text follows).
+ */
+export function orList(words) {
+  if (words.length < 3) return words.join(' or ');
+  return `${words.slice(0, -1).join(', ')}, or ${words[words.length - 1]}`;
+}
+
 /** plural(3, 'deal', 'deals') -> "3 deals" */
 export function plural(n, one, many) {
   return `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;

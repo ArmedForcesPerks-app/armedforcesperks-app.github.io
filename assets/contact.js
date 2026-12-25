@@ -19,7 +19,7 @@ const counter = $('message-count');
 const limitNote = $('limit-note');
 const sensitiveNote = $('sensitive-note');
 // The same words the app's Suggestion Box uses.
-const SENSITIVE_NOTICE = 'That looks like it could be an ID number. Please remove any SSN, DoD ID or other personal numbers before you send.';
+const SENSITIVE_NOTICE = 'That looks like it could be an ID number. Please remove any SSN, DoD ID, or other personal numbers before you send.';
 // The boxes where someone might paste an ID number (names and the email box can hold long numbers legitimately).
 const WATCHED = ['message', 'business', 'website', 'deal', 'device'];
 const fallback = $('mail-fallback');
@@ -77,9 +77,9 @@ function checkRoom(changed) {
     v = values();
     room = messageRoom(v);
     note =
-      "That's the most an email link can hold, so your whole message arrives. Need more room? Email us directly (the address is below) and write as much as you like.";
+      "That’s the most an email link can hold, so your whole message arrives. Need more room? Email us directly (the address is below) and write as much as you like.";
   } else if (room.left === 0) {
-    note = "That's the most an email link can hold.";
+    note = "That’s the most an email link can hold.";
   }
   remember();
   sensitiveNote.textContent = WATCHED.some((id) => looksSensitive($(id).value)) ? SENSITIVE_NOTICE : '';
@@ -92,7 +92,7 @@ function showFallback(mail, opened) {
   $('fb-lead').textContent = mail.tooLong
     ? 'Your message is longer than an email link can carry, so your email app opens with only the address and subject. Copy the message below and paste it in.'
     : opened
-      ? "Press Send in your email app when you're ready. If nothing opened, copy these three parts into a new email."
+      ? "Press Send in your email app when you’re ready. If nothing opened, copy these three parts into a new email."
       : 'Copy these three parts into a new email, then press Send there.';
   $('fb-to').textContent = mail.to;
   $('fb-subject').textContent = mail.subject;
@@ -123,7 +123,7 @@ async function copy(text, what) {
     box.focus();
     box.select();
   }
-  copyStatus.textContent = `Your browser wouldn't copy it for you. Select the ${what} and copy it yourself.`;
+  copyStatus.textContent = `Your browser wouldn’t copy it for you. Select the ${what} and copy it yourself.`;
 }
 
 // A link from a deal fills in the topic and the deal's name.
@@ -177,7 +177,7 @@ $('copy-message').addEventListener('click', async () => {
   if (await toClipboard(copyTextOf(mail))) {
     formStatus.textContent = `Copied. Paste it into a new email to ${mail.to}. Please leave out anything from the list above.`;
   } else {
-    formStatus.textContent = "Your browser wouldn't copy it for you. Copy it from the box below.";
+    formStatus.textContent = "Your browser wouldn’t copy it for you. Copy it from the box below.";
     showFallback(mail, false);
   }
 });

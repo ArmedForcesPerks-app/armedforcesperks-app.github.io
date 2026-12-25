@@ -15,15 +15,16 @@ import { checkDealsFile } from '../../assets/deals-lib.js';
 import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
-import { findPlace, isMilitaryMailZip, MAX_TYPED, normalizeName, parseQuery, shardKey, STATES } from '../../assets/place-search.js';
+import { findPlace, isMilitaryMailZip, MAX_TYPED, normalizeName, parseQuery, shardKey, STATE_VIEWS, STATES, statesFor } from '../../assets/place-search.js';
 import { canRemind, fold, reminderFileName, reminderIcs, reminderParts } from '../../assets/reminder.js';
 import { dealPageUrl, dealShareText, reportProblemUrl } from '../../assets/share.js';
+import { orList } from '../../assets/ui.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
 
 // ===========================================================================================
-// City and ZIP code search
+// City, ZIP code and state search
 // ===========================================================================================
 
 /** Reads a place file from this folder, the way the page downloads it. Records every path asked for. */
@@ -232,6 +233,124 @@ test('a name that is not found, or found only in other states, says so', async (
   for (const typed of ['', 'x', '1234', '日本']) assert.ok(['empty', 'short', 'badzip'].includes((await find(typed)).status), JSON.stringify(typed));
 });
 
+// ---- States (the app's Near me takes a state too: patch 0008 of the Dec 25 build) ----------------------------
+
+const first = async (text) => labels(await find(text))[0];
+
+test('a state typed by name, with or without "state", or by its two letters, is found and shown whole', async () => {
+  for (const q of ['Texas', 'texas', 'TEXAS ', 'tx', 'TX', 'Tx', 'Texas state', 'texas State']) {
+    const r = await find(q);
+    assert.equal(r.status, 'found', q);
+    const hit = r.picks[0];
+    assert.equal(hit.label, 'Texas', q);
+    assert.ok(Math.abs(hit.lat - 31.18) < 0.5 && Math.abs(hit.lon + 100.1) < 0.5, q);
+    // Zoomed out far enough for the whole state, well below the zoom at which the list of stores shows (8).
+    assert.ok(hit.zoom >= 3 && hit.zoom < 5, `${q} zoom ${hit.zoom}`);
+    // A whole state is too big to measure distances from.
+    assert.equal(hit.area, true, q);
+  }
+  assert.equal(await first('west virginia'), 'West Virginia', 'the state, never "West" in Virginia');
+  assert.equal(await first('virginia'), 'Virginia');
+  assert.equal(await first('North Carolina'), 'North Carolina');
+  assert.equal(await first('new hampshire'), 'New Hampshire');
+  assert.equal(await first('puerto rico'), 'Puerto Rico');
+  assert.equal(await first('District of Columbia'), 'Washington, DC', 'the District is one city, so it reads like one');
+  // Letters that are also everyday words still find the state.
+  const letters = [];
+  for (const q of ['in', 'or', 'ok', 'hi', 'me']) letters.push(await first(q));
+  assert.deepEqual(letters, ['Indiana', 'Oregon', 'Oklahoma', 'Hawaii', 'Maine']);
+  // The state comes first, then places that share its name.
+  assert.deepEqual(labels(await find('indiana')).slice(0, 2), ['Indiana', 'Indiana, PA']);
+});
+
+test('a state that is also a famous city: the city is first, the state second and named as a state', async () => {
+  assert.deepEqual(labels(await find('new york')).slice(0, 2), ['New York, NY', 'New York state']);
+  assert.deepEqual(labels(await find('washington')).slice(0, 2), ['Washington, DC', 'Washington state']);
+  assert.deepEqual(labels(await find('new york state')), ['New York state']);
+  assert.deepEqual(labels(await find('Washington State')), ['Washington state']);
+});
+
+test('state names do not get in the way of places: "Springfield, IL", a half typed name, a city called Texas City', async () => {
+  // The District by its letters: one city, so the list of stores shows (the website has no nicknames like the app's "la").
+  const dc = (await find('dc')).picks;
+  assert.deepEqual(labels({ picks: dc }), ['Washington, DC']);
+  assert.equal(dc[0].area, false);
+  assert.ok(dc[0].zoom >= 8, 'zoomed in far enough for the list of stores');
+  assert.equal(await first('la'), 'Louisiana');
+  // A place in a state is a place, not the state.
+  const places = async (q) => (await find(q)).picks?.filter((p) => p.area !== undefined) ?? [];
+  assert.equal((await places('Springfield, IL')).length, 0);
+  assert.equal(await first('Springfield, IL'), 'Springfield, IL');
+  assert.equal((await places('springfield')).length, 0);
+  // Three letters is too short to guess a state (Tex, Cal and Mon are far more often the start of a city).
+  assert.equal((await places('tex')).length, 0);
+  assert.equal((await places('new')).length, 0);
+  // Four or more letters that fit only one state show it, a little lower in the list.
+  for (const [q, state] of [['texa', 'Texas'], ['wisc', 'Wisconsin'], ['west v', 'West Virginia'], ['calif', 'California']]) {
+    assert.ok(labels(await find(q)).slice(0, 3).includes(state), q);
+  }
+  // Two states start with "miss" and two with "nort": neither is guessed.
+  assert.equal((await places('miss')).length, 0);
+  assert.equal((await places('north')).length, 0);
+  // Nothing typed beyond a state's name is a state: "texas city" is the city.
+  assert.equal(await first('texas city'), 'Texas City, TX');
+  // Typed state alone with a place that does not exist: still the state; a typed state with a wrong place says so as before.
+  assert.equal((await find('Kittery, VA')).status, 'other-state');
+  assert.deepEqual(statesFor('Texas State'), { exact: 'TX', start: null });
+  assert.deepEqual(statesFor('state'), { exact: null, start: null });
+  assert.deepEqual(statesFor(''), { exact: null, start: null });
+  assert.deepEqual(statesFor('__proto__'), { exact: null, start: null });
+});
+
+test('every state, DC and Puerto Rico has a view that fits it: a point inside its places, and a zoom that shows it whole', () => {
+  const dir = join(root, 'data/place-search/name');
+  const spread = new Map();
+  for (const f of readdirSync(dir)) {
+    const rows = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    for (const list of Object.values(rows)) {
+      for (const [state, lat, lon] of list) {
+        const b = spread.get(state) ?? { minLat: 90, maxLat: -90, minLon: 180, maxLon: -180 };
+        b.minLat = Math.min(b.minLat, lat);
+        b.maxLat = Math.max(b.maxLat, lat);
+        b.minLon = Math.min(b.minLon, lon);
+        b.maxLon = Math.max(b.maxLon, lon);
+        spread.set(state, b);
+      }
+    }
+  }
+  assert.deepEqual(Object.keys(STATE_VIEWS).sort(), Object.keys(STATES).sort(), 'one view for each state, DC and Puerto Rico');
+  assert.equal(Object.keys(STATE_VIEWS).length, 52);
+  for (const [code, [lat, lon, zoom]] of Object.entries(STATE_VIEWS)) {
+    const b = spread.get(code);
+    assert.ok(b, `${code} has places`);
+    // Alaska's places run across the 180th meridian, so its middle is set by hand.
+    if (code !== 'AK') {
+      assert.ok(lat >= b.minLat && lat <= b.maxLat, `${code} latitude ${lat}`);
+      assert.ok(lon >= b.minLon && lon <= b.maxLon, `${code} longitude ${lon}`);
+    }
+    // Never past the map's own limit of 2; a state stays below the zoom where the list of stores starts (8), the District is a city.
+    assert.ok(zoom >= 2 && zoom < 11, `${code} zoom ${zoom}`);
+    assert.ok(code === 'DC' || zoom < 8, `${code} zoom ${zoom} is too close for a whole state`);
+  }
+  // Every state's own name finds its own view.
+  return Promise.all(
+    Object.entries(STATES).map(async ([code, name]) => {
+      const hit = (await find(name)).picks.find((p) => p.zoom !== undefined);
+      assert.ok(hit, name);
+      assert.equal(hit.zoom, STATE_VIEWS[code][2], name);
+    }),
+  );
+});
+
+test('a state needs no file of its own: typing one asks only for the usual two-letter file', async () => {
+  asked.length = 0;
+  await find('Texas');
+  assert.deepEqual(asked, ['/data/place-search/name/te.json']);
+  asked.length = 0;
+  await find('tx');
+  assert.deepEqual(asked, ['/data/place-search/name/tx.json']);
+});
+
 test('whatever is typed, only a zip/NN.json or name/xx.json file is ever asked for', async () => {
   asked.length = 0;
   const nasty = [
@@ -332,6 +451,21 @@ test('the place files are all there, add up, and stay small', () => {
   assert.deepEqual(readdirSync(dir).sort(), ['index.json', 'name', 'zip']);
 });
 
+test('Near me measures from a city or ZIP code but not from a whole state, and the list waits for a zoom', () => {
+  const near = read('assets/near.js');
+  assert.match(near, /const anchor = \(\) => \(searched && !searched\.area \? searched : me\)/);
+  assert.match(near, /area: !!pick\.area/);
+  assert.match(near, /flyTo\(searched, searched\.zoom\)/);
+  // The map opens where the person searched, even for a state, which has no distances of its own.
+  assert.match(near, /const mapStart = \(\) => \(searched \?/);
+  // The "N stores within 25 miles" title is for screen readers only; a note shows under a full list.
+  const html = read('near.html');
+  assert.match(html, /<h2 class="list-title visually-hidden" id="list-title"/);
+  assert.match(html, /<p class="near-hint list-cap" id="list-cap" hidden>Showing the 60 stores closest to the middle of the map\. Move the map or pick a category to see others\.<\/p>/);
+  assert.match(near, /els\.listCap\.hidden = !\(showList && list\.length >= LIST_LIMIT\)/);
+  assert.match(html, /<label class="place-label" id="place-label" for="place-input">City, ZIP code, or state<\/label>/);
+});
+
 test('the search code stores and sends nothing about what was typed', () => {
   const near = read('assets/near.js');
   const search = read('assets/place-search.js');
@@ -358,7 +492,7 @@ test('the topic dropdown in contact.html is the same list as the form logic', ()
   assert.deepEqual(options, TOPICS.map((t) => [t.key, t.label]));
   assert.deepEqual(
     TOPICS.map((t) => t.label),
-    ['Suggest a business or deal', "A deal is wrong or wasn't honored", 'Problem with the website or app', 'I own a business', 'An idea for the app', 'Something else'],
+    ['Suggest a business or deal', "A deal is wrong or wasn’t honored", 'Problem with the website or app', 'I own a business', 'An idea for the app', 'Something else'],
   );
 });
 
@@ -560,6 +694,65 @@ test('the deals the app added words for are in the moments they were meant for',
   const family = by('family');
   for (const id of ['AFP-1858', 'AFP-7958']) if (deals.some((d) => d.id === id)) assert.ok(marriage.has(id), `${id} is a wedding deal`);
   for (const id of ['AFP-0448', 'AFP-0712']) if (deals.some((d) => d.id === id)) assert.ok(family.has(id), `${id} helps a new family`);
+});
+
+test('the life moment buttons on the home page say what the rules file says', () => {
+  // The home page's buttons are plain HTML (so they show before any script runs); the rules file is generated from the
+  // app. If the two drift apart, a person sees one name on the home page and another on the Deals page.
+  const html = read('index.html');
+  const buttons = [...html.matchAll(/<a class="moment"[^>]*data-moment="([a-z]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  const decode = (t) => t.replace(/&rsquo;/g, '’').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  assert.deepEqual(buttons.map((b) => b[1]), MOMENTS.map((m) => m.key), 'same buttons in the same order');
+  for (const [tag, key, inner] of buttons) {
+    const moment = MOMENTS.find((m) => m.key === key);
+    const title = tag.match(/title="([^"]*)"/);
+    assert.ok(title, `${key} has a hint`);
+    assert.equal(decode(title[1]), moment.hint, `${key} hint`);
+    const label = inner.match(/<span>([^<]*)<\/span>/);
+    assert.equal(decode(label[1]), moment.label, `${key} label`);
+  }
+});
+
+// ===========================================================================================
+// Commas and apostrophes in plain screen text (the app's proofreading pass, Dec 25)
+// ===========================================================================================
+
+test('a list in a sentence keeps the comma before "or" once there are three or more', () => {
+  assert.equal(orList([]), '');
+  assert.equal(orList(['veterans']), 'veterans');
+  assert.equal(orList(['veterans', 'retirees']), 'veterans or retirees');
+  assert.equal(orList(['active duty', 'veterans', 'retirees']), 'active duty, veterans, or retirees');
+  assert.equal(orList(['a', 'b', 'c', 'd']), 'a, b, c, or d');
+});
+
+test('the lists in plain screen text keep their commas, and plain text uses the curly apostrophe', () => {
+  // Chris (Dec 25): "also check for other grammar errors too like the comma." The legal and disclaimer notes are not part of
+  // this pass: they change only on Chris's say-so (the pull request lists what each would become).
+  const expected = [
+    ['index.html', 'Military discounts, veteran benefits, and more, all in one place.'],
+    ['index.html', 'plus education, travel, and family support.'],
+    ['index.html', 'Ideas, missing deals, and fixes, straight to the creator'],
+    ['index.html', 'Affiliate, ambassador, and other disclosures'],
+    ['deals.html', 'Every deal, freebie, and perk'],
+    ['deals.html', 'retirees, and military families'],
+    ['deals.html', 'then grants, aid, and payments, then everything else'],
+    ['assets/deals.js', "dollarsPaid: 'Grants, aid, and payments'"],
+    ['free.html', 'Free items, services, admission, and benefits for every group on this site.'],
+    ['assets/free.js', 'Free items, services, admission, and benefits'],
+    ['contact.html', 'a missing deal, or a fix'],
+    ['assets/contact.js', 'any SSN, DoD ID, or other personal numbers'],
+    ['assets/mail-form.js', 'retirees, spouses, or family'],
+    ['assets/deal-card.js', 'Copies the business, the deal, and a link to it'],
+    ['assets/near.js', '09, 340, or 962 to 966 are for APO, FPO, and DPO military mail'],
+    ['saved.html', 'choose &ldquo;I used this,&rdquo; and enter how much you saved'],
+  ];
+  for (const [file, text] of expected) assert.ok(read(file).includes(text), `${file} should say: ${text}`);
+  // The same words in the same place are what the app says.
+  assert.equal(read('assets/free.js').includes('admission and benefits'), false);
+  for (const file of ['contact.js', 'deal-card.js', 'savings-dialog.js']) {
+    const code = read(`assets/${file}`).split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n');
+    assert.equal(/[A-Za-z]\\?'(t|s|re|ve|ll|d|m)\b/.test(code.replace(/'[^'\n]*'/g, '""')), false, `${file} has a straight apostrophe in screen text`);
+  }
 });
 
 // ===========================================================================================

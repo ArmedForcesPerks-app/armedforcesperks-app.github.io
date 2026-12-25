@@ -270,7 +270,7 @@ function dealDetails(deal, level, opts) {
         { class: 'notice notice-warn' },
         icon('calendar'),
         el('span', {
-          text: `This deal ended ${formatDate(deal.expires)}, so it's hidden from the deal list. Check the business's page in case it came back.`,
+          text: `This deal ended ${formatDate(deal.expires)}, so it’s hidden from the deal list. Check the business’s page in case it came back.`,
         }),
       ),
     );
@@ -297,7 +297,7 @@ function dealDetails(deal, level, opts) {
       'div',
       { class: 'panel' },
       el('div', { class: 'table-scroll' }, table),
-      el('p', { class: 'small muted', text: '"Not stated" means the business\'s page doesn\'t say. The business decides who qualifies.' }),
+      el('p', { class: 'small muted', text: '"Not stated" means the business’s page doesn’t say. The business decides who qualifies.' }),
     ),
   );
 
@@ -315,7 +315,7 @@ function dealDetails(deal, level, opts) {
     el(
       'div',
       { class: 'panel' },
-      el('p', { class: deal.howToClaim ? 'deal-text' : 'deal-text muted', text: deal.howToClaim || "See the business's page." }),
+      el('p', { class: deal.howToClaim ? 'deal-text' : 'deal-text muted', text: deal.howToClaim || "See the business’s page." }),
       facts.childElementCount ? facts : null,
       // A plain, large-print page for the counter: the offer, which ID to bring and the business's own page.
       hasRegister(deal)
@@ -327,7 +327,7 @@ function dealDetails(deal, level, opts) {
             'div',
             { class: 'remind' },
             el('button', { type: 'button', class: 'btn btn-secondary btn-block', 'data-remind': deal.id, 'aria-describedby': `${deal.id}-remind-hint` }, icon('calendar'), 'Remind me'),
-            el('p', { class: 'small muted', id: `${deal.id}-remind-hint`, text: 'Downloads a small calendar file with the last day of this deal, so you can add it to your phone or computer\'s calendar. Nothing is sent to us.' }),
+            el('p', { class: 'small muted', id: `${deal.id}-remind-hint`, text: 'Downloads a small calendar file with the last day of this deal, so you can add it to your phone or computer’s calendar. Nothing is sent to us.' }),
           )
         : null,
     ),
@@ -442,7 +442,7 @@ function dealDetails(deal, level, opts) {
       el('a', { class: 'btn btn-secondary', href: reportProblemUrl(deal) }, icon('flag'), 'Report a problem'),
       el('a', { href: opts.dealLink }, 'Link to this deal'),
     ),
-    el('p', { class: 'visually-hidden', id: `${deal.id}-copy-hint`, text: 'Copies the business, the deal and a link to it, to send to a friend' }),
+    el('p', { class: 'visually-hidden', id: `${deal.id}-copy-hint`, text: 'Copies the business, the deal, and a link to it, to send to a friend' }),
     el('p', {
       class: 'small muted',
       text: 'Business names belong to their owners and do not by themselves mean the business endorses or partners with us. A link we earn money from is marked "Paid link".',
@@ -474,8 +474,8 @@ export function syncSaveButtons(root) {
 async function copyDeal(deal, button) {
   const word = button.querySelector('.copy-word');
   const ok = await copyToClipboard(dealShareText(deal, location.origin));
-  if (word) word.textContent = ok ? 'Copied' : "Couldn't copy";
-  announce(ok ? `Copied ${deal.name}. Paste it into a message to send it to a friend.` : "Couldn't copy. Your browser didn't allow it.");
+  if (word) word.textContent = ok ? 'Copied' : "Couldn’t copy";
+  announce(ok ? `Copied ${deal.name}. Paste it into a message to send it to a friend.` : "Couldn’t copy. Your browser didn’t allow it.");
   clearTimeout(button.copyTimer);
   button.copyTimer = setTimeout(() => {
     if (word) word.textContent = 'Copy';
@@ -508,7 +508,7 @@ export function wireDealActions(root, { dealById, onToggle }) {
       if (!deal) return;
       const now = toggleSaved(deal.id);
       if (now === null) {
-        announce("Couldn't save it. This browser isn't letting the site store anything.");
+        announce("Couldn’t save it. This browser isn’t letting the site store anything.");
         return;
       }
       onToggle?.(deal, now, save);
