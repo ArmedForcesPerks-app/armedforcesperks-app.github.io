@@ -6,10 +6,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; img-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Military Discounts Near Me | Armed Forces Perks</title>
-  <meta name="description" content="A free map of stores, restaurants and theaters with a military discount near you. Your location stays in your browser and is never sent to us. No account, no ads.">
+  <meta name="description" content="A free map of stores, restaurants and theaters with a military discount near you or in any U.S. city or ZIP code. Your location stays in your browser and is never sent to us. No account, no ads.">
   <link rel="canonical" href="https://armedforcesperks.com/near.html">
   <meta property="og:title" content="Military Discounts Near Me | Armed Forces Perks">
-  <meta property="og:description" content="A free map of stores, restaurants and theaters with a military discount near you. Your location stays in your browser.">
+  <meta property="og:description" content="A free map of stores, restaurants and theaters with a military discount near you or in any U.S. city or ZIP code. Your location stays in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://armedforcesperks.com/near.html">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -56,18 +56,37 @@
         <p><strong>This page couldn't load.</strong> Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let us know</a>.</p>
       </div>
 
+      <form class="card place-form" id="place-form" role="search" aria-labelledby="place-label" hidden>
+        <label class="place-label" id="place-label" for="place-input">City or ZIP code</label>
+        <div class="place-row">
+          <input class="place-input" id="place-input" type="search" name="place" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="100" placeholder="Norfolk, VA or 23511" aria-describedby="place-hint place-status">
+          <button type="submit" class="btn btn-primary place-go" id="place-go">Search</button>
+        </div>
+        <p class="place-hint" id="place-hint">Any U.S. city, town or ZIP code. We don't save what you type.</p>
+        <button type="button" class="btn btn-secondary place-here" id="use-location" aria-describedby="use-location-hint"><span data-icon="location"></span>Use my location</button>
+        <p class="visually-hidden" id="use-location-hint">Your browser will ask before it shares your location.</p>
+        <p class="place-status" id="place-status" hidden></p>
+        <div class="place-alts" id="place-alts" hidden>
+          <p class="place-alts-title" id="place-alts-title"></p>
+          <ul class="place-alts-list" id="place-alts-list"></ul>
+        </div>
+      </form>
+
       <section class="card near-intro" id="intro" aria-labelledby="intro-title" hidden>
         <span data-icon="location" class="intro-icon"></span>
         <h2 class="intro-title" id="intro-title">Find military discounts near you</h2>
-        <p class="intro-body">See stores, restaurants and theaters around you that have a military discount on our deal list.</p>
-        <p class="intro-privacy">Your location stays in this browser. This page uses your approximate location only to show nearby stores while you're on it. It isn't saved, and it's never sent to us or anyone else. Map images come from OpenFreeMap, which sees the general area on screen but not your exact location or who you are.</p>
-        <button type="button" class="btn btn-primary" id="use-location" aria-describedby="use-location-hint"><span data-icon="location"></span>Use my location</button>
-        <p class="visually-hidden" id="use-location-hint">Your browser will ask before it shares your location.</p>
+        <p class="intro-body">See stores, restaurants and theaters near you, or in any U.S. city or ZIP code, that have a military discount on our deal list.</p>
+        <p class="intro-privacy">Your location stays in this browser. This page uses your approximate location only to show nearby stores while you're on it. It isn't saved, and it's never sent to us or anyone else. If you search a city or ZIP code instead, what you type isn't saved either: the page downloads one small public file, the same for everyone and picked by the first two letters or digits you typed, and works out the rest here. Map images come from OpenFreeMap, which sees the general area on screen but not your exact location or who you are.</p>
         <button type="button" class="text-btn" id="browse">Browse the map without location</button>
       </section>
 
       <div class="near-app" id="near-app" hidden>
-        <div class="chips near-chips" id="cats" role="group" aria-label="Category" hidden></div>
+        <div class="near-pick" id="cats-box" hidden>
+          <p class="near-pick-title" id="cats-title">Pick one or more</p>
+          <div class="tiles near-tiles" id="cats" role="group" aria-labelledby="cats-title"></div>
+        </div>
+        <!-- Reserved for the "Military places near me" box (bases, base stores, VA, veteran groups): a separate build, with its own data file, that opens from here. Leave this empty until then. -->
+        <div class="places-slot" id="places-slot"></div>
         <div class="near-grid">
           <div class="near-map-col">
             <div class="map-box" id="map-box">
@@ -106,7 +125,7 @@
             </div>
             <ul class="store-list" id="stores"></ul>
             <div class="near-foot">
-              <p>Store locations come from OpenStreetMap, a free map anyone can edit, and from the businesses' own store locators (via All the Places). Some stores may be missing, closed or in the wrong spot, and some businesses don't offer the discount at every location. Local businesses' offers were read on each business's own website on the date shown. Check with the store before you go.<span id="updated"></span></p>
+              <p>Store locations come from OpenStreetMap, a free map anyone can edit, and from the businesses' own store locators (via All the Places). Some stores may be missing, closed or in the wrong spot, and some businesses don't offer the discount at every location. Local businesses' offers were read on each business's own website on the date shown. City and ZIP code search uses public U.S. Census Bureau data, so it finds the middle of the place you type, not an exact address. Check with the store before you go.<span id="updated"></span></p>
               <p><a class="icon-link" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener"><span data-icon="edit"></span>Fix a store on OpenStreetMap<span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </div>
           </div>
@@ -123,14 +142,14 @@
         <li><a href="/saved.html">Saved</a></li>
         <li><a href="/privacy.html">Privacy Policy</a></li>
         <li><a href="/terms.html">Terms of Use</a></li>
-        <li><a href="/disclosures.html">Affiliate disclosure</a></li>
+        <li><a href="/disclosures.html">Affiliate and ambassador disclosure</a></li>
         <li><a href="/sources.html">Official sources</a></li>
         <li><a href="/delete-account.html">Your data</a></li>
         <li><a href="/contact.html">Contact</a></li>
       </ul>
       <p><strong>Independent app.</strong> Armed Forces Perks is not affiliated with, endorsed by, or sponsored by the U.S. Department of Defense (also called the Department of War), the Department of Veterans Affairs, the Department of Homeland Security, the U.S. Coast Guard, any branch of the U.S. Armed Forces, or any other government agency. No government endorsement is stated or implied.</p>
       <p>General information only, not legal, financial, tax, medical or official benefits advice. We do not help with VA claims or disability ratings and take no responsibility for them. For free help, go to <a href="https://www.va.gov/get-help-from-accredited-representative/">VA.gov</a> or a VA-accredited representative.</p>
-      <p>Some deals in the app may use affiliate links: if you buy after tapping one, the business may pay us a commission, and you are never charged anything extra. These links are labeled "Paid link" in the app. Deal links on this website never use affiliate links. <a href="/disclosures.html">Learn more</a>. Business names and trademarks belong to their owners and do not mean those businesses endorse or partner with us.</p>
+      <p>Some deal links on this website and in the app may be affiliate or ambassador links: if you buy after using one, we may earn a commission or other compensation from the business or its affiliate network, at no extra cost to you. Those links are marked "Paid link" next to the link, and what we earn never decides which deals we list or where they appear. <a href="/disclosures.html">Learn more</a>. Business names and trademarks belong to their owners and do not by themselves mean those businesses endorse or partner with us.</p>
       <p>Armed Forces Perks is operated by Armed Forces Perks LLC, a Kentucky limited liability company.</p>
       <p>&copy; 2026 Armed Forces Perks LLC. All rights reserved.</p>
     </div>

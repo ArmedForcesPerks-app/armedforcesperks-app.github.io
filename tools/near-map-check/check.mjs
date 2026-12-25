@@ -5,6 +5,8 @@
 //    font) and the "you are here" dot on top, and the store list fills in;
 //  - the page's security policy blocks nothing the map needs, the map program's files arrive as
 //    JavaScript, and the page reaches no website but this one and OpenFreeMap;
+//  - typing a city instead of sharing a location moves the map there: no place file downloads before
+//    the search and only one small one after it, and the category tiles narrow the list;
 //  - nothing about the map loads before you choose, and the page has no script errors.
 // It saves a picture of each screen.
 //
@@ -119,7 +121,7 @@ async function screen(browser, base, prepare, { phone, dark, allowed }) {
   // Lets this check look at the page's map. Only in this test browser, never on the website.
   await ctx.route('**/assets/near.js', async (route) => {
     const res = await route.fetch();
-    const body = `${await res.text()}\nwindow.__near = { get map() { return map; }, get me() { return me; } };\n`;
+    const body = `${await res.text()}\nwindow.__near = { get map() { return map; }, get me() { return me; }, get searched() { return searched; } };\n`;
     await route.fulfill({ response: res, body });
   });
   await prepare?.(ctx);
@@ -324,7 +326,48 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
       await ctx.close();
     }
 
-    // 3 to 5. Location already allowed (the page uses it right away): phone dark, computer light
+    // 3. Phone, light, no location: type a city. Nothing about places downloads before the search, and
+    // only one small file does after it; the map goes there; the category tiles narrow the list.
+    {
+      const label = 'Phone, light, city search';
+      const { ctx, log } = await screen(browser, base, prepare, { phone: true, dark: false, allowed: false });
+      const page = await open(ctx, log, `${base}/near.html`);
+      await page.waitForSelector('#intro:not([hidden])');
+      await page.waitForTimeout(1000);
+      const early = log.urls.filter((u) => /\/data\/place-search\//.test(u));
+      ok(early.length === 0, `${label}: no place file downloads before you search`, few(early));
+      await page.fill('#place-input', 'Norfolk, VA');
+      await page.click('#place-go');
+      await page.waitForFunction(() => !!window.__near?.searched, null, { timeout: 20_000 });
+      const files = log.urls.filter((u) => /\/data\/place-search\//.test(u)).map((u) => new URL(u).pathname);
+      ok(files.length === 1 && files[0] === '/data/place-search/name/no.json', `${label}: one small place file downloads, named by the first two letters`, few(files));
+      ok(!log.urls.some((u) => /norfolk/i.test(u)) && !page.url().includes('?'), `${label}: what was typed is in no address`);
+      if (await mapDrawn(page, log, label)) {
+        const now = await look(page);
+        const at = await page.evaluate(() => {
+          const c = window.__near.map.getCenter();
+          return [c.lat, c.lng];
+        });
+        ok(Math.abs(at[0] - 36.92) < 0.3 && Math.abs(at[1] + 76.24) < 0.3, `${label}: the map is centered on Norfolk, Virginia`, at.map((n) => n.toFixed(2)).join(', '));
+        drawn(log, now.base > 0 && now.clusters + now.pins > 0, `${label}: the real map and the store pins draw`);
+        drawn(log, now.clusters === 0 || now.numbers > 0, `${label}: the numbers on the circles draw`);
+        ok(now.me === 0, `${label}: no "you are here" dot, because no location was shared`);
+        ok(now.rows > 0, `${label}: the store list shows stores near Norfolk`, `${now.rows} stores`);
+        // Pick one category, then a second: both stay on, and "All" turns off. All clears them.
+        const pressed = () => page.$$eval('#cats button[aria-pressed="true"]', (b) => b.map((x) => x.textContent.trim()));
+        ok((await pressed()).join() === 'All', `${label}: "All" is on to start`, (await pressed()).join());
+        await page.click('#cats button[data-group="food"]');
+        await page.click('#cats button[data-group="fun"]');
+        ok((await pressed()).join() === 'Food,Fun', `${label}: two tiles can be picked at once`, (await pressed()).join());
+        await page.click('#cats button[data-all]');
+        ok((await pressed()).join() === 'All', `${label}: "All" clears the other picks`, (await pressed()).join());
+        await picture(page, outDir, 'phone-light-6-city-search');
+      }
+      await common(page, log, label, { dark: false });
+      await ctx.close();
+    }
+
+    // 4 to 6. Location already allowed (the page uses it right away): phone dark, computer light
     // and dark, each with a store picked from the list.
     for (const { phone, dark } of [
       { phone: true, dark: true },

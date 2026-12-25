@@ -7,7 +7,9 @@
 #      list all show up, and picking a store marks it on the map;
 #   2. the page's security policy blocks nothing the map needs, and the page reaches no website
 #      but this one and OpenFreeMap;
-#   3. nothing about the map loads before you choose, and the page has no script errors.
+#   3. typing a city moves the map there: no place file downloads before the search and only one
+#      small one after it, and the category tiles narrow the list;
+#   4. nothing about the map loads before you choose, and the page has no script errors.
 # It saves a picture of each screen (on the run's page, under Artifacts, kept 14 days, and as text
 # in the last step's log).
 #
@@ -25,6 +27,9 @@ on:
       - 'near.html'
       - 'assets/near.js'
       - 'assets/locations-lib.js'
+      - 'assets/place-search.js'
+      - 'assets/phosphor.js'
+      - 'data/place-search/**'
       - 'assets/vendor/maplibre-gl/**'
       - 'tools/near-map-check/**'
       - '.github/workflows/near-map-check.yml'
