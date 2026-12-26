@@ -21,6 +21,15 @@ BOT = re.compile(r"(just a moment|checking your browser|access denied|enable jav
 NUM = re.compile(r"\d+(?:\.\d+)?\s?%|\$\s?\d+(?:\.\d{2})?")
 
 
+def clean_q(street):
+    """Street as the geocoders like it: no periods ("N.W." -> "NW"), single spaces."""
+    return re.sub(r'\s+', ' ', re.sub(r'\.', '', street or '')).strip(' ,')
+
+
+def first_city(city):
+    return re.split(r',| and ', city or '')[0].strip()
+
+
 def geocode(items, size=250):
     out = {}
     for i in range(0, len(items), size):
@@ -28,7 +37,7 @@ def geocode(items, size=250):
         buf = io.StringIO()
         w = csv.writer(buf)
         for it in chunk:
-            w.writerow([it['k'], it['street'], it['city'], it['state'], it['zip']])
+            w.writerow([it['k'], clean_q(it['street']), first_city(it['city']), it['state'], it['zip']])
         boundary = uuid.uuid4().hex
         body = (f'--{boundary}\r\nContent-Disposition: form-data; name="benchmark"\r\n\r\nPublic_AR_Current\r\n'
                 f'--{boundary}\r\nContent-Disposition: form-data; name="addressFile"; filename="a.csv"\r\nContent-Type: text/csv\r\n\r\n'
@@ -155,11 +164,12 @@ def nominatim_one(it):
     if not num:
         return {'match': 'no_house_number'}
     st_full = STATE_NAMES.get(it['state'])
-    city = re.split(r',| and ', it['city'])[0].strip()
-    tries = [{'street': it['street'], 'city': city, 'state': st_full, 'country': 'United States'}]
+    city = first_city(it['city'])
+    street = clean_q(it['street'])
+    tries = [{'street': street, 'city': city, 'state': st_full, 'country': 'United States'}]
     if it.get('zip'):
-        tries.append({'street': it['street'], 'postalcode': it['zip'], 'country': 'United States'})
-    tries.append({'q': f"{it['street']}, {city}, {st_full}"})
+        tries.append({'street': street, 'postalcode': it['zip'], 'country': 'United States'})
+    tries.append({'q': f"{street}, {city}, {st_full}"})
     for t in tries:
         qs = urllib.parse.urlencode({**t, 'format': 'jsonv2', 'addressdetails': 1, 'limit': 3, 'countrycodes': 'us'})
         time.sleep(1.1)
@@ -269,6 +279,8 @@ def read_all(items):
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     mode = sys.argv[3] if len(sys.argv) > 3 else ''
+    if 'geo' in os.path.basename(src):
+        mode = '--geo-only'
     items = json.load(open(src, encoding='utf-8'))
     with cf.ThreadPoolExecutor(2) as ex:
         fg = ex.submit(lambda: {} if mode == '--pages-only' else geocode_all(items))
@@ -292,7 +304,7 @@ def main():
                              'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
                              'city_on_page': R.norm(it['city']) in nt}
         res[k] = r
-    ok = sum(1 for r in res.values() if r['page'].get('ok'))
+    ok = sum(1 for r in res.values() if r.get('page', {}).get('ok'))
     mt = sum(1 for r in res.values() if r['geo'].get('match') == 'Match')
     print(f'DONE: {len(res)} addresses; geocoded {mt}; pages read OK {ok}', flush=True)
     json.dump(res, open(dst, 'w', encoding='utf-8'), ensure_ascii=False)
