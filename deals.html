@@ -107,10 +107,13 @@
         <fieldset class="group" id="sort-box" hidden>
           <legend class="visually-hidden">Sort deals</legend>
           <div class="wrap-chips" id="sort">
-            <label class="tag-radio"><input type="radio" name="sort" value="standard" checked><span class="tag"><span data-icon="check" class="ic-on"></span><span id="sort-standard">A to Z</span></span></label>
+            <label class="tag-radio"><input type="radio" name="sort" value="standard" id="sort-standard-input" aria-describedby="sort-standard-hint" checked><span class="tag"><span data-icon="check" class="ic-on"></span><span id="sort-standard">Nationwide first</span></span></label>
+            <label class="tag-radio" id="sort-az"><input type="radio" name="sort" value="az" aria-describedby="sort-az-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span>A to Z</span></span></label>
             <label class="tag-radio"><input type="radio" name="sort" value="percent" aria-describedby="sort-percent-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span aria-hidden="true">Most % off</span><span class="visually-hidden">Most percent off</span></span></label>
             <label class="tag-radio"><input type="radio" name="sort" value="dollars" aria-describedby="sort-dollars-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span aria-hidden="true">Most $ off</span><span class="visually-hidden">Most dollars off</span></span></label>
           </div>
+          <p class="visually-hidden" id="sort-standard-hint">Nationwide deals first, then regional, then local, A to Z in each.</p>
+          <p class="visually-hidden" id="sort-az-hint">Every deal in alphabetical order.</p>
           <p class="visually-hidden" id="sort-percent-hint">Percent off first, from most to least, then everything else.</p>
           <p class="visually-hidden" id="sort-dollars-hint">Dollars off first, from most to least, then grants, aid, and payments, then everything else.</p>
         </fieldset>

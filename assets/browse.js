@@ -3,11 +3,26 @@
 // at a time. Everything runs in the browser: nothing is sent anywhere. The choices live only in
 // the page address, so a link carries them and closing the page forgets them.
 
-import { checkDealsFile, STATUS_OPTIONS, statusSpoken, statusSummary } from './deals-lib.js';
+import { checkDealsFile, reachStarts, STATUS_OPTIONS, statusSpoken, statusSummary } from './deals-lib.js';
 import { icon } from './icons.js';
 import { PAGE_SIZES, pageCount, pageWindow } from './page-window.js';
 import { el } from './ui.js';
 
+
+// The small title above the first deal of each group in the "Nationwide first" order (the app writes them in capitals,
+// REACH_TITLES in deals-lib.js; the page's group titles are drawn in capitals by the style sheet, so the words stay plain
+// for a screen reader).
+export const REACH_WORDS = { nationwide: 'Nationwide', regional: 'Regional', local: 'Local' };
+
+/**
+ * For a list in the "Nationwide first" order: the title to put above the first deal of each group, as a Map from that deal's
+ * id to the title, or null when the whole list is one group (nothing to tell apart, so no titles).
+ */
+export function reachTitles(ordered) {
+  const starts = reachStarts(ordered);
+  if (!starts) return null;
+  return new Map([...starts].map(([id, group]) => [id, REACH_WORDS[group]]));
+}
 
 // "Family and deployment" tags, the same labels as the app.
 export const AUDIENCE_LABELS = {

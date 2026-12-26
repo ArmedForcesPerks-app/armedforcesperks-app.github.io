@@ -1,4 +1,4 @@
-// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit e490bf9 with the app's next-build patches 0015, 0016 and 0019 applied, not merged there yet, sha256 a90f0835281f)
+// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit e490bf9 with the app's next-build patches 0015, 0016, 0017 and 0019 applied, not merged there yet, sha256 ce247375cc85)
 // with only the TypeScript types removed, so the website uses exactly the same rules as the app.
 /**
  * Deal data model, validation, compliance text filters and search/filter logic.
@@ -1098,6 +1098,63 @@ export function sortDeals(deals        , today        )         {
   });
 }
 
+/**
+ * How far a deal's offer reaches, widest first, read from the sheet's scope column: "nationwide" (anyone can
+ * use it), "regional" (one state or area, like a state benefit) and "local" (one city or place). A deal with no
+ * scope counts as regional, the way the search ranking treats it. A Local deal that is bought online (a ski pass,
+ * theme park tickets) stays local, because it is still tied to one place: this never reads the Online / In store
+ * column.
+ */
+                                                             
+
+/** The small title above the first deal of each group, like the groups in Most % off and Most $ off. */
+export const REACH_TITLES                             = {
+  nationwide: 'NATIONWIDE',
+  regional: 'REGIONAL',
+  local: 'LOCAL',
+};
+
+const REACH_RANK                             = { nationwide: 0, regional: 1, local: 2 };
+
+export function reachOf(deal                     )             {
+  return deal.scope === 'Nationwide' ? 'nationwide' : deal.scope === 'Local' ? 'local' : 'regional';
+}
+
+/**
+ * "Nationwide first", the order the full deal list and the Free tab open in (Chris, Dec 26, 2026; the design
+ * review's item 2): Nationwide deals, then Regional, then Local, A to Z inside each group, ended deals last. It
+ * takes a list already in sortDeals order and only moves deals between groups in one pass (no second sort), so
+ * each group keeps the A to Z order. It goes by the scope and the name only: never by a paid link, a category
+ * or the size of a discount.
+ */
+export function byReach(sorted        , today        )         {
+  const buckets           = [[], [], [], [], [], []];
+  for (const d of sorted) buckets[(isExpired(d, today) ? 3 : 0) + REACH_RANK[reachOf(d)]].push(d);
+  return buckets[0].concat(buckets[1], buckets[2], buckets[3], buckets[4], buckets[5]);
+}
+
+/** sortDeals, then byReach: A to Z with Nationwide deals first, then Regional, then Local. */
+export function sortByReach(deals        , today        )         {
+  return byReach(sortDeals(deals, today), today);
+}
+
+/**
+ * Where each group starts in a list in this order: the first deal's id of each group, with the group, so a screen
+ * can put the group's title above it. Null when the whole list is one group (nothing to tell apart, so no titles).
+ * Meant for lists with no ended deals, which is every list that comes out of filterDeals.
+ */
+export function reachStarts(ordered        )                                 {
+  const starts = new Map                    ();
+  let last                    = null;
+  for (const d of ordered) {
+    const group = reachOf(d);
+    if (group === last) continue;
+    starts.set(d.id, group);
+    last = group;
+  }
+  return starts.size > 1 ? starts : null;
+}
+
 export function categoriesOf(deals        )           {
   return [...new Set(deals.map((d) => d.category))].sort((a, b) => a.localeCompare(b));
 }
@@ -1363,7 +1420,9 @@ function rankGroup(v                      , by              )            {
  * a paid link). The ranked deals come first, biggest number first; on a tie a sure amount comes
  * before an "up to" one ("30%+", then "30%", then "UP TO 30%"), then confirmed ("live") before
  * "Needs review". Everything else (free things, the other kind, deals with no number) follows in
- * the order it came in: A to Z, or best match first while searching. Ended deals go last.
+ * the order it came in: Nationwide first (see byReach), or best match first while searching. The
+ * order it came in also breaks a tie between equal numbers, so a deal anyone can use shows before a
+ * local one. Ended deals go last.
  * Returns each deal with its group, so the list can show where each group starts.
  */
 export function rankDeals(deals        , by              , today        )                                     {
