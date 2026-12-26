@@ -470,7 +470,6 @@ button.row{width:100%;border:0;background:none;font:inherit;text-align:left;curs
 
 /* ----- Deals page: the app's Deals tab ----- */
 .deals-wrap{max-width:calc(var(--narrow) + 2.5rem);padding-top:1rem;padding-bottom:2rem}
-.note.disclose{margin:.75rem 0 0;font-size:.94rem;line-height:1.5}
 
 .filters{display:flex;flex-direction:column;gap:8px}
 .filters[hidden]{display:none}
@@ -954,6 +953,12 @@ a.tile:hover{color:var(--text)}
 .fold[open] .fold-chev{transform:rotate(180deg)}
 .fold-body{display:flex;flex-direction:column;gap:10px;padding:12px 16px 16px}
 .fold-body p{line-height:1.55}
+/* Deals page: the "Independent, not official" and "Ads and paid links" notices are one tap-to-open row under the
+   headline, so the search box and the first deals sit higher on a phone. The full notices are also in every page's footer. */
+.notes-fold{margin:.75rem 0 0}
+.notes-fold>summary{padding:.6rem 1rem;font-size:.94rem;line-height:1.35}
+.notes-fold .fold-body{font-size:.94rem}
+.notes-fold .fold-body p{margin:0}
 .tip-card{margin:4px 0}
 .tip-card h2{font-size:1.15rem;font-weight:800;margin:0 0 .5rem}
 .tip-card p{margin:.5rem 0}
@@ -1003,6 +1008,9 @@ a.tile:hover{color:var(--text)}
   .brand{flex:0 1 100%;max-width:360px;margin:0 auto}
   .nav{justify-content:center;gap:0}
   .nav a{font-size:.88rem;padding:.2rem .55rem;min-height:34px}
+  /* On a phone the menu holds the five main pages on one row. Contact leaves the top bar here (Chris, Dec 26) and
+     stays in the footer of every page; a computer keeps the full menu. */
+  .nav a[href="/contact.html"]{display:none}
   .hero{padding:1rem 0 .25rem}
   .hero-home{padding:1.5rem 1.15rem 1.6rem}
   .hero-home::before{width:190px;height:190px;right:-30px;top:-36px}
@@ -1011,11 +1019,13 @@ a.tile:hover{color:var(--text)}
   section{padding:2.25rem 0}
   section>.wrap>h2{font-size:1.25rem}
   .deals-wrap{padding-top:.75rem}
-  .note.disclose{font-size:.88rem;padding:.75rem .9rem}
-  .note.disclose p{margin:.2rem 0}
   .badge-row .btn{flex:1 1 100%}
   .sheet{margin-top:max(16px,6vh)}
   .sheet-body{padding:16px 16px 14px}
+}
+/* The narrowest phones (320 px): a little less room around each of the five menu words keeps them on one row. */
+@media (max-width:350px){
+  .nav a{padding:.2rem .45rem}
 }
 /* A short window (a phone turned sideways): a bar that follows would leave too little room to read. */
 @media (max-height:520px){

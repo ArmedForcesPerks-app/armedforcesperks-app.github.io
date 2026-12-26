@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-import { checkDealsFile } from '../../assets/deals-lib.js';
+import { CATEGORY_GROUPS, checkDealsFile } from '../../assets/deals-lib.js';
 import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
@@ -715,6 +715,31 @@ test('the life moment buttons on the home page say what the rules file says', ()
   }
 });
 
+test('the eight category buttons on the home page say what the rules file says, and the money group is "Benefits & Aid"', () => {
+  // Same reason as the life moment buttons: the home page's tiles are plain HTML, the Deals page and Near Me build theirs from the
+  // rules file (generated from the app). Chris picked "Benefits & Aid" on Dec 26 (it was "Money & Benefits"); the group's key stays
+  // 'money', so a shared link like deals.html?group=money keeps working.
+  const html = read('index.html');
+  const tiles = [...html.matchAll(/<a class="tile" href="\/deals\.html\?group=([A-Za-z]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  // One pass, the same way as the life moment test above.
+  const entities = { rsquo: '’', amp: '&', quot: '"' };
+  const decode = (t) => t.replace(/&(rsquo|amp|quot);/g, (_, name) => entities[name]);
+  assert.deepEqual(tiles.map((t) => t[1]), CATEGORY_GROUPS.map((g) => g.key), 'same tiles in the same order');
+  for (const [, key, inner] of tiles) {
+    const label = inner.match(/<span>([^<]*)<\/span>/);
+    assert.equal(decode(label[1]), CATEGORY_GROUPS.find((g) => g.key === key).label, `${key} label`);
+  }
+  // The names, in the order the app shows them (the app's own test pins the same list).
+  assert.deepEqual(
+    CATEGORY_GROUPS.map((g) => g.label),
+    ['Food', 'Shopping', 'Travel', 'Fun', 'Health & Fitness', 'Home & Auto', 'Benefits & Aid', 'Family, School & Work'],
+  );
+  assert.equal(CATEGORY_GROUPS.find((g) => g.label === 'Benefits & Aid').key, 'money');
+  // The old name is gone from every page and every script that people read.
+  for (const file of readdirSync(root).filter((f) => f.endsWith('.html'))) assert.ok(!/Money (&|&amp;|and) Benefits/.test(read(file)), `${file} still says "Money & Benefits"`);
+  for (const file of readdirSync(join(root, 'assets')).filter((f) => f.endsWith('.js'))) assert.ok(!/Money (&|&amp;|and) Benefits/.test(read(`assets/${file}`)), `assets/${file} still says "Money & Benefits"`);
+});
+
 // ===========================================================================================
 // Commas and apostrophes in plain screen text (the app's proofreading pass, Dec 25)
 // ===========================================================================================
@@ -736,7 +761,7 @@ test('the lists in plain screen text keep their commas, and plain text uses the 
     ['index.html', 'Ideas, missing deals, and fixes, straight to the creator'],
     ['index.html', 'Affiliate, ambassador, and other disclosures'],
     ['deals.html', 'Every deal, freebie, and perk'],
-    ['deals.html', 'retirees, and military families'],
+    ['deals.html', 'Every deal, freebie, and perk in the app, with source links and last-checked dates.'],
     ['deals.html', 'then grants, aid, and payments, then everything else'],
     ['assets/deals.js', "dollarsPaid: 'Grants, aid, and payments'"],
     ['free.html', 'Free items, services, admission, and benefits for every group on this site.'],
@@ -970,4 +995,51 @@ test('every page that has a way to email us shows the "before you email us" noti
     assert.match(read(file), /<script src="\/assets\/site\.js" defer><\/script>/, `${file} loads site.js`);
   }
   assert.ok(statSync(join(root, 'assets/site.js')).size > 0);
+});
+
+test('the Deals page folds its two legal notes into one closed row, word for word, and every footer still carries them', () => {
+  // Chris (Dec 26): fold both notes into one row people tap to open, and shorten the headline, so the search box and the first
+  // deals are not two screens down on a phone. The wording inside the row did not change; the footer of every page has the notices too.
+  const html = read('deals.html');
+  const fold = html.match(/<details class="fold notes-fold" id="disclosure">([\s\S]*?)<\/details>/);
+  assert.ok(fold, 'the two notes are one <details> row');
+  assert.equal(/\sopen[\s>=]/.test(fold[0].slice(0, fold[0].indexOf('>') + 1)), false, 'the row is closed until someone taps it');
+  const label = fold[1].match(/<summary>([\s\S]*?)<\/summary>/)[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.equal(label, 'Independent, not official. Ads and paid links.');
+  const body = fold[1].replace(/\s+/g, ' ');
+  assert.ok(body.includes('<p><strong>Independent, not official.</strong> Armed Forces Perks is not affiliated with or endorsed by the Department of Defense, the VA, any branch of service, or any government agency.</p>'));
+  assert.ok(body.includes('<p><strong>Ads and paid links.</strong> Some deal links, in our app and on this website, may be affiliate or ambassador links, marked <strong>"Paid link"</strong>. If you buy after using one, we may earn a commission or other compensation from the business or its affiliate network, at no extra cost to you. What we earn never decides which deals we list or where they appear. <a href="/disclosures.html">Affiliate and ambassador disclosure</a>.</p>'));
+  assert.equal(html.includes('class="note disclose"'), false, 'no open copy of the notes is left above the list');
+  // The headline stays short: a promise, the heading, one sentence, and the no-catch line.
+  const hero = html.match(/<div class="hero-card">([\s\S]*?)<\/div>/)[1];
+  assert.equal((hero.match(/<p /g) ?? []).length, 3);
+  assert.ok(hero.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').length < 230, 'the headline box grew long again');
+  for (const page of readdirSync(root).filter((f) => f.endsWith('.html'))) {
+    const footer = read(page).split('<footer')[1] ?? '';
+    assert.ok(footer.includes('is not affiliated with, endorsed by, or sponsored by'), `${page}: the independent notice is in the footer`);
+    assert.ok(footer.includes('not legal, financial, tax, medical'), `${page}: the not-advice notice is in the footer`);
+    assert.ok(footer.includes('marked "Paid link"'), `${page}: the paid-link notice is in the footer`);
+  }
+});
+
+test('on a phone the top menu leaves Contact out so it fits one row, and every page keeps Contact in its footer', () => {
+  // Chris (Dec 26): on phones the menu wrapped onto two rows up to about 400 px wide. Contact leaves the top bar on a phone (the
+  // site's phone width, 640 px and under) and stays in the footer of every page; a computer keeps the full menu.
+  const css = read('assets/style.css');
+  const phone = css.indexOf('@media (max-width:640px){');
+  assert.ok(phone > 0, 'the phone block is there');
+  const rule = '.nav a[href="/contact.html"]{display:none}';
+  const at = css.indexOf(rule);
+  assert.ok(at > phone, 'the rule is inside the phone block');
+  assert.equal(css.indexOf(rule, at + 1), -1, 'and only there');
+  assert.ok(at < css.indexOf('\n@media', phone + 1), 'before the next block starts');
+  for (const page of readdirSync(root).filter((f) => f.endsWith('.html'))) {
+    const html = read(page);
+    const navStart = html.indexOf('<nav class="nav"');
+    const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
+    assert.ok(nav.includes('<a href="/contact.html"'), `${page}: a computer still sees Contact in the top menu`);
+    assert.ok(nav.indexOf('<a href="/contact.html"') > nav.indexOf('<a href="/saved.html"'), `${page}: Contact is the last link, so hiding it leaves the five main pages in order`);
+    const footer = html.split('<footer')[1] ?? '';
+    assert.ok(footer.includes('<li><a href="/contact.html">Contact</a></li>'), `${page}: the footer has a Contact link`);
+  }
 });
