@@ -696,6 +696,76 @@ test('the deals the app added words for are in the moments they were meant for',
   for (const id of ['AFP-0448', 'AFP-0712']) if (deals.some((d) => d.id === id)) assert.ok(family.has(id), `${id} helps a new family`);
 });
 
+// ===========================================================================================
+// "Good to know": our own research remarks are never shown
+// ===========================================================================================
+
+test('"Good to know" hides our own research remarks and keeps what people need (the same rules as the app)', () => {
+  // The notes column of the master sheet also holds our own research remarks ("Read live Dec 18, 2026 in the built-in browser",
+  // "so active duty is Yes and the rest Unknown", "its own row"). publicNotes (assets/deals-lib.js, the app's code) hides them and
+  // keeps terms, who qualifies, legal notes, and dates. Chris (Dec 26): the website must match the app.
+  const hidden = [
+    ['Read live Dec 18, 2026 in the built-in browser (no saved-copy marker).', null],
+    ['Read twice live Dec 19 with the page reader. The page footer reads 2026. Online only, so no map pin.', null],
+    ['Valid through March (last updated Nov 6, 2026).', 'Valid through March.'],
+    ["Active duty and veterans are named, so those are Yes; Guard and reserve aren't named, so they're Unknown.", null],
+    ['Same discount as the sister company (AFP-0199). Offer ends Jan 31.', 'Same discount as the sister company. Offer ends Jan 31.'],
+    ['Judgment call for Chris: keep the row or drop it?', null],
+    ['Useful fact; FLAG FOR CHRIS: merge? Another fact.', 'Useful fact. Another fact.'],
+    ['Valid for active duty only; Read live Dec 18, 2026 in the built-in browser.', 'Valid for active duty only.'],
+    ['Open to U.S. citizens only. Read live Dec 18, 2026 in the built-in browser.', 'Open to U.S. citizens only.'],
+    ['Recheck in January 2027. Look again after the Jan 8 retreat.', null],
+    ['Upgraded from Needs review.', null],
+    ['EFMP', null],
+  ];
+  for (const [sheet, shown] of hidden) assert.equal(publicNotes(sheet).kept, shown, sheet);
+  const kept = [
+    "Check the provider's license with your state board.",
+    'Offer valid Dec 1, 2026 to Jan 15, 2027. Cannot be combined with other offers.',
+    'Excludes sale items; limit one per customer.',
+    'Front row seats are excluded. Tickets sell out two days in a row.',
+    'U.S. military ID required. Dec. 5 is the last day.',
+    'Military legal offices warn that copying a military ID card is against federal law (18 U.S.C. 701).',
+    'Appointments after 6:30 PM cost more ($55).',
+    'The page says "Military discount. Show ID." at checkout.',
+  ];
+  for (const text of kept) assert.equal(publicNotes(text).kept, text, text);
+  // Hiding is done once: a cleaned note comes out the same.
+  for (const [sheet] of hidden) {
+    const once = publicNotes(sheet).kept;
+    if (once) assert.equal(publicNotes(once).kept, once, sheet);
+  }
+});
+
+test('a price or percent the deal does not say anywhere else is never hidden with a remark', () => {
+  const list = 'Its Booksy page lists Military at $30 next to Haircut at $35.';
+  assert.equal(publicNotes(list, 'Military haircut $30').kept, list, 'the regular price is not in the deal, so the note stays');
+  assert.equal(publicNotes(list, 'Military haircut $30, regular $35').kept, null, 'the deal says both prices, so the note adds nothing');
+  assert.equal(publicNotes('Read live Dec 18, 2026 in the built-in browser. Regular price is $45.', 'Military price $30').kept, 'Regular price is $45.');
+  // A price that belongs to something else (a public sale banner) stays hidden with its remark.
+  assert.equal(publicNotes('Read live Dec 18. The page banner shows a public 20% off site-wide offer, which is not part of this row.', '10% off for military').kept, null);
+});
+
+test('every page reads deals through parseDeal, so research remarks never reach a "Good to know" box', () => {
+  const raw = JSON.parse(read('data/deals.json')).deals[0];
+  assert.equal(parseDeal({ ...raw, notes: 'Read live Dec 18, 2026 in the built-in browser.' }).notes, null, 'nothing left, so no box');
+  assert.equal(parseDeal({ ...raw, notes: 'Valid for active duty only; Read live Dec 18, 2026 in the built-in browser.' }).notes, 'Valid for active duty only.');
+  assert.equal(parseDeal({ ...raw, notes: 'Cannot be combined with other offers.' }).notes, 'Cannot be combined with other offers.');
+  // The one place a note is drawn.
+  assert.ok(read('assets/deal-card.js').includes("if (deal.notes) box.append(heading('Good to know')"), 'the box is drawn only when a note is left');
+});
+
+test('no research remark is left in the notes of the real deal list as the site shows it', () => {
+  const telltale = [/built-in browser/i, /\bRead live\b/, /for Chris/, /FLAG FOR/, /AFP-\d{4}/, /page reader|page fetch tool|deal scout/i, /saved[- ]cop(?:y|ies)/i, /master sheet/i];
+  let withNotes = 0;
+  for (const d of deals) {
+    if (!d.notes) continue;
+    withNotes++;
+    for (const re of telltale) assert.equal(re.test(d.notes), false, `${d.id} still shows a research remark (${re}): ${d.notes.slice(0, 120)}`);
+  }
+  assert.ok(withNotes > 3000, `only ${withNotes} deals have a note left; the filter may be hiding too much`);
+});
+
 test('the life moment buttons on the home page say what the rules file says', () => {
   // The home page's buttons are plain HTML (so they show before any script runs); the rules file is generated from the
   // app. If the two drift apart, a person sees one name on the home page and another on the Deals page.
@@ -1081,74 +1151,4 @@ test('the "free to use" and "no ads" lines say what is true now, with no "today"
     }
   }
   assert.ok(seen >= 6, `expected the free and no-ads sentences to be found (found ${seen})`);
-});
-
-// ===========================================================================================
-// "Good to know": our own research remarks are never shown
-// ===========================================================================================
-
-test('"Good to know" hides our own research remarks and keeps what people need (the same rules as the app)', () => {
-  // The notes column of the master sheet also holds our own research remarks ("Read live Dec 18, 2026 in the built-in browser",
-  // "so active duty is Yes and the rest Unknown", "its own row"). publicNotes (assets/deals-lib.js, the app's code) hides them and
-  // keeps terms, who qualifies, legal notes, and dates. Chris (Dec 26): the website must match the app.
-  const hidden = [
-    ['Read live Dec 18, 2026 in the built-in browser (no saved-copy marker).', null],
-    ['Read twice live Dec 19 with the page reader. The page footer reads 2026. Online only, so no map pin.', null],
-    ['Valid through March (last updated Nov 6, 2026).', 'Valid through March.'],
-    ["Active duty and veterans are named, so those are Yes; Guard and reserve aren't named, so they're Unknown.", null],
-    ['Same discount as the sister company (AFP-0199). Offer ends Jan 31.', 'Same discount as the sister company. Offer ends Jan 31.'],
-    ['Judgment call for Chris: keep the row or drop it?', null],
-    ['Useful fact; FLAG FOR CHRIS: merge? Another fact.', 'Useful fact. Another fact.'],
-    ['Valid for active duty only; Read live Dec 18, 2026 in the built-in browser.', 'Valid for active duty only.'],
-    ['Open to U.S. citizens only. Read live Dec 18, 2026 in the built-in browser.', 'Open to U.S. citizens only.'],
-    ['Recheck in January 2027. Look again after the Jan 8 retreat.', null],
-    ['Upgraded from Needs review.', null],
-    ['EFMP', null],
-  ];
-  for (const [sheet, shown] of hidden) assert.equal(publicNotes(sheet).kept, shown, sheet);
-  const kept = [
-    "Check the provider's license with your state board.",
-    'Offer valid Dec 1, 2026 to Jan 15, 2027. Cannot be combined with other offers.',
-    'Excludes sale items; limit one per customer.',
-    'Front row seats are excluded. Tickets sell out two days in a row.',
-    'U.S. military ID required. Dec. 5 is the last day.',
-    'Military legal offices warn that copying a military ID card is against federal law (18 U.S.C. 701).',
-    'Appointments after 6:30 PM cost more ($55).',
-    'The page says "Military discount. Show ID." at checkout.',
-  ];
-  for (const text of kept) assert.equal(publicNotes(text).kept, text, text);
-  // Hiding is done once: a cleaned note comes out the same.
-  for (const [sheet] of hidden) {
-    const once = publicNotes(sheet).kept;
-    if (once) assert.equal(publicNotes(once).kept, once, sheet);
-  }
-});
-
-test('a price or percent the deal does not say anywhere else is never hidden with a remark', () => {
-  const list = 'Its Booksy page lists Military at $30 next to Haircut at $35.';
-  assert.equal(publicNotes(list, 'Military haircut $30').kept, list, 'the regular price is not in the deal, so the note stays');
-  assert.equal(publicNotes(list, 'Military haircut $30, regular $35').kept, null, 'the deal says both prices, so the note adds nothing');
-  assert.equal(publicNotes('Read live Dec 18, 2026 in the built-in browser. Regular price is $45.', 'Military price $30').kept, 'Regular price is $45.');
-  // A price that belongs to something else (a public sale banner) stays hidden with its remark.
-  assert.equal(publicNotes('Read live Dec 18. The page banner shows a public 20% off site-wide offer, which is not part of this row.', '10% off for military').kept, null);
-});
-
-test('every page reads deals through parseDeal, so research remarks never reach a "Good to know" box', () => {
-  const raw = JSON.parse(read('data/deals.json')).deals[0];
-  assert.equal(parseDeal({ ...raw, notes: 'Read live Dec 18, 2026 in the built-in browser.' }).notes, null, 'nothing left, so no box');
-  assert.equal(parseDeal({ ...raw, notes: 'Valid for active duty only; Read live Dec 18, 2026 in the built-in browser.' }).notes, 'Valid for active duty only.');
-  assert.equal(parseDeal({ ...raw, notes: 'Cannot be combined with other offers.' }).notes, 'Cannot be combined with other offers.');
-  // The one place a note is drawn.
-  assert.ok(read('assets/deal-card.js').includes("if (deal.notes) box.append(heading('Good to know')"), 'the box is drawn only when a note is left');
-});
-
-test('no research remark is left in the notes of the real deal list as the site shows it', () => {
-  const telltale = [/built-in browser/i, /\bRead live\b/, /for Chris/, /FLAG FOR/, /AFP-\d{4}/, /page reader|page fetch tool|deal scout/i, /saved[- ]cop(?:y|ies)/i, /master sheet/i];
-  let withNotes = 0;
-  for (const d of deals) {
-    if (!d.notes) continue;
-    withNotes++;
-    for (const re of telltale) assert.equal(re.test(d.notes), false, `${d.id} still shows a research remark (${re}): ${d.notes.slice(0, 120)}`);
-  }
-  assert.ok(withNotes > 3000, `only ${withNotes} deals have a note left; the filter may be hiding too much`);
 });
