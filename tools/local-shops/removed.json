@@ -1,0 +1,141 @@
+{
+  "_about": "Local shops taken off the Near me map on purpose, so they stay off. The store-list build and recheck.py both skip every shop listed here, even if it is still in (or is added again to) shops.json, and the tests fail if a pin for one is published. A shop that merely stops showing its offer is not listed here: the monthly offer check handles those, and it puts one back on the map if its offer returns. Each entry has the same key shops.json uses: the OpenStreetMap ID ('osm') or the addr: ID ('id').",
+  "shops": [
+    {
+      "osm": "n3017368273",
+      "name": "Veterans United Craft Brewery & Taproom",
+      "label": "8999 Western Way, Jacksonville, FL",
+      "source": "https://vubrew.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n9208267175",
+      "name": "Strangeways Brewing RVA-Scott's Addition",
+      "label": "3110 West Leigh Street, Richmond, VA",
+      "source": "https://strangewaysbrewing.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n4613145208",
+      "name": "Strangeways Brewing",
+      "label": "2277 Dabney Road, Richmond, VA",
+      "source": "https://strangewaysbrewing.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n4334671874",
+      "name": "Old Bust Head Brewing Company",
+      "label": "7134 Farm Station Road, Warrenton, VA",
+      "source": "https://www.oldbusthead.com/faqs",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n14284041201",
+      "name": "Bunnyman Brewing",
+      "label": "5583 Guinea Road, Burke, VA",
+      "source": "https://bunnymanbrewing.com/burke/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n3438299599",
+      "name": "Nano 108",
+      "label": "2402 Waynoka Road, Colorado Springs, CO",
+      "source": "https://nano108brewing.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "w385588885",
+      "name": "Sprecher Brewery",
+      "label": "701 West Glendale Avenue, Glendale, WI",
+      "source": "https://sprecherbrewery.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "w331437336",
+      "name": "Potomac Point Winery",
+      "label": "275 Decatur Road, Stafford, VA",
+      "source": "https://www.potomacpointwinery.com/faqs/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "w955796676",
+      "name": "Old Farm Winery at Hartland",
+      "label": "23583 Fleetwood Road, Aldie, VA",
+      "source": "https://oldfarmwineryhartland.com/winery-faqs/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "w205260375",
+      "name": "Cheers Liquor Mart",
+      "label": "1105 North Circle Drive, Colorado Springs, CO",
+      "source": "https://www.cheersliquormart.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n744636069",
+      "name": "JB Liquors",
+      "label": "3914 14th Street Northwest, Washington, DC",
+      "source": "https://jbliquors.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n13103521404",
+      "name": "Cork 57 Beer & Wine",
+      "label": "4910 Bethesda Avenue, Bethesda, MD",
+      "source": "https://cork57.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n6446607152",
+      "name": "The Bottle Shop",
+      "label": "350 Fortune Terrace, Rockville, MD",
+      "source": "https://www.mybottleshop.net/gifts-specials-and-more",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n13876163559",
+      "name": "Town & Country Liquors",
+      "label": "8243 Kennedy Avenue, Highland, IN",
+      "source": "https://www.townandcountryliquorsin.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "w1291927769",
+      "name": "Westside Liquor",
+      "label": "15807 Audubon Way, Baxter, MN",
+      "source": "https://westsideliquor.com/specials/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "n2993393933",
+      "name": "Medarts Weight Loss Specialists",
+      "label": "450 A Street, San Diego, CA",
+      "source": "https://www.medartsweightloss.com/weight-loss-specials",
+      "why": "Medical treatment (weight-loss drugs). The app does not list prescription, hormone or weight-loss drug treatments for now.",
+      "removed": "2026-12-26"
+    },
+    {
+      "osm": "w1236685710",
+      "name": "Spoiled Laser",
+      "label": "8665 West Flamingo Road, Las Vegas, NV",
+      "source": "https://www.spoiledlaser.com/",
+      "why": "Medical treatment (med spa injections). The app does not list injectable treatments such as Botox or fillers for now.",
+      "removed": "2026-12-26"
+    }
+  ]
+}
