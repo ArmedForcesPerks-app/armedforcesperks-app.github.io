@@ -1,4 +1,4 @@
-// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit e490bf9 with the app's next-build patches 0015, 0016 and 0019 applied, not merged there yet, sha256 a90f0835281f)
+// GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit e490bf9 with the app's next-build patches 0015, 0016, 0019 and 0031 applied, not merged there yet, sha256 b427881e36ab)
 // with only the TypeScript types removed, so the website uses exactly the same rules as the app.
 /**
  * Deal data model, validation, compliance text filters and search/filter logic.
@@ -399,11 +399,13 @@ export function stripRestricted(text        )         {
  */
 const NOTE_PARTS           = [
   // Notes to whoever keeps the sheet and the importer.
-  /FLAG FOR|Master already|master sheet|plain link|Don't describe|Do not describe|Source (?:is|page|URL|used)\b|before publishing|Checked in (?:the )?browser|Rechecked|didn't load|wouldn't load|didn't show|did not load|Linked from|Confirm details|decide whether/,
+  /FLAG FOR|Master already|master sheet|plain link|Don't describe|Do not describe|Source (?:is|page|URL|used)\b|before publishing|Checked in (?:the )?browser|Rechecked|didn't load|wouldn't load|didn't show|did not load|Linked from|Confirm details|decide whether|drop it if/,
   // When and how a page was read, what was and wasn't opened.
   /built-in browser\b|page reader\b|page fetch tool\b|deal scout\b|(?:saved|stored)[- ]cop(?:y|ies)\b|read (?:live|twice)\b|re-?read\b|(?:first|second|third|fourth) (?:live )?read\b|live read\b|when read\b|browser (?:was )?offline\b|minutes apart\b|\d{1,2}:\d{2} ?UTC\b|(?:AM|PM) Pacific\b/,
   /(?:not|never|n.t) (?:been )?(?:opened|read)\b|(?:was|were)(?:n.t| not) (?:read|checked|opened)\b|(?:was|were) read\b|not checked\b|nothing was submitted\b|not copied\b|(?:isn|aren).t copied\b|none are copied\b|no [\w ]{1,30} (?:is|are) copied\b/,
   /judgment call\b|for Chris\b|(?:names?|shows?|lists?|mentions?) no (?:hunting|shooting|live[- ]fire)\b/,
+  // The researcher's own steps: "the scout first found a 2021 blog post", "I opened the panel in the browser", "which I read from a screenshot".
+  /(?:the|our) scout(?:.s\b| (?:first |also |only |then )?(?:found|saw|noticed|read|flagged|listed|reported)\b)|I (?:opened|read|clicked|expanded|scrolled|searched|looked|tried|saw)\b|read from (?:a|the) screenshots?\b/,
   // What the page's own footer, dates and metadata showed, and where its address or prices came from.
   /(?:page|site|its|the|both|their)\s+footers?\b|footers? (?:year|date|says|shows|reads?|lists|text|line)\b|no footer\b|site ?map\b|metadata\b|description tag\b|modified\b|last updated\b|copyright (?:line|year|\d{4})\b/,
   /page\b[^.;]{0,40}\b(?:isn.t|is not|never) dated\b|page (?:shows?|has|carries|gives) no (?:update |offer )?(?:date|dates|year)\b/,
@@ -436,7 +438,7 @@ const READING_LOG =
 
 /** A bracket that only says when or how a page was read or dated, or which other row has it: "(modified Nov 6, 2026)", "(AFP-0199)". */
 const RESEARCH_PAREN =
-  /\s*\((?:read|re-?read|checked|modified|last modified|(?:the )?(?:page|file|pdf|article|post)(?: was)?(?: last)? (?:modified|updated|published|dated)|updated|last updated|published|created|retrieved|copyright|a saved copy|no saved-copy|page (?:data|footer|metadata)|the page (?:footer|shows no|is not dated|isn.t dated)|its (?:footer|page data)|[^()]{0,40}\bsaved copy\b)[^()]*\)/gi;
+  /\s*\((?:see (?:the )?(?:[\w-]+ ){0,3}rechecks?\b|read|re-?read|checked|modified|last modified|(?:the )?(?:page|file|pdf|article|post)(?: was)?(?: last)? (?:modified|updated|published|dated)|updated|last updated|published|created|retrieved|copyright|a saved copy|no saved-copy|page (?:data|footer|metadata)|the page (?:footer|shows no|is not dated|isn.t dated)|its (?:footer|page data)|[^()]{0,40}\bsaved copy\b)[^()]*\)/gi;
 const ROW_PAREN = /\s*\((?:[^()]*\b)?AFP-\d{4}\b[^()]*\)/g;
 
 function isInternalNote(text        )          {
@@ -518,7 +520,7 @@ function holdsFigures(text        , wanted          )          {
  * discount that "isn't military", another listing, a saved copy of the page. Its prices stay hidden with it.
  */
 const NOTE_OTHER_OFFER =
-  /\bnot part of this\b|\bpublic\b[^.;]{0,60}\b(?:sales?|offers?|shipping|discounts?|promotions?|banners?|prices?|pricing)\b|\b(?:isn.t|aren.t|is not|are not|not) (?:a |an )?(?:military|veteran)\b|\b(?:sales?|banners?|promotions?|sitewide|site-wide|store-wide|storewide|clearance)\b|\bbigger than (?:this|the military)\b|\bother listings?\b|\bown row\b|\bis not used\b|\bsaved copy\b/i;
+  /\bnot part of this\b|\bpublic\b[^.;]{0,60}\b(?:sales?|offers?|shipping|discounts?|promotions?|banners?|prices?|pricing)\b|\b(?:isn.t|aren.t|is not|are not|not) (?:a |an )?(?:military|veteran)\b|\b(?:sales?|banners?|promotions?|sitewide|site-wide|store-wide|storewide|clearance)\b|\bbigger than (?:this|the military)\b|\bother listings?\b|\bown row\b|\bis not used\b|\bsaved copy\b|\b(?:the|our) scout(?:.s\b| (?:first |also |only |then )?(?:found|saw|noticed|read)\b)/i;
 
 /** Notes to whoever keeps the sheet and the importer ("FLAG FOR CHRIS: ..."): never shown, whatever they mention. */
 const NOTE_STAFF = new RegExp('\\b(?:' + NOTE_PARTS[0].source + ')', 'i');

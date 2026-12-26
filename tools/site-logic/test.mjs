@@ -717,8 +717,20 @@ test('"Good to know" hides our own research remarks and keeps what people need (
     ['Recheck in January 2027. Look again after the Jan 8 retreat.', null],
     ['Upgraded from Needs review.', null],
     ['EFMP', null],
+    // The scout's and the reader's own steps (the app's check version 3; Dec 26: AFP-4052, 4115, 4116, 4703, 5663, 5528, 6259, 6256, 3096).
+    ["The scout's first lead was a 2019 news article. Only the speedway is covered here, not the other tracks.", 'Only the speedway is covered here, not the other tracks.'],
+    ["The scout first saw only the home page's teaser with no amount. The page names military and veterans.", 'The page names military and veterans.'],
+    ["This is not the scout's Uniqueness Bella Stone Surfaces (a different company in Virginia). The street address is printed on the page.", 'The street address is printed on the page.'],
+    ['The offer sits in a collapsed panel on the FAQs page; I opened the panel in the browser to read it. A valid military ID is named.', 'The offer sits in a collapsed panel on the FAQs page. A valid military ID is named.'],
+    ['The page has no text of its own: its only content is the banner image, which I read from a screenshot, and the home page repeats the offer.', null],
+    ['The pages name only active duty; drop it if bars with kitchens are out.', 'The pages name only active duty.'],
+    ['Free rides on Veterans Day are seasonal and left out (see the seasonal rechecks).', 'Free rides on Veterans Day are seasonal and left out.'],
   ];
   for (const [sheet, shown] of hidden) assert.equal(publicNotes(sheet).kept, shown, sheet);
+  // A remark that has a percent in it goes only when the deal says that percent itself; otherwise the figure stays (see the next test).
+  const scoutNote = 'The scout first found a 2021 Keeper blog post that said 30%; the current ID.me page says 40%, so this row uses the current page.';
+  assert.equal(publicNotes(scoutNote, 'Military discount of 30% or 40%').kept, null);
+  assert.equal(publicNotes(scoutNote).kept, 'The current ID.me page says 40%.', 'a figure the deal does not say is not lost');
   const kept = [
     "Check the provider's license with your state board.",
     'Offer valid Dec 1, 2026 to Jan 15, 2027. Cannot be combined with other offers.',
@@ -728,6 +740,11 @@ test('"Good to know" hides our own research remarks and keeps what people need (
     'Military legal offices warn that copying a military ID card is against federal law (18 U.S.C. 701).',
     'Appointments after 6:30 PM cost more ($55).',
     'The page says "Military discount. Show ID." at checkout.',
+    // Words that look like the scout's or the reader's steps but are about the deal.
+    'Boy Scout and Girl Scout troops get the same rate.',
+    'Eagle Scout families can use the discount too.',
+    'The Scout Mountain ski area is nearby.',
+    'Take I-95 to exit 12; the shop is on the left.',
   ];
   for (const text of kept) assert.equal(publicNotes(text).kept, text, text);
   // Hiding is done once: a cleaned note comes out the same.
@@ -756,7 +773,7 @@ test('every page reads deals through parseDeal, so research remarks never reach 
 });
 
 test('no research remark is left in the notes of the real deal list as the site shows it', () => {
-  const telltale = [/built-in browser/i, /\bRead live\b/, /for Chris/, /FLAG FOR/, /AFP-\d{4}/, /page reader|page fetch tool|deal scout/i, /saved[- ]cop(?:y|ies)/i, /master sheet/i];
+  const telltale = [/built-in browser/i, /\bRead live\b/, /for Chris/, /FLAG FOR/, /AFP-\d{4}/, /page reader|page fetch tool|deal scout/i, /saved[- ]cop(?:y|ies)/i, /master sheet/i, /\bthe scout\b/, /\bI opened the\b/, /read from a screenshot/i, /seasonal rechecks/i];
   let withNotes = 0;
   for (const d of deals) {
     if (!d.notes) continue;
