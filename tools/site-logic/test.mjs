@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-import { checkDealsFile } from '../../assets/deals-lib.js';
+import { CATEGORY_GROUPS, checkDealsFile } from '../../assets/deals-lib.js';
 import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
@@ -713,6 +713,31 @@ test('the life moment buttons on the home page say what the rules file says', ()
     const label = inner.match(/<span>([^<]*)<\/span>/);
     assert.equal(decode(label[1]), moment.label, `${key} label`);
   }
+});
+
+test('the eight category buttons on the home page say what the rules file says, and the money group is "Benefits & Aid"', () => {
+  // Same reason as the life moment buttons: the home page's tiles are plain HTML, the Deals page and Near Me build theirs from the
+  // rules file (generated from the app). Chris picked "Benefits & Aid" on Dec 26 (it was "Money & Benefits"); the group's key stays
+  // 'money', so a shared link like deals.html?group=money keeps working.
+  const html = read('index.html');
+  const tiles = [...html.matchAll(/<a class="tile" href="\/deals\.html\?group=([A-Za-z]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  // One pass, the same way as the life moment test above.
+  const entities = { rsquo: '’', amp: '&', quot: '"' };
+  const decode = (t) => t.replace(/&(rsquo|amp|quot);/g, (_, name) => entities[name]);
+  assert.deepEqual(tiles.map((t) => t[1]), CATEGORY_GROUPS.map((g) => g.key), 'same tiles in the same order');
+  for (const [, key, inner] of tiles) {
+    const label = inner.match(/<span>([^<]*)<\/span>/);
+    assert.equal(decode(label[1]), CATEGORY_GROUPS.find((g) => g.key === key).label, `${key} label`);
+  }
+  // The names, in the order the app shows them (the app's own test pins the same list).
+  assert.deepEqual(
+    CATEGORY_GROUPS.map((g) => g.label),
+    ['Food', 'Shopping', 'Travel', 'Fun', 'Health & Fitness', 'Home & Auto', 'Benefits & Aid', 'Family, School & Work'],
+  );
+  assert.equal(CATEGORY_GROUPS.find((g) => g.label === 'Benefits & Aid').key, 'money');
+  // The old name is gone from every page and every script that people read.
+  for (const file of readdirSync(root).filter((f) => f.endsWith('.html'))) assert.ok(!/Money (&|&amp;|and) Benefits/.test(read(file)), `${file} still says "Money & Benefits"`);
+  for (const file of readdirSync(join(root, 'assets')).filter((f) => f.endsWith('.js'))) assert.ok(!/Money (&|&amp;|and) Benefits/.test(read(`assets/${file}`)), `assets/${file} still says "Money & Benefits"`);
 });
 
 // ===========================================================================================

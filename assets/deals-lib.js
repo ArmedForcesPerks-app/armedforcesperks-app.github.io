@@ -1,5 +1,6 @@
 // GENERATED, do not edit by hand. Copied from the app repo's src/lib/deals.ts (commit e490bf9)
 // with only the TypeScript types removed, so the website uses exactly the same rules as the app.
+// One line differs on purpose: the group with the key 'money' is labeled "Benefits & Aid", the name the app's next build uses.
 /**
  * Deal data model, validation, compliance text filters and search/filter logic.
  *
@@ -257,7 +258,7 @@ export const CATEGORY_GROUPS                                                    
   },
   {
     key: 'money',
-    label: 'Money & Benefits',
+    label: 'Benefits & Aid',
     categories: ['Government Benefits', 'Money and Insurance', 'Aid and Grants'],
   },
   {
