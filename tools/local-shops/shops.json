@@ -1,5 +1,5 @@
 {
-  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from OpenStreetMap, the U.S. Census Bureau's geocoder or the map on the business's own website); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
+  "_about": "Local businesses (not chains) with a military discount, for the app's Near me map. There is no distance limit from a base. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from OpenStreetMap, the U.S. Census Bureau's geocoder or the map on the business's own website); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
   "shops": [
     {
       "osm": "w303850827",
@@ -96,6 +96,18 @@
       "lat": 21.41306,
       "lon": -157.99991,
       "label": "Waipio Shopping Center, 94-800 Ukee Street, Waipahu, HI"
+    },
+    {
+      "id": "addr:rejuvenate-massage-and-bodyworks-waipahu",
+      "name": "Rejuvenate Massage & Bodyworks",
+      "category": "Personal Care",
+      "offer": "10% off for military with valid ID",
+      "source": "https://rejuvenatehawaii.massagetherapy.com/specials",
+      "quote": "Signature Massage Military receive 10% off with valid ID HMSA members receive 10%",
+      "checked": "2026-12-26",
+      "lat": 21.41124,
+      "lon": -157.99854,
+      "label": "94-1040 Waipio Uka St, Waipahu, HI"
     },
     {
       "osm": "w1090372588",
@@ -470,6 +482,18 @@
       "label": "10809 Executive Center Drive, Little Rock, AR"
     },
     {
+      "id": "addr:v-star-massage-north-little-rock",
+      "name": "V-Star Massage",
+      "category": "Personal Care",
+      "offer": "10% off all services for veterans who aren't using a referral, a thank-you for their service",
+      "source": "https://vstarmassage.weebly.com/",
+      "quote": "for your employees. Veteran Support We proudly work with VA Community Care. If you are not using a referral, we offer 10 percent off all services as a thank",
+      "checked": "2026-12-26",
+      "lat": 34.77157,
+      "lon": -92.28963,
+      "label": "2110 West Short 17th Street, North Little Rock, AR"
+    },
+    {
       "osm": "n3661315344",
       "name": "Caring Critters Animal Hospital",
       "category": "Pets",
@@ -530,6 +554,18 @@
       "label": "1701 East Thomas Road, Phoenix, AZ"
     },
     {
+      "id": "addr:b-boss-barbershop-phoenix",
+      "name": "B Boss Barbershop",
+      "category": "Personal Care",
+      "offer": "Active military, veterans, National Guard, police, and fire rescue: 20% off all services every day",
+      "source": "https://bbossbarbershop.com/",
+      "quote": "you. Senior & Military Discounts 20% off every day for military and first",
+      "checked": "2026-12-26",
+      "lat": 33.6393,
+      "lon": -112.14997,
+      "label": "4235 W Bell Rd, Phoenix, AZ"
+    },
+    {
       "osm": "n11112978443",
       "name": "Exodus Jiu-Jitsu",
       "category": "Outdoors and Fitness",
@@ -540,6 +576,18 @@
       "lat": 33.66779,
       "lon": -112.12448,
       "label": "3045 West Agua Fria Freeway, Phoenix, AZ"
+    },
+    {
+      "id": "addr:gem-luxe-nail-lounge-queen-creek",
+      "name": "GEM LUXE Nail Lounge",
+      "category": "Personal Care",
+      "offer": "30% off all services for active military and veterans, and 20% off for immediate family members",
+      "source": "https://www.gemluxenaillounge.com/",
+      "quote": "military members and veterans receive 30% off all services at GEM LUXE. We also extend",
+      "checked": "2026-12-26",
+      "lat": 33.25026,
+      "lon": -111.63138,
+      "label": "20928 E Heritage Loop Rd, Queen Creek, AZ"
     },
     {
       "osm": "n10767521863",
@@ -566,6 +614,18 @@
       "label": "17141 North Dysart Road, Surprise, AZ"
     },
     {
+      "id": "addr:pin-curlz-parlor-surprise",
+      "name": "Pin Curlz Parlor",
+      "category": "Personal Care",
+      "offer": "10% off a haircut for military members who show ID at checkout",
+      "source": "https://pincurlzparlor.com/",
+      "quote": "*One punch per visit Military members, show ID at checkout for 10% off your haircut!",
+      "checked": "2026-12-26",
+      "lat": 33.62409,
+      "lon": -112.425,
+      "label": "17019 W Greenway Rd, Surprise, AZ"
+    },
+    {
       "osm": "n319993485",
       "name": "YC's Mongolian Grill",
       "category": "Food and Restaurants",
@@ -588,6 +648,18 @@
       "lat": 32.13362,
       "lon": -110.92394,
       "label": "3206 East Valencia Road, Tucson, AZ"
+    },
+    {
+      "id": "addr:conrad-and-blue-hair-salon-tucson",
+      "name": "Conrad & Blue Hair Salon",
+      "category": "Personal Care",
+      "offer": "10% off for active-duty military, veterans, and military families with a military ID",
+      "source": "https://conradandblue.com/hair-salon-military-discount/",
+      "quote": "Salon proudly offers a 10% military discount to active-duty military members",
+      "checked": "2026-12-26",
+      "lat": 32.25228,
+      "lon": -110.94387,
+      "label": "2512 N Campbell Ave, Tucson, AZ"
     },
     {
       "osm": "n402380729",
@@ -672,6 +744,30 @@
       "lat": 32.23577,
       "lon": -110.89849,
       "label": "4414 East Speedway Boulevard, Tucson, AZ"
+    },
+    {
+      "id": "addr:style-nails-and-spa-auburn",
+      "name": "Style Nails & Spa",
+      "category": "Personal Care",
+      "offer": "10% off the main nail service on Tuesdays for military and veterans with a valid ID",
+      "source": "https://stylenailsspa.com/promotions/",
+      "quote": "Service for MILITARY AND VETERANS on Tuesdays Get 10% Off Main Nail Service for TEACHERS on",
+      "checked": "2026-12-26",
+      "lat": 38.87798,
+      "lon": -121.08034,
+      "label": "650 Auburn Folsom Rd, Auburn, CA"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-bakersfield",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services and $5 off any massage for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/bakersfield-california/",
+      "quote": "Senior Citizen & Military Discounts $5 Off Any Massage* 20% Off All Hair, Nail &",
+      "checked": "2026-12-26",
+      "lat": 35.38508,
+      "lon": -119.0234,
+      "label": "2822 F Street, Bakersfield, CA"
     },
     {
       "id": "addr:blong-pilates-carlsbad",
@@ -878,6 +974,30 @@
       "label": "1050 North Broadway, Escondido, CA"
     },
     {
+      "id": "addr:five-star-barber-shop-fontana",
+      "name": "Five Star Barber Shop",
+      "category": "Personal Care",
+      "offer": "$5 off any service for veterans with proof of military ID",
+      "source": "https://fivestarbarberbrand.com/",
+      "quote": "Troops Veterans Receive a $5 Discount on Any Service (with Proof",
+      "checked": "2026-12-26",
+      "lat": 34.09206,
+      "lon": -117.47055,
+      "label": "15324 Merrill Ave, Fontana, CA"
+    },
+    {
+      "id": "addr:five-star-barber-shop-fontana-16405",
+      "name": "Five Star Barber Shop",
+      "category": "Personal Care",
+      "offer": "$5 off any service for veterans with proof of military ID",
+      "source": "https://fivestarbarberbrand.com/",
+      "quote": "Troops Veterans Receive a $5 Discount on Any Service (with Proof",
+      "checked": "2026-12-26",
+      "lat": 34.09204,
+      "lon": -117.44649,
+      "label": "16405 Merrill Ave, Fontana, CA"
+    },
+    {
       "osm": "n12411532624",
       "name": "Blue Moon Yoga",
       "category": "Outdoors and Fitness",
@@ -888,6 +1008,30 @@
       "lat": 36.87215,
       "lon": -119.7622,
       "label": "1144 East Champlain Drive, Fresno, CA"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-fresno",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID, and 20% off for veterans",
+      "source": "https://milaninstitute.edu/student-salon-spa/fresno-nfresno-california/",
+      "quote": "We also offer 20% off to Veterans as part of our commitment to the community.",
+      "checked": "2026-12-26",
+      "lat": 36.8477,
+      "lon": -119.78385,
+      "label": "7575 N Fresno St, Fresno, CA"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-fresno-3125",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID, and 20% off for veterans",
+      "source": "https://milaninstitute.edu/student-salon-spa/fresno-w-shaw-california/",
+      "quote": "We also offer 20% off to Veterans as part of our commitment to the community.",
+      "checked": "2026-12-26",
+      "lat": 36.80822,
+      "lon": -119.84707,
+      "label": "3125 W Shaw Ave, Fresno, CA"
     },
     {
       "osm": "n13692209755",
@@ -1094,6 +1238,18 @@
       "label": "6330 San Vicente Boulevard, Los Angeles, CA"
     },
     {
+      "id": "addr:milan-institute-student-salon-and-spa-merced",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID, and 20% off for veterans",
+      "source": "https://milaninstitute.edu/student-salon-spa/merced-california/",
+      "quote": "discounts, with veterans receiving 20% off all services. Experience exceptional",
+      "checked": "2026-12-26",
+      "lat": 37.3232,
+      "lon": -120.48164,
+      "label": "780 Loughborough Drive, Merced, CA"
+    },
+    {
       "osm": "n4563152891",
       "name": "Burger Boss",
       "category": "Food and Restaurants",
@@ -1104,6 +1260,18 @@
       "lat": 33.65213,
       "lon": -117.64769,
       "label": "27690 Santa Margarita Parkway, Mission Viejo, CA"
+    },
+    {
+      "id": "addr:mena-and-company-salon-modesto",
+      "name": "Mena and Company Salon",
+      "category": "Personal Care",
+      "offer": "20% off men's and women's haircuts for military (and seniors and first responders)",
+      "source": "https://www.menaandco.com/services-4",
+      "quote": "We offer a senior, military, and first responders discount of 20% off of men's and women's haircuts.",
+      "checked": "2026-12-26",
+      "lat": 37.70001,
+      "lon": -121.06659,
+      "label": "3900 Pelandale Ave, Modesto, CA"
     },
     {
       "osm": "n6979098695",
@@ -1130,6 +1298,18 @@
       "label": "1921 Roosevelt Ave, National City, CA"
     },
     {
+      "id": "addr:knuckleheads-barber-shop-oceanside",
+      "name": "Knuckleheads Barber Shop",
+      "category": "Personal Care",
+      "offer": "Weekly and biweekly haircut discounts for active military (ask for the amount)",
+      "source": "https://www.knuckleheadsbarbershop.com/",
+      "quote": "For our active military personnel, we offer exclusive weekly and biweekly haircut discounts as a token of appreciation for your service.",
+      "checked": "2026-12-26",
+      "lat": 33.19139,
+      "lon": -117.37581,
+      "label": "431 S Coast Highway, Oceanside, CA"
+    },
+    {
       "id": "addr:the-oceanside-gym",
       "name": "The Oceanside Gym",
       "category": "Outdoors and Fitness",
@@ -1140,6 +1320,18 @@
       "lat": 33.1959,
       "lon": -117.37906,
       "label": "505 Mission Avenue, Oceanside, CA"
+    },
+    {
+      "id": "addr:top-notch-barber-shop-oceanside",
+      "name": "Top Notch Barber Shop",
+      "category": "Personal Care",
+      "offer": "Regulation haircut for $12 instead of the regular $17 haircut for active duty military with ID",
+      "source": "https://topnotchbarbershop.wixsite.com/oceanside/services",
+      "quote": "$12 ACTIVE DUTY MILITARY with ID Regulation Hair Cut .....",
+      "checked": "2026-12-26",
+      "lat": 33.21298,
+      "lon": -117.34941,
+      "label": "3126 San Luis Rey Rd, Oceanside, CA"
     },
     {
       "osm": "n14081094378",
@@ -1164,6 +1356,18 @@
       "lat": 33.62606,
       "lon": -117.60969,
       "label": "23171 Arroyo Vista, Rancho Santa Margarita, CA"
+    },
+    {
+      "id": "addr:five-star-barber-shop-rialto",
+      "name": "Five Star Barber Shop",
+      "category": "Personal Care",
+      "offer": "$5 off any service for veterans with proof of military ID",
+      "source": "https://fivestarbarberbrand.com/",
+      "quote": "Troops Veterans Receive a $5 Discount on Any Service (with Proof",
+      "checked": "2026-12-26",
+      "lat": 34.07383,
+      "lon": -117.37025,
+      "label": "1519A S Riverside Ave, Rialto, CA"
     },
     {
       "osm": "w1455720104",
@@ -1238,6 +1442,18 @@
       "label": "3601 Arey Drive, San Diego, CA"
     },
     {
+      "id": "addr:broken-heart-tattoo-san-diego",
+      "name": "Broken Heart Tattoo",
+      "category": "Personal Care",
+      "offer": "Standing military and veteran discount on tattoo work for active duty, reservists, National Guard, and veterans (ask for the amount)",
+      "source": "https://brokenhearttattoosd.com/military-discount/",
+      "quote": "Military Discount Tattoos in San Diego | Broken Heart Tattoo",
+      "checked": "2026-12-26",
+      "lat": 32.74524,
+      "lon": -117.15961,
+      "label": "3704 6th Ave, San Diego, CA"
+    },
+    {
       "osm": "w522274417",
       "name": "Casa de Reyes",
       "category": "Food and Restaurants",
@@ -1296,6 +1512,30 @@
       "lat": 32.93573,
       "lon": -117.09932,
       "label": "10625 Scripps Poway Parkway, San Diego, CA"
+    },
+    {
+      "id": "addr:focus-nails-and-spa-san-diego",
+      "name": "Focus Nails & Spa",
+      "category": "Personal Care",
+      "offer": "10% off all eligible nail services for active-duty military, veterans, and military spouses with a valid military ID",
+      "source": "https://sandiegonailsandspa.com/military-discount-nail-salon-san-diego.html",
+      "quote": "Military Discount Nail Salon in San Diego | Focus Nails & Spa Enjoy 10%",
+      "checked": "2026-12-26",
+      "lat": 32.90343,
+      "lon": -117.09881,
+      "label": "9986 Scripps Ranch Blvd, San Diego, CA"
+    },
+    {
+      "id": "addr:freebird-barbershop-san-diego",
+      "name": "Freebird Barbershop",
+      "category": "Personal Care",
+      "offer": "25% off haircuts for active-duty military, veterans, retired military, and Guard and Reserve (first responders too)",
+      "source": "https://www.freebirdbarbershop.com/militarydiscountpacificbeach",
+      "quote": "we're proud to offer 25% off haircuts for active-duty military",
+      "checked": "2026-12-26",
+      "lat": 32.80336,
+      "lon": -117.2536,
+      "label": "4867 Cass Street, San Diego, CA"
     },
     {
       "osm": "n12105306854",
@@ -1682,6 +1922,18 @@
       "label": "1345 The Alameda, San Jose, CA"
     },
     {
+      "id": "addr:catch-a-fade-barber-shop-san-marcos",
+      "name": "Catch A Fade Barber Shop",
+      "category": "Personal Care",
+      "offer": "Active duty: $10 off",
+      "source": "https://www.catchafadebarbershop.com/",
+      "quote": "$56 Military Discount Active Duty $10 Off Senior 65+ $10 Off Services GALLERY",
+      "checked": "2026-12-26",
+      "lat": 33.13737,
+      "lon": -117.2048,
+      "label": "500 S Rancho Santa Fe Rd, San Marcos, CA"
+    },
+    {
       "osm": "w394467028",
       "name": "Discovery Science Center",
       "category": "Theme Parks and Attractions",
@@ -1704,6 +1956,18 @@
       "lat": 32.85058,
       "lon": -116.97763,
       "label": "10123 Riverwalk Drive, Santee, CA"
+    },
+    {
+      "id": "addr:kalani-day-spa-scotts-valley",
+      "name": "Kalani Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off services and one complimentary hand treatment per month through the Healing Heroes program (also healthcare providers and first responders)",
+      "source": "https://kalanidayspa.com/healing-heroes/",
+      "quote": "military, and military veterans. Benefits include: 10% off services One complimentary hand",
+      "checked": "2026-12-26",
+      "lat": 37.04647,
+      "lon": -122.02939,
+      "label": "245 Mt Hermon Road, Scotts Valley, CA"
     },
     {
       "osm": "n12029173088",
@@ -1752,6 +2016,54 @@
       "lat": 37.34147,
       "lon": -122.04212,
       "label": "1565 Hollenbeck Avenue, Sunnyvale, CA"
+    },
+    {
+      "id": "addr:old-town-barbers-temecula",
+      "name": "Old Town Barbers",
+      "category": "Personal Care",
+      "offer": "Active-duty military: $10 off a cut ($20 instead of $30)",
+      "source": "https://otbarbers.com/services",
+      "quote": "Cut We honor active-duty military with a well-earned discount. High and tight, gelled crew cut, or any inspection-ready style, done to standard. $20",
+      "checked": "2026-12-26",
+      "lat": 33.4963,
+      "lon": -117.15221,
+      "label": "28410 Old Town Front Street, Temecula, CA"
+    },
+    {
+      "id": "addr:old-town-barbers-temecula-41669",
+      "name": "Old Town Barbers",
+      "category": "Personal Care",
+      "offer": "Active-duty military: $10 off a cut ($20 instead of $30)",
+      "source": "https://otbarbers.com/services",
+      "quote": "Cut We honor active-duty military with a well-earned discount. High and tight, gelled crew cut, or any inspection-ready style, done to standard. $20",
+      "checked": "2026-12-26",
+      "lat": 33.51909,
+      "lon": -117.16748,
+      "label": "41669 Winchester Road, Temecula, CA"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-vacaville",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/vacaville-california/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 38.36804,
+      "lon": -121.96177,
+      "label": "1679 E Monte Vista Ave, Vacaville, CA"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-visalia",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "$5 off any massage for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/visalia-california/",
+      "quote": "Senior Citizen & Military Discounts $5 Off Any Massage* *Must present military ID",
+      "checked": "2026-12-26",
+      "lat": 36.27226,
+      "lon": -119.31316,
+      "label": "6500 South Mooney Blvd, Visalia, CA"
     },
     {
       "osm": "n13389858553",
@@ -1874,6 +2186,18 @@
       "label": "3641 Star Ranch Road, Colorado Springs, CO"
     },
     {
+      "id": "addr:springs-nails-and-spa-colorado-springs",
+      "name": "Springs Nails And Spa",
+      "category": "Personal Care",
+      "offer": "5% off every Wednesday for military",
+      "source": "https://springsnailspacoloradosprings.com/services",
+      "quote": "Discount Every Tuesday 5% Military Discount Every Wednesday 5% Discount for",
+      "checked": "2026-12-26",
+      "lat": 38.92661,
+      "lon": -104.68504,
+      "label": "7636 Dublin Blvd, Colorado Springs, CO"
+    },
+    {
       "osm": "w834284110",
       "name": "U.S. Olympic and Paralympic Museum",
       "category": "Theme Parks and Attractions",
@@ -1946,6 +2270,18 @@
       "label": "13005 Wings Way, Englewood, CO"
     },
     {
+      "id": "addr:massage-superior-firestone",
+      "name": "Massage Superior",
+      "category": "Personal Care",
+      "offer": "$15 off any massage session for active military and veterans",
+      "source": "https://www.massagesuperior.com/read-me",
+      "quote": "YOU FOR YOUR SERVICE! MILITARY DISCOUNT: $15.00 OFF ANY SESSION TO ACTIVE MILITARY AND",
+      "checked": "2026-12-26",
+      "lat": 40.12125,
+      "lon": -104.93975,
+      "label": "8310 Colorado Blvd, Firestone, CO"
+    },
+    {
       "osm": "w986433179",
       "name": "Carpet Mill Outlet Stores",
       "category": "Home",
@@ -1956,6 +2292,30 @@
       "lat": 39.73985,
       "lon": -105.10789,
       "label": "9840 West Colfax Avenue, Lakewood, CO"
+    },
+    {
+      "id": "addr:milano-nail-spa-belmar-lakewood",
+      "name": "Milano Nail Spa Belmar",
+      "category": "Personal Care",
+      "offer": "10% off every Tuesday for military personnel (and students)",
+      "source": "https://milanonailspabelmar.com/promotion.html",
+      "quote": "Every Tuesday: Get 10% off for Students & Military personnel!",
+      "checked": "2026-12-26",
+      "lat": 39.71029,
+      "lon": -105.07676,
+      "label": "340 S Teller St, Lakewood, CO"
+    },
+    {
+      "id": "addr:littleton-massage-and-sports-recovery-littleton",
+      "name": "Littleton Massage & Sports Recovery",
+      "category": "Personal Care",
+      "offer": "10% off for veterans (the page also mentions wellness memberships and packages for ongoing care)",
+      "source": "https://littletonmsr.com/massage-therapy-for-veterans/",
+      "quote": "and comfort. We offer 10% off for veterans, along with wellness memberships and",
+      "checked": "2026-12-26",
+      "lat": 39.60806,
+      "lon": -105.14614,
+      "label": "5935 S Zang St, Littleton, CO"
     },
     {
       "osm": "n12015967759",
@@ -2114,6 +2474,30 @@
       "label": "61 Taftville-Occum Road, Norwich, CT"
     },
     {
+      "id": "addr:lombardos-barber-shop-plantsville",
+      "name": "Lombardo's Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military and first responders: $5 off a service",
+      "source": "https://lombardosbarbershop.com/lombardos-barber-shop-services/",
+      "quote": "our first-responder & military customers. You will receive $5.00 off your service. Schedule online, in",
+      "checked": "2026-12-26",
+      "lat": 41.56436,
+      "lon": -72.88647,
+      "label": "1201 Meriden Waterbury Tpke, Plantsville, CT"
+    },
+    {
+      "id": "addr:a-balanced-body-massage-therapy-thomaston",
+      "name": "A Balanced Body Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off any regularly priced service or product for military and veterans",
+      "source": "https://www.thomastonspa.com/special-offers",
+      "quote": "MILITARY DISCOUNT We offer a 10% Discount for all Military and",
+      "checked": "2026-12-26",
+      "lat": 41.6681,
+      "lon": -73.07876,
+      "label": "212 South Main Street, Thomaston, CT"
+    },
+    {
       "osm": "n8762471020",
       "name": "Funz Trampoline Park",
       "category": "Outdoors and Fitness",
@@ -2124,6 +2508,18 @@
       "lat": 41.56596,
       "lon": -73.00451,
       "label": "950 Wolcott Street, Waterbury, CT"
+    },
+    {
+      "id": "addr:westport-cut-and-shave-westport",
+      "name": "Westport Cut & Shave",
+      "category": "Personal Care",
+      "offer": "10% off all services with ID for military, first responders, and college students",
+      "source": "https://www.westportcutshave.com/",
+      "quote": "some calm $ 25 Military, First Responders, and College Students get 10% off all services with ID Multiple prices",
+      "checked": "2026-12-26",
+      "lat": 41.13433,
+      "lon": -73.3727,
+      "label": "235 Post Rd W, Westport, CT"
     },
     {
       "osm": "n775976043",
@@ -2160,6 +2556,42 @@
       "lat": 39.71549,
       "lon": -75.63417,
       "label": "1950 West Newport Pike, Wilmington, DE"
+    },
+    {
+      "id": "addr:marathon-barber-studio-bartow",
+      "name": "Marathon Barber Studio",
+      "category": "Personal Care",
+      "offer": "10% off every visit for military and first responders",
+      "source": "https://www.marathonbarberstudio.com/deals/",
+      "quote": "First responders and military save 10% every day.",
+      "checked": "2026-12-26",
+      "lat": 27.90654,
+      "lon": -81.84328,
+      "label": "1210 N Broadway Ave, Bartow, FL"
+    },
+    {
+      "id": "addr:stefanecs-south-barber-shop-belleair-bluffs",
+      "name": "Stefanec's South Barber Shop",
+      "category": "Personal Care",
+      "offer": "Active duty military: $3 off a men's haircut ($25 instead of $28)",
+      "source": "https://stefanecssouthbarbershop.com/pricing/",
+      "quote": "only) Military Haircut (Active Duty Only) $25 Every haircut includes a complimentary neck",
+      "checked": "2026-12-26",
+      "lat": 27.92398,
+      "lon": -82.81301,
+      "label": "772 Indian Rocks Rd N, Belleair Bluffs, FL"
+    },
+    {
+      "id": "addr:front-line-barbershop-beverly-hills",
+      "name": "Front Line Barbershop",
+      "category": "Personal Care",
+      "offer": "Active military, veterans, and first responders: 15% off all services (bring proof of ID)",
+      "source": "https://frontlinebarbershop.com/faq/",
+      "quote": "US VETERANS and FIRST RESPONDERS receive 15% Off ALL Services!",
+      "checked": "2026-12-26",
+      "lat": 28.92257,
+      "lon": -82.46515,
+      "label": "4069 N Lecanto Hwy, Beverly Hills, FL"
     },
     {
       "osm": "n10912418753",
@@ -2270,6 +2702,18 @@
       "label": "15610 McGregor Boulevard, Fort Myers, FL"
     },
     {
+      "id": "addr:7-chi-fort-pierce",
+      "name": "7 Ch'i",
+      "category": "Personal Care",
+      "offer": "15% off for military (also seniors, police, and firefighters)",
+      "source": "https://7chi.massagetherapy.com/services-and-rates",
+      "quote": "Police & Firefighter (15%) Military Discount (15%) Service/Product Rate",
+      "checked": "2026-12-26",
+      "lat": 27.44793,
+      "lon": -80.32407,
+      "label": "131 North 2nd St, Fort Pierce, FL"
+    },
+    {
       "osm": "n6434789188",
       "name": "5 o'Clock Somewhere Bar and Grill",
       "category": "Food and Restaurants",
@@ -2342,6 +2786,18 @@
       "label": "8999 Western Way, Jacksonville, FL"
     },
     {
+      "id": "addr:lika-hair-jacksonville-beach",
+      "name": "Lika Hair",
+      "category": "Personal Care",
+      "offer": "Military: $10 off",
+      "source": "https://likahair.com/",
+      "quote": "$10 Off Military Discount",
+      "checked": "2026-12-26",
+      "lat": 30.28816,
+      "lon": -81.40243,
+      "label": "1246 Beach Blvd, Jacksonville Beach, FL"
+    },
+    {
       "osm": "n13596906484",
       "name": "SoFlo Hot Yoga",
       "category": "Outdoors and Fitness",
@@ -2352,6 +2808,30 @@
       "lat": 28.75885,
       "lon": -81.31863,
       "label": "187 Crystal Lake Avenue, Lake Mary, FL"
+    },
+    {
+      "id": "addr:marathon-barber-studio-lake-wales",
+      "name": "Marathon Barber Studio",
+      "category": "Personal Care",
+      "offer": "10% off every visit for military and first responders",
+      "source": "https://www.marathonbarberstudio.com/deals/",
+      "quote": "First responders and military save 10% every day.",
+      "checked": "2026-12-26",
+      "lat": 27.90009,
+      "lon": -81.5859,
+      "label": "100 S Scenic Hwy, Lake Wales, FL"
+    },
+    {
+      "id": "addr:t-benjamins-barber-shop-and-shave-parlor-mary-esther",
+      "name": "T. Benjamin's Barber Shop & Shave Parlor",
+      "category": "Personal Care",
+      "offer": "Active duty and retired military discount (ask for the amount)",
+      "source": "https://tbenjamins.com/our-services/",
+      "quote": "Before Military Discount",
+      "checked": "2026-12-26",
+      "lat": 30.41346,
+      "lon": -86.65443,
+      "label": "315 Hollywood Blvd E, Mary Esther, FL"
     },
     {
       "osm": "w301895039",
@@ -2414,6 +2894,18 @@
       "label": "28 Michigan Street, Orlando, FL"
     },
     {
+      "id": "addr:house-of-handsome-barber-and-style-panama-city-beach",
+      "name": "House of Handsome Barber & Style",
+      "category": "Personal Care",
+      "offer": "Active military, first responders, and veterans: 15% off the House Cut ($35) and the House Straight Razor Fade ($40)",
+      "source": "https://www.hohpcb.com/",
+      "quote": "15 percent discount will be added at checkout for Active Military, First Responders, and Veterans.",
+      "checked": "2026-12-26",
+      "lat": 30.18596,
+      "lon": -85.77259,
+      "label": "7938 Front Beach Rd, Panama City Beach, FL"
+    },
+    {
       "osm": "n14112438468",
       "name": "Sud Stop Car Wash",
       "category": "Auto",
@@ -2424,6 +2916,30 @@
       "lat": 25.98526,
       "lon": -80.17661,
       "label": "3301 West Hallandale Beach Boulevard, Pembroke Park, FL"
+    },
+    {
+      "id": "addr:frets-barbershop-and-salon-pensacola",
+      "name": "FRETS Barbershop and Salon",
+      "category": "Personal Care",
+      "offer": "10% off all services for active duty military, reserve, retired veterans, and military spouses",
+      "source": "https://fretsbarbershop.com/services/military/",
+      "quote": "Military Haircuts & 10% Discount Pensacola",
+      "checked": "2026-12-26",
+      "lat": 30.47273,
+      "lon": -87.20127,
+      "label": "1151 Office Woods Dr, Pensacola, FL"
+    },
+    {
+      "id": "addr:the-penton-house-barber-shop-pensacola",
+      "name": "The Penton House Barber Shop",
+      "category": "Personal Care",
+      "offer": "Discount for military, first responders, and seniors (ask for the amount)",
+      "source": "https://pentonhousebarbershop.com/services/",
+      "quote": "We offer discounts for military, first responders and seniors!",
+      "checked": "2026-12-26",
+      "lat": 30.41495,
+      "lon": -87.20531,
+      "label": "47 N 9th Ave, Pensacola, FL"
     },
     {
       "osm": "n9268720941",
@@ -2438,6 +2954,18 @@
       "label": "8000 W Broward Blvd, Plantation, FL"
     },
     {
+      "id": "addr:lika-hair-ponte-vedra-beach",
+      "name": "Lika Hair",
+      "category": "Personal Care",
+      "offer": "Military: $10 off",
+      "source": "https://likahair.com/",
+      "quote": "$10 Off Military Discount",
+      "checked": "2026-12-26",
+      "lat": 30.10842,
+      "lon": -81.42064,
+      "label": "495 Town Plaza Ave, Ponte Vedra Beach, FL"
+    },
+    {
       "osm": "n12709214049",
       "name": "Pioneers Cuts",
       "category": "Personal Care",
@@ -2448,6 +2976,18 @@
       "lat": 26.96302,
       "lon": -82.07149,
       "label": "4560 Tamiami Trail, Port Charlotte, FL"
+    },
+    {
+      "id": "addr:fowler-massage-therapy-port-st-lucie",
+      "name": "Fowler Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off all services for active duty, reserve military, and veterans (bring service ID or DD-214)",
+      "source": "https://www.fowlermassagetherapy.com/packages-and-discounts",
+      "quote": "or reserve military and veterans receive 10% discount on all services. (please bring",
+      "checked": "2026-12-26",
+      "lat": 27.29088,
+      "lon": -80.36519,
+      "label": "1680 SW Bayshore Blvd, Port St. Lucie, FL"
     },
     {
       "osm": "n11843497521",
@@ -2498,6 +3038,18 @@
       "label": "5250 Ocean Boulevard, Siesta Key, FL"
     },
     {
+      "id": "addr:kyras-solo-hair-studio-stuart",
+      "name": "Kyra's Solo Hair Studio",
+      "category": "Personal Care",
+      "offer": "Military, veterans, and seniors: $10 off a men's haircut ($25 instead of $35)",
+      "source": "https://solohairstudio.com/services/",
+      "quote": "Senior, Military & Veteran Cut $25 Classic, easy-to-maintain styles · 25",
+      "checked": "2026-12-26",
+      "lat": 27.18058,
+      "lon": -80.23963,
+      "label": "1982 SE Federal Hwy, Stuart, FL"
+    },
+    {
       "osm": "r12307376",
       "name": "Glazer Children's Museum",
       "category": "Theme Parks and Attractions",
@@ -2510,6 +3062,18 @@
       "label": "110 West Gasparilla Plaza, Tampa, FL"
     },
     {
+      "id": "addr:hola-hair-studio-tampa",
+      "name": "Hóla Hair Studio",
+      "category": "Personal Care",
+      "offer": "15% off for active duty, veterans, retirees, and military spouses with a valid ID",
+      "source": "https://www.holahairstudio.com/",
+      "quote": "minutes from MacDill 15% military discount for active duty, veterans",
+      "checked": "2026-12-26",
+      "lat": 27.86771,
+      "lon": -82.49403,
+      "label": "6832 S MacDill Ave, Tampa, FL"
+    },
+    {
       "osm": "n449094894",
       "name": "Pups Pub",
       "category": "Pets",
@@ -2520,6 +3084,42 @@
       "lat": 27.94452,
       "lon": -82.48216,
       "label": "2202 Kennedy Boulevard, Tampa, FL"
+    },
+    {
+      "id": "addr:salon-norrell-aveda-tampa",
+      "name": "Salon Norrell Aveda",
+      "category": "Personal Care",
+      "offer": "10% off services and retail products with a valid military ID",
+      "source": "https://www.tampaaveda.com/promotions",
+      "quote": "Receive 10% off services and retail products with a valid military ID 5 Star Review Loved your experience at Salon Norrell?",
+      "checked": "2026-12-26",
+      "lat": 28.04365,
+      "lon": -82.5049,
+      "label": "10320 N Dale Mabry Hwy, Tampa, FL"
+    },
+    {
+      "id": "addr:salon-norrell-aveda-tampa-720",
+      "name": "Salon Norrell Aveda",
+      "category": "Personal Care",
+      "offer": "10% off services and retail products with a valid military ID",
+      "source": "https://www.tampaaveda.com/promotions",
+      "quote": "Receive 10% off services and retail products with a valid military ID 5 Star Review Loved your experience at Salon Norrell?",
+      "checked": "2026-12-26",
+      "lat": 27.93642,
+      "lon": -82.47535,
+      "label": "720 S Village Circle, Tampa, FL"
+    },
+    {
+      "id": "addr:the-beauty-lounge-salon-blow-dry-bar-tampa",
+      "name": "The Beauty Lounge Salon + Blow Dry Bar",
+      "category": "Personal Care",
+      "offer": "10% off any single service, at any time, for military (also students, seniors, and law enforcement) with a valid ID",
+      "source": "https://www.beautyloungetampa.com/discounts/",
+      "quote": "Military, and Law Enforcement Discount: Tampa Students, Seniors, Military and Law Enforcement enjoy 10%",
+      "checked": "2026-12-26",
+      "lat": 28.06575,
+      "lon": -82.58054,
+      "label": "8635 Citrus Park Drive, Tampa, FL"
     },
     {
       "osm": "w904321850",
@@ -2666,6 +3266,18 @@
       "label": "Dawsonville, GA"
     },
     {
+      "id": "addr:the-mens-room-barber-and-spa-hoschton",
+      "name": "The Men's Room Barber & Spa",
+      "category": "Personal Care",
+      "offer": "First responders, veterans, and active military: 10% off every day (seniors get 10% off on Wednesdays)",
+      "source": "https://themensroombarberandspa.com/",
+      "quote": "10% for first responders, veterans and active military every day 10% senior",
+      "checked": "2026-12-26",
+      "lat": 34.09654,
+      "lon": -83.76098,
+      "label": "15 First Street, Hoschton, GA"
+    },
+    {
       "osm": "n7300398013",
       "name": "Lollidrops Sweet Shoppe",
       "category": "Retail",
@@ -2750,6 +3362,18 @@
       "label": "1080 Cobb Parkway North, Marietta, GA"
     },
     {
+      "id": "addr:golden-hill-nail-spa-savannah",
+      "name": "Golden Hill Nail Spa",
+      "category": "Personal Care",
+      "offer": "10% off Tuesday through Thursday for active-duty military (and first responders and teachers) with a valid ID",
+      "source": "https://goldenhillnailspa.beauty/",
+      "quote": "Firefighters Active-Duty Military Personnel ✦ Valid Tuesday through Thursday · Valid ID required · Cannot be combined with other offers 10 %",
+      "checked": "2026-12-26",
+      "lat": 32.05495,
+      "lon": -81.21137,
+      "label": "1448 Dean Forest Rd, Savannah, GA"
+    },
+    {
       "osm": "w923075574",
       "name": "World War II Home Front Museum",
       "category": "Theme Parks and Attractions",
@@ -2772,6 +3396,18 @@
       "lat": 30.91473,
       "lon": -83.35544,
       "label": "4553 Greenway Dr., Valdosta, GA"
+    },
+    {
+      "id": "addr:daves-barber-woodstock",
+      "name": "Daves Barber",
+      "category": "Personal Care",
+      "offer": "Active military, police, and fire haircut for $25 instead of the regular $30 haircut",
+      "source": "https://davesbarber.com/services/",
+      "quote": "Active Military, Police, Fire Cut – $25 For our hero’s who are active duty",
+      "checked": "2026-12-26",
+      "lat": 34.1133,
+      "lon": -84.57227,
+      "label": "1910 Eagle Dr, Woodstock, GA"
     },
     {
       "osm": "n9673736202",
@@ -2918,6 +3554,18 @@
       "label": "7759 Harlem Avenue, Burbank, IL"
     },
     {
+      "id": "addr:kohler-waters-spa-at-burr-ridge-burr-ridge",
+      "name": "Kohler Waters Spa at Burr Ridge",
+      "category": "Personal Care",
+      "offer": "15% off 50-minute spa services for active, veteran, and retired military (also first responders, teachers, and healthcare workers)",
+      "source": "https://www.kohlerwatersspaburrridge.com/offers-and-events",
+      "quote": "MILITARY & essential workers RATES As a thank-you for your service and dedication, we are pleased to offer 15%",
+      "checked": "2026-12-26",
+      "lat": 41.7542,
+      "lon": -87.91204,
+      "label": "775 Village Center Drive, Burr Ridge, IL"
+    },
+    {
       "osm": "n8936283290",
       "name": "Family Dental",
       "category": "Health",
@@ -2940,6 +3588,18 @@
       "lat": 41.89636,
       "lon": -87.63893,
       "label": "Chicago, IL"
+    },
+    {
+      "id": "addr:lakeshore-cuts-chicago",
+      "name": "LakeShore Cuts",
+      "category": "Personal Care",
+      "offer": "10% off all services for active duty and veteran military members with a military ID",
+      "source": "https://www.lakeshorecuts.com/",
+      "quote": "environment. Learn More Military Appreciation 10% Discount LakeShore Cuts proudly honors those",
+      "checked": "2026-12-26",
+      "lat": 41.99234,
+      "lon": -87.66042,
+      "label": "6046 N Broadway St, Chicago, IL"
     },
     {
       "osm": "w209453980",
@@ -3086,6 +3746,18 @@
       "label": "2861 Stanton Street, Springfield, IL"
     },
     {
+      "id": "addr:moncheri-nails-and-spa-st-joseph",
+      "name": "Monchéri Nails & Spa",
+      "category": "Personal Care",
+      "offer": "10% off all services year round for veterans and military with a valid ID",
+      "source": "https://moncherinailsspa.com/",
+      "quote": "Year Round Veterans & Military Discount Thank you for your service. 10% OFF All Services (Valid ID required) OUR",
+      "checked": "2026-12-26",
+      "lat": 40.11151,
+      "lon": -88.04161,
+      "label": "202 N Main St, St. Joseph, IL"
+    },
+    {
       "osm": "n8940134215",
       "name": "Fertility Centers of Illinois",
       "category": "Health",
@@ -3134,6 +3806,42 @@
       "label": "1581 Sycamore Road, Yorkville, IL"
     },
     {
+      "id": "addr:big-bros-barbershop-brownsburg",
+      "name": "Big Bros Barbershop",
+      "category": "Personal Care",
+      "offer": "Military, police, and fire haircut for $25 instead of the regular $30 haircut, for active service members",
+      "source": "https://bigbrosbarber.shop/",
+      "quote": "MILITARY / POLICE / FIRE HAIRCUT Full haircut and line up for active service members. $25",
+      "checked": "2026-12-26",
+      "lat": 39.83608,
+      "lon": -86.37884,
+      "label": "1060 E Main St, Brownsburg, IN"
+    },
+    {
+      "id": "addr:massage-your-way-to-health-chesterton",
+      "name": "Massage Your Way to Health",
+      "category": "Personal Care",
+      "offer": "10% off a veteran's 1st and 3rd massage with a military ID",
+      "source": "https://massageyourwaytohealth.com/rates",
+      "quote": "Veterans get 10% off on your 1st and 3rd massage, please show your",
+      "checked": "2026-12-26",
+      "lat": 41.5973,
+      "lon": -87.04761,
+      "label": "1531 S Calumet Road, Chesterton, IN"
+    },
+    {
+      "id": "addr:championship-barbers-elkhart",
+      "name": "Championship Barbers",
+      "category": "Personal Care",
+      "offer": "Military, fire, EMS, and police: $5 off a haircut every day ($20 regular cut or $22 foil cut)",
+      "source": "https://championshipbarbers.wixsite.com/championshipbarbers",
+      "quote": "$20 Regular Cut / $22 Foil Cut Military, Fire, EMS, Police/Corrections will all",
+      "checked": "2026-12-26",
+      "lat": 41.67822,
+      "lon": -85.88623,
+      "label": "56199 Parkway Ave, Elkhart, IN"
+    },
+    {
       "osm": "w637697130",
       "name": "Mattress Solutions - Fort Wayne",
       "category": "Home",
@@ -3144,6 +3852,18 @@
       "lat": 41.07533,
       "lon": -85.1884,
       "label": "3624 Illinois Road, Fort Wayne, IN"
+    },
+    {
+      "id": "addr:jefferson-street-barbershop-franklin",
+      "name": "Jefferson Street BarberShop",
+      "category": "Personal Care",
+      "offer": "Active-duty military discount (ask for the amount)",
+      "source": "https://www.jeffersonstbarbershop.com/",
+      "quote": "We proudly offer discounts for active-duty military and seniors (65+)",
+      "checked": "2026-12-26",
+      "lat": 39.48058,
+      "lon": -86.05323,
+      "label": "153 East Jefferson Street, Franklin, IN"
     },
     {
       "osm": "w1392397896",
@@ -3182,6 +3902,18 @@
       "label": "8249 Dean Road, Indianapolis, IN"
     },
     {
+      "id": "addr:mikes-traditional-barbershop-indianapolis",
+      "name": "Mike's Traditional Barbershop",
+      "category": "Personal Care",
+      "offer": "Military and first responders: $5 off services",
+      "source": "https://www.mikestraditionalbarbershop.com/prices",
+      "quote": "All First responders and Military recieve $5 off services",
+      "checked": "2026-12-26",
+      "lat": 39.69275,
+      "lon": -86.08246,
+      "label": "5135 South Emerson Ave, Indianapolis, IN"
+    },
+    {
       "osm": "w167105538",
       "name": "Jeffersonville Aquatic Center",
       "category": "Outdoors and Fitness",
@@ -3192,6 +3924,30 @@
       "lat": 38.30179,
       "lon": -85.71022,
       "label": "2107 Middle Road, Jeffersonville, IN"
+    },
+    {
+      "id": "addr:hearts-open-hands-on-therapeutic-massage-sheridan",
+      "name": "Hearts Open Hands On Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "20% discount on services with a free discount tag for military members (also police and 911 dispatch, fire and rescue, and senior citizens)",
+      "source": "https://heartsopenhandson.abmp.com/current-discounts-promotional-events",
+      "quote": "Do the same for someone serving in the military, police or fire services and receive a 20% coupon for any",
+      "checked": "2026-12-26",
+      "lat": 40.13516,
+      "lon": -86.22055,
+      "label": "407 S Main Street, Sheridan, IN"
+    },
+    {
+      "id": "addr:mind-body-wellness-spa-valparaiso",
+      "name": "MIND BODY wellness spa",
+      "category": "Personal Care",
+      "offer": "15% off any one service for active duty military members, veterans, law enforcement, and first responders",
+      "source": "https://www.mindbodywellspa.com/promotions-and-offers",
+      "quote": "offer a discount of 15% off any one service to all veterans, active duty military members, law",
+      "checked": "2026-12-26",
+      "lat": 41.48546,
+      "lon": -87.04767,
+      "label": "1101 E Glendale Blvd, Valparaiso, IN"
     },
     {
       "osm": "w687116713",
@@ -3216,6 +3972,18 @@
       "lat": 38.9278,
       "lon": -95.25597,
       "label": "1801 West 31st Street, Lawrence, KS"
+    },
+    {
+      "id": "addr:rexs-stadium-barbershop-lawrence",
+      "name": "Rex's Stadium Barbershop",
+      "category": "Personal Care",
+      "offer": "Active duty, veterans, and ROTC: $2 off a haircut ($15 instead of $17)",
+      "source": "https://rexsstadiumbarber.com/",
+      "quote": "Military Active Duty, Veterans and ROTC Senior Citizen $15 For",
+      "checked": "2026-12-26",
+      "lat": 38.96502,
+      "lon": -95.23598,
+      "label": "1033 Massachusetts Street, Lawrence, KS"
     },
     {
       "osm": "n14411139157",
@@ -3290,6 +4058,18 @@
       "label": "2101 North Dixie Highway, Elizabethtown, KY"
     },
     {
+      "id": "addr:middletown-barber-shop-louisville",
+      "name": "Middletown Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military and veterans: $5 off a men's haircut ($25 instead of $30)",
+      "source": "https://square.site/book/JPHBR314NZXH8/middletown-barber-shop-louisville-ky",
+      "quote": "Book now Senior/Military/Veterans Haircut $25 · 40 minutes Book now Beard Trim $10 · 15",
+      "checked": "2026-12-26",
+      "lat": 38.24518,
+      "lon": -85.5438,
+      "label": "11509 Shelbyville Rd, Louisville, KY"
+    },
+    {
       "osm": "w722602701",
       "name": "Pickle N Pins",
       "category": "Entertainment",
@@ -3348,6 +4128,78 @@
       "lat": 42.49146,
       "lon": -71.27467,
       "label": "152 The Great Road, Bedford, MA"
+    },
+    {
+      "id": "addr:honored-barbershop-beverly",
+      "name": "Honored Barbershop",
+      "category": "Personal Care",
+      "offer": "Serviceman Haircut for $26 instead of the regular $32 haircut for active duty military and veterans (also fire and police)",
+      "source": "https://www.honoredbarbershop.com/",
+      "quote": "$26...Serviceman Haircut For those who serve us we are proudly showing our respect in return. For any active duty military, veteran, fire or police — enjoy",
+      "checked": "2026-12-26",
+      "lat": 42.55751,
+      "lon": -70.87948,
+      "label": "380 Cabot Street, Beverly, MA"
+    },
+    {
+      "id": "addr:ga-barbershop-foxborough",
+      "name": "GA Barbershop",
+      "category": "Personal Care",
+      "offer": "Military: $5 off a haircut ($25 instead of $30)",
+      "source": "https://gabarbershop.com/",
+      "quote": "with beard lineup $40 Military discount haircut $25 Show More Social Contact Us GA Barbershop",
+      "checked": "2026-12-26",
+      "lat": 42.10215,
+      "lon": -71.25899,
+      "label": "211 North Street, Foxborough, MA"
+    },
+    {
+      "id": "addr:ga-barbershop-foxborough-46",
+      "name": "GA Barbershop",
+      "category": "Personal Care",
+      "offer": "Military: $5 off a haircut ($25 instead of $30)",
+      "source": "https://gabarbershop.com/",
+      "quote": "with beard lineup $40 Military discount haircut $25 Show More Social Contact Us GA Barbershop",
+      "checked": "2026-12-26",
+      "lat": 42.06327,
+      "lon": -71.24886,
+      "label": "46 Central Street, Foxborough, MA"
+    },
+    {
+      "id": "addr:diaz-barbershop-methuen",
+      "name": "Diaz Barbershop",
+      "category": "Personal Care",
+      "offer": "20% off all services, Monday through Wednesday only, for military, veterans, and first responders",
+      "source": "https://www.diazbarbershop.com/",
+      "quote": "Veteran Discount Ask about our 20% discount for first responder",
+      "checked": "2026-12-26",
+      "lat": 42.70296,
+      "lon": -71.21194,
+      "label": "1111 Riverside Dr, Methuen, MA"
+    },
+    {
+      "id": "addr:ga-barbershop-plainville",
+      "name": "GA Barbershop",
+      "category": "Personal Care",
+      "offer": "Military: $5 off a haircut ($25 instead of $30)",
+      "source": "https://gabarbershop.com/",
+      "quote": "with beard lineup $40 Military discount haircut $25 Show More Social Contact Us GA Barbershop",
+      "checked": "2026-12-26",
+      "lat": 42.00455,
+      "lon": -71.33581,
+      "label": "115 South Street, Plainville, MA"
+    },
+    {
+      "id": "addr:bilu-barbershop-somerville",
+      "name": "Bilu Barbershop",
+      "category": "Personal Care",
+      "offer": "Active duty military and veterans: $5 off any haircut service (valid military ID needed)",
+      "source": "https://www.bilubarber.com/",
+      "quote": "🇺🇸 Military Appreciation Active Duty Military & Veterans receive $5",
+      "checked": "2026-12-26",
+      "lat": 42.38823,
+      "lon": -71.10304,
+      "label": "148 Highland Ave, Somerville, MA"
     },
     {
       "osm": "w1378467342",
@@ -3482,6 +4334,18 @@
       "label": "14 Priestford Road, Churchville, MD"
     },
     {
+      "id": "addr:victoria-and-albert-hair-clarksville",
+      "name": "Victoria & Albert Hair",
+      "category": "Personal Care",
+      "offer": "15% off all services and retail for military and first responders with ID",
+      "source": "https://www.victoriaandalberthair.com/",
+      "quote": "All military and first responders receive a 15% discount on all services and retail. Just",
+      "checked": "2026-12-26",
+      "lat": 39.21182,
+      "lon": -76.93757,
+      "label": "12230 Clarksville Pike, Clarksville, MD"
+    },
+    {
       "osm": "n13477808241",
       "name": "In Bloom Tattoo",
       "category": "Personal Care",
@@ -3506,6 +4370,18 @@
       "label": "10142 Old Cordova Road, Easton, MD"
     },
     {
+      "id": "addr:terrasse-spa-at-the-tidewater-inn-easton",
+      "name": "Terrasse Spa at The Tidewater Inn",
+      "category": "Personal Care",
+      "offer": "10% off all spa services every Wednesday for military and first responders with ID (not on packages or other offers)",
+      "source": "https://tidewaterinn.com/terrasse-spa/specials-events",
+      "quote": "Wednesday, as a thank you to our First Responders and Military, the Terrasse Spa will be offering 10% OFF all spa",
+      "checked": "2026-12-26",
+      "lat": 38.77421,
+      "lon": -76.07404,
+      "label": "101 East Dover Street, Easton, MD"
+    },
+    {
       "osm": "n6685832477",
       "name": "Grind Harford County",
       "category": "Outdoors and Fitness",
@@ -3528,6 +4404,18 @@
       "lat": 39.5782,
       "lon": -76.36882,
       "label": "2216 Commerce Road, Forest Hill, MD"
+    },
+    {
+      "id": "addr:all-about-men-barbershop-frederick",
+      "name": "All About Men Barbershop",
+      "category": "Personal Care",
+      "offer": "Active duty: $8 off a haircut ($29 instead of $37); veterans: $5 off ($32 instead of $37); police and fire get the $29 price too",
+      "source": "https://aambarbershop.com/first-responders/",
+      "quote": "Veteran Cut Honoring those who’ve served with a special $32 cut.",
+      "checked": "2026-12-26",
+      "lat": 39.4492,
+      "lon": -77.38429,
+      "label": "1700 Kingfisher Dr, Frederick, MD"
     },
     {
       "osm": "n6855296589",
@@ -3662,6 +4550,18 @@
       "label": "3303 South 3rd Avenue, Alpena, MI"
     },
     {
+      "id": "addr:pure-bliss-skin-therapy-and-massage-ann-arbor",
+      "name": "Pure Bliss Skin Therapy & Massage",
+      "category": "Personal Care",
+      "offer": "10% off all services for active and former military personnel (also first responders, medical professionals, and educators)",
+      "source": "https://www.pureblissskintherapy.com/membership-loyalty-programs",
+      "quote": "military personnel, first responders (police, fire, rescue, EMTs), medical professionals, and educators receive 10%",
+      "checked": "2026-12-26",
+      "lat": 42.25153,
+      "lon": -83.68073,
+      "label": "2512 Carpenter Road, Ann Arbor, MI"
+    },
+    {
       "osm": "n11288686232",
       "name": "Bodhi Yoga",
       "category": "Outdoors and Fitness",
@@ -3684,6 +4584,18 @@
       "lat": 42.50031,
       "lon": -83.35976,
       "label": "27843 Orchard Lake Road, Farmington Hills, MI"
+    },
+    {
+      "id": "addr:champagne-ghost-spa-ferndale",
+      "name": "Champagne Ghost Spa",
+      "category": "Personal Care",
+      "offer": "10% off all services for veterans and active duty military (also seniors 62 and over)",
+      "source": "https://www.champagneghost.com/massage-ferndale/",
+      "quote": "10% off all services for Senior Citizens (62 and over) and all Veterans & Active Duty Serving our Military! Contact us today to",
+      "checked": "2026-12-26",
+      "lat": 42.45535,
+      "lon": -83.12289,
+      "label": "1149 Hilton Rd, Ferndale, MI"
     },
     {
       "osm": "w664479554",
@@ -3710,6 +4622,30 @@
       "label": "1157 South Otsego Avenue, Gaylord, MI"
     },
     {
+      "id": "addr:outer-image-salon-and-spa-grand-rapids",
+      "name": "Outer Image Salon and Spa",
+      "category": "Personal Care",
+      "offer": "$10 haircut for veterans who show a military ID",
+      "source": "https://www.outerimagesalonandspa.com/specials.html",
+      "quote": "your Military ID and receive a $10 haircut Outer Image Salon & Spa Home",
+      "checked": "2026-12-26",
+      "lat": 43.03953,
+      "lon": -85.58782,
+      "label": "3282 Clear Vista Ct NE, Grand Rapids, MI"
+    },
+    {
+      "id": "addr:grandville-barbershop-grandville",
+      "name": "Grandville Barbershop",
+      "category": "Personal Care",
+      "offer": "Active duty and veterans: $3 off a haircut ($22 instead of $25)",
+      "source": "https://grandvillebarber.com/",
+      "quote": "Cut Active duty & veterans $22 🪒 Beard Trim & Line Up Sharp edges, defined",
+      "checked": "2026-12-26",
+      "lat": 42.9067,
+      "lon": -85.77147,
+      "label": "4390 Chicago Dr SW, Grandville, MI"
+    },
+    {
       "osm": "n1722824935",
       "name": "Eric's Cycling & Fitness",
       "category": "Outdoors and Fitness",
@@ -3720,6 +4656,18 @@
       "lat": 42.67081,
       "lon": -84.58207,
       "label": "6070 South Martin Luther King Jr Boulevard, Lansing, MI"
+    },
+    {
+      "id": "addr:health-and-harmony-massage-and-wellness-center-lansing",
+      "name": "Health & Harmony Massage & Wellness Center",
+      "category": "Personal Care",
+      "offer": "$8 off standard session rates for U.S. military and veterans",
+      "source": "https://www.healthharmonymassage.net/pricing",
+      "quote": "$8 reduction on our standard session rates for qualifying clients. This rate is available for: First-time visits | College students (with ID) | Persons aged 62+ | U.S. military & veterans | Social workers | First",
+      "checked": "2026-12-26",
+      "lat": 42.74097,
+      "lon": -84.52364,
+      "label": "1801 E Saginaw St, Lansing, MI"
     },
     {
       "osm": "n3500173584",
@@ -3756,6 +4704,30 @@
       "lat": 42.3691,
       "lon": -83.3521,
       "label": "31390 Plymouth Road, Livonia, MI"
+    },
+    {
+      "id": "addr:modern-mens-grooming-rochester-hills",
+      "name": "Modern Men's Grooming",
+      "category": "Personal Care",
+      "offer": "Service Cut for $32 instead of $37 (hot lather, neck shave, hot towel, shampoo, and style) for military, police, and firefighters",
+      "source": "https://www.modernmensgrooming.com/",
+      "quote": "$5 more) 37 US dollars $37 Service Cut Military, Police, Fireman: Hot lather, neck shave",
+      "checked": "2026-12-26",
+      "lat": 42.6358,
+      "lon": -83.15203,
+      "label": "2991 S Livernois Rd, Rochester Hills, MI"
+    },
+    {
+      "id": "addr:gearheads-haircuts-for-men-saint-clair-shores",
+      "name": "Gearheads Haircuts For Men",
+      "category": "Personal Care",
+      "offer": "Military: $2 off a haircut ($20 instead of $22) and $2 off a 0 fade haircut ($24 instead of $26)",
+      "source": "https://gearheadshaircuts.com/services",
+      "quote": "$24.00 Child haircut (10 years and younger) $20.00 Military discount haircut",
+      "checked": "2026-12-26",
+      "lat": 42.51529,
+      "lon": -82.89849,
+      "label": "30118 Harper Ave, Saint Clair Shores, MI"
     },
     {
       "osm": "w376954576",
@@ -3840,6 +4812,18 @@
       "lat": 46.79399,
       "lon": -92.15583,
       "label": "3802 Trinity Road, Duluth, MN"
+    },
+    {
+      "id": "addr:simplycuts-forest-lake",
+      "name": "SimplyCuts",
+      "category": "Personal Care",
+      "offer": "Active duty and veterans: about $4 off a haircut (about $17 instead of $21)",
+      "source": "https://www.simplycutshair.com/price-list",
+      "quote": "~ $19 Military (Active/Veteran) ~ $17 Clean Up Sides & Back ~ $16 Shampoo Hair",
+      "checked": "2026-12-26",
+      "lat": 45.26424,
+      "lon": -92.98362,
+      "label": "1500 Lake St S, Forest Lake, MN"
     },
     {
       "osm": "n6416096001",
@@ -3974,6 +4958,18 @@
       "label": "678 Grand Avenue, Saint Paul, MN"
     },
     {
+      "id": "addr:salon-ultimo-woodbury",
+      "name": "Salon Ultimo",
+      "category": "Personal Care",
+      "offer": "10% off services and retail for active-duty military members and veterans with a valid ID (not for family members)",
+      "source": "https://salonultimo.com/military-discount/",
+      "quote": "Reviews Get Directions ★ 10% Military Discount Gift Cards Military Discount Salon",
+      "checked": "2026-12-26",
+      "lat": 44.93562,
+      "lon": -92.93371,
+      "label": "783 Radio Dr, Woodbury, MN"
+    },
+    {
       "osm": "n12230365462",
       "name": "Southwestern Hearing Centers",
       "category": "Health",
@@ -4094,6 +5090,30 @@
       "label": "3820 Flowood Drive, Flowood, MS"
     },
     {
+      "id": "addr:vogue-spa-and-nails-flowood",
+      "name": "Vogue Spa & Nails",
+      "category": "Personal Care",
+      "offer": "10% off for active-duty military and veterans with a military ID",
+      "source": "https://voguespanails.com/",
+      "quote": "service, Vogue Spa & Nails proudly offers 10% OFF for all military",
+      "checked": "2026-12-26",
+      "lat": 32.35849,
+      "lon": -90.00953,
+      "label": "5657 State Hwy 25, Flowood, MS"
+    },
+    {
+      "id": "addr:catherine-nelson-massage-therapy-billings",
+      "name": "Catherine Nelson Massage Therapy",
+      "category": "Personal Care",
+      "offer": "$5 off the total for active duty, reserve, and retired military service members and their immediate family",
+      "source": "https://catherine-nelson.com/catherine-nelson-massage-therapy/",
+      "quote": "cash or check. Military Discount | $5 May take $5 off the total for active duty",
+      "checked": "2026-12-26",
+      "lat": 45.8186,
+      "lon": -108.47065,
+      "label": "1111 Main St, Billings, MT"
+    },
+    {
       "osm": "w296526494",
       "name": "Meadow Lark Country Club",
       "category": "Outdoors and Fitness",
@@ -4188,6 +5208,18 @@
       "lat": 35.19213,
       "lon": -80.87475,
       "label": "3700 South Boulevard, Charlotte, NC"
+    },
+    {
+      "id": "addr:tyme-day-spa-charlotte",
+      "name": "Tyme Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off a membership for active military personnel",
+      "source": "https://tymedayspa.com/become-a-member/",
+      "quote": "the Manager at the location Military discount program All active military personnel can now join Tyme Day Spa at a savings of 10%",
+      "checked": "2026-12-26",
+      "lat": 35.22958,
+      "lon": -80.84575,
+      "label": "402 W Trade St, Charlotte, NC"
     },
     {
       "id": "addr:fit4life-clayton-cleveland-road",
@@ -4346,6 +5378,18 @@
       "label": "1250 Western Boulevard, Jacksonville, NC"
     },
     {
+      "id": "addr:forge-and-blade-barber-co-morganton",
+      "name": "Forge & Blade Barber Co.",
+      "category": "Personal Care",
+      "offer": "Military and seniors: $5 off any one service",
+      "source": "https://forgeandbladebarber.com/",
+      "quote": "Senior / Military $5 OFF Discount on any one service.",
+      "checked": "2026-12-26",
+      "lat": 35.73866,
+      "lon": -81.68184,
+      "label": "605 S College St, Morganton, NC"
+    },
+    {
       "id": "addr:fit4life-mt-olive",
       "name": "Fit4Life Mt. Olive",
       "category": "Outdoors and Fitness",
@@ -4368,6 +5412,18 @@
       "lat": 35.9758023,
       "lon": -75.6436723,
       "label": "3000 South Croatan Highway, Nags Head, NC"
+    },
+    {
+      "id": "addr:the-mane-event-barbershop-new-bern",
+      "name": "The Mane Event BarberShop",
+      "category": "Personal Care",
+      "offer": "Military and first responder haircut for $25, offered at a discounted rate",
+      "source": "https://www.themaneevent.net/service-page/military-first-responders",
+      "quote": "Home Service list Military/ First Responders Military/ First Responders Regulation Ready. Razor Sharp. 30 min 30 min 25 US dollars $25",
+      "checked": "2026-12-26",
+      "lat": 35.077,
+      "lon": -77.02746,
+      "label": "1308 Old Cherry Point Road, New Bern, NC"
     },
     {
       "id": "addr:crossfit-raeford",
@@ -4586,6 +5642,18 @@
       "label": "270 Loudon Road, Concord, NH"
     },
     {
+      "id": "addr:the-backwoods-barbershop-deerfield",
+      "name": "The Backwoods Barbershop",
+      "category": "Personal Care",
+      "offer": "Veterans and servicemen (and seniors): $3 off a haircut ($27 instead of $30)",
+      "source": "https://thebackwoodsbarbershop.com/services",
+      "quote": "styles. Veteran/Servicemen & Senior Haircut $27.00 We proudly offer a",
+      "checked": "2026-12-26",
+      "lat": 43.13046,
+      "lon": -71.23861,
+      "label": "8 Raymond Road, Deerfield, NH"
+    },
+    {
       "osm": "w296568359",
       "name": "Grooming at Tiffany's",
       "category": "Personal Care",
@@ -4644,6 +5712,18 @@
       "lat": 42.99074,
       "lon": -70.97209,
       "label": "Exeter, NH"
+    },
+    {
+      "id": "addr:keene-beauty-academy-student-salon-keene",
+      "name": "Keene Beauty Academy student salon",
+      "category": "Personal Care",
+      "offer": "Free haircuts for veterans and active military",
+      "source": "https://www.keenebeautyacademy.edu/student-salon-clinic/",
+      "quote": "all service members by offering free haircuts for life to veterans, active",
+      "checked": "2026-12-26",
+      "lat": 42.94972,
+      "lon": -72.32124,
+      "label": "800 Park Ave, Keene, NH"
     },
     {
       "osm": "n14016498138",
@@ -4754,6 +5834,18 @@
       "label": "34 Lanes Mill Road, Brick Township, NJ"
     },
     {
+      "id": "addr:simplicity-style-salon-clark",
+      "name": "Simplicity Style Salon",
+      "category": "Personal Care",
+      "offer": "10% off all salon services for active-duty military and veterans (first responders too) with a valid ID",
+      "source": "https://simplicitystylesalon.com/specials",
+      "quote": "10% off all salon services to first responders, active-duty military, and veterans.",
+      "checked": "2026-12-26",
+      "lat": 40.63004,
+      "lon": -74.30893,
+      "label": "77 Central Avenue, Clark, NJ"
+    },
+    {
       "osm": "w1284129925",
       "name": "Holmdel Swim Club",
       "category": "Outdoors and Fitness",
@@ -4766,6 +5858,18 @@
       "label": "21 Bailey Lane, Holmdel, NJ"
     },
     {
+      "id": "addr:probascos-barber-lounge-linwood",
+      "name": "Probasco's Barber Lounge",
+      "category": "Personal Care",
+      "offer": "Military and veteran discount (ask for the amount)",
+      "source": "https://www.probascosbarberlounge.com/",
+      "quote": "Learn More Military and Veteran Discounts Probasco's Barber Lounge proudly",
+      "checked": "2026-12-26",
+      "lat": 39.34622,
+      "lon": -74.5804,
+      "label": "1201 New Rd, Linwood, NJ"
+    },
+    {
       "osm": "w971958493",
       "name": "The Dog Spaw of Little Silver",
       "category": "Pets",
@@ -4776,6 +5880,30 @@
       "lat": 40.32424,
       "lon": -74.03698,
       "label": "8 Fairview Avenue, Little Silver, NJ"
+    },
+    {
+      "id": "addr:penny-lane-barbers-medford",
+      "name": "Penny Lane Barbers",
+      "category": "Personal Care",
+      "offer": "Active and retired military, police, and firefighters: $5 off eligible services",
+      "source": "https://www.plbarbers.com/",
+      "quote": "*We offer a $5 discount to active and retired military, police, and firemen.",
+      "checked": "2026-12-26",
+      "lat": 39.87373,
+      "lon": -74.81251,
+      "label": "617 Stokes Road, Medford, NJ"
+    },
+    {
+      "id": "addr:the-massage-garden-mercerville",
+      "name": "The Massage Garden",
+      "category": "Personal Care",
+      "offer": "10 percent off the first 60 or 90-minute session for active duty military",
+      "source": "https://www.themassagegarden.net/specials",
+      "quote": "to offer discounted therapeutic massage to active duty military. You'll receive 10% OFF on your FIRST 60 or 90 minute",
+      "checked": "2026-12-26",
+      "lat": 40.23731,
+      "lon": -74.68573,
+      "label": "47 Edinburg Road, Mercerville, NJ"
     },
     {
       "osm": "w204592399",
@@ -4814,6 +5942,18 @@
       "label": "100 South Street, Morristown, NJ"
     },
     {
+      "id": "addr:standard-haircuts-mount-holly",
+      "name": "Standard Haircuts",
+      "category": "Personal Care",
+      "offer": "$5 off every service for active duty military, veterans, and first responders (also police, fire, EMS, public servants, and seniors) with ID",
+      "source": "https://standardhaircuts.com/",
+      "quote": "$5 off for first responders, military, public servants and seniors with verification.",
+      "checked": "2026-12-26",
+      "lat": 39.99217,
+      "lon": -74.79258,
+      "label": "72 Washington St, Mount Holly, NJ"
+    },
+    {
       "osm": "n13971069347",
       "name": "Salon 518",
       "category": "Personal Care",
@@ -4824,6 +5964,18 @@
       "lat": 40.71934,
       "lon": -74.3205,
       "label": "518 Millburn Avenue, Short Hills, NJ"
+    },
+    {
+      "id": "addr:penny-lane-barbers-voorhees",
+      "name": "Penny Lane Barbers",
+      "category": "Personal Care",
+      "offer": "Active and retired military, police, and firefighters: $5 off eligible services",
+      "source": "https://www.plbarbers.com/",
+      "quote": "*We offer a $5 discount to active and retired military, police, and firemen.",
+      "checked": "2026-12-26",
+      "lat": 39.84523,
+      "lon": -74.94089,
+      "label": "201-203 Kresson Gibbsboro Road, Voorhees, NJ"
     },
     {
       "osm": "w1549248157",
@@ -4860,6 +6012,18 @@
       "lat": 35.21771,
       "lon": -106.62677,
       "label": "3675 Corrales Road, Corrales, NM"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-las-cruces",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/las-cruces-new-mexico/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 32.29493,
+      "lon": -106.75755,
+      "label": "1440 Missouri Ave, Las Cruces, NM"
     },
     {
       "osm": "w1122859120",
@@ -4910,6 +6074,18 @@
       "label": "1426 Tonopah Street, Reno, NV"
     },
     {
+      "id": "addr:milan-institute-student-salon-and-spa-reno",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/reno-nevada/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 39.48687,
+      "lon": -119.78914,
+      "label": "4020 Kietzke Lane, Reno, NV"
+    },
+    {
       "osm": "w1118765542",
       "name": "Need 2 Speed",
       "category": "Outdoors and Fitness",
@@ -4932,6 +6108,18 @@
       "lat": 39.58211,
       "lon": -119.73913,
       "label": "235 Los Altos Parkway, Sparks, NV"
+    },
+    {
+      "id": "addr:center-for-natural-wellness-school-of-massage-therapy-s",
+      "name": "Center for Natural Wellness School of Massage Therapy Student Clinic",
+      "category": "Personal Care",
+      "offer": "Reduced-price student massage for military, seniors, and students with ID",
+      "source": "https://www.cnwsmt.com/massage-clinic/menu-booking",
+      "quote": "Cash $46.80 Card Student Massage with discount Senior / Military / Student (ID Required) $40.00 Cash $41.60 Card Student",
+      "checked": "2026-12-26",
+      "lat": 42.7153,
+      "lon": -73.80415,
+      "label": "21 Aviation Road, Albany, NY"
     },
     {
       "osm": "n10148665567",
@@ -5030,6 +6218,18 @@
       "label": "1368 Kings Highway, Chester, NY"
     },
     {
+      "id": "addr:halfmoon-massage-clifton-park",
+      "name": "Halfmoon Massage",
+      "category": "Personal Care",
+      "offer": "$10 off any massage or Reiki session of 60 minutes or longer for active military and veterans (valid ID)",
+      "source": "https://halfmoonmassage.com/specials-1",
+      "quote": "$10 off any 60 minute or longer Massage or Reiki session Use promo code MILITARY",
+      "checked": "2026-12-26",
+      "lat": 42.84485,
+      "lon": -73.74928,
+      "label": "1548 US Hwy 9, Clifton Park, NY"
+    },
+    {
       "osm": "n763666876",
       "name": "GNH Design Showroom",
       "category": "Home",
@@ -5054,6 +6254,18 @@
       "label": "Latham, NY"
     },
     {
+      "id": "addr:atlas-barber-co-lockport",
+      "name": "Atlas Barber Co.",
+      "category": "Personal Care",
+      "offer": "Military, first responders, and seniors 65 and older: $5 off any service",
+      "source": "https://atlasbarberwny.com/services",
+      "quote": "Responder - $5 off any Military/First Responder - $5 off any Book Now",
+      "checked": "2026-12-26",
+      "lat": 43.14673,
+      "lon": -78.69698,
+      "label": "5748 South Transit Road, Lockport, NY"
+    },
+    {
       "osm": "w234192910",
       "name": "West Hills Country Club",
       "category": "Outdoors and Fitness",
@@ -5064,6 +6276,18 @@
       "lat": 41.43308,
       "lon": -74.3747,
       "label": "121 Golf Links Road, Middletown, NY"
+    },
+    {
+      "id": "addr:fantastic-cuts-new-windsor",
+      "name": "Fantastic Cuts",
+      "category": "Personal Care",
+      "offer": "10% off haircuts all day, every day for military",
+      "source": "https://fantasticcuts.com/deals/",
+      "quote": "Booking Monroe Deals Military Discount 10% off – all day, every day On Haircuts. © 2026",
+      "checked": "2026-12-26",
+      "lat": 41.45977,
+      "lon": -74.05393,
+      "label": "367 Windsor Hwy, New Windsor, NY"
     },
     {
       "osm": "n5638109021",
@@ -5112,6 +6336,18 @@
       "lat": 40.76072,
       "lon": -73.96742,
       "label": "962 3rd Avenue, New York, NY"
+    },
+    {
+      "id": "addr:fantastic-cuts-newburgh",
+      "name": "Fantastic Cuts",
+      "category": "Personal Care",
+      "offer": "10% off haircuts all day, every day for military",
+      "source": "https://fantasticcuts.com/deals/",
+      "quote": "Booking Monroe Deals Military Discount 10% off – all day, every day On Haircuts. © 2026",
+      "checked": "2026-12-26",
+      "lat": 41.52269,
+      "lon": -74.02851,
+      "label": "47 N Plank Rd, Newburgh, NY"
     },
     {
       "osm": "n13185020551",
@@ -5186,6 +6422,30 @@
       "label": "Rochester, NY"
     },
     {
+      "id": "addr:true-therapeutic-massage-rochester",
+      "name": "True Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "15% off any full price service for active military and veterans with ID",
+      "source": "https://www.truetherapeuticmassage.com/specials-and-policies",
+      "quote": "with other specials. 15% discount for Active Military & Veterans off any full price service, with",
+      "checked": "2026-12-26",
+      "lat": 43.20152,
+      "lon": -77.56358,
+      "label": "190 Perrin Drive, Rochester, NY"
+    },
+    {
+      "id": "addr:true-therapeutic-massage-rochester-3",
+      "name": "True Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "15% off any full price service for active military and veterans with ID",
+      "source": "https://www.truetherapeuticmassage.com/specials-and-policies",
+      "quote": "with other specials. 15% discount for Active Military & Veterans off any full price service, with",
+      "checked": "2026-12-26",
+      "lat": 43.16228,
+      "lon": -77.58483,
+      "label": "3 Railroad St, Rochester, NY"
+    },
+    {
       "osm": "w117572969",
       "name": "Saratoga Automobile Museum",
       "category": "Theme Parks and Attractions",
@@ -5244,6 +6504,66 @@
       "lat": 41.60708,
       "lon": -73.82794,
       "label": "Wappingers Falls, NY"
+    },
+    {
+      "id": "addr:18-8-fine-mens-salon-oakley-cincinnati",
+      "name": "18|8 Fine Men's Salon Oakley",
+      "category": "Personal Care",
+      "offer": "Serviceman Cut for $38 to $53 instead of the Classic Handcrafted Haircut at $40 to $55 for active duty military, police, firefighters, and EMTs with a valid ID",
+      "source": "https://eighteeneight.com/oakley-oh/mens-haircuts/",
+      "quote": "SERVICEMAN CUT- ($38 – $53) Active duty military, police, firefighter, and EMT’s can",
+      "checked": "2026-12-26",
+      "lat": 39.15848,
+      "lon": -84.42907,
+      "label": "3110 Vandercar Way, Cincinnati, OH"
+    },
+    {
+      "id": "addr:mitchells-salon-and-day-spa-cincinnati",
+      "name": "Mitchell's Salon & Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off services for active military service members, their spouses and minor children with a military ID",
+      "source": "https://www.mitchellssalon.com/savings",
+      "quote": "BECOME A PARTNER 10% off Military Discount Active military service members",
+      "checked": "2026-12-26",
+      "lat": 39.10283,
+      "lon": -84.50172,
+      "label": "550 E 4th St, Cincinnati, OH"
+    },
+    {
+      "id": "addr:mitchells-salon-and-day-spa-cincinnati-2692",
+      "name": "Mitchell's Salon & Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off services for active military service members, their spouses and minor children with a military ID",
+      "source": "https://www.mitchellssalon.com/savings",
+      "quote": "BECOME A PARTNER 10% off Military Discount Active military service members",
+      "checked": "2026-12-26",
+      "lat": 39.14515,
+      "lon": -84.44342,
+      "label": "2692 Madison Road, Cincinnati, OH"
+    },
+    {
+      "id": "addr:mitchells-salon-and-day-spa-cincinnati-5901",
+      "name": "Mitchell's Salon & Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off services for active military service members, their spouses and minor children with a military ID",
+      "source": "https://www.mitchellssalon.com/savings",
+      "quote": "BECOME A PARTNER 10% off Military Discount Active military service members",
+      "checked": "2026-12-26",
+      "lat": 39.20591,
+      "lon": -84.37352,
+      "label": "5901 East Galbraith Road, Cincinnati, OH"
+    },
+    {
+      "id": "addr:mitchells-salon-and-day-spa-cincinnati-11330",
+      "name": "Mitchell's Salon & Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off services for active military service members, their spouses and minor children with a military ID",
+      "source": "https://www.mitchellssalon.com/savings",
+      "quote": "BECOME A PARTNER 10% off Military Discount Active military service members",
+      "checked": "2026-12-26",
+      "lat": 39.28365,
+      "lon": -84.46727,
+      "label": "11330 Princeton Pike, Cincinnati, OH"
     },
     {
       "osm": "w101458841",
@@ -5438,6 +6758,18 @@
       "label": "6725 West Central Avenue, Toledo, OH"
     },
     {
+      "id": "addr:mitchells-salon-and-day-spa-west-chester-township",
+      "name": "Mitchell's Salon & Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off services for active military service members, their spouses and minor children with a military ID",
+      "source": "https://www.mitchellssalon.com/savings",
+      "quote": "BECOME A PARTNER 10% off Military Discount Active military service members",
+      "checked": "2026-12-26",
+      "lat": 39.35969,
+      "lon": -84.36465,
+      "label": "7795 Discovery Drive, West Chester Township, OH"
+    },
+    {
       "osm": "w1027321068",
       "name": "Zanesville Autobody Collision & Glass",
       "category": "Auto",
@@ -5448,6 +6780,18 @@
       "lat": 39.95541,
       "lon": -82.02489,
       "label": "1152 Newark Road, Zanesville, OH"
+    },
+    {
+      "id": "addr:bluejays-barber-shop-enid",
+      "name": "Bluejay's Barber Shop",
+      "category": "Personal Care",
+      "offer": "Active military: $3 off a haircut ($23 instead of $26)",
+      "source": "https://www.bluejaysbarbershop.com/",
+      "quote": "Haircut & Shave - $56 Active Military - $23 Hair Designs - $10 Kid's Prices Starting at",
+      "checked": "2026-12-26",
+      "lat": 36.39651,
+      "lon": -97.8783,
+      "label": "107 S Grand Ave, Enid, OK"
     },
     {
       "osm": "w1056723638",
@@ -5618,6 +6962,18 @@
       "label": "85188 Oregon Coast Highway, Florence, OR"
     },
     {
+      "id": "addr:uptrack-bodywork-and-fitness-hood-river",
+      "name": "Uptrack Bodywork & Fitness",
+      "category": "Personal Care",
+      "offer": "15% off any massage for military and veterans (plus nurses, teachers, firefighters, EMTs, and counselors)",
+      "source": "https://www.uptrackbycassie.com/services",
+      "quote": "teachers, military and veterans, firefighters and EMT’s/paramedics, and mental health counselors and therapists - thank you for everything you do. Enjoy a permanent 15%",
+      "checked": "2026-12-26",
+      "lat": 45.70941,
+      "lon": -121.51337,
+      "label": "116 3rd St, Hood River, OR"
+    },
+    {
       "osm": "w1206027956",
       "name": "Oregon Coast Aquarium",
       "category": "Theme Parks and Attractions",
@@ -5726,6 +7082,18 @@
       "label": "174 Northwest 7th Street, Toledo, OR"
     },
     {
+      "id": "addr:hummingbird-healing-holistic-massage-and-cupping-carneg",
+      "name": "Hummingbird Healing Holistic Massage and Cupping",
+      "category": "Personal Care",
+      "offer": "15% off every day for military, first responders, healthcare professionals, teachers, students, and others with ID",
+      "source": "https://hummingbirdhealingpgh.com/",
+      "quote": "15% discounts available everyday for social workers, first responders, military, healthcare professionals, yoga teachers",
+      "checked": "2026-12-26",
+      "lat": 40.3998,
+      "lon": -80.08281,
+      "label": "920 Washington Avenue, Carnegie, PA"
+    },
+    {
       "osm": "w554099691",
       "name": "Lione's Pizza",
       "category": "Food and Restaurants",
@@ -5750,6 +7118,18 @@
       "label": "3200 Ridge Pike, Eagleville, PA"
     },
     {
+      "id": "addr:legacy-barber-co-east-stroudsburg",
+      "name": "Legacy Barber Co.",
+      "category": "Personal Care",
+      "offer": "15% off any service for active military, veterans, and first responders (valid ID required)",
+      "source": "https://www.legacybarberco.com/specials",
+      "quote": "MILITARY, VETERANS & FIRST RESPONDERS SAVE 15 % Present valid identification at your",
+      "checked": "2026-12-26",
+      "lat": 40.99894,
+      "lon": -75.18187,
+      "label": "27 Crystal St, East Stroudsburg, PA"
+    },
+    {
       "osm": "w200502111",
       "name": "Brandt's Farm and Small Pet Supplies",
       "category": "Home",
@@ -5760,6 +7140,18 @@
       "lat": 40.15797,
       "lon": -76.59304,
       "label": "601 East High Street, Elizabethtown, PA"
+    },
+    {
+      "id": "addr:a-compassionate-hart-massage-therapy-erie",
+      "name": "A Compassionate Hart Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off every Thursday for active military and veterans",
+      "source": "https://compassionatehart.com/military-discount-veteran-massage-therapy/",
+      "quote": "Honoring Our Heroes: 10% Off Every Thursday for Active Military and Veterans",
+      "checked": "2026-12-26",
+      "lat": 42.11114,
+      "lon": -80.12806,
+      "label": "2005 West 8th Street, Erie, PA"
     },
     {
       "osm": "n13118485040",
@@ -5858,6 +7250,18 @@
       "label": "314 South Henderson Road, King of Prussia, PA"
     },
     {
+      "id": "addr:manna-barbers-lancaster",
+      "name": "Manna Barbers",
+      "category": "Personal Care",
+      "offer": "Active and veteran military (and college students): $5 off a haircut with valid ID",
+      "source": "https://mannabarbers.com/services",
+      "quote": "Active and Veteran Military Discount with Valid ID will receive $5 off Haircut* Show More Copyright © 2026",
+      "checked": "2026-12-26",
+      "lat": 40.02674,
+      "lon": -76.32781,
+      "label": "1300 Millersville Pike, Lancaster, PA"
+    },
+    {
       "osm": "w545738080",
       "name": "Horn Pub",
       "category": "Food and Restaurants",
@@ -5868,6 +7272,18 @@
       "lat": 40.16079,
       "lon": -76.82642,
       "label": "691 Yorktown Road, Lewisberry, PA"
+    },
+    {
+      "id": "addr:the-spa-at-mount-airy-mount-pocono",
+      "name": "The Spa at Mount Airy",
+      "category": "Personal Care",
+      "offer": "10% off for current military, veterans, and first responders",
+      "source": "https://mountairycasino.com/veterans-and-first-responder-discounts/",
+      "quote": "Active and retired military, please use code SERVICE . First responders, please use code FIRST. Spa A 10%",
+      "checked": "2026-12-26",
+      "lat": 41.11344,
+      "lon": -75.32153,
+      "label": "312 Woodland Rd, Mount Pocono, PA"
     },
     {
       "osm": "w250803991",
@@ -5942,6 +7358,18 @@
       "label": "700 Arch Street, Pittsburgh, PA"
     },
     {
+      "id": "addr:hair-studio-1208-quakertown",
+      "name": "Hair Studio 1208",
+      "category": "Personal Care",
+      "offer": "20% off for military veterans",
+      "source": "https://www.hairstudio1208.com/veterans-haircut-offers/",
+      "quote": "at HairStudio1208! We offer a 20% discount to any military vet",
+      "checked": "2026-12-26",
+      "lat": 40.44023,
+      "lon": -75.35139,
+      "label": "1208 Juniper Street, Quakertown, PA"
+    },
+    {
       "osm": "n2546169462",
       "name": "The Knight's Pub",
       "category": "Food and Restaurants",
@@ -6014,6 +7442,18 @@
       "label": "1301 Boundary Street, Beaufort, SC"
     },
     {
+      "id": "addr:lowcountry-barbershop-charleston",
+      "name": "Lowcountry Barbershop",
+      "category": "Personal Care",
+      "offer": "Haircut for $27 instead of $32 for active duty military (and police, fire, and EMS)",
+      "source": "https://lowcountrybarbershop.com/charleston-barbershop/",
+      "quote": "$32 Seniors (65 & older) $27 Active Duty, Military, Police, Fire & EMS $27 Kids (12 &",
+      "checked": "2026-12-26",
+      "lat": 32.79341,
+      "lon": -79.94887,
+      "label": "511 Rutledge Avenue, Charleston, SC"
+    },
+    {
       "osm": "n13696201172",
       "name": "Taco Boy",
       "category": "Food and Restaurants",
@@ -6048,6 +7488,30 @@
       "lat": 32.65595,
       "lon": -79.94028,
       "label": "106 East Ashley Avenue, Folly Beach, SC"
+    },
+    {
+      "id": "addr:causeys-barber-shop-mount-pleasant",
+      "name": "Causey's Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military: $5 off a men's haircut ($20 instead of $25)",
+      "source": "https://www.causeysbarbershop.online/pricing",
+      "quote": "Cut $20.00 Student Cut $22.00 Military Cut $20.00 First Responders $22.00 Beard",
+      "checked": "2026-12-26",
+      "lat": 32.79452,
+      "lon": -79.86009,
+      "label": "1220 Ben Sawyer Blvd, Mount Pleasant, SC"
+    },
+    {
+      "id": "addr:causeys-barber-shop-mount-pleasant-891",
+      "name": "Causey's Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military: $5 off a men's haircut ($20 instead of $25)",
+      "source": "https://www.causeysbarbershop.online/pricing",
+      "quote": "Cut $20.00 Student Cut $22.00 Military Cut $20.00 First Responders $22.00 Beard",
+      "checked": "2026-12-26",
+      "lat": 32.80404,
+      "lon": -79.89074,
+      "label": "891 Houston Northcutt Blvd, Mount Pleasant, SC"
     },
     {
       "osm": "n13118176404",
@@ -6290,6 +7754,18 @@
       "label": "7337 Tomotley Road, Maryville, TN"
     },
     {
+      "id": "addr:massage-therapy-by-dlc-memphis",
+      "name": "Massage Therapy by DLC",
+      "category": "Personal Care",
+      "offer": "Discounted 30, 60 and 90-minute massages for veterans of all branches (plus police, fire, EMTs, teachers, clergy, and ages 65+)",
+      "source": "https://www.massagetherapybydlc.com/discounts",
+      "quote": "massage (regular price $105) - Veterans of all United States military branches - Police / Sheriff",
+      "checked": "2026-12-26",
+      "lat": 35.10615,
+      "lon": -89.87867,
+      "label": "5500 Poplar Avenue, Memphis, TN"
+    },
+    {
       "osm": "w135459980",
       "name": "Museum of Science and History, Pink Palace",
       "category": "Theme Parks and Attractions",
@@ -6350,6 +7826,30 @@
       "label": "161 Rains Avenue, Nashville, TN"
     },
     {
+      "id": "addr:touch-of-joy-massage-therapy-nashville",
+      "name": "Touch of Joy Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off every service, every time, for active, reserve, and veteran military and their spouses (also police and firefighters)",
+      "source": "https://touchofjoymt.com/discounts",
+      "quote": "professions receive 10% off every service, every time: Police Fire Fighters Military Active, Reserve, Veteran, and their spouses",
+      "checked": "2026-12-26",
+      "lat": 36.19565,
+      "lon": -86.72292,
+      "label": "1601 Riverside Drive, Nashville, TN"
+    },
+    {
+      "id": "addr:blue-sage-massage-and-day-spa-smyrna",
+      "name": "Blue Sage Massage and Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off all services for active and veteran military with ID",
+      "source": "https://www.bluesagesmyrna.com/specials",
+      "quote": "Active & Veteran Military discount: 10% all services with ID Senior Citizen",
+      "checked": "2026-12-26",
+      "lat": 35.95947,
+      "lon": -86.52059,
+      "label": "1342 A Hazelwood Drive, Smyrna, TN"
+    },
+    {
       "osm": "w928495739",
       "name": "Smyrna Bowling Center",
       "category": "Entertainment",
@@ -6384,6 +7884,18 @@
       "lat": 32.44952,
       "lon": -99.72844,
       "label": "625 North 1st Street, Abilene, TX"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-amarillo",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/amarillo-texas/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 35.17537,
+      "lon": -101.90235,
+      "label": "3440 Bell Street, Amarillo, TX"
     },
     {
       "osm": "w1032456141",
@@ -6434,6 +7946,18 @@
       "label": "235 West Canyon Ridge Drive, Austin, TX"
     },
     {
+      "id": "addr:kutting-edge-barber-and-beauty-salon-austin",
+      "name": "Kutting Edge Barber and Beauty Salon",
+      "category": "Personal Care",
+      "offer": "Military veterans: $5 off any service (show ID)",
+      "source": "https://kevthebarber.com/",
+      "quote": "$5 Discount Off of Any Service for Military Vets",
+      "checked": "2026-12-26",
+      "lat": 30.43531,
+      "lon": -97.67412,
+      "label": "1779 Wells Branch Pkwy, Austin, TX"
+    },
+    {
       "osm": "n8083132609",
       "name": "PINSTACK Austin",
       "category": "Entertainment",
@@ -6444,6 +7968,18 @@
       "lat": 30.40406,
       "lon": -97.67239,
       "label": "Austin, TX"
+    },
+    {
+      "id": "addr:spoleti-salon-austin",
+      "name": "Spoleti Salon",
+      "category": "Personal Care",
+      "offer": "10% off for military members, veterans, and first responders with a valid ID",
+      "source": "https://spoletisalon.com/specials-and-discounts",
+      "quote": "thriving. We offer a 10% discount for military members, veterans, and first",
+      "checked": "2026-12-26",
+      "lat": 30.19631,
+      "lon": -97.77737,
+      "label": "6501 S Congress Ave, Austin, TX"
     },
     {
       "osm": "n8920602154",
@@ -6506,6 +8042,54 @@
       "label": "2004 Windy Terrace, Cedar Park, TX"
     },
     {
+      "id": "addr:daniels-barber-shop-conroe",
+      "name": "Daniel's Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military members, veterans, and first responders: $5 off a men's haircut ($35 instead of $40)",
+      "source": "https://danielsbarbershop.org/conroe",
+      "quote": "are $35 for boys age 9 and under, seniors age 65 and over, military",
+      "checked": "2026-12-26",
+      "lat": 30.32523,
+      "lon": -95.49506,
+      "label": "3708 W Davis St, Conroe, TX"
+    },
+    {
+      "id": "addr:living-water-massage-and-spa-conroe",
+      "name": "Living Water Massage & Spa",
+      "category": "Personal Care",
+      "offer": "10% off daily for military, veterans, and first responders",
+      "source": "https://livingwatermassagespa.com/discount-section",
+      "quote": "$20 OFF on Tue, Wed # 10% OFF daily for Military Military, Veterans & First Response Location",
+      "checked": "2026-12-26",
+      "lat": 30.35144,
+      "lon": -95.58123,
+      "label": "14547 Lake Business Dr, Conroe, TX"
+    },
+    {
+      "id": "addr:kikis-massage-dallas",
+      "name": "Kiki's Massage",
+      "category": "Personal Care",
+      "offer": "10% off all services for active military, first responders, nurses, and teachers",
+      "source": "https://www.kikismassage.com/",
+      "quote": "dedication of our first responders, nurses, teachers, and active military personnel. As a token of our gratitude, we are offering 10%",
+      "checked": "2026-12-26",
+      "lat": 32.85132,
+      "lon": -96.76999,
+      "label": "5521 Greenville Ave, Dallas, TX"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-denton",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/denton-texas/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 33.18801,
+      "lon": -97.105,
+      "label": "2215 South Loop 288, Denton, TX"
+    },
+    {
       "osm": "n14366273391",
       "name": "Caballero Mattress",
       "category": "Home",
@@ -6518,6 +8102,66 @@
       "label": "7710 North Loop Drive, El Paso, TX"
     },
     {
+      "id": "addr:cut-n-shave-barber-and-beauty-salon-el-paso",
+      "name": "Cut N Shave Barber and Beauty Salon",
+      "category": "Personal Care",
+      "offer": "Military: $2 off",
+      "source": "https://cutnshaveelpaso.wixsite.com/mysite",
+      "quote": "Military Discount $2 off",
+      "checked": "2026-12-26",
+      "lat": 31.82819,
+      "lon": -106.445,
+      "label": "5600 Dyer St, El Paso, TX"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-el-paso",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/el-paso-texas/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 31.74983,
+      "lon": -106.30139,
+      "label": "1580 George Dieter Drive, El Paso, TX"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-el-paso-750",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/el-paso-west-texas/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 31.8179,
+      "lon": -106.5454,
+      "label": "750 Sunland Park Dr, El Paso, TX"
+    },
+    {
+      "id": "addr:yes-we-do-family-hair-center-el-paso",
+      "name": "Yes We Do Family Hair Center",
+      "category": "Personal Care",
+      "offer": "$3 off haircuts for active military and veterans with a military ID",
+      "source": "https://www.yeswedosalon.com/",
+      "quote": "its community. Military/Veteran $3 off haircuts for active military and",
+      "checked": "2026-12-26",
+      "lat": 31.79222,
+      "lon": -106.26051,
+      "label": "12370 Edgemere Blvd, El Paso, TX"
+    },
+    {
+      "id": "addr:yes-we-do-family-hair-center-el-paso-931",
+      "name": "Yes We Do Family Hair Center",
+      "category": "Personal Care",
+      "offer": "$3 off haircuts for active military and veterans with a military ID",
+      "source": "https://www.yeswedosalon.com/",
+      "quote": "its community. Military/Veteran $3 off haircuts for active military and",
+      "checked": "2026-12-26",
+      "lat": 31.86078,
+      "lon": -106.55805,
+      "label": "931 N Resler Dr, El Paso, TX"
+    },
+    {
       "osm": "w1422510410",
       "name": "Sud Daddee'z Carwash",
       "category": "Auto",
@@ -6528,6 +8172,30 @@
       "lat": 29.16848,
       "lon": -98.18145,
       "label": "1144 US Highway 181 North, Floresville, TX"
+    },
+    {
+      "id": "addr:ashleys-wellness-and-restore-fort-worth",
+      "name": "Ashley's Wellness & Restore",
+      "category": "Personal Care",
+      "offer": "25% off a 90-minute deep tissue and trigger point massage or a 90-minute Swedish massage with hot stones for seniors, veterans, and first responders",
+      "source": "https://book.heygoldie.com/Ashleyswellnessandrestore",
+      "quote": "✨ Seniors\\Veterans ✨ Deep Tissue/Trigger Point 90mins 10 Add-ons Enjoy 25%",
+      "checked": "2026-12-26",
+      "lat": 32.68384,
+      "lon": -97.39839,
+      "label": "4824 SW Loop 820, Fort Worth, TX"
+    },
+    {
+      "id": "addr:candle-nail-spa-fort-worth",
+      "name": "Candle Nail Spa",
+      "category": "Personal Care",
+      "offer": "10% off for military veterans (and teachers)",
+      "source": "https://candlenailfw.com/",
+      "quote": "Nail Salon - 10% OFF for Military veterans and teachers Home Contact Gallery",
+      "checked": "2026-12-26",
+      "lat": 32.91603,
+      "lon": -97.31044,
+      "label": "3201 Tracewood Way, Fort Worth, TX"
     },
     {
       "osm": "n4924834527",
@@ -6576,6 +8244,30 @@
       "lat": 32.7251,
       "lon": -97.50567,
       "label": "3200 Chapel Creek Boulevard, Fort Worth, TX"
+    },
+    {
+      "id": "addr:kyles-cuts-gatesville",
+      "name": "Kyle's Cuts",
+      "category": "Personal Care",
+      "offer": "10% off for active duty personnel and veterans (also students and first responders)",
+      "source": "https://kylescuts.com/",
+      "quote": "veterans, students, and first responders get 10% off EST. 2026 Contact Us Drop us a line!",
+      "checked": "2026-12-26",
+      "lat": 31.43487,
+      "lon": -97.74947,
+      "label": "103 S 7th St, Gatesville, TX"
+    },
+    {
+      "id": "addr:caesars-nails-and-spa-houston",
+      "name": "Caesars Nails & Spa",
+      "category": "Personal Care",
+      "offer": "10% off (up to $15) on Wednesdays for military and seniors 65 and over with ID",
+      "source": "https://caesarsnailsspa.com/promotions/",
+      "quote": "Discounts 10% off (up to $15) — one discount per visit, cannot be combined Birthday Week Birthday client (ID required) Monday Medical staff (badge required) Tuesday Students & teachers (ID required) Wednesday Military & seniors (65+) (ID required) Anytime Police",
+      "checked": "2026-12-26",
+      "lat": 29.73665,
+      "lon": -95.57115,
+      "label": "11045 Westheimer Rd, Houston, TX"
     },
     {
       "osm": "w217678285",
@@ -6650,6 +8342,18 @@
       "label": "10861 183A Toll Road, Leander, TX"
     },
     {
+      "id": "addr:xperience-day-spa-lubbock",
+      "name": "Xperience Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off any one service for active military (also first responders and teachers)",
+      "source": "https://www.xperiencespa.com/specials/",
+      "quote": "10% off any one service for all First Responders, Teachers, and Active Military.",
+      "checked": "2026-12-26",
+      "lat": 33.5276,
+      "lon": -101.88784,
+      "label": "3402 73rd Street, Lubbock, TX"
+    },
+    {
       "osm": "n14060280375",
       "name": "L-Train Express Wash",
       "category": "Auto",
@@ -6660,6 +8364,42 @@
       "lat": 30.25748,
       "lon": -94.21825,
       "label": "105 N Lhs drive, Lumberton, TX"
+    },
+    {
+      "id": "addr:boots-and-blades-barbershop-magnolia",
+      "name": "Boots & Blades Barbershop",
+      "category": "Personal Care",
+      "offer": "15% off for active duty and veterans, including immediate family members",
+      "source": "https://www.bootsnblades.com/services",
+      "quote": "with a military discount. MILITARY 15% Applies to all active duty and",
+      "checked": "2026-12-26",
+      "lat": 30.22074,
+      "lon": -95.57548,
+      "label": "7030 FM 1488 Rd, Magnolia, TX"
+    },
+    {
+      "id": "addr:aria-nail-bar-mckinney",
+      "name": "Aria Nail Bar",
+      "category": "Personal Care",
+      "offer": "10% off all regular-priced services Monday to Wednesday for active duty, veterans, and military families",
+      "source": "https://www.ariacuster.com/promotions",
+      "quote": "McKinney proudly offers 10% off all services for active duty, veterans, and military families every",
+      "checked": "2026-12-26",
+      "lat": 33.20622,
+      "lon": -96.73298,
+      "label": "301 N Custer Rd, McKinney, TX"
+    },
+    {
+      "id": "addr:hair-2-envy-mckinney",
+      "name": "Hair 2 Envy",
+      "category": "Personal Care",
+      "offer": "25% off Monday through Thursday for military with a military ID",
+      "source": "https://www.thehair2nv.com/specials",
+      "quote": "with any other offer Military Discounts 25% off Mon-Thurs. Must show Military ID Not",
+      "checked": "2026-12-26",
+      "lat": 33.19941,
+      "lon": -96.70372,
+      "label": "6510 Virginia Parkway, McKinney, TX"
     },
     {
       "osm": "n9738972186",
@@ -6686,6 +8426,42 @@
       "label": "6813 Boulevard 26, North Richland Hills, TX"
     },
     {
+      "id": "addr:spoleti-salon-pflugerville",
+      "name": "Spoleti Salon",
+      "category": "Personal Care",
+      "offer": "10% off for military members, veterans, and first responders with a valid ID",
+      "source": "https://spoletisalon.com/specials-and-discounts",
+      "quote": "thriving. We offer a 10% discount for military members, veterans, and first",
+      "checked": "2026-12-26",
+      "lat": 30.44649,
+      "lon": -97.64536,
+      "label": "2512 W Pecan St, Pflugerville, TX"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-plano",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/plano-texas/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 33.04118,
+      "lon": -96.75244,
+      "label": "3033 W Parker Rd, Plano, TX"
+    },
+    {
+      "id": "addr:franks-old-town-barber-shop-red-oak",
+      "name": "Frank's Old Town Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military and first responders: $4 off a haircut ($18 instead of $22)",
+      "source": "https://www.franksoldtownbarbershop.com/",
+      "quote": "old fashion neck shave. $ 18 First Responders Haircuts For our military and first",
+      "checked": "2026-12-26",
+      "lat": 32.51396,
+      "lon": -96.80391,
+      "label": "109 N Main Street, Red Oak, TX"
+    },
+    {
       "osm": "w1241222347",
       "name": "Iron Forge Gym",
       "category": "Outdoors and Fitness",
@@ -6696,6 +8472,18 @@
       "lat": 30.49008,
       "lon": -97.68063,
       "label": "2000 South I 35 Frontage Road, Round Rock, TX"
+    },
+    {
+      "id": "addr:premier-cuts-round-rock",
+      "name": "Premier Cuts",
+      "category": "Personal Care",
+      "offer": "$3 off a hair service for military personnel and veterans (and first responders) who show an ID",
+      "source": "https://mypremiercuts.com/promotions",
+      "quote": "military personnel, and veterans that keep our community and country safe, we're pleased offer $3",
+      "checked": "2026-12-26",
+      "lat": 30.51734,
+      "lon": -97.66171,
+      "label": "1700 E Palm Valley Blvd, Round Rock, TX"
     },
     {
       "osm": "n8501217620",
@@ -6710,6 +8498,30 @@
       "label": "110 North Interstate 35, Round Rock, TX"
     },
     {
+      "id": "addr:on-point-haircuts-san-angelo",
+      "name": "On Point Haircuts",
+      "category": "Personal Care",
+      "offer": "Active duty and veteran discount (ask for the amount)",
+      "source": "https://onpointhaircuts.com/",
+      "quote": "Military discount honored.",
+      "checked": "2026-12-26",
+      "lat": 31.42367,
+      "lon": -100.41072,
+      "label": "4469 S Chadbourne St, San Angelo, TX"
+    },
+    {
+      "id": "addr:alo-nail-bar-at-the-rim-san-antonio",
+      "name": "Alo Nail Bar at the Rim",
+      "category": "Personal Care",
+      "offer": "10% off every nail service on Tuesdays for active duty and veterans (and students) with a valid ID or proof of eligibility",
+      "source": "https://alonailbarattherim.com/promotions/",
+      "quote": "discount: active duty, veterans and students save 10% on every nail service each Tuesday. 10% Off",
+      "checked": "2026-12-26",
+      "lat": 29.61049,
+      "lon": -98.59508,
+      "label": "17802 La Cantera Pkwy, San Antonio, TX"
+    },
+    {
       "osm": "n3434790394",
       "name": "Auto Service Experts",
       "category": "Auto",
@@ -6722,6 +8534,78 @@
       "label": "13050 San Pedro Avenue, San Antonio, TX"
     },
     {
+      "id": "addr:firme-copias-san-antonio",
+      "name": "FIRME COPIAS",
+      "category": "Personal Care",
+      "offer": "25% off tattoos for active-duty military, veterans, retired military, Reserve, and National Guard with a valid military or veteran ID",
+      "source": "https://www.firmecopias.com/military-tattoo-discount-san-antonio/",
+      "quote": "25% Military Tattoo Discount in San Antonio | FIRME",
+      "checked": "2026-12-26",
+      "lat": 29.3577,
+      "lon": -98.52367,
+      "label": "1132 Rayburn Dr, San Antonio, TX"
+    },
+    {
+      "id": "addr:firme-copias-san-antonio-10520",
+      "name": "FIRME COPIAS",
+      "category": "Personal Care",
+      "offer": "25% off tattoos for active-duty military, veterans, retired military, Reserve, and National Guard with a valid military or veteran ID",
+      "source": "https://www.firmecopias.com/military-tattoo-discount-san-antonio/",
+      "quote": "25% Military Tattoo Discount in San Antonio | FIRME",
+      "checked": "2026-12-26",
+      "lat": 29.49122,
+      "lon": -98.69778,
+      "label": "10520 Culebra Rd, San Antonio, TX"
+    },
+    {
+      "id": "addr:hair-by-heidy-san-antonio",
+      "name": "Hair by Heidy",
+      "category": "Personal Care",
+      "offer": "15% off for military with ID",
+      "source": "https://hairbyheidy.com/",
+      "quote": "25% off for new clients 15% off for military with ID 20% off service scheduled before 4",
+      "checked": "2026-12-26",
+      "lat": 29.60225,
+      "lon": -98.44444,
+      "label": "2838 N Loop 1604 E, San Antonio, TX"
+    },
+    {
+      "id": "addr:hyper-inkers-san-antonio",
+      "name": "Hyper Inkers",
+      "category": "Personal Care",
+      "offer": "10% off all tattoo services for active-duty military members and veterans with a valid military or veteran ID",
+      "source": "https://hyperinkers.com/deals",
+      "quote": "Project tattoos 30-50% off, and 10% off for military and veterans.",
+      "checked": "2026-12-26",
+      "lat": 29.51221,
+      "lon": -98.55161,
+      "label": "8045 Callaghan Rd, San Antonio, TX"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-san-antonio",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services and $5 off any massage for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/san-antonio-ingram-road-texas/",
+      "quote": "Senior Citizen & Military Discounts $5 Off Any Massage* 20% Off All Hair, Nail &",
+      "checked": "2026-12-26",
+      "lat": 29.46443,
+      "lon": -98.625,
+      "label": "6804 Ingram Road, San Antonio, TX"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-san-antonio-605",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/san-antonio-south-texas/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 29.35676,
+      "lon": -98.50075,
+      "label": "605 Southwest Military Drive, San Antonio, TX"
+    },
+    {
       "osm": "w1390841718",
       "name": "Natural Bridge Caverns",
       "category": "Theme Parks and Attractions",
@@ -6732,6 +8616,30 @@
       "lat": 29.69526,
       "lon": -98.34441,
       "label": "26495 Natural Bridge Caverns Road, San Antonio, TX"
+    },
+    {
+      "id": "addr:premier-cuts-san-antonio",
+      "name": "Premier Cuts",
+      "category": "Personal Care",
+      "offer": "$3 off a hair service for military personnel and veterans (and first responders) who show an ID",
+      "source": "https://mypremiercuts.com/promotions",
+      "quote": "military personnel, and veterans that keep our community and country safe, we're pleased offer $3",
+      "checked": "2026-12-26",
+      "lat": 29.43555,
+      "lon": -98.70395,
+      "label": "10718 Potranco Rd, San Antonio, TX"
+    },
+    {
+      "id": "addr:salon-lumen-san-antonio",
+      "name": "Salon Lumen",
+      "category": "Personal Care",
+      "offer": "10% off every day, and 20% off one service every Wednesday, for military personnel with a military ID",
+      "source": "https://www.salonlumen.net/hair-salon-specials/",
+      "quote": "10% off EVERY DAY and 20% off ONE service every WEDNESDAY when you show your military ID!",
+      "checked": "2026-12-26",
+      "lat": 29.56304,
+      "lon": -98.59932,
+      "label": "5860 De Zavala Rd, San Antonio, TX"
     },
     {
       "osm": "n5309530168",
@@ -6756,6 +8664,42 @@
       "lat": 29.51475,
       "lon": -98.69624,
       "label": "7915 West Loop 1604 North, San Antonio, TX"
+    },
+    {
+      "id": "addr:premier-cuts-san-marcos",
+      "name": "Premier Cuts",
+      "category": "Personal Care",
+      "offer": "$3 off a hair service for military personnel and veterans (and first responders) who show an ID",
+      "source": "https://mypremiercuts.com/promotions",
+      "quote": "military personnel, and veterans that keep our community and country safe, we're pleased offer $3",
+      "checked": "2026-12-26",
+      "lat": 29.89282,
+      "lon": -97.91852,
+      "label": "1515 Aquarena Springs Dr, San Marcos, TX"
+    },
+    {
+      "id": "addr:healing-touch-massage-studio-waxahachie",
+      "name": "Healing Touch Massage Studio",
+      "category": "Personal Care",
+      "offer": "$10 off each eligible visit for active-duty military, veterans, police, firefighters, and teachers",
+      "source": "https://www.healingtouchmassagestudio.com/special-offers",
+      "quote": "active-duty military, veterans, and teachers receive $10 off each eligible visit. Please mention the",
+      "checked": "2026-12-26",
+      "lat": 32.41762,
+      "lon": -96.85659,
+      "label": "1001 Legacy Ranch Rd, Waxahachie, TX"
+    },
+    {
+      "id": "addr:daniels-barber-shop-willis",
+      "name": "Daniel's Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military members, veterans, and first responders: $5 off a men's haircut ($35 instead of $40)",
+      "source": "https://danielsbarbershop.org/conroe",
+      "quote": "are $35 for boys age 9 and under, seniors age 65 and over, military",
+      "checked": "2026-12-26",
+      "lat": 30.42165,
+      "lon": -95.48954,
+      "label": "904 W Montgomery St, Willis, TX"
     },
     {
       "osm": "w1020287308",
@@ -6804,6 +8748,30 @@
       "lat": 40.38655,
       "lon": -111.83685,
       "label": "785 East 200 South, Lehi, UT"
+    },
+    {
+      "id": "addr:in-the-cut-barbershop-midvale",
+      "name": "In The Cut Barbershop",
+      "category": "Personal Care",
+      "offer": "Military, veterans, police, and firefighters: $10 off a haircut ($30 instead of $40)",
+      "source": "https://inthecutmidvale.com/",
+      "quote": "Uniform (police/fire/military) - $30",
+      "checked": "2026-12-26",
+      "lat": 40.62319,
+      "lon": -111.89041,
+      "label": "7048 S State St, Midvale, UT"
+    },
+    {
+      "id": "addr:the-cut-hut-salon-ogden",
+      "name": "The Cut Hut Salon",
+      "category": "Personal Care",
+      "offer": "Military discount with an active military ID (ask for the amount)",
+      "source": "https://www.cuthutsalon.com/specials/",
+      "quote": "(i.e., color, waxing, etc.) Military Discount Please bring your active military ID to receive a discount.",
+      "checked": "2026-12-26",
+      "lat": 41.22928,
+      "lon": -111.94794,
+      "label": "2072 Harrison Blvd, Ogden, UT"
     },
     {
       "osm": "w1425384455",
@@ -6876,6 +8844,18 @@
       "lat": 37.10682,
       "lon": -113.58385,
       "label": "86 South Main Street, St. George, UT"
+    },
+    {
+      "id": "addr:st-george-day-spa-st-george",
+      "name": "St. George Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off services and boutique purchases with a valid military ID, any day of the month",
+      "source": "https://www.stgeorgedayspa.com/faqs",
+      "quote": "Present your valid Military I.D. and receive 10 percent off your services and boutique purchases at",
+      "checked": "2026-12-26",
+      "lat": 37.11419,
+      "lon": -113.59565,
+      "label": "348 N Bluff St, St. George, UT"
     },
     {
       "osm": "n9639333259",
@@ -7070,6 +9050,18 @@
       "label": "105 Bruton Court, Chesapeake, VA"
     },
     {
+      "id": "addr:fringe-salon-chesapeake",
+      "name": "Fringe Salon",
+      "category": "Personal Care",
+      "offer": "10% off any color service or haircut for active and retired military and spouses with a valid ID",
+      "source": "https://fringesalonva.com/current-specials",
+      "quote": "Military & Spouses, all First Responders and Teachers will receive 10% off any Color Service or Haircut. Please",
+      "checked": "2026-12-26",
+      "lat": 36.76513,
+      "lon": -76.20378,
+      "label": "1400 Kempsville Rd, Chesapeake, VA"
+    },
+    {
       "osm": "w660360272",
       "name": "Great Bridge/Hickory Family YMCA",
       "category": "Outdoors and Fitness",
@@ -7092,6 +9084,18 @@
       "lat": 36.7613922,
       "lon": -76.2236869,
       "label": "1033 Greenbrier Parkway, Chesapeake, VA"
+    },
+    {
+      "id": "addr:s-a-g-e-beauty-lounge-chesapeake",
+      "name": "S.A.G.E Beauty Lounge",
+      "category": "Personal Care",
+      "offer": "10% off for active-duty military with a military ID",
+      "source": "https://sagebeautylounge.com/promotions",
+      "quote": "10% discount for all active duty military personnel. Please have your military I.D.",
+      "checked": "2026-12-26",
+      "lat": 36.77504,
+      "lon": -76.22974,
+      "label": "1401 Greenbrier Parkway, Chesapeake, VA"
     },
     {
       "osm": "w710592110",
@@ -7394,6 +9398,30 @@
       "label": "1401 Ballentine Boulevard, Norfolk, VA"
     },
     {
+      "id": "addr:trimmers-and-shears-barber-shop-norfolk",
+      "name": "Trimmers and Shears Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military discount for active and veteran military members (ask for the amount)",
+      "source": "https://www.trimmersandshears.com/",
+      "quote": "Military Discounts Available To Active And Veteran Military Members!",
+      "checked": "2026-12-26",
+      "lat": 36.91525,
+      "lon": -76.21899,
+      "label": "2324 East Little Creek Road, Norfolk, VA"
+    },
+    {
+      "id": "addr:trimmers-and-shears-barber-shop-norfolk-7525",
+      "name": "Trimmers and Shears Barber Shop",
+      "category": "Personal Care",
+      "offer": "Military discount for active and veteran military members (ask for the amount)",
+      "source": "https://www.trimmersandshears.com/",
+      "quote": "Military Discounts Available To Active And Veteran Military Members!",
+      "checked": "2026-12-26",
+      "lat": 36.91239,
+      "lon": -76.25542,
+      "label": "7525 Tidewater Drive, Norfolk, VA"
+    },
+    {
       "osm": "w407314982",
       "name": "YMCA on Granby",
       "category": "Outdoors and Fitness",
@@ -7404,6 +9432,18 @@
       "lat": 36.8736504,
       "lon": -76.2829604,
       "label": "2901 Granby Street, Norfolk, VA"
+    },
+    {
+      "id": "addr:palmyra-massage-and-bodywork-palmyra",
+      "name": "Palmyra Massage & Bodywork",
+      "category": "Personal Care",
+      "offer": "$5 off the standard massage rate for active duty military, veterans, police, and fire and rescue",
+      "source": "https://palmyramassage.massagetherapy.com/incentives",
+      "quote": "Military/Public Service - Active Duty Military, Veterans, Police, Fire & Rescue please enjoy $5",
+      "checked": "2026-12-26",
+      "lat": 37.90553,
+      "lon": -78.29895,
+      "label": "8 Axle Tree Road, Palmyra, VA"
     },
     {
       "osm": "w223958781",
@@ -7538,6 +9578,30 @@
       "label": "112 Campbell Avenue Southeast, Roanoke, VA"
     },
     {
+      "id": "addr:elite-barber-roanoke",
+      "name": "Elite Barber",
+      "category": "Personal Care",
+      "offer": "10% off for active military, veterans, first responders, and students (show a valid ID)",
+      "source": "https://elitebarberroanoke.com/mens-haircuts/",
+      "quote": "Enjoy 10% off for first responders, active military, veterans, and students",
+      "checked": "2026-12-26",
+      "lat": 37.22982,
+      "lon": -79.99558,
+      "label": "3662 Colonial Ave, Roanoke, VA"
+    },
+    {
+      "id": "addr:the-spa-at-hotel-roanoke-roanoke",
+      "name": "The Spa at Hotel Roanoke",
+      "category": "Personal Care",
+      "offer": "20% off any treatment Monday to Thursday for military personnel",
+      "source": "https://www.spahotelroanoke.com/public-service",
+      "quote": "Military Service personnel, Healthcare Workers, and First Responders! We sincerely appreciate all your efforts and sacrifices made for our community. We are proud to offer a 20%",
+      "checked": "2026-12-26",
+      "lat": 37.27353,
+      "lon": -79.94256,
+      "label": "110 Shenandoah Ave NW, Roanoke, VA"
+    },
+    {
       "osm": "w106781743",
       "name": "Virginia Museum of Transportation",
       "category": "Theme Parks and Attractions",
@@ -7656,6 +9720,30 @@
       "lat": 36.8435906,
       "lon": -76.0728916,
       "label": "2929 Virginia Beach Boulevard, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:fringe-salon-virginia-beach",
+      "name": "Fringe Salon",
+      "category": "Personal Care",
+      "offer": "10% off any color service or haircut for active and retired military and spouses with a valid ID",
+      "source": "https://fringesalonva.com/current-specials",
+      "quote": "Military & Spouses, all First Responders and Teachers will receive 10% off any Color Service or Haircut. Please",
+      "checked": "2026-12-26",
+      "lat": 36.76265,
+      "lon": -76.01,
+      "label": "1169 Nimmo Pkwy, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:fringe-salon-virginia-beach-3198",
+      "name": "Fringe Salon",
+      "category": "Personal Care",
+      "offer": "10% off any color service or haircut for active and retired military and spouses with a valid ID",
+      "source": "https://fringesalonva.com/current-specials",
+      "quote": "Military & Spouses, all First Responders and Teachers will receive 10% off any Color Service or Haircut. Please",
+      "checked": "2026-12-26",
+      "lat": 36.86013,
+      "lon": -75.97962,
+      "label": "3198 Pacific Ave, Virginia Beach, VA"
     },
     {
       "osm": "n7946395272",
@@ -7874,6 +9962,18 @@
       "label": "18311 Bothell-Everett Highway, Bothell, WA"
     },
     {
+      "id": "addr:65-barber-bremerton",
+      "name": "65 Barber",
+      "category": "Personal Care",
+      "offer": "Military: $2 off a standard cut ($23 instead of $25) and $3 off a skin fade ($25 instead of $28)",
+      "source": "https://65barberbremerton.com/service/",
+      "quote": "All Cash Card 65 BARBER MILITARY SKIN FADE 45 Mins $25 65 BARBER BUZZ CUT 20 Mins $22 65 BARBER",
+      "checked": "2026-12-26",
+      "lat": 47.56995,
+      "lon": -122.66473,
+      "label": "3721 Kitsap Way, Bremerton, WA"
+    },
+    {
       "osm": "n9770606244",
       "name": "After Life Tattoo Company",
       "category": "Personal Care",
@@ -7932,6 +10032,18 @@
       "lat": 47.53305,
       "lon": -122.03684,
       "label": "303 Front Street North, Issaquah, WA"
+    },
+    {
+      "id": "addr:northwest-barbers-kennewick",
+      "name": "Northwest Barbers",
+      "category": "Personal Care",
+      "offer": "10% off all services for veterans and active military (and law enforcement, firefighters, and EMTs)",
+      "source": "https://www.nwbarbers.com/",
+      "quote": "Barbers Honors Those Who Serve our Country & Community Veterans & Active Military, Law Enforcement, Fire Fighters, EMT'S 10%",
+      "checked": "2026-12-26",
+      "lat": 46.22716,
+      "lon": -119.23328,
+      "label": "8390 W Gage Blvd, Kennewick, WA"
     },
     {
       "osm": "w601188917",
@@ -8040,6 +10152,18 @@
       "lat": 47.73486,
       "lon": -122.6464,
       "label": "18946 Front Street Northeast, Poulsbo, WA"
+    },
+    {
+      "id": "addr:massage-time-spa-puyallup",
+      "name": "Massage Time Spa",
+      "category": "Personal Care",
+      "offer": "Military member pricing on massage for active duty and retired service members and their immediate families (ask for the amount)",
+      "source": "https://www.massagetimespa.net/military-discounts-massage-therapy",
+      "quote": "Military Discount Massage in Puyallup",
+      "checked": "2026-12-26",
+      "lat": 47.1562,
+      "lon": -122.35726,
+      "label": "11012 Canyon Rd E, Puyallup, WA"
     },
     {
       "osm": "n8268965586",
@@ -8198,6 +10322,18 @@
       "label": "11199 Pacific Crest Place Northwest, Silverdale, WA"
     },
     {
+      "id": "addr:off-main-street-barbershop-snohomish",
+      "name": "Off Main Street Barbershop",
+      "category": "Personal Care",
+      "offer": "Active duty, reserve, police, fire, and EMT: $15 off a haircut ($25 instead of $40)",
+      "source": "https://www.offmainstbarbershop.com/shop-services",
+      "quote": "Responder $25 Active Duty, Reserve, Police, Fire & EMT Clean-Up $20 Finishing",
+      "checked": "2026-12-26",
+      "lat": 47.92818,
+      "lon": -122.09887,
+      "label": "1401 Ave D, Snohomish, WA"
+    },
+    {
       "osm": "n7729108089",
       "name": "Sol Health Yoga",
       "category": "Outdoors and Fitness",
@@ -8342,6 +10478,18 @@
       "label": "1728 Spooner Avenue, Altoona, WI"
     },
     {
+      "id": "addr:agape-by-michelle-eau-claire",
+      "name": "Agape By Michelle",
+      "category": "Personal Care",
+      "offer": "20% off all massage services for active duty service members and veterans with a valid military ID",
+      "source": "https://agapebymichelle.com/services/",
+      "quote": "20% off all massage services . Simply present a valid military ID at",
+      "checked": "2026-12-26",
+      "lat": 44.81593,
+      "lon": -91.4953,
+      "label": "800 Wisconsin Street, Eau Claire, WI"
+    },
+    {
       "osm": "w1018692275",
       "name": "Casey's BBQ and Smokehouse",
       "category": "Food and Restaurants",
@@ -8364,6 +10512,18 @@
       "lat": 43.0993,
       "lon": -87.9197,
       "label": "701 West Glendale Avenue, Glendale, WI"
+    },
+    {
+      "id": "addr:kohler-waters-spa-at-lodge-kohler-green-bay",
+      "name": "Kohler Waters Spa at Lodge Kohler",
+      "category": "Personal Care",
+      "offer": "15% off 50-minute spa services for active, veteran, and retired military (also first responders, teachers, and healthcare workers)",
+      "source": "https://www.lodgekohler.com/events-special-offers",
+      "quote": "MILITARY & essential workers RATES As a thank-you for your service and dedication, we are pleased to offer 15%",
+      "checked": "2026-12-26",
+      "lat": 44.5022,
+      "lon": -88.0646,
+      "label": "1950 South Ridge Road, Green Bay, WI"
     },
     {
       "osm": "n9598273348",
@@ -8412,6 +10572,30 @@
       "lat": 42.97431,
       "lon": -88.10786,
       "label": "3840 South Moorland Road, New Berlin, WI"
+    },
+    {
+      "id": "addr:reflections-spa-and-salon-at-blue-harbor-resort-sheboyg",
+      "name": "Reflections Spa & Salon at Blue Harbor Resort",
+      "category": "Personal Care",
+      "offer": "20% off one spa service per day for active and retired military with valid ID",
+      "source": "https://blueharborresort.com/spa/spa-specials/",
+      "quote": "Learn More Military Appreciation We salute our Military (active & retired, with valid ID) at Reflections Spa & Salon with a 20%",
+      "checked": "2026-12-26",
+      "lat": 43.74729,
+      "lon": -87.70707,
+      "label": "725 Blue Harbor Drive, Sheboygan, WI"
+    },
+    {
+      "id": "addr:elements-massage-sun-prairie-sun-prairie",
+      "name": "Elements Massage Sun Prairie",
+      "category": "Personal Care",
+      "offer": "$10 off any service for active military and veterans",
+      "source": "https://elementsmassage.com/sun-prairie/massage-coupons",
+      "quote": "to active Military and Veterans. Offer Details: • $10 off of any service (please show valid ID at",
+      "checked": "2026-12-26",
+      "lat": 43.16613,
+      "lon": -89.2694,
+      "label": "2804 Prairie Lakes Drive, Sun Prairie, WI"
     },
     {
       "osm": "n12633830398",
