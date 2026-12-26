@@ -640,6 +640,10 @@ fieldset.group>legend+*{clear:both}
 .deal-more[open]>summary .ic{transform:rotate(180deg)}
 .deal-detail{display:flex;flex-direction:column;gap:12px;padding:4px 14px 16px}
 .deal-detail p{margin:0}
+/* A web address or a slash-joined list with no spaces in it (in "How to get it", say) wraps inside its card.
+   Without this, one long address stretches the whole list wider than a phone and the page scrolls sideways.
+   "anywhere", not "break-word", is what lets the card shrink to fit. */
+.deal-sum,.deal-detail p,.deal-detail li{overflow-wrap:anywhere}
 .deal-detail .deal-text{font-size:1.06rem;line-height:1.5}
 .sec-label{font-size:15px;letter-spacing:1.4px;line-height:1.4;color:var(--text-2);margin:8px 0 -4px}
 .trust{display:flex;gap:12px;padding:12px;border:1px solid var(--verified);border-left-width:4px;border-radius:var(--r-md)}

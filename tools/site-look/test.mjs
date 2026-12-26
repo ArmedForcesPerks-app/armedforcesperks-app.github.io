@@ -153,3 +153,21 @@ test('every page loads look.js first and site.js, and its menu-bar colors', () =
     assert.match(head, /<meta name="theme-color" content="#060d1f" media="\(prefers-color-scheme: dark\)">/, `${page}: dark theme-color`);
   }
 });
+
+test('words with no spaces (a long web address) wrap inside a deal card instead of stretching the page', () => {
+  // One unbreakable address in "How to get it" (1-800-Flowers has one) used to make the whole deal list wider than a
+  // phone, so the page scrolled sideways. "anywhere", unlike "break-word", also lets the card shrink to fit around it.
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const wrapping = new Set();
+  for (const chunk of stripped.split('}')) {
+    const open = chunk.lastIndexOf('{');
+    if (open < 0) continue;
+    const declarations = chunk.slice(open + 1).split(';').map((d) => d.replace(/\s+/g, ''));
+    if (!declarations.includes('overflow-wrap:anywhere')) continue;
+    // The selectors sit between the rule before it (or the start of a media block) and this rule's opening brace.
+    for (const selector of chunk.slice(chunk.lastIndexOf('{', open - 1) + 1, open).split(',')) wrapping.add(selector.trim());
+  }
+  for (const selector of ['.deal-name', '.deal-sum', '.deal-detail p', '.deal-detail li', '.btn-deal']) {
+    assert.ok(wrapping.has(selector), `${selector} needs overflow-wrap:anywhere so a long address can't widen the page`);
+  }
+});
