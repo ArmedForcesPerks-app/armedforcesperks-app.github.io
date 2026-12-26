@@ -728,8 +728,8 @@ test('a list in a sentence keeps the comma before "or" once there are three or m
 });
 
 test('the lists in plain screen text keep their commas, and plain text uses the curly apostrophe', () => {
-  // Chris (Dec 25): "also check for other grammar errors too like the comma." The legal and disclaimer notes are not part of
-  // this pass: they change only on Chris's say-so (the pull request lists what each would become).
+  // Chris (Dec 25): "also check for other grammar errors too like the comma." The legal and disclaimer notes were left for his
+  // say-so and changed on Dec 26 (his "yes, do all of it"); the next test pins them.
   const expected = [
     ['index.html', 'Military discounts, veteran benefits, and more, all in one place.'],
     ['index.html', 'plus education, travel, and family support.'],
@@ -755,6 +755,73 @@ test('the lists in plain screen text keep their commas, and plain text uses the 
     const code = read(`assets/${file}`).split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n');
     assert.equal(/[A-Za-z]\\?'(t|s|re|ve|ll|d|m)\b/.test(code.replace(/'[^'\n]*'/g, '""')), false, `${file} has a straight apostrophe in screen text`);
   }
+});
+
+test('the legal and privacy wording: commas in lists, "state" beside city and ZIP code, "Near Me", curly apostrophes', () => {
+  // Chris (Dec 26): "yes, do all of it" to the legal and privacy wording cleanup, on the website and in the app. The meaning did
+  // not change. The sentences the app says too (src/constants/site.ts and about.tsx there) must read the same on both sides:
+  // change both or neither.
+  const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
+  assert.equal(pages.length, 12);
+  // The words a page shows: a plain walk over the text that steps past tags, comments, scripts, and styles (not a security filter).
+  const plain = (file) => {
+    const html = read(file);
+    const lower = html.toLowerCase();
+    let text = '';
+    let i = 0;
+    while (i < html.length) {
+      if (html[i] !== '<') {
+        text += html[i++];
+        continue;
+      }
+      text += ' ';
+      if (html.startsWith('<!--', i)) {
+        const end = html.indexOf('-->', i);
+        i = end === -1 ? html.length : end + 3;
+        continue;
+      }
+      const rawName = ['script', 'style'].find((name) => lower.startsWith(`<${name}`, i));
+      const end = html.indexOf('>', i);
+      i = end === -1 ? html.length : end + 1;
+      if (rawName) {
+        const close = lower.indexOf(`</${rawName}`, i);
+        const closeEnd = close === -1 ? -1 : html.indexOf('>', close);
+        i = closeEnd === -1 ? html.length : closeEnd + 1;
+      }
+    }
+    return text.replace(/\s+/g, ' ');
+  };
+  for (const page of pages) {
+    // The notice in the footer of every page, the name of the map tab, and the apostrophe are written one way.
+    assert.ok(read(page).includes('not legal, financial, tax, medical, or official benefits advice'), `${page}: footer notice`);
+    assert.equal(read(page).includes('Near me'), false, `${page} writes "Near me"; the tab is "Near Me"`);
+    assert.equal(/[A-Za-z]'[A-Za-z]/.test(plain(page)), false, `${page} has a straight apostrophe in plain text`);
+  }
+  // Word for word what the app says (the app's side is pinned in its own tests).
+  const shared = [
+    ['assets/deal-card.js', 'Armed Forces Perks is independent and not affiliated with the VA, the DoD, or any branch of the military.'],
+    ['assets/deal-card.js', 'This is general information, not legal, financial, tax, medical, or official benefits advice.'],
+    ['assets/deal-card.js', 'Financial or insurance product. Shown as a plain link to the official site for information only. We do not recommend, compare, or earn money from financial products.'],
+    ['sources.html', 'It is independent and not affiliated with the VA, the DoD, or any branch of the military.'],
+    ['index.html', 'We don&rsquo;t use official seals, emblems, or logos.'],
+    ['index.html', 'Information here is general consumer information, not legal, financial, tax, medical, or official benefits advice. Each business or agency decides who qualifies, so check the official source before you rely on it.'],
+    ['index.html', 'military ID, or service records.'],
+    ['near.html', 'Some stores may be missing, closed, or in the wrong spot, and some businesses don’t offer the discount at every location.'],
+    ['assets/register-dialog.js', 'It is not a coupon, a code, or proof of anything, and the business decides who qualifies. Offers can change, so the cashier’s answer wins.'],
+    // Chris (Dec 26): "never" is a promise about the future, so the line says what is true today, on the website and in the app.
+    ['index.html', 'No ads. No subscription. No account needed. We don&rsquo;t sell your data.'],
+  ];
+  for (const [file, text] of shared) assert.ok(read(file).includes(text), `${file} should say: ${text}`);
+  for (const page of pages) assert.equal(/never sell|never sold|not ever sell/i.test(plain(page)), false, `${page} still promises "never sell"`);
+  // Typing a state is named everywhere a city or ZIP code is. Nothing else is collected: the same one small file is asked for.
+  for (const page of ['privacy.html', 'near.html', 'delete-account.html', 'disclosures.html', 'terms.html']) {
+    assert.equal(/city or ZIP code|city, town or ZIP code|City and ZIP code|a ZIP code or the name/.test(plain(page)), false, `${page} still names only a city or ZIP code`);
+  }
+  assert.ok(plain('privacy.html').includes('city, ZIP code, or state'));
+  assert.ok(plain('near.html').includes('If you search a city, ZIP code, or state instead'));
+  // The life moment called "New baby" is now "Starting a family".
+  assert.equal(plain('privacy.html').includes('New baby'), false);
+  assert.ok(plain('privacy.html').includes('“Starting a family”'));
 });
 
 // ===========================================================================================

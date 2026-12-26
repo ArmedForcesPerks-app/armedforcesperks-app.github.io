@@ -38,11 +38,11 @@ const PAID_LINK_NOTICE = 'Paid link: we may earn a commission or other compensat
 const GOVERNMENT_NOTICE =
   'Armed Forces Perks is not a government website and does not represent any government agency. This summary is based on the official government source linked below. Check that source for the full, current rules.';
 const FINANCIAL_NOTICE =
-  'Financial or insurance product. Shown as a plain link to the official site for information only. We do not recommend, compare or earn money from financial products.';
+  'Financial or insurance product. Shown as a plain link to the official site for information only. We do not recommend, compare, or earn money from financial products.';
 // Legal notes on every deal and benefit, worded the same as the app (src/constants/site.ts).
 const LEGAL_NOTES = [
-  'Armed Forces Perks is independent and not affiliated with the VA, the DoD or any branch of the military.',
-  'This is general information, not legal, financial, tax, medical or official benefits advice.',
+  'Armed Forces Perks is independent and not affiliated with the VA, the DoD, or any branch of the military.',
+  'This is general information, not legal, financial, tax, medical, or official benefits advice.',
   'The business or agency decides who qualifies. Check the official source before you rely on it.',
 ];
 // VA benefits and perks that depend on a VA rating (isVaClaimRelated). Same wording as the app.
