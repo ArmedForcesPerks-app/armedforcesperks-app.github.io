@@ -12,10 +12,11 @@
 //  - The map library and the map images load only after "Use my location" or "Browse the map
 //    without location". Map images come from OpenFreeMap, which sees the area on screen, like any
 //    online map. This page's security policy lets it, and only it, reach tiles.openfreemap.org.
-//  - A city or ZIP code can be typed instead (assets/place-search.js). It is worked out here: after
-//    "Search" the page downloads one small public file of Census place points, picked by the first
-//    two letters or digits typed and the same for everyone. What is typed is never saved and never
-//    put in the address bar, and the file is never asked for before a search.
+//  - A city, ZIP code or state can be typed instead (assets/place-search.js). It is worked out here:
+//    after "Search" the page downloads one small public file of Census place points, picked by the
+//    first two letters or digits typed and the same for everyone (a state needs no file of its own:
+//    where the map goes for each state is a table in place-search.js). What is typed is never saved
+//    and never put in the address bar, and the file is never asked for before a search.
 //  - No brand logos on the map (the logo permissions cover the app only).
 //
 // Every value from the store and deal lists is put on the page as plain text, never as HTML.
@@ -35,7 +36,7 @@ import {
 } from './locations-lib.js';
 import { allIcon, groupIcon } from './phosphor.js';
 import { findPlace, parseQuery, STATES } from './place-search.js';
-import { announce, el, fillIcons, plural } from './ui.js';
+import { announce, el, fillIcons, pageReady, plural } from './ui.js';
 
 window.afpDealsStarted = true;
 
@@ -78,13 +79,13 @@ const NOTICES = {
 
 /** What the page says about a search that didn't find a place. */
 const PLACE_TEXT = {
-  empty: 'Type a city or a 5-digit ZIP code.',
-  short: 'Type the full name of a city or town, or a 5-digit ZIP code.',
+  empty: 'Type a city, a 5-digit ZIP code, or a state.',
+  short: 'Type the full name of a city, town, or state, or a 5-digit ZIP code.',
   badzip: 'A ZIP code has 5 digits. Check what you typed, or type a city name instead.',
   noneZip: 'We couldn’t find that ZIP code. Check the 5 digits, or type the city name instead.',
   nonePlace: 'We couldn’t find that place. Check the spelling, add the state (like Norfolk, VA), or try a ZIP code.',
   military:
-    'ZIP codes that start with 09, 340 or 962 to 966 are for APO, FPO and DPO military mail, so they don’t point to one place. Type the city or town instead.',
+    'ZIP codes that start with 09, 340, or 962 to 966 are for APO, FPO, and DPO military mail, so they don’t point to one place. Type the city or town instead.',
   failed: 'We couldn’t look that up just now. Check your connection and try again.',
 };
 
@@ -123,6 +124,7 @@ const els = {
   listRetry: $('list-retry'),
   zoomHint: $('zoom-hint'),
   listTitle: $('list-title'),
+  listCap: $('list-cap'),
   listEmpty: $('list-empty'),
   listEmptyHint: $('list-empty-hint'),
   showAll: $('show-all'),
@@ -149,12 +151,17 @@ let notice = null;
 let locating = false;
 /** Your rounded location, once you share it. Kept only in this page's memory. */
 let me = null;
-/** The city or ZIP code you searched for: { label, lat, lon }. Kept only in this page's memory. */
+/**
+ * The city, ZIP code or state you searched for: { label, lat, lon, zoom, area }. Kept only in this page's memory. A whole
+ * state (`area`) is too big to measure distances from, so for a state they stay your own, if you shared your location.
+ */
 let searched = null;
 /** What the last search found: the places it could mean, and which one is showing (-1 for none). */
 let found = { picks: [], at: -1 };
-/** The point distances are measured from: the place you searched for, otherwise you. */
-const anchor = () => searched ?? me;
+/** The point distances are measured from: the place you searched for (not a whole state), otherwise you. */
+const anchor = () => (searched && !searched.area ? searched : me);
+/** Where a new map opens: the place you searched for (a state shows whole), otherwise your area, otherwise the lower 48 states. */
+const mapStart = () => (searched ? { lat: searched.lat, lon: searched.lon, zoom: searched.zoom } : me ? { lat: me.lat, lon: me.lon, zoom: NEAR_ZOOM } : null);
 /** Counts searches, so an answer that arrives late for an older search is ignored. */
 let searchToken = 0;
 /** Place files already downloaded, by address. Kept only in this page's memory. */
@@ -218,6 +225,8 @@ async function loadData() {
   }
   updateStores();
   render();
+  // The stores are drawn (or the list failed): the footer can show without jumping.
+  pageReady();
 }
 
 /**
@@ -358,7 +367,7 @@ async function createMap() {
       style: styleUrl(),
       // The place you searched for, or your area if you shared it, otherwise the lower 48 states,
       // whatever the screen size.
-      ...(anchor() ? { center: [anchor().lon, anchor().lat], zoom: NEAR_ZOOM } : { bounds: US_BOUNDS, fitBoundsOptions: { padding: 8 } }),
+      ...(mapStart() ? { center: [mapStart().lon, mapStart().lat], zoom: mapStart().zoom } : { bounds: US_BOUNDS, fitBoundsOptions: { padding: 8 } }),
       minZoom: 2,
       maxZoom: 18,
       // MapLibre's own credits box would put the map service's credit HTML into the page and uses
@@ -569,7 +578,7 @@ function render() {
   if (phase !== 'map') return;
   els.locating.hidden = !locating;
   els.recenter.hidden = !anchor() || !map;
-  els.recenter.setAttribute('aria-label', searched ? `Center the map on ${searched.label}` : 'Center the map on my area');
+  els.recenter.setAttribute('aria-label', searched && !searched.area ? `Center the map on ${searched.label}` : 'Center the map on my area');
   els.notice.hidden = !notice;
   if (notice) {
     els.noticeText.textContent = NOTICES[notice];
@@ -655,7 +664,7 @@ function renderSelected() {
           el('h2', { class: 'sel-name', id: 'sel-name', tabindex: '-1', text: brand.name }),
           s.label ? el('p', { class: 'sel-line', text: s.label }) : null,
           anchor()
-            ? el('p', { class: 'sel-line', text: `About ${formatMiles(distanceMiles(anchor(), s))} ${searched ? `from ${searched.label}` : 'away'}` })
+            ? el('p', { class: 'sel-line', text: `About ${formatMiles(distanceMiles(anchor(), s))} ${searched && !searched.area ? `from ${searched.label}` : 'away'}` })
             : null,
         ),
         el('button', { type: 'button', class: 'icon-btn', id: 'sel-close', 'aria-label': 'Close' }, icon('close')),
@@ -707,6 +716,7 @@ function renderList() {
   }
   const showList = ready && !!listCenter;
   els.listTitle.hidden = !(showList && list.length);
+  els.listCap.hidden = !(showList && list.length >= LIST_LIMIT);
   els.listEmpty.hidden = !(showList && !list.length);
   if (showList && list.length) {
     const n = list.length === LIST_LIMIT ? `${LIST_LIMIT}+` : String(list.length);
@@ -816,13 +826,15 @@ function showPlace(i) {
   const pick = found.picks[i];
   if (!pick) return;
   found.at = i;
-  searched = { label: pick.label, lat: pick.lat, lon: pick.lon };
-  const d = 0.25;
-  view = { center: { lat: pick.lat, lon: pick.lon }, bounds: [pick.lon - d, pick.lat - d, pick.lon + d, pick.lat + d], zoom: NEAR_ZOOM };
+  // A city or ZIP code opens close up; a state (the pick says how far) shows whole, below the zoom where the list of stores starts.
+  searched = { label: pick.label, lat: pick.lat, lon: pick.lon, zoom: pick.zoom ?? NEAR_ZOOM, area: !!pick.area };
+  // About half the width of a map this far out, in degrees, until the map says where it really is.
+  const d = pick.area ? 127 / 2 ** searched.zoom : 0.25;
+  view = { center: { lat: pick.lat, lon: pick.lon }, bounds: [pick.lon - d, pick.lat - d, pick.lon + d, pick.lat + d], zoom: searched.zoom };
   selectedId = null;
   openMap();
-  flyTo(searched, NEAR_ZOOM);
-  const text = `Showing stores near ${searched.label}.`;
+  flyTo(searched, searched.zoom);
+  const text = searched.area ? `Showing the map of ${searched.label}.` : `Showing stores near ${searched.label}.`;
   setPlaceStatus(text);
   renderAlts('Not the one you meant?');
   render();
@@ -978,10 +990,12 @@ async function start() {
   // (Nothing else could have been chosen yet, but if it was, leave it be.)
   if (phase !== 'checking') return;
   if (allowed) {
+    // The map opens; the footer shows once its stores are drawn (loadData).
     locate();
   } else {
     phase = 'intro';
     els.intro.hidden = false;
+    pageReady();
   }
 }
 

@@ -367,6 +367,37 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
       await ctx.close();
     }
 
+    // 3b. Phone, light, no location: type a state. The map shows the whole state, the store list waits for a
+    // zoom (a whole state has too many stores to list), and only the usual one small file downloads.
+    {
+      const label = 'Phone, light, state search';
+      const { ctx, log } = await screen(browser, base, prepare, { phone: true, dark: false, allowed: false });
+      const page = await open(ctx, log, `${base}/near.html`);
+      await page.waitForSelector('#intro:not([hidden])');
+      await page.fill('#place-input', 'Texas');
+      await page.click('#place-go');
+      await page.waitForFunction(() => !!window.__near?.searched, null, { timeout: 20_000 });
+      const files = log.urls.filter((u) => /\/data\/place-search\//.test(u)).map((u) => new URL(u).pathname);
+      ok(files.length === 1 && files[0] === '/data/place-search/name/te.json', `${label}: one small place file downloads, named by the first two letters`, few(files));
+      ok(!log.urls.some((u) => /texas/i.test(u)) && !page.url().includes('?'), `${label}: what was typed is in no address`);
+      if (await mapDrawn(page, log, label)) {
+        const now = await look(page);
+        const at = await page.evaluate(() => {
+          const c = window.__near.map.getCenter();
+          return [c.lat, c.lng, window.__near.map.getZoom()];
+        });
+        ok(Math.abs(at[0] - 31.18) < 1 && Math.abs(at[1] + 100.1) < 1, `${label}: the map is centered on Texas`, at.slice(0, 2).map((n) => n.toFixed(2)).join(', '));
+        ok(at[2] < 6, `${label}: the map shows the whole state, not one town`, at[2].toFixed(1));
+        drawn(log, now.base > 0 && now.clusters + now.pins > 0, `${label}: the real map and the store pins draw`);
+        ok(now.me === 0, `${label}: no "you are here" dot, because no location was shared`);
+        ok(now.rows === 0, `${label}: no store list until you zoom in`, `${now.rows} stores`);
+        ok(await page.isVisible('#zoom-hint'), `${label}: the note about zooming in shows`);
+        await picture(page, outDir, 'phone-light-7-state-search');
+      }
+      await common(page, log, label, { dark: false });
+      await ctx.close();
+    }
+
     // 4 to 6. Location already allowed (the page uses it right away): phone dark, computer light
     // and dark, each with a store picked from the list.
     for (const { phone, dark } of [

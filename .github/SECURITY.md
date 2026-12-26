@@ -13,7 +13,7 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
 ## How the site stays safe (for anyone changing it)
 
 - The site has no accounts, ads, trackers or outside scripts, and nothing typed or saved on it is
-  sent anywhere (the one near-exception is the Near me city or ZIP search, below: only the first two
+  sent anywhere (the one near-exception is the Near Me city, ZIP code, or state search, below: only the first two
   characters typed end up in the name of a public file). Every page uses only the site's own files,
   with one exception: the Near me page
   (`near.html`) downloads map images from OpenFreeMap (`tiles.openfreemap.org`) as data, never as
@@ -64,10 +64,13 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
   being updated. Before turning it on, read that message: GitHub Pages is not meant for
   sites built around commercial transactions, and every "No ads" line on the pages (search for
   `no ads`, `no banner`, `advertis`) must be rechecked, and the app's own wording kept in step.
-- Near me city or ZIP search: `assets/place-search.js` (pure functions) and `assets/near.js` read
+- Near Me city, ZIP code, or state search: `assets/place-search.js` (pure functions) and `assets/near.js` read
   small public files in `data/place-search/` (`zip/NN.json` by the first two digits, `name/xx.json`
   by the first two letters). Only the file for what was typed is requested, so the typed words
-  themselves never leave the browser, and the page never contacts the Census Bureau. The files are
+  themselves never leave the browser, and the page never contacts the Census Bureau. A state typed in
+  the box needs no file of its own: its map view is the `STATE_VIEWS` table in `place-search.js` (the
+  same table as `src/lib/places.ts` in the app; change both together), and the file asked for is still
+  the one named by the first two letters. The files are
   built by hand (rarely, about once a year) with `tools/place-search/build.mjs` from the Census
   Bureau's Gazetteer files (public domain) plus a short list of military bases. That list mirrors
   `INSTALLATIONS` in the app's `scripts/build-places.mjs`; change both together. Never hand-edit

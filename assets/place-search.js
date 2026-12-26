@@ -1,7 +1,8 @@
 // Finds a U.S. place from what someone types on the Near me page: a city or town ("Norfolk, VA"),
-// or a 5-digit ZIP code. It turns the words into a point on the map. It sends nothing anywhere
-// except the request for one small public file, chosen by the first two characters of what was
-// typed (see below), and it keeps nothing.
+// a 5-digit ZIP code, or a state ("Texas", "TX"). It turns the words into a point on the map. It
+// sends nothing anywhere except the request for one small public file, chosen by the first two
+// characters of what was typed (see below), and it keeps nothing. A state needs no file of its own:
+// where the map goes for each state is the table STATE_VIEWS below (the same table the app has).
 //
 // The places come from the U.S. Census Bureau's Gazetteer files (public domain), cut into small
 // files by tools/place-search/build.mjs and kept in /data/place-search/:
@@ -137,6 +138,104 @@ function stateOf(normalized) {
   return STATE_BY_NAME.get(normalized) ?? null;
 }
 
+/**
+ * Where the map goes for a state: [latitude, longitude, zoom]. The point is the middle of the state's places and the zoom
+ * puts the whole state on the map (the same table as the app's src/lib/places.ts). Alaska and DC are set by hand, because
+ * Alaska's places cross the 180th meridian. tools/site-logic/test.mjs checks that every point is inside its state's places,
+ * that every state is here, and that none zooms in as far as the list of stores (zoom 8).
+ */
+export const STATE_VIEWS = {
+  AK: [62, -152, 2.4],
+  AL: [32.62, -86.72, 4.8],
+  AR: [34.76, -92.19, 5.2],
+  AZ: [34.17, -111.91, 4.5],
+  CA: [37.28, -119.26, 3.7],
+  CO: [39.0, -105.55, 4.9],
+  CT: [41.52, -72.74, 6.8],
+  DC: [38.9, -77.02, 10.5],
+  DE: [39.14, -75.41, 6.5],
+  FL: [27.77, -83.67, 4.4],
+  GA: [32.83, -83.19, 4.9],
+  HI: [20.63, -157.31, 5.5],
+  IA: [41.95, -93.4, 5.1],
+  ID: [45.36, -114.08, 4.0],
+  IL: [39.75, -89.52, 4.4],
+  IN: [39.83, -86.38, 4.9],
+  KS: [38.5, -98.33, 4.9],
+  KY: [37.81, -85.67, 5.0],
+  LA: [31.11, -91.68, 5.1],
+  MA: [42.06, -71.72, 6.0],
+  MD: [38.85, -77.28, 5.6],
+  ME: [45.22, -68.98, 4.7],
+  MI: [44.59, -86.29, 4.2],
+  MN: [46.43, -93.78, 4.2],
+  MO: [38.31, -92.4, 4.7],
+  MS: [32.62, -89.81, 4.8],
+  MT: [46.8, -110.02, 4.2],
+  NC: [35.2, -79.75, 4.7],
+  ND: [47.47, -100.32, 4.9],
+  NE: [41.5, -99.74, 4.7],
+  NH: [43.94, -71.6, 5.5],
+  NJ: [40.11, -74.71, 5.6],
+  NM: [34.41, -106.04, 4.6],
+  NV: [38.56, -117.04, 4.1],
+  NY: [42.79, -75.83, 4.7],
+  OH: [40.17, -82.66, 5.1],
+  OK: [35.38, -98.71, 4.7],
+  OR: [44.09, -120.74, 4.7],
+  PA: [40.97, -77.61, 5.2],
+  PR: [18.23, -66.28, 6.8],
+  RI: [41.59, -71.51, 7.1],
+  SC: [33.64, -80.95, 5.4],
+  SD: [44.22, -100.22, 4.9],
+  TN: [35.81, -85.88, 4.8],
+  TX: [31.18, -100.1, 3.6],
+  UT: [39.5, -111.59, 4.6],
+  VA: [37.93, -79.39, 4.8],
+  VT: [43.88, -72.42, 5.6],
+  WA: [47.29, -120.83, 4.9],
+  WI: [44.68, -89.88, 4.6],
+  WV: [38.94, -80.17, 5.1],
+  WY: [42.99, -107.56, 4.8],
+};
+
+/** How a state is named in the list of places that fit ("Texas"). */
+const STATE_LABELS = new Map(Object.entries(STATES));
+// A state that is also a famous city: the label says which, so the two are not mixed up.
+STATE_LABELS.set('NY', 'New York state');
+STATE_LABELS.set('WA', 'Washington state');
+// The District is one city, so it reads like one.
+STATE_LABELS.set('DC', 'Washington, DC');
+/** For these the city comes first when someone types the name ("New York" and "Washington" are most often the city). */
+const CITY_FIRST = new Set(['NY', 'WA']);
+
+/** The pick for a state. `area` says it is too big to measure distances from (the District is one city). */
+function stateHit(code) {
+  const [lat, lon, zoom] = STATE_VIEWS[code];
+  return { label: STATE_LABELS.get(code), lat, lon, zoom, area: code !== 'DC' };
+}
+
+/**
+ * The state a typed text means, if it means one: exactly its name, with or without "state" after it ("texas",
+ * "New York state"), or exactly its two letters ("tx", "ny"). A start of four or more letters that fits only one state's
+ * name ("texa", "wisc", "west v") is a looser match, suggested a little lower in the list.
+ */
+export function statesFor(text) {
+  let words = plainWords(text).split(' ').filter(Boolean);
+  if (words.length > 1 && words[words.length - 1] === 'state') words = words.slice(0, -1);
+  const full = words.join(' ');
+  const none = { exact: null, start: null };
+  if (!full) return none;
+  const named = STATE_BY_NAME.get(full);
+  if (named) return { exact: named, start: null };
+  if (words.length === 1 && full.length === 2 && Object.hasOwn(STATES, full.toUpperCase())) return { exact: full.toUpperCase(), start: null };
+  if (full.length >= 4) {
+    const starts = [...STATE_BY_NAME.keys()].filter((n) => n.startsWith(full));
+    if (starts.length === 1) return { exact: null, start: STATE_BY_NAME.get(starts[0]) };
+  }
+  return none;
+}
+
 /** APO, FPO and DPO mail codes aren't places. */
 export const isMilitaryMailZip = (zip) => /^(09\d|340|96[2-6])/.test(zip);
 
@@ -152,7 +251,9 @@ const place = (label, lat, lon) => ({ label, lat, lon });
  *  { status: 'empty' | 'short' | 'badzip' | 'none' | 'military-zip' }
  *  { status: 'found', picks }               picks[0] is the match. With no state typed, the rest are places
  *                                           with the same name in other states, biggest first (for "Not the
- *                                           one you meant?"); with a state typed, only places in that state
+ *                                           one you meant?"); with a state typed, only places in that state.
+ *                                           A state typed by name or letters ("Texas", "tx") is a pick too, with
+ *                                           the zoom that fits it and area: true (the District is one city)
  *  { status: 'other-state', state, picks }  the name exists, but not in the state that was typed
  */
 export async function findPlace(input, loadShard) {
@@ -185,10 +286,28 @@ export async function findPlace(input, loadShard) {
     }
   }
   const strip = ({ state, ...p }) => p; // eslint-disable-line no-unused-vars
-  if (!all.length) return { status: 'none' };
-  if (!q.state) return { status: 'found', picks: all.slice(0, 6).map(strip) };
-  const here = all.filter((p) => p.state === q.state);
-  const elsewhere = all.filter((p) => p.state !== q.state);
-  if (here.length) return { status: 'found', picks: here.slice(0, 6).map(strip) };
-  return { status: 'other-state', state: q.state, picks: elsewhere.slice(0, 5).map(strip) };
+  let result;
+  if (!all.length) {
+    result = { status: 'none' };
+  } else if (!q.state) {
+    result = { status: 'found', picks: all.slice(0, 6).map(strip) };
+  } else {
+    const here = all.filter((p) => p.state === q.state);
+    const elsewhere = all.filter((p) => p.state !== q.state);
+    result = here.length ? { status: 'found', picks: here.slice(0, 6).map(strip) } : { status: 'other-state', state: q.state, picks: elsewhere.slice(0, 5).map(strip) };
+  }
+  // A state typed by name or letters goes first, except New York and Washington, where the city goes first. A start of a state's
+  // name goes third, so the places being typed are still in sight. "Springfield, IL" is a place in a state, so it has no state of
+  // its own to suggest.
+  if (!q.state) {
+    const { exact, start } = statesFor(q.typed);
+    const code = exact ?? start;
+    if (code) {
+      const picks = result.status === 'found' ? result.picks : [];
+      const at = exact ? (CITY_FIRST.has(exact) ? Math.min(1, picks.length) : 0) : Math.min(2, picks.length);
+      picks.splice(at, 0, stateHit(code));
+      return { status: 'found', picks: picks.slice(0, 6) };
+    }
+  }
+  return result;
 }

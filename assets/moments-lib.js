@@ -1,4 +1,4 @@
-// GENERATED, do not edit by hand. Copied from the app repo's src/lib/moments.ts (the finished Dec 25 version, sha256 c03dd58c267d)
+// GENERATED, do not edit by hand. Copied from the app repo's src/lib/moments.ts (the finished Dec 25 version, sha256 05ac8b294499)
 // with only the TypeScript types removed, so the website uses exactly the same rules as the app.
 /**
  * Life moments: the buttons on Home ("I'm PCSing", "I'm deploying", "Getting married", "Starting a
@@ -62,7 +62,7 @@
 export const MOMENTS           = [
   {
     key: 'pcs',
-    label: "I'm PCSing",
+    label: 'I’m PCSing',
     hint: 'Shows perks that help when you move to a new base',
     about: 'Movers, storage, a room on the way, child care during the move, and your right to end a lease or contract.',
     categories: ['Moving and Storage'],
@@ -72,8 +72,8 @@ export const MOMENTS           = [
   },
   {
     key: 'deploying',
-    label: "I'm deploying",
-    hint: 'Shows perks that help before, during and after a deployment',
+    label: 'I’m deploying',
+    hint: 'Shows perks that help before, during, and after a deployment',
     about: 'Pausing your phone, care packages, support for the family at home, and your right to end contracts.',
     categories: ['Deployment Support'],
     keywords: ['deployment', 'deployed', 'deploying', 'suspend', 'care packages', 'cancel contract'],
@@ -82,8 +82,8 @@ export const MOMENTS           = [
   {
     key: 'marriage',
     label: 'Getting married',
-    hint: 'Shows perks for weddings, rings, newlyweds and couples',
-    about: 'Wedding rings and bands, gowns, tuxedos and flowers, plus marriage counseling and retreats for couples.',
+    hint: 'Shows perks for weddings, rings, newlyweds, and couples',
+    about: 'Wedding rings and bands, gowns, tuxedos, and flowers, plus marriage counseling and retreats for couples.',
     categories: [],
     keywords: [
       'wedding',
@@ -115,7 +115,7 @@ export const MOMENTS           = [
   {
     key: 'family',
     label: 'Starting a family',
-    hint: 'Shows perks for expecting parents, new parents, adoption and child care',
+    hint: 'Shows perks for expecting parents, new parents, adoption, and child care',
     about: 'Baby gear and car seats, classes and home visits for new parents, help with feeding, adoption costs and grants, and child care.',
     categories: [],
     keywords: [
@@ -160,7 +160,7 @@ export const MOMENTS           = [
   },
   {
     key: 'out',
-    label: "I'm getting out",
+    label: 'I’m getting out',
     hint: 'Shows perks that help when you leave the military',
     about: 'Jobs and careers, and the perks that start when you become a veteran.',
     categories: ['Career and Jobs'],
@@ -190,8 +190,8 @@ export const MOMENTS           = [
   {
     key: 'school',
     label: 'Going to school',
-    hint: 'Shows perks that help with college, training and school',
-    about: 'Tuition help, scholarships, free tutoring and school supplies, for you, your spouse and your kids.',
+    hint: 'Shows perks that help with college, training, and school',
+    about: 'Tuition help, scholarships, free tutoring, and school supplies, for you, your spouse, and your kids.',
     categories: ['Education and Scholarships'],
     keywords: [
       'college',

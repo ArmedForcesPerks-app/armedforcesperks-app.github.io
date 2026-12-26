@@ -5,6 +5,8 @@
 // set. assets/site.js draws the Appearance box that changes it. Keep SCHEMES in step with the looks
 // in style.css and with site.js; tools/site-look/test.mjs checks that they agree.
 (function () {
+  // Tells the stylesheet that scripts run here (style.css keeps a page's footer out of sight while a script is still building the page).
+  document.documentElement.classList.add('js');
   var SCHEMES = ['colorful', 'navy', 'bright']; // the first is the default and sets no attribute
   try {
     var saved = JSON.parse(localStorage.getItem('afp.look.v1') || 'null');

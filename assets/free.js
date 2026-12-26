@@ -1,6 +1,6 @@
 // Free page for armedforcesperks.com: the app's Free tab ("Free for you").
 //
-// Everything that is free (free items, services, admission and benefits) for the groups the visitor
+// Everything that is free (free items, services, admission, and benefits) for the groups the visitor
 // picks under "Showing ... Change". With a group picked, only free things that clearly include that
 // group show; with "All" it is every free perk. Like the Deals page it reads the same public deal
 // list the app downloads and uses the app's own rules (deals-lib.js), and everything runs in the
@@ -12,7 +12,7 @@ import { carryWho, loadDeals, pager, readWho, statusBlock, writeWho } from './br
 import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { onSavedChange, savedIds, storageWorks } from './store.js';
-import { el, plural } from './ui.js';
+import { el, orList, pageReady, plural } from './ui.js';
 
 window.afpDealsStarted = true;
 
@@ -80,9 +80,9 @@ function render() {
   pendingPage = 1;
   pendingSize = null;
 
-  els.sub.textContent = `Free items, services, admission and benefits${picked ? ' that clearly include the groups you picked.' : ' for every group on this site.'}`;
+  els.sub.textContent = `Free items, services, admission, and benefits${picked ? ' that clearly include the groups you picked.' : ' for every group on this site.'}`;
   const words = who.statuses.map((k) => STATUS_WORDS[k]);
-  const forWho = !picked ? '' : ` for ${words.length > 1 ? words.slice(0, -1).join(', ') + ' or ' + words[words.length - 1] : words[0]}`;
+  const forWho = !picked ? '' : ` for ${orList(words)}`;
   // Seen: "53 FREE PERKS", like the app. Heard: the whole sentence, so screen readers know what changed.
   els.count.replaceChildren(
     el('span', { 'aria-hidden': 'true', text: list.length === 1 ? '1 free perk' : `${list.length.toLocaleString('en-US')} free perks` }),
@@ -147,6 +147,7 @@ async function start() {
     console.error('Free page:', err);
     els.count.textContent = '';
     els.error.hidden = false;
+    pageReady();
     return;
   }
   deals = file.deals;
@@ -206,6 +207,8 @@ async function start() {
   }
   els.filters.hidden = false;
   changed();
+  // The list is drawn: the footer and the "Before you go" box can show without jumping.
+  pageReady();
 }
 
 start();

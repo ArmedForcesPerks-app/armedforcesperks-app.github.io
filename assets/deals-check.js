@@ -7,5 +7,7 @@
     var count = document.getElementById('count');
     if (err) err.hidden = false;
     if (count) count.textContent = '';
+    var main = document.getElementById('main');
+    if (main) main.removeAttribute('data-building');
   }, 12000);
 })();
