@@ -808,8 +808,11 @@ test('the legal and privacy wording: commas in lists, "state" beside city and ZI
     ['index.html', 'military ID, or service records.'],
     ['near.html', 'Some stores may be missing, closed, or in the wrong spot, and some businesses don’t offer the discount at every location.'],
     ['assets/register-dialog.js', 'It is not a coupon, a code, or proof of anything, and the business decides who qualifies. Offers can change, so the cashier’s answer wins.'],
+    // Chris (Dec 26): "never" is a promise about the future, so the line says what is true today, on the website and in the app.
+    ['index.html', 'No ads. No subscription. No account needed. We don&rsquo;t sell your data.'],
   ];
   for (const [file, text] of shared) assert.ok(read(file).includes(text), `${file} should say: ${text}`);
+  for (const page of pages) assert.equal(/never sell|never sold|not ever sell/i.test(plain(page)), false, `${page} still promises "never sell"`);
   // Typing a state is named everywhere a city or ZIP code is. Nothing else is collected: the same one small file is asked for.
   for (const page of ['privacy.html', 'near.html', 'delete-account.html', 'disclosures.html', 'terms.html']) {
     assert.equal(/city or ZIP code|city, town or ZIP code|City and ZIP code|a ZIP code or the name/.test(plain(page)), false, `${page} still names only a city or ZIP code`);
