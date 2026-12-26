@@ -1005,6 +1005,50 @@ test('every page that has a way to email us shows the "before you email us" noti
   assert.ok(statSync(join(root, 'assets/site.js')).size > 0);
 });
 
+test('the About section on Home is laid out like the app: Contact first, four plain sections, and only two dropdowns', () => {
+  // Chris, Dec 26: the app's About has two dropdowns, "Not a government app" and "VA claims and ratings"; the rest is plain text.
+  // The website's Home has the same, in the same order. The app's own tests pin its side; change both or neither.
+  const html = read('index.html');
+  const start = html.indexOf('<div class="about" id="about">');
+  const end = html.indexOf('<div class="box tip-card" id="tip">');
+  assert.ok(start > 0 && end > start, 'found the About section');
+  const about = html.slice(start, end);
+  const folds = about.indexOf('<div class="folds">');
+  assert.ok(folds > 0, 'found the dropdowns');
+  // Exactly two dropdowns, closed to start with, and they are the two the app has.
+  assert.deepEqual([...about.matchAll(/<details class="fold" id="([a-z-]+)">/g)].map((m) => m[1]), ['not-government', 'va-claims']);
+  assert.equal(about.includes('<details open'), false);
+  assert.deepEqual([...about.matchAll(/<span class="fold-title"[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]), ['Not a government app', 'VA claims and ratings']);
+  // Top to bottom: Contact (the email button, then the Suggestion Box), the four plain sections, then the two dropdowns.
+  const order = ['id="contact-title"', 'class="email-card"', 'href="/contact.html#suggestion-box"', 'id="who-runs-it"', 'id="about-the-deals"', 'id="ads-and-paid-links"', 'id="your-privacy"', 'id="not-government"', 'id="va-claims"'];
+  let at = -1;
+  for (const marker of order) {
+    const i = about.indexOf(marker);
+    assert.ok(i > at, `${marker} is missing or out of order`);
+    at = i;
+  }
+  for (const id of ['who-runs-it', 'about-the-deals', 'ads-and-paid-links', 'your-privacy']) {
+    assert.ok(about.indexOf(`<h3 class="sec-title" id="${id}">`) > 0 && about.indexOf(`<h3 class="sec-title" id="${id}">`) < folds, `${id} is a plain section above the dropdowns`);
+  }
+  assert.equal(html.split('href="/contact.html#suggestion-box"').length - 1, 1, 'the Suggestion Box row is on the page once, under Contact');
+  // The words. The privacy paragraph and the "who runs it" sentence match the app; the government clause lives in its dropdown.
+  assert.ok(about.includes('It&rsquo;s free to use, and it isn&rsquo;t run by any business listed in it.'));
+  assert.ok(about.includes('This website has no ads, no cookies, and no analytics. We don&rsquo;t sell your data. We will never ask for your DoD ID, Social Security number, military ID, or service records.'));
+  const notGov = about.slice(about.indexOf('id="not-government"'), about.indexOf('id="va-claims"'));
+  assert.ok(notGov.includes('No government endorsement is stated or implied. Armed Forces Perks is not a government app and does not represent any government agency.</p>'));
+  assert.ok(notGov.includes('<p>It isn&rsquo;t run by the government.</p>'));
+  assert.ok(notGov.includes('<p>Branch names are used only to describe who a deal is for. We don&rsquo;t use official seals, emblems, or logos.</p>'));
+  // Chris, Dec 25: nothing about being a government app shows while that dropdown is closed. The plain part says nothing of the kind.
+  let plain = '';
+  let inTag = false;
+  for (const ch of about.slice(0, folds)) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>') { inTag = false; plain += ' '; }
+    else if (!inTag) plain += ch;
+  }
+  assert.equal(/government/i.test(plain), false, 'the plain part of About does not mention the government');
+});
+
 test('the Deals page folds its two legal notes into one closed row, word for word, and every footer still carries them', () => {
   // Chris (Dec 26): fold both notes into one row people tap to open, and shorten the headline, so the search box and the first
   // deals are not two screens down on a phone. The wording inside the row did not change; the footer of every page has the notices too.
@@ -1063,7 +1107,7 @@ test('the "free to use" and "no ads" lines say what is true now, with no "today"
   assert.ok(read('index.html').includes('Armed Forces Perks is free to use and has no banner or video ads. Some deal links, in the app and on this website, may be affiliate or ambassador links'));
   assert.ok(read('disclosures.html').includes('The app and this website are free to use and have no banner or video ads. Some deal links'));
   assert.ok(read('index.html').includes('Armed Forces Perks is free to use. Tips help cover'));
-  assert.ok(read('index.html').includes('It&rsquo;s free to use, and it isn&rsquo;t run by the government'));
+  assert.ok(read('index.html').includes('It&rsquo;s free to use, and it isn&rsquo;t run by any business listed in it.'));
   // Every sentence that says the app is free, has no ads, no subscription, or no account: the words on each page, and the
   // descriptions in its head (what a search result or a shared link shows).
   const about = /free to use|banner or video ads|no ads|no subscription|no account|ad-free/i;
