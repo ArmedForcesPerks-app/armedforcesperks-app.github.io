@@ -7,8 +7,8 @@
 // browser: nothing is stored or sent anywhere. The choice lives only in the page address
 // (?for=veteran), so a link carries it.
 
-import { audiencesOf, EMPTY_FILTERS, filterDeals, formatDate, sortDeals, statusChoicesOf, todayIso } from './deals-lib.js';
-import { carryWho, loadDeals, pager, readWho, statusBlock, writeWho } from './browse.js';
+import { audiencesOf, EMPTY_FILTERS, filterDeals, formatDate, sortByReach, statusChoicesOf, todayIso } from './deals-lib.js';
+import { carryWho, loadDeals, pager, reachTitles, readWho, statusBlock, writeWho } from './browse.js';
 import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { onSavedChange, savedIds, storageWorks } from './store.js';
@@ -57,12 +57,18 @@ let shownSearch = location.search;
 const canSave = storageWorks();
 let saved = canSave ? savedIds() : new Set();
 
+/** The small title above the first deal of each group (Nationwide, Regional, Local), when there is more than one group. */
+let groupStarts = null;
+
 function dealItem(deal) {
+  const title = groupStarts?.get(deal.id);
   return el(
     'li',
     { class: 'deal-item' },
+    title ? el('h3', { class: 'group-title', text: title }) : null,
     dealCard(deal, {
-      level: 3,
+      // Deal names sit one heading level below the group titles.
+      level: groupStarts ? 4 : 3,
       statuses: who.statuses,
       today,
       saved: canSave ? saved.has(deal.id) : undefined,
@@ -75,7 +81,9 @@ function dealItem(deal) {
 function render() {
   const picked = who.statuses.length > 0;
   // Like the app: with a group picked, only free things that clearly include it.
-  const list = sortDeals(filterDeals(deals, { ...EMPTY_FILTERS, statuses: who.statuses, freeOnly: true, confirmedOnly: picked }, today), today);
+  // Like Home in the app: Nationwide deals first, then Regional, then Local, A to Z in each group (sortByReach in deals-lib.js).
+  const list = sortByReach(filterDeals(deals, { ...EMPTY_FILTERS, statuses: who.statuses, freeOnly: true, confirmedOnly: picked }, today), today);
+  groupStarts = reachTitles(list);
   pages.set(list, pendingPage, pendingSize ?? pages.size);
   pendingPage = 1;
   pendingSize = null;

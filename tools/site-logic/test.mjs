@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-import { CATEGORY_GROUPS, checkDealsFile, parseDeal, publicNotes } from '../../assets/deals-lib.js';
+import { byReach, CATEGORY_GROUPS, checkDealsFile, EMPTY_FILTERS, filterDeals, parseDeal, publicNotes, rankDeals, reachOf, reachStarts, REACH_TITLES, sortByReach, sortDeals } from '../../assets/deals-lib.js';
 import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
@@ -781,6 +781,179 @@ test('no research remark is left in the notes of the real deal list as the site 
     for (const re of telltale) assert.equal(re.test(d.notes), false, `${d.id} still shows a research remark (${re}): ${d.notes.slice(0, 120)}`);
   }
   assert.ok(withNotes > 3000, `only ${withNotes} deals have a note left; the filter may be hiding too much`);
+});
+
+// ===========================================================================================
+// "Nationwide first": the order the Deals and Free lists open in (the app's byReach)
+// ===========================================================================================
+
+const reachToday = '2026-12-26';
+const reachIds = (list) => list.map((d) => d.id);
+const reachNames = (list) => list.map((d) => d.name);
+const madeDeal = (id, name, scope, extra = {}) => ({ ...deals[0], id, name, scope, expires: null, status: 'live', ...extra });
+// Scrambled on purpose: names in no order, scopes mixed, two deals that have ended, one with no scope.
+const MIXED = [
+  madeDeal('T-01', 'Zulu Grill', 'Local'),
+  madeDeal('T-02', 'Alpha Boots', 'Local'),
+  madeDeal('T-03', 'Mike Motors', 'Nationwide'),
+  madeDeal('T-04', 'Bravo Burgers', 'Regional'),
+  madeDeal('T-05', 'Echo Electronics', 'Nationwide'),
+  madeDeal('T-06', 'Texas: free license', 'Regional'),
+  madeDeal('T-07', 'Delta Dental', null),
+  madeDeal('T-08', 'Charlie Coffee', 'Nationwide'),
+  madeDeal('T-09', 'Old Nationwide', 'Nationwide', { expires: '2020-01-01' }),
+  madeDeal('T-10', 'Old Local', 'Local', { expires: '2020-01-01' }),
+  madeDeal('T-11', 'Ski Pass (bought online)', 'Local', { where: 'Online' }),
+  madeDeal('T-12', 'Online Shop', 'Nationwide', { where: 'Online' }),
+];
+
+test('reach comes from the scope column: Nationwide, Regional, Local, and a blank counts as Regional', () => {
+  assert.equal(reachOf({ scope: 'Nationwide' }), 'nationwide');
+  assert.equal(reachOf({ scope: 'Regional' }), 'regional');
+  assert.equal(reachOf({ scope: 'Local' }), 'local');
+  assert.equal(reachOf({ scope: null }), 'regional');
+  assert.deepEqual(REACH_TITLES, { nationwide: 'NATIONWIDE', regional: 'REGIONAL', local: 'LOCAL' });
+  // A Local deal that is bought online (a ski pass, theme park tickets) is still tied to one place: it stays Local.
+  assert.equal(reachOf(madeDeal('T-X', 'Ski Pass', 'Local', { where: 'Online' })), 'local');
+  assert.equal(reachOf(madeDeal('T-Y', 'Chain', 'Nationwide', { where: 'In store' })), 'nationwide');
+  // The real list has all three, and nothing else.
+  assert.deepEqual([...new Set(deals.map((d) => d.scope))].sort(), ['Local', 'Nationwide', 'Regional']);
+});
+
+test('Nationwide first: Nationwide, then Regional, then Local, A to Z inside each, ended deals last', () => {
+  const sorted = sortByReach(MIXED, reachToday);
+  assert.deepEqual(reachNames(sorted), [
+    'Charlie Coffee', 'Echo Electronics', 'Mike Motors', 'Online Shop', // Nationwide
+    'Bravo Burgers', 'Delta Dental', 'Texas: free license', // Regional, with the one that has no scope
+    'Alpha Boots', 'Ski Pass (bought online)', 'Zulu Grill', // Local
+    'Old Nationwide', 'Old Local', // ended: last, still in reach order
+  ]);
+  // Nothing is lost or doubled, and the list that was passed in is not changed.
+  assert.deepEqual(new Set(reachIds(sorted)), new Set(reachIds(MIXED)));
+  assert.equal(sorted.length, MIXED.length);
+  assert.equal(MIXED[0].id, 'T-01');
+});
+
+test('byReach only moves deals between groups: each group keeps the A to Z order, and the whole list agrees', () => {
+  const az = sortDeals(MIXED, reachToday);
+  const moved = byReach(az, reachToday);
+  assert.deepEqual(reachIds(moved), reachIds(sortByReach(MIXED, reachToday)));
+  for (const group of ['nationwide', 'regional', 'local']) {
+    const inAz = az.filter((d) => reachOf(d) === group && d.expires === null);
+    const inMoved = moved.filter((d) => reachOf(d) === group && d.expires === null);
+    assert.deepEqual(reachIds(inMoved), reachIds(inAz), group);
+  }
+  // On the whole real list too: one pass over the A to Z list gives the same as taking the groups one by one.
+  const all = sortDeals(filterDeals(deals, EMPTY_FILTERS, reachToday), reachToday);
+  const expected = ['Nationwide', 'Regional', 'Local'].flatMap((scope) => all.filter((d) => d.scope === scope));
+  assert.equal(expected.length, all.length, 'every deal has a scope');
+  assert.deepEqual(reachIds(byReach(all, reachToday)), reachIds(expected));
+});
+
+test('the first screen holds deals anyone can use', () => {
+  const shown = sortByReach(filterDeals(deals, EMPTY_FILTERS, reachToday), reachToday);
+  const nationwide = shown.filter((d) => d.scope === 'Nationwide').length;
+  assert.ok(nationwide > 100, 'the list has plenty of nationwide deals');
+  assert.ok(shown.slice(0, nationwide).every((d) => d.scope === 'Nationwide'));
+  assert.ok(shown.slice(nationwide).every((d) => d.scope !== 'Nationwide'));
+  assert.ok(shown.slice(0, 60).every((d) => d.scope === 'Nationwide'));
+  // It is the same deals as plain A to Z, in another order.
+  const az = sortDeals(filterDeals(deals, EMPTY_FILTERS, reachToday), reachToday);
+  assert.deepEqual(new Set(reachIds(shown)), new Set(reachIds(az)));
+  assert.notDeepEqual(reachIds(shown), reachIds(az));
+});
+
+test('titles: one above the first deal of each group, none for a list that is one group', () => {
+  const sorted = sortByReach(MIXED.filter((d) => d.expires === null), reachToday);
+  const starts = reachStarts(sorted);
+  // The first deal of each group, in order.
+  const firsts = ['nationwide', 'regional', 'local'].map((g) => sorted.find((d) => reachOf(d) === g).id);
+  assert.deepEqual([...starts.keys()], firsts);
+  assert.deepEqual([...starts.values()], ['nationwide', 'regional', 'local']);
+  // Only two groups present: two titles. Only one: none, there is nothing to tell apart.
+  const twoGroups = sortByReach(MIXED.filter((d) => d.expires === null && d.scope !== 'Regional' && d.scope !== null), reachToday);
+  assert.deepEqual([...reachStarts(twoGroups).values()], ['nationwide', 'local']);
+  assert.equal(reachStarts(sorted.filter((d) => d.scope === 'Local')), null);
+  assert.equal(reachStarts([]), null);
+});
+
+test('paid links never change the order, and the code that orders deals reads only the scope, the end date and the name', () => {
+  const before = reachIds(sortByReach(MIXED, reachToday));
+  const flipped = MIXED.map((d, i) => ({ ...d, affiliateUrl: i % 2 ? null : `https://aff.example.com/${d.id}` }));
+  assert.deepEqual(reachIds(sortByReach(flipped, reachToday)), before);
+  const all = reachIds(sortByReach(deals, reachToday));
+  const paid = deals.map((d, i) => ({ ...d, affiliateUrl: i % 3 ? d.affiliateUrl : `https://aff.example.com/${d.id}` }));
+  assert.deepEqual(reachIds(sortByReach(paid, reachToday)), all);
+  // The ordering code: from the group titles to the next function. Comments are left out of what is checked.
+  const lib = read('assets/deals-lib.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const block = lib.slice(lib.indexOf('export const REACH_TITLES'), lib.indexOf('export function categoriesOf'));
+  assert.ok(block.includes('export function reachStarts') && block.includes('export function byReach'), 'found the block');
+  assert.doesNotMatch(block, /affiliate|\.where\b|\.category\b|\.summary\b|\.details\b|discountOf|isFree|\.keywords\b/);
+});
+
+test('Most % off and Most $ off break a tie by the standard order, so a deal anyone can use comes first', () => {
+  const list = [
+    madeDeal('T-21', 'Aaa Local Shoes', 'Local', { summary: '20% off shoes' }),
+    madeDeal('T-22', 'Zzz Big Shoes', 'Nationwide', { summary: '20% off shoes' }),
+    madeDeal('T-23', 'Mmm Regional Shoes', 'Regional', { summary: '20% off shoes' }),
+    madeDeal('T-24', 'Bbb Local Museum', 'Local', { summary: 'Free admission' }),
+    madeDeal('T-25', 'Yyy Big Museum', 'Nationwide', { summary: 'Free admission' }),
+    madeDeal('T-26', 'Aaa Local Car', 'Local', { summary: '$500 off a car' }),
+    madeDeal('T-27', 'Zzz Big Car', 'Nationwide', { summary: '$500 off a car' }),
+  ];
+  const standard = sortByReach(list, reachToday);
+  const pct = rankDeals(standard, 'percent', reachToday);
+  assert.deepEqual(reachNames(pct.map((r) => r.deal)), [
+    'Zzz Big Shoes', 'Mmm Regional Shoes', 'Aaa Local Shoes', // 20% off: the same number, so the standard order
+    'Yyy Big Museum', 'Zzz Big Car', 'Aaa Local Car', 'Bbb Local Museum', // everything else, in the standard order
+  ]);
+  const usd = rankDeals(standard, 'dollars', reachToday);
+  assert.deepEqual(reachNames(usd.map((r) => r.deal)).slice(0, 2), ['Zzz Big Car', 'Aaa Local Car']);
+});
+
+test('Deals: Nationwide first is the default, A to Z is its own choice, a search keeps best match', () => {
+  const src = read('assets/deals.js');
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(code, /const SORTS = \['standard', 'az', 'percent', 'dollars'\];/);
+  assert.match(code, /let sort = 'standard';/);
+  // Browsing starts from A to Z; the groups are moved together in one pass; the discount sorts start from that same order.
+  assert.match(code, /if \(!search\) az = sortDeals\(filtered, today\);/);
+  assert.match(code, /if \(sort === 'az' && az\) return \{ list: az, search, starts: null \};/);
+  assert.match(code, /if \(az\) standard = byReach\(az, today\);/);
+  assert.match(code, /starts: az \? reachTitles\(standard\) : null/);
+  assert.match(code, /rankDeals\(standard, sort, today\)/);
+  // The first choice reads "Best match" while searching and "Nationwide first" otherwise; A to Z is not offered while searching.
+  assert.match(code, /searching \? 'Best match' : 'Nationwide first'/);
+  assert.match(code, /els\.sortAz\.hidden = searching;/);
+  assert.match(code, /r\.value === \(searching && sort === 'az' \? 'standard' : sort\)/);
+  // A life moment and Ending soon stay as they were: A to Z, no reach titles.
+  const compute = code.slice(code.indexOf('function compute(search)'), code.indexOf('const filtered = filterDeals(deals, filters, today);'));
+  assert.ok(compute.includes('sortDeals(') && compute.includes("view.kind === 'ending'"), 'found the moment and ending branches');
+  assert.doesNotMatch(compute, /byReach|sortByReach|reachTitles/);
+  // The page: the four choices in this order, with the words and the hints of the app.
+  const html = read('deals.html');
+  const values = [...html.matchAll(/<input type="radio" name="sort" value="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(values, ['standard', 'az', 'percent', 'dollars']);
+  assert.match(html, /<span id="sort-standard">Nationwide first<\/span>/);
+  assert.match(html, /<span>A to Z<\/span>/);
+  assert.match(html, /id="sort-standard-hint">Nationwide deals first, then regional, then local, A to Z in each\.<\/p>/);
+  assert.match(html, /id="sort-az-hint">Every deal in alphabetical order\.<\/p>/);
+});
+
+test('Free uses the same order and titles; Saved stays A to Z; the group words match the app', () => {
+  const free = read('assets/free.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(free, /sortByReach\(filterDeals\(/);
+  assert.match(free, /groupStarts = reachTitles\(list\);/);
+  assert.match(free, /level: groupStarts \? 4 : 3,/);
+  const saved = read('assets/saved.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(saved, /sortDeals\(/);
+  assert.doesNotMatch(saved, /byReach|sortByReach|reachTitles/);
+  // The page's group titles are plain words (the style sheet draws them in capitals); they are the app's words.
+  const browse = read('assets/browse.js');
+  const words = Object.fromEntries([...browse.slice(browse.indexOf('export const REACH_WORDS')).split('};')[0].matchAll(/(\w+): '([^']+)'/g)].map((m) => [m[1], m[2]]));
+  assert.deepEqual(Object.keys(words).sort(), Object.keys(REACH_TITLES).sort());
+  for (const [group, title] of Object.entries(REACH_TITLES)) assert.equal(words[group].toUpperCase(), title);
+  assert.match(read('assets/style.css'), /\.group-title[^{}]*\{[^}]*text-transform:uppercase/);
 });
 
 test('the life moment buttons on the home page say what the rules file says', () => {
