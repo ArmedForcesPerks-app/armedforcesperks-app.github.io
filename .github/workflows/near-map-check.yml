@@ -9,7 +9,11 @@
 #      but this one and OpenFreeMap;
 #   3. typing a city moves the map there: no place file downloads before the search and only one
 #      small one after it, and the category tiles narrow the list;
-#   4. nothing about the map loads before you choose, and the page has no script errors.
+#   4. nothing about the map loads before you choose, and the page has no script errors;
+#   5. the "Military places near me" box: the page asks whether the list exists (a request that
+#      downloads nothing) once the map opens, shows the box only if it does, downloads the list
+#      only when the box is opened, and the picked groups draw on the real map. (The list isn't on
+#      the website yet, so a sample list stands in for it.)
 # It saves a picture of each screen (on the run's page, under Artifacts, kept 14 days, and as text
 # in the last step's log).
 #
@@ -28,6 +32,9 @@ on:
       - 'assets/near.js'
       - 'assets/locations-lib.js'
       - 'assets/place-search.js'
+      - 'assets/places-box.js'
+      - 'assets/places-lib.js'
+      - 'tools/site-logic/fixtures/military-places-sample.json'
       - 'assets/phosphor.js'
       - 'data/place-search/**'
       - 'assets/vendor/maplibre-gl/**'

@@ -1,0 +1,607 @@
+{
+ "schema": 1,
+ "generated": "2026-12-26T21:09Z",
+ "groups": [
+  {
+   "key": "base",
+   "label": "Bases",
+   "about": "Military bases and installations"
+  },
+  {
+   "key": "store",
+   "label": "Base stores",
+   "about": "Commissaries (groceries) and exchanges (department stores) on or near bases"
+  },
+  {
+   "key": "va",
+   "label": "VA",
+   "about": "VA hospitals, clinics and Vet Centers",
+   "notes": [
+    "crisis"
+   ]
+  },
+  {
+   "key": "vetgroup",
+   "label": "Veteran groups",
+   "about": "Links to the official post and chapter finders (no map pins)",
+   "notes": [
+    "links-only"
+   ]
+  }
+ ],
+ "sectionNotes": [
+  "list-only"
+ ],
+ "kinds": {
+  "installation": {
+   "group": "base",
+   "label": "Base",
+   "notes": [
+    "entry",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0630",
+    "AFP-0631",
+    "AFP-0613"
+   ]
+  },
+  "commissary": {
+   "group": "store",
+   "label": "Commissary",
+   "notes": [
+    "commissary",
+    "entry",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0745",
+    "AFP-0193",
+    "AFP-6706"
+   ],
+   "access": {
+    "activeDuty": "yes",
+    "guardReserve": "yes",
+    "veteran": "some",
+    "retiree": "yes",
+    "family": "yes"
+   }
+  },
+  "nex": {
+   "group": "store",
+   "label": "Navy Exchange",
+   "notes": [
+    "exchange",
+    "exchange-nex",
+    "entry",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0479",
+    "AFP-0192",
+    "AFP-0193",
+    "AFP-6706",
+    "AFP-6877"
+   ],
+   "access": {
+    "activeDuty": "yes",
+    "guardReserve": "yes",
+    "veteran": "some",
+    "retiree": "yes",
+    "family": "yes"
+   }
+  },
+  "mcx": {
+   "group": "store",
+   "label": "Marine Corps Exchange",
+   "notes": [
+    "exchange",
+    "exchange-mcx",
+    "entry",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0478",
+    "AFP-0192",
+    "AFP-0193",
+    "AFP-6706",
+    "AFP-6877"
+   ],
+   "access": {
+    "activeDuty": "yes",
+    "guardReserve": "yes",
+    "veteran": "some",
+    "retiree": "yes",
+    "family": "yes"
+   }
+  },
+  "cgx": {
+   "group": "store",
+   "label": "Coast Guard Exchange",
+   "notes": [
+    "exchange",
+    "entry",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0192",
+    "AFP-0193",
+    "AFP-6706"
+   ],
+   "access": {
+    "activeDuty": "yes",
+    "guardReserve": "yes",
+    "veteran": "some",
+    "retiree": "yes",
+    "family": "yes"
+   }
+  },
+  "va-medical-center": {
+   "group": "va",
+   "label": "VA medical center",
+   "notes": [
+    "va-care",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0525",
+    "AFP-6832",
+    "AFP-7034"
+   ]
+  },
+  "va-clinic": {
+   "group": "va",
+   "label": "VA clinic",
+   "notes": [
+    "va-care",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0525",
+    "AFP-6832"
+   ]
+  },
+  "vet-center": {
+   "group": "va",
+   "label": "Vet Center",
+   "notes": [
+    "vet-center",
+    "check-first"
+   ],
+   "dealIds": [
+    "AFP-0677",
+    "AFP-6699",
+    "AFP-7034"
+   ]
+  }
+ },
+ "notes": {
+  "entry": {
+   "text": "Getting on a base has its own rules. Check the base's official page or visitor center before you go. We don't list gate or security details."
+  },
+  "commissary": {
+   "text": "Commissaries (base grocery stores) are open to active duty, Guard and Reserve members, retirees and their families with a military or DoD ID. Some veterans can shop too: veterans with a service-connected disability rating, Purple Heart recipients, former prisoners of war, Medal of Honor recipients and primary family caregivers approved by the VA caregiver program. They sign up at the base's visitor center first. Veterans who aren't retirees and aren't in those groups can't shop in commissaries. Guests can come in only with an authorized shopper.",
+   "sources": [
+    "https://corp.commissaries.com/extended-eligibility",
+    "https://www.militaryonesource.mil/benefits/commissaries-and-exchanges/"
+   ]
+  },
+  "exchange": {
+   "text": "Exchanges (base department stores) are open to active duty, Guard and Reserve members, retirees and their families with a military or DoD ID. Some veterans can shop in the store: veterans with a service-connected disability rating, Purple Heart recipients, former prisoners of war, Medal of Honor recipients and VA-approved primary family caregivers, after the same visitor-center sign-up. Other veterans can't shop in the store, but every honorably discharged veteran can shop the exchanges' websites. Some items, such as uniforms, alcohol and tobacco, are left out online.",
+   "sources": [
+    "https://www.militaryonesource.mil/benefits/commissaries-and-exchanges/",
+    "https://www.militaryonesource.mil/recreation-travel-shopping/commissary-exchange/frequently-asked-questions-regarding-the-veterans-online-shopping-benefit/"
+   ]
+  },
+  "exchange-nex": {
+   "text": "The Navy Exchange lists who can shop on its own Authorized Patrons page.",
+   "sources": [
+    "https://www.mynavyexchange.com/nex/customer-service/authorized-patrons"
+   ]
+  },
+  "exchange-mcx": {
+   "text": "The Marine Corps Exchange lists who can shop on its Authorized Patrons page: active duty, Reserve and families, retirees and families, certain veterans and caregivers, DoD civilian employees and a few other groups. Camp Pendleton's exchange page adds that families of authorized shoppers are welcome when an authorized shopper is with them, and Camp Pendleton also posts its own veterans access page.",
+   "sources": [
+    "https://www.mymcx.com/support/authorized-patrons",
+    "https://pendleton.usmc-mccs.org/shopping/marine-corps-exchange",
+    "https://pendleton.usmc-mccs.org/more/veterans-access"
+   ]
+  },
+  "va-care": {
+   "text": "VA care depends on eligibility and enrollment, though VA says you may qualify for same-day help even without enrolling. Check VA's eligibility page or call the facility before you go. This list shows where VA places are, not who can get care. We don't help with VA claims.",
+   "sources": [
+    "https://www.va.gov/health-care/eligibility/",
+    "https://www.va.gov/san-diego-health-care/locations/jennifer-moreno-department-of-veterans-affairs-medical-center/"
+   ]
+  },
+  "vet-center": {
+   "text": "Vet Centers help veterans and service members, including Guard and Reserve, who meet VA's service requirements. Family members can also get services when it supports the veteran or service member. You don't need to be enrolled in VA health care, rated for a service-connected disability or getting any other VA benefit, and you may be eligible no matter your discharge status.",
+   "sources": [
+    "https://www.va.gov/san-diego-vet-center/",
+    "https://www.vetcenter.va.gov/Eligibility.asp"
+   ]
+  },
+  "crisis": {
+   "text": "In a crisis, or worried about a veteran? Dial 988, then press 1, or text 838255. Help is there any time of day or night. You don't have to be enrolled in VA benefits or health care.",
+   "sources": [
+    "https://www.va.gov/san-diego-health-care/locations/jennifer-moreno-department-of-veterans-affairs-medical-center/",
+    "https://www.veteranscrisisline.net/"
+   ]
+  },
+  "links-only": {
+   "text": "Each post or chapter is its own local group with its own hours and rules. We link to the official finder instead of copying its list."
+  },
+  "check-first": {
+   "text": "Hours, services and who can come in can change. Open the official page or call before you go."
+  },
+  "list-only": {
+   "text": "A place on this list isn't a deal or an endorsement. Armed Forces Perks isn't affiliated with the Department of Defense (also called the Department of War), the VA, any exchange, commissary, branch or organization shown."
+  }
+ },
+ "links": [
+  {
+   "id": "link-vfw-post-finder",
+   "name": "Find a VFW post",
+   "org": "Veterans of Foreign Wars",
+   "url": "https://vfw.org/find-a-post"
+  },
+  {
+   "id": "link-legion-post-finder",
+   "name": "Find an American Legion post",
+   "org": "The American Legion",
+   "url": "https://www.legion.org/members/locators/posts"
+  },
+  {
+   "id": "link-dav-chapter-finder",
+   "name": "Find a DAV chapter",
+   "org": "Disabled American Veterans",
+   "url": "https://locators.dav.org/ChapterUnitLocator",
+   "dealIds": [
+    "AFP-6832"
+   ]
+  },
+  {
+   "id": "link-uso-center-finder",
+   "name": "Find a USO center",
+   "org": "USO",
+   "url": "https://www.uso.org/locations"
+  }
+ ],
+ "storeLinks": [
+  {
+   "id": "link-nex-store-finder",
+   "name": "Find a Navy Exchange",
+   "org": "Navy Exchange",
+   "url": "https://www.mynavyexchange.com/storelocator/storesearch.jsp",
+   "dealIds": [
+    "AFP-0479",
+    "AFP-0192",
+    "AFP-0193",
+    "AFP-6706",
+    "AFP-6877"
+   ]
+  },
+  {
+   "id": "link-exchange-store-finder",
+   "name": "Find an Army & Air Force Exchange",
+   "org": "Army & Air Force Exchange Service",
+   "url": "https://www.shopmyexchange.com/cp/specialty-pages/findastore",
+   "dealIds": [
+    "AFP-0477",
+    "AFP-0192",
+    "AFP-0193",
+    "AFP-6706",
+    "AFP-6877"
+   ]
+  }
+ ],
+ "scope": "Test fixture: a trimmed copy of the research thread's national file. Three rows (a commissary, a Marine Corps Exchange and a VA medical center) were given made-up positions to stand in for the ones the website adds.",
+ "places": [
+  {
+   "id": "base-nb-san-diego",
+   "kind": "installation",
+   "name": "Naval Base San Diego",
+   "branch": "Navy",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92136",
+   "phone": "619-556-1011",
+   "url": "https://cnrsw.cnic.navy.mil/Installations/NAVBASE-San-Diego/",
+   "lat": 32.6785,
+   "lon": -117.1231,
+   "pos": "base",
+   "alsoDealIds": [
+    "AFP-4811",
+    "AFP-0480"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "base-nb-coronado",
+   "kind": "installation",
+   "name": "Naval Base Coronado",
+   "branch": "Navy",
+   "city": "Coronado",
+   "state": "CA",
+   "phone": "619-545-8123",
+   "url": "https://cnrsw.cnic.navy.mil/Installations/NAVBASE-Coronado/",
+   "lat": 32.6986,
+   "lon": -117.2088,
+   "pos": "base",
+   "alsoDealIds": [
+    "AFP-4811",
+    "AFP-0480"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "base-nb-point-loma",
+   "kind": "installation",
+   "name": "Naval Base Point Loma",
+   "branch": "Navy",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92106",
+   "phone": "619-553-1011",
+   "url": "https://cnrsw.cnic.navy.mil/Installations/NAVBASE-Point-Loma/",
+   "lat": 32.6962,
+   "lon": -117.2457,
+   "pos": "base",
+   "alsoDealIds": [
+    "AFP-4811",
+    "AFP-0480"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "base-mcas-miramar",
+   "kind": "installation",
+   "name": "Marine Corps Air Station Miramar",
+   "branch": "Marine Corps",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92145",
+   "phone": "858-307-4068",
+   "url": "https://www.miramar.marines.mil/",
+   "lat": 32.8861,
+   "lon": -117.086,
+   "pos": "base",
+   "alsoDealIds": [
+    "AFP-1077"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "base-camp-pendleton",
+   "kind": "installation",
+   "name": "Marine Corps Base Camp Pendleton",
+   "branch": "Marine Corps",
+   "city": "Camp Pendleton",
+   "state": "CA",
+   "zip": "92055",
+   "phone": "760-725-5704",
+   "phoneNote": "Marine & Family Programs information line",
+   "url": "https://www.pendleton.marines.mil/",
+   "lat": 33.3802,
+   "lon": -117.3901,
+   "pos": "base",
+   "alsoDealIds": [
+    "AFP-7446"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "base-mcrd-san-diego",
+   "kind": "installation",
+   "name": "Marine Corps Recruit Depot San Diego",
+   "branch": "Marine Corps",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92140",
+   "phone": "619-524-8700",
+   "phoneNote": "Phone listed in the directory for its Public Affairs contact",
+   "url": "https://www.mcrdsd.marines.mil/",
+   "lat": 32.7377,
+   "lon": -117.1977,
+   "pos": "base",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "base-eielson-afb",
+   "kind": "installation",
+   "name": "Eielson AFB",
+   "state": "AK",
+   "url": "https://installations.militaryonesource.mil/in-depth-overview/eielson-afb",
+   "checked": "2026-12-25",
+   "branch": "Air Force",
+   "lat": 64.6734,
+   "lon": -147.0597,
+   "pos": "base"
+  },
+  {
+   "id": "base-travis-air-force-base",
+   "kind": "installation",
+   "name": "Travis Air Force Base",
+   "state": "CA",
+   "url": "https://installations.militaryonesource.mil/military-installation/travis-air-force-base",
+   "checked": "2026-12-25",
+   "branch": "Air Force",
+   "lat": 38.2545,
+   "lon": -121.9457,
+   "pos": "base"
+  },
+  {
+   "id": "base-camp-parks",
+   "kind": "installation",
+   "name": "Camp Parks",
+   "state": "CA",
+   "url": "https://installations.militaryonesource.mil/military-installation/camp-parks",
+   "checked": "2026-12-25",
+   "branch": "Army"
+  },
+  {
+   "id": "base-uscg-alameda",
+   "kind": "installation",
+   "name": "USCG Base Alameda",
+   "state": "CA",
+   "url": "https://installations.militaryonesource.mil/military-installation/uscg-alameda",
+   "checked": "2026-12-25",
+   "branch": "Coast Guard"
+  },
+  {
+   "id": "store-deca-san-diego-nb",
+   "kind": "commissary",
+   "name": "San Diego NB Commissary",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92136",
+   "address": "2525 Callagan Hwy., BLDG 3629",
+   "phone": "619-321-5830",
+   "url": "https://corp.commissaries.com/shopping/store-locations/san-diego-nb",
+   "on": "base-nb-san-diego",
+   "recheck": true,
+   "checked": "2026-12-24",
+   "lat": 32.6835,
+   "lon": -117.1259
+  },
+  {
+   "id": "store-deca-north-island-nas",
+   "kind": "commissary",
+   "name": "North Island NAS Commissary",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92135",
+   "address": "Bldg. 2017, Colorado St.",
+   "phone": "858-812-6395",
+   "url": "https://corp.commissaries.com/shopping/store-locations/north-island-nas",
+   "on": "base-nb-coronado",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "store-deca-imperial-beach",
+   "kind": "commissary",
+   "name": "Imperial Beach Commissary",
+   "city": "Imperial Beach",
+   "state": "CA",
+   "zip": "91932",
+   "address": "1500-13th Street, Bldg. 1264",
+   "phone": "619-205-0871 ext. 3004",
+   "url": "https://corp.commissaries.com/shopping/store-locations/imperial-beach",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "store-deca-eielson-afb",
+   "kind": "commissary",
+   "name": "Eielson AFB Commissary",
+   "city": "Eielson AFB",
+   "state": "AK",
+   "zip": "99702",
+   "address": "2540 Central Ave, Suite 100",
+   "url": "https://corp.commissaries.com/shopping/store-locations/eielson-afb",
+   "phone": "907-213-6405 ext. 3016",
+   "on": "base-eielson-afb",
+   "recheck": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "store-deca-jber-anchorage-commissary",
+   "kind": "commissary",
+   "name": "Anchorage Area Commissary",
+   "city": "Joint Base Elmendorf - Richardson",
+   "state": "AK",
+   "zip": "99506",
+   "address": "5800 Westover Ave",
+   "url": "https://corp.commissaries.com/shopping/store-locations/jber-anchorage-commissary",
+   "phone": "907-213-6455",
+   "phoneNote": "Extension is listed on the store's page",
+   "on": "base-joint-base-elmendorf-richardson-jber",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "store-mcx-miramar",
+   "kind": "mcx",
+   "name": "MCAS Miramar MCX",
+   "branch": "Marine Corps",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92145",
+   "address": "45233 Antares Drive, Building 2660",
+   "phone": "858-695-7288",
+   "url": "https://miramar.usmc-mccs.org/shopping/marine-corps-exchange",
+   "on": "base-mcas-miramar",
+   "checked": "2026-12-25",
+   "lat": 32.879,
+   "lon": -117.133
+  },
+  {
+   "id": "store-mcx-mclb-barstow",
+   "kind": "mcx",
+   "name": "MCLB Barstow MCX",
+   "branch": "Marine Corps",
+   "city": "Barstow",
+   "state": "CA",
+   "zip": "92311",
+   "url": "https://barstow.usmc-mccs.org/shopping/marine-corps-exchange",
+   "on": "base-mclb-barstow",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "store-cgx-san-diego",
+   "kind": "cgx",
+   "name": "Coast Guard Exchange San Diego",
+   "branch": "Coast Guard",
+   "city": "San Diego",
+   "state": "CA",
+   "url": "https://shopcgx.com/pages/location/san-diego",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "va-san-diego-medical-center",
+   "kind": "va-medical-center",
+   "name": "Jennifer Moreno VA Medical Center",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92161",
+   "address": "3350 La Jolla Village Drive",
+   "url": "https://www.va.gov/san-diego-health-care/locations/jennifer-moreno-department-of-veterans-affairs-medical-center/",
+   "checked": "2026-12-25",
+   "lat": 32.8745,
+   "lon": -117.229
+  },
+  {
+   "id": "va-chula-vista-clinic",
+   "kind": "va-clinic",
+   "name": "Chula Vista VA Clinic",
+   "city": "Chula Vista",
+   "state": "CA",
+   "zip": "91910",
+   "address": "353 H Street",
+   "url": "https://www.va.gov/san-diego-health-care/locations/chula-vista-va-clinic/",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "va-san-diego-vet-center",
+   "kind": "vet-center",
+   "name": "San Diego Vet Center",
+   "city": "San Diego",
+   "state": "CA",
+   "zip": "92106",
+   "address": "2790 Truxtun Road, Suite 130",
+   "phone": "877-927-8387",
+   "phoneNote": "Vet Center call center, answered 24/7",
+   "url": "https://www.va.gov/san-diego-vet-center/",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "va-anchorage-midtown-va-medical-center",
+   "kind": "va-medical-center",
+   "name": "Anchorage Midtown VA Medical Center",
+   "city": "Anchorage",
+   "state": "AK",
+   "zip": "99503",
+   "address": "3001 C Street",
+   "url": "https://www.va.gov/alaska-health-care/locations/anchorage-midtown-va-medical-center/",
+   "checked": "2026-12-25"
+  }
+ ]
+}

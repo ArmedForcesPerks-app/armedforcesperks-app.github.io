@@ -7,7 +7,11 @@
 //    JavaScript, and the page reaches no website but this one and OpenFreeMap;
 //  - typing a city instead of sharing a location moves the map there: no place file downloads before
 //    the search and only one small one after it, and the category tiles narrow the list;
-//  - nothing about the map loads before you choose, and the page has no script errors.
+//  - nothing about the map loads before you choose, and the page has no script errors;
+//  - the "Military places near me" box: the page asks whether the list exists (a request that downloads
+//    nothing) once the map opens, shows the box only if it does, downloads the list only when the box is
+//    opened, and the picked groups draw on the real map as rings, with the picked place on top. The list
+//    isn't on the website yet, so a sample list (the one the logic tests use) stands in for it.
 // It saves a picture of each screen.
 //
 // Run by .github/workflows/near-map-check.yml. It loads the map a handful of times, like a person
@@ -31,8 +35,12 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const MAP_HOST = 'tiles.openfreemap.org';
 /** Downtown San Antonio: several bases nearby and plenty of stores from our list. */
 const HERE = { latitude: 29.4241, longitude: -98.4936 };
+/** Downtown San Diego: where the sample list of military places has its places. */
+const SAN_DIEGO = { latitude: 32.7157, longitude: -117.1611 };
 const PHONE = devices['Pixel 7'];
 const COMPUTER = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 };
+/** The sample list of military places the page's logic tests use. It stands in for /data/places.json on the screens that look at the box. */
+const PLACES_SAMPLE = join(ROOT, 'tools/site-logic/fixtures/military-places-sample.json');
 /** Added to the browser's name on every request, so OpenFreeMap can tell this check from people. */
 const TAG = ' ArmedForcesPerksSiteCheck (+https://armedforcesperks.com)';
 /** Chrome on GitHub's computers draws in software (there's no graphics card) and says so. Harmless. */
@@ -89,25 +97,28 @@ async function serve() {
 }
 
 /** A fresh browser window with its own settings, and a log of everything it downloads. */
-async function screen(browser, base, prepare, { phone, dark, allowed }) {
+async function screen(browser, base, prepare, { phone, dark, allowed, places = false, here = HERE }) {
   const ctx = await browser.newContext({
     ...(phone ? PHONE : COMPUTER),
     userAgent: (phone ? PHONE.userAgent : computerUserAgent) + TAG,
     colorScheme: dark ? 'dark' : 'light',
-    geolocation: HERE,
+    geolocation: here,
     permissions: allowed ? ['geolocation'] : [],
   });
-  const log = { urls: [], other: [], map: [], mapFailed: [], scripts: [], errors: [], csp: [] };
+  const log = { urls: [], requests: [], placesStatus: 0, other: [], map: [], mapFailed: [], scripts: [], errors: [], csp: [] };
   const siteHost = new URL(base).host;
   ctx.on('request', (r) => {
     const url = new URL(r.url());
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
     log.urls.push(r.url());
+    // What this website was asked for, and how (a quick check that downloads nothing is a HEAD request).
+    if (url.host === siteHost) log.requests.push(`${r.method()} ${url.pathname}${url.search}`);
     if (url.host !== siteHost && url.host !== MAP_HOST) log.other.push(r.url());
   });
   ctx.on('response', (r) => {
     const url = new URL(r.url());
     if (url.host === MAP_HOST) log.map.push({ status: r.status(), path: decodeURIComponent(url.pathname) });
+    if (url.host === siteHost && url.pathname === '/data/places.json') log.placesStatus = r.status();
     if (url.pathname.endsWith('.mjs')) log.scripts.push({ path: url.pathname, type: r.headers()['content-type'] || '' });
   });
   ctx.on('requestfailed', (r) => {
@@ -125,6 +136,13 @@ async function screen(browser, base, prepare, { phone, dark, allowed }) {
     await route.fulfill({ response: res, body });
   });
   await prepare?.(ctx);
+  // The sample list of military places, for the screens that look at the box (HEAD gets the headers only).
+  if (places) {
+    const body = await readFile(PLACES_SAMPLE, 'utf8');
+    await ctx.route('**/data/places.json', (route) =>
+      route.fulfill({ status: 200, contentType: TYPES['.json'], body: route.request().method() === 'HEAD' ? '' : body }),
+    );
+  }
   return { ctx, log };
 }
 
@@ -137,6 +155,9 @@ async function open(ctx, log, url) {
     if (m.type() !== 'error' || GL_NOISE.test(text)) return;
     // The browser's own note about a map piece OpenFreeMap didn't send. Those are counted above.
     if (/^Failed to load resource/.test(text) && URL.parse(m.location().url)?.host === MAP_HOST) return;
+    // And its note when the list of military places isn't published yet: the page asks first (a HEAD request) and
+    // shows its box only if the list is there, so a "not found" for that one file is expected until it is.
+    if (/^Failed to load resource/.test(text) && URL.parse(m.location().url)?.pathname === '/data/places.json') return;
     log.errors.push(`console: ${text}`);
   });
   await page.addInitScript(() => {
@@ -172,13 +193,16 @@ async function settle(page) {
 function look(page) {
   return page.evaluate(() => {
     const m = window.__near.map;
-    const ours = new Set(['me', 'stores', 'selected']);
+    const ours = new Set(['me', 'stores', 'military', 'selected']);
     const count = (layers) => m.queryRenderedFeatures({ layers }).length;
     return {
       base: m.queryRenderedFeatures().filter((f) => !ours.has(f.source)).length,
       clusters: count(['clusters']),
       numbers: count(['cluster-count']),
       pins: count(['store-pins']),
+      military: count(['mil-clusters', 'mil-pins']),
+      milClusters: count(['mil-clusters']),
+      milNumbers: count(['mil-cluster-count']),
       me: count(['me-dot']),
       picked: count(['selected-pin']),
       rows: document.querySelectorAll('#stores button.store-row').length,
@@ -259,6 +283,41 @@ async function pickStore(page, log, label) {
   return true;
 }
 
+/**
+ * The Military places box, on a screen where the sample list stands in for /data/places.json: the page asked whether
+ * the list exists once the map opened (and downloaded nothing), the box is there and closed, opening it downloads the
+ * list, the picked groups draw on the real map as rings, and picking a place marks it on the map and in the box.
+ */
+async function placesBox(page, log, label, outDir, prefix) {
+  const asks = () => log.requests.filter((r) => r.includes('/data/places.json'));
+  await page.waitForSelector('#places-slot #pl-toggle', { timeout: 20_000 });
+  ok(asks().join() === 'HEAD /data/places.json', `${label}: the page asked whether the list exists once, without downloading it`, few(asks()));
+  ok((await page.getAttribute('#pl-toggle', 'aria-expanded')) === 'false', `${label}: the box starts closed`);
+  if (!(await mapDrawn(page, log, `${label}, box closed`))) return;
+  drawn(log, (await look(page)).military === 0, `${label}: no military places on the map while the box is closed`);
+  await page.click('#pl-toggle');
+  await page.waitForSelector('#pl-body .pl-tiles .tile');
+  ok(asks().join() === 'HEAD /data/places.json,GET /data/places.json', `${label}: the list downloads when the box is opened, and not before`, few(asks()));
+  ok(asks().every((r) => !r.includes('?')), `${label}: nothing is added to the list's address`, few(asks()));
+  await page.click('#pl-body .tile[data-key="base"]');
+  await page.click('#pl-body .tile[data-key="va"]');
+  if (!(await mapDrawn(page, log, `${label}, groups picked`))) return;
+  const now = await look(page);
+  drawn(log, now.military > 0, `${label}: the picked groups draw as rings on the real map`);
+  drawn(log, now.milClusters === 0 || now.milNumbers > 0, `${label}: the numbers on the military rings draw (the map's font loaded)`);
+  const cards = await page.locator('#pl-body .pl-group .pl-cards > li').count();
+  ok(cards > 0, `${label}: the box lists places, closest first`, `${cards} cards`);
+  const first = page.locator('#pl-body .pl-group .pl-card-main').first();
+  const name = ((await first.locator('.pl-name').textContent()) || '').trim();
+  await first.click();
+  await page.waitForSelector('#pl-sel-name');
+  if (!(await mapDrawn(page, log, `${label}, place picked`))) return;
+  drawn(log, (await look(page)).picked > 0, `${label}: picking ${name} in the box marks it on the map`);
+  ok(((await page.textContent('#pl-sel-name')) || '').trim() === name, `${label}: the box shows the card of ${name}`);
+  await picture(page, outDir, `${prefix}-military-places`);
+  ok(asks().length === 2, `${label}: the list was asked for twice in all, the check and the download`, few(asks()));
+}
+
 export async function run({ outDir, site = '', chromePath = '', prepare } = {}) {
   await mkdir(outDir, { recursive: true });
   const live = site.replace(/\/+$/, '');
@@ -296,6 +355,11 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
         drawn(log, now.me > 0, `${label}: the "you are here" dot draws`);
         ok(now.rows > 0, `${label}: the store list shows stores near here`, `${now.rows} stores`);
         ok(!now.mapError && now.credits, `${label}: no map error, and the map credits show`);
+        // The page asked whether the list of military places exists (a request that downloads nothing) once the map opened,
+        // and shows its box only if it does. (This copy of the website has no such list yet; the live one may.)
+        const asked = log.requests.filter((r) => r.includes('/data/places.json'));
+        ok(asked.join() === 'HEAD /data/places.json', `${label}: the page asked once whether the list of military places exists, without downloading it`, few(asked));
+        ok((await page.locator('#places-slot #pl-toggle').count()) === (log.placesStatus === 200 ? 1 : 0), `${label}: the Military places box shows only if the list exists`, `answer ${log.placesStatus}`);
         await picture(page, outDir, 'phone-light-2-near-you');
         // The store list, scrolled up to the top of the screen.
         await page.evaluate(() => {
@@ -419,6 +483,34 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
         if (await pickStore(page, log, label)) await picture(page, outDir, `${prefix}-2-store-picked`);
       }
       await common(page, log, label, { dark });
+      await ctx.close();
+    }
+
+    // 7. Computer, light, no location: the Military places box, with the sample list standing in for /data/places.json.
+    {
+      const label = 'Computer, light, military places';
+      const { ctx, log } = await screen(browser, base, prepare, { phone: false, dark: false, allowed: false, places: true });
+      const page = await open(ctx, log, `${base}/near.html`);
+      await page.waitForSelector('#intro:not([hidden])');
+      await page.waitForTimeout(1000);
+      const early = log.requests.filter((r) => r.includes('/data/places.json'));
+      ok(early.length === 0, `${label}: nothing about the list loads before you choose`, few(early));
+      await page.fill('#place-input', 'San Diego, CA');
+      await page.click('#place-go');
+      await page.waitForFunction(() => !!window.__near?.searched, null, { timeout: 20_000 });
+      await placesBox(page, log, label, outDir, 'computer-light-3');
+      await common(page, log, label, { dark: false });
+      await ctx.close();
+    }
+
+    // 8. Phone, dark, location already allowed: the same box on a phone, with the rings in their dark colors.
+    {
+      const label = 'Phone, dark, military places';
+      const { ctx, log } = await screen(browser, base, prepare, { phone: true, dark: true, allowed: true, places: true, here: SAN_DIEGO });
+      const page = await open(ctx, log, `${base}/near.html`);
+      await page.waitForFunction(() => !!window.__near?.me, null, { timeout: 20_000 });
+      await placesBox(page, log, label, outDir, 'phone-dark-3');
+      await common(page, log, label, { dark: true });
       await ctx.close();
     }
   } finally {

@@ -85,8 +85,6 @@
           <p class="near-pick-title" id="cats-title">Pick one or more</p>
           <div class="tiles near-tiles" id="cats" role="group" aria-labelledby="cats-title"></div>
         </div>
-        <!-- Reserved for the "Military places near me" box (bases, base stores, VA, veteran groups): a separate build, with its own data file, that opens from here. Leave this empty until then. -->
-        <div class="places-slot" id="places-slot"></div>
         <div class="near-grid">
           <div class="near-map-col">
             <div class="map-box" id="map-box">
@@ -111,6 +109,8 @@
               <button type="button" class="text-btn" id="notice-retry"><span data-icon="location"></span>Try again</button>
             </div>
             <div id="selected"></div>
+            <!-- "Military places near me" (bases, base stores, VA places, veteran groups): assets/places-box.js fills this in, under the map like the app, and only once the list exists on this website (/data/places.json). Until then it stays empty and takes no room. -->
+            <div class="places-slot" id="places-slot"></div>
             <p class="near-status" id="loading" role="status" hidden><span class="spinner" aria-hidden="true"></span>Loading stores&hellip;</p>
             <div class="notice" id="list-error" hidden>
               <p>Couldn’t load the store list. Check your internet connection.</p>

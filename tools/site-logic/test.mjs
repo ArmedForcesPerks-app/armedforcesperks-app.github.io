@@ -16,6 +16,8 @@ import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_E
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
 import { findPlace, isMilitaryMailZip, MAX_TYPED, normalizeName, parseQuery, shardKey, STATE_VIEWS, STATES, statesFor } from '../../assets/place-search.js';
+import { distanceMiles, LOCAL_RESTRICTED_WORDS } from '../../assets/locations-lib.js'; // for the Military places tests
+import { AUDIENCE_ORDER, cityLine, groupNotes, groupsWithContent, homeState, linksForGroup, listOnlyPlaces, MAX_PLACE_ROWS, nearestPlaces, parseMilitaryPlaces, PLACE_RESTRICTED_WORDS, pinsFor, relatedDealIds, sentenceList, siteOf, telNumber, whoCanShop } from '../../assets/places-lib.js';
 import { canRemind, fold, reminderFileName, reminderIcs, reminderParts } from '../../assets/reminder.js';
 import { dealPageUrl, dealShareText, reportProblemUrl } from '../../assets/share.js';
 import { orList } from '../../assets/ui.js';
@@ -847,6 +849,396 @@ test('the legal and privacy wording: commas in lists, "state" beside city and ZI
   // The life moment called "New baby" is now "Starting a family".
   assert.equal(plain('privacy.html').includes('New baby'), false);
   assert.ok(plain('privacy.html').includes('“Starting a family”'));
+});
+
+// ===========================================================================================
+// "Military places near me": the list file, the words, and what the box may ask for
+// ===========================================================================================
+
+const placesSample = () => JSON.parse(read('tools/site-logic/fixtures/military-places-sample.json'));
+const placesParsed = () => {
+  const d = parseMilitaryPlaces(placesSample());
+  assert.ok(d, 'the sample file parses');
+  return d;
+};
+/** A script's source without its comments, so a comment that explains a rule doesn't trip a check. */
+const codeOf = (path) =>
+  read(path)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|[^:])\/\/.*$/gm, '$1');
+
+// Downtown San Diego, and a spot in Kansas that is far from every base in the sample.
+const SAN_DIEGO = { lat: 32.7157, lon: -117.1611 };
+const KANSAS = { lat: 39, lon: -98 };
+
+test('the sample places file parses: groups, kinds, notes, places and link cards come through', () => {
+  const d = placesParsed();
+  assert.deepEqual(
+    d.groups.map((g) => g.key),
+    ['base', 'store', 'va', 'vetgroup'],
+  );
+  assert.equal(d.places.length, 22);
+  assert.equal(d.byId.size, 22);
+  assert.equal(d.links.length, 4);
+  assert.deepEqual(
+    d.storeLinks.map((l) => l.id),
+    ['link-nex-store-finder', 'link-exchange-store-finder'],
+  );
+  assert.deepEqual(d.sectionNotes, ['list-only']);
+  assert.equal(d.kinds.get('commissary').group, 'store');
+  assert.equal(d.kinds.get('commissary').access.veteran, 'some');
+  assert.match(d.notes.get('crisis').text, /988/);
+  assert.equal(d.generated, '2026-12-26T21:09Z');
+  // A place carries its group from its kind.
+  assert.equal(d.byId.get('va-san-diego-vet-center').group, 'va');
+  assert.equal(d.byId.get('base-nb-san-diego').group, 'base');
+});
+
+test('a missing, empty, newer or oversized places file means no box', () => {
+  assert.equal(parseMilitaryPlaces(null), null);
+  assert.equal(parseMilitaryPlaces(undefined), null);
+  assert.equal(parseMilitaryPlaces('places'), null);
+  assert.equal(parseMilitaryPlaces({}), null);
+  assert.equal(parseMilitaryPlaces({ ...placesSample(), places: [] }), null);
+  assert.equal(parseMilitaryPlaces({ ...placesSample(), groups: [] }), null);
+  assert.equal(parseMilitaryPlaces({ ...placesSample(), schema: 2 }), null, 'a file from a newer design is not guessed at');
+  assert.equal(parseMilitaryPlaces({ ...placesSample(), generated: 'yesterday' }), null);
+  const many = placesSample();
+  many.places = Array.from({ length: MAX_PLACE_ROWS + 1 }, (_, i) => ({ ...many.places[0], id: `base-${i}` }));
+  assert.equal(parseMilitaryPlaces(many), null);
+  // Every row bad is the same as no rows.
+  assert.equal(parseMilitaryPlaces({ ...placesSample(), places: [{ id: 'x' }, 'row', null] }), null);
+});
+
+test('a bad place row is skipped, never fatal', () => {
+  const f = placesSample();
+  const good = f.places.find((p) => p.id === 'base-nb-san-diego');
+  f.places.push(
+    { ...good, id: 'x-http', url: 'http://example.com/a' },
+    { ...good, id: 'x-js', url: 'javascript:alert(1)' },
+    { ...good, id: 'x-nourl', url: '' },
+    { ...good, id: 'x-state', state: 'California' },
+    { ...good, id: 'x-kind', kind: 'bunker' },
+    { ...good, id: 'x-html', name: '<b>Base</b>' },
+    { ...good, id: 'x-email', name: 'Write to me@example.com' },
+    { ...good, id: 'x-gun', name: 'Gun Club' },
+    { ...good, id: 'x-ammo', city: 'Ammunition Hill' },
+    { ...good, id: 'bad id with spaces' },
+    { ...good, id: '' },
+    { ...good }, // a duplicate id
+    'not a row',
+    null,
+    { ...good, id: 'x-ok', name: 'Fine Place' },
+  );
+  const d = parseMilitaryPlaces(f);
+  assert.equal(d.places.length, 23, 'only the one good new row was added');
+  assert.ok(d.byId.has('x-ok'));
+});
+
+test('a place keeps working when an optional field is bad: the field is dropped', () => {
+  const f = placesSample();
+  const good = f.places.find((p) => p.id === 'base-nb-san-diego');
+  f.places.push(
+    { ...good, id: 'o-phone', phone: '(619) 556-1011', phoneNote: 'ignored without a number' },
+    { ...good, id: 'o-pos', lat: 32.1, lon: undefined },
+    { ...good, id: 'o-range', lat: 95, lon: -117 },
+    { ...good, id: 'o-date', checked: 'last week' },
+    { ...good, id: 'o-zip', zip: 'abc' },
+    { ...good, id: 'o-deals', alsoDealIds: ['AFP-1077', 'not-a-deal', 'AFP-1077', 7] },
+  );
+  const d = parseMilitaryPlaces(f);
+  assert.equal(d.byId.get('o-phone').phone, '');
+  assert.equal(d.byId.get('o-phone').phoneNote, '');
+  assert.equal(d.byId.get('o-pos').lat, null, 'a position needs both numbers');
+  assert.equal(d.byId.get('o-pos').lon, null);
+  assert.equal(d.byId.get('o-range').lat, null);
+  assert.equal(d.byId.get('o-date').checked, '');
+  assert.equal(d.byId.get('o-zip').zip, '');
+  assert.deepEqual(d.byId.get('o-deals').alsoDealIds, ['AFP-1077']);
+});
+
+test('place texts are plain: control characters and runs of spaces are cleaned, and notes that are not text are dropped', () => {
+  const f = placesSample();
+  const good = f.places.find((p) => p.id === 'base-nb-san-diego');
+  f.places.push({ ...good, id: 'x-clean', name: '  Fort\u0007  Test\n  Base  ' });
+  f.notes.bad = { text: '<s' + 'cript>x</s' + 'cript>', sources: [] };
+  f.notes.gun = { text: 'Buy a gun here.', sources: [] };
+  f.notes.http = { text: 'Fine text.', sources: ['http://insecure.example.com', 'https://www.va.gov/x'] };
+  const d = parseMilitaryPlaces(f);
+  assert.equal(d.byId.get('x-clean').name, 'Fort Test Base');
+  assert.equal(d.notes.has('bad'), false);
+  assert.equal(d.notes.has('gun'), false);
+  assert.deepEqual(d.notes.get('http').sources, ['https://www.va.gov/x'], 'only https sources stay');
+});
+
+test('a place with no position stays in the list but gets no pin; a position needs both numbers', () => {
+  const d = placesParsed();
+  assert.equal(d.byId.get('base-camp-parks').lat, null);
+  assert.equal(d.byId.get('store-deca-imperial-beach').lat, null);
+  assert.equal(d.byId.get('base-nb-san-diego').lat, 32.6785);
+  assert.equal(d.byId.get('store-deca-san-diego-nb').lon, -117.1259);
+});
+
+test('link cards keep only https links and need a name', () => {
+  const f = placesSample();
+  f.links.push(
+    { id: 'link-bad-url', name: 'Bad', org: 'x', url: 'http://example.com' },
+    { id: 'link-no-name', name: '', org: 'x', url: 'https://example.com' },
+    { id: 'link-gun', name: 'Find a gun range', org: 'x', url: 'https://example.com' },
+    { id: 'link-ok', name: 'Good', org: 'Org', url: 'https://example.com/finder', dealIds: ['AFP-0001', 'nope'] },
+  );
+  const d = parseMilitaryPlaces(f);
+  assert.deepEqual(
+    d.links.map((l) => l.id),
+    ['link-vfw-post-finder', 'link-legion-post-finder', 'link-dav-chapter-finder', 'link-uso-center-finder', 'link-ok'],
+  );
+  assert.deepEqual(d.links.at(-1).dealIds, ['AFP-0001']);
+});
+
+test('a places file with no storeLinks key still loads (the key is optional)', () => {
+  const f = placesSample();
+  delete f.storeLinks;
+  const d = parseMilitaryPlaces(f);
+  assert.deepEqual(d.storeLinks, []);
+  assert.deepEqual(linksForGroup(d, 'store'), []);
+});
+
+test('the firearm-word check for places is the one the store list uses', () => {
+  assert.equal(PLACE_RESTRICTED_WORDS.source, LOCAL_RESTRICTED_WORDS.source);
+  assert.equal(PLACE_RESTRICTED_WORDS.flags, LOCAL_RESTRICTED_WORDS.flags);
+  // The sample's rows pass it (the research thread ran the same list over the real file).
+  const d = placesParsed();
+  for (const p of d.places) assert.equal(PLACE_RESTRICTED_WORDS.test(`${p.name} ${p.city} ${p.address}`), false, p.name);
+});
+
+test('who can shop: Chris\u2019s audience order, "some veterans" for a partial yes, the comma before the last item', () => {
+  const d = placesParsed();
+  assert.deepEqual(AUDIENCE_ORDER, ['activeDuty', 'guardReserve', 'veteran', 'retiree', 'family']);
+  assert.equal(whoCanShop(d.kinds.get('commissary').access), 'Who can shop: active duty, guard and reserve, some veterans, retirees, and families.');
+  // Written in another order in the file, it still reads in Chris's order.
+  assert.equal(whoCanShop({ family: 'yes', veteran: 'yes', activeDuty: 'yes' }), 'Who can shop: active duty, veterans, and families.');
+  assert.equal(whoCanShop({ activeDuty: 'yes', family: 'yes' }), 'Who can shop: active duty and families.');
+  assert.equal(whoCanShop({ veteran: 'yes' }), 'Who can shop: veterans.');
+  // Kinds that aren't stores have no such line.
+  assert.equal(whoCanShop(d.kinds.get('installation').access), null);
+  assert.equal(whoCanShop(null), null);
+  assert.equal(whoCanShop({}), null);
+});
+
+test('small word helpers for places', () => {
+  assert.equal(sentenceList([]), '');
+  assert.equal(sentenceList(['a']), 'a');
+  assert.equal(sentenceList(['a', 'b']), 'a and b');
+  assert.equal(sentenceList(['a', 'b', 'c']), 'a, b, and c');
+  assert.equal(telNumber('907-213-6405 ext. 3016'), '9072136405');
+  assert.equal(telNumber('619-556-1011'), '6195561011');
+  assert.equal(siteOf('https://www.va.gov/alaska-health-care/locations/x/'), 'va.gov');
+  assert.equal(siteOf('https://installations.militaryonesource.mil/in-depth-overview/eielson-afb'), 'installations.militaryonesource.mil');
+  const d = placesParsed();
+  assert.equal(cityLine(d.byId.get('base-eielson-afb')), 'AK');
+  assert.equal(cityLine(d.byId.get('store-deca-san-diego-nb')), 'San Diego, CA 92136');
+});
+
+test('closest first: bases from downtown San Diego, with the far ones last', () => {
+  const d = placesParsed();
+  const near = nearestPlaces(d, 'base', SAN_DIEGO, distanceMiles);
+  assert.equal(near.length, 8, 'the 8 bases that have a position; the 2 without one are not here');
+  const ids = near.map((n) => n.place.id);
+  assert.deepEqual(ids.slice(0, 3), ['base-mcrd-san-diego', 'base-nb-coronado', 'base-nb-san-diego']);
+  assert.equal(ids.at(-1), 'base-eielson-afb');
+  assert.ok(near.every((n, i) => i === 0 || n.miles >= near[i - 1].miles), 'sorted by distance');
+  assert.ok(near[0].miles < 5 && near.at(-1).miles > 2000);
+  // A group whose places have no position anywhere has no "closest" list.
+  assert.deepEqual(nearestPlaces(d, 'va', SAN_DIEGO, distanceMiles).map((n) => n.place.id), ['va-san-diego-medical-center']);
+  assert.deepEqual(nearestPlaces(d, 'vetgroup', SAN_DIEGO, distanceMiles), []);
+});
+
+test('places with no position are listed: your state first, a nearer base first, then by state and name', () => {
+  const d = placesParsed();
+  const ids = (from) => listOnlyPlaces(d, 'store', from, distanceMiles).map((p) => p.id);
+  assert.deepEqual(ids(SAN_DIEGO), [
+    'store-deca-north-island-nas', // CA, on Naval Base Coronado
+    'store-cgx-san-diego', // CA, no base named
+    'store-deca-imperial-beach',
+    'store-mcx-mclb-barstow',
+    'store-deca-eielson-afb', // AK, on a base we know
+    'store-deca-jber-anchorage-commissary', // AK
+  ]);
+  // With nothing to measure from, it is by state and name.
+  assert.deepEqual(ids(null), [
+    'store-deca-jber-anchorage-commissary',
+    'store-deca-eielson-afb',
+    'store-cgx-san-diego',
+    'store-deca-imperial-beach',
+    'store-mcx-mclb-barstow',
+    'store-deca-north-island-nas',
+  ]);
+  // Bases without a position: California first for someone in California.
+  assert.deepEqual(listOnlyPlaces(d, 'base', SAN_DIEGO, distanceMiles).map((p) => p.id), ['base-camp-parks', 'base-uscg-alameda']);
+});
+
+test('home state is the state of the closest base, within 250 miles', () => {
+  const d = placesParsed();
+  assert.equal(homeState(d, SAN_DIEGO, distanceMiles), 'CA');
+  assert.equal(homeState(d, KANSAS, distanceMiles), '');
+  assert.equal(homeState(d, null, distanceMiles), '');
+});
+
+test('pins: only places with a position, only for the picked groups', () => {
+  const d = placesParsed();
+  assert.equal(pinsFor(d, ['base']).length, 8);
+  assert.deepEqual(pinsFor(d, ['store']).map((p) => p.id).sort(), ['store-deca-san-diego-nb', 'store-mcx-miramar']);
+  assert.equal(pinsFor(d, ['base', 'store', 'va']).length, 8 + 2 + 1);
+  assert.deepEqual(pinsFor(d, ['vetgroup']), [], 'veteran groups are link cards, never pins');
+  assert.deepEqual(pinsFor(d, []), [], 'nothing picked, nothing on the map');
+});
+
+test('related deals: the place\u2019s own first, then its kind\u2019s, each once', () => {
+  const d = placesParsed();
+  assert.deepEqual(relatedDealIds(d, d.byId.get('base-nb-coronado')), ['AFP-4811', 'AFP-0480', 'AFP-0630', 'AFP-0631', 'AFP-0613']);
+  assert.deepEqual(relatedDealIds(d, d.byId.get('va-chula-vista-clinic')), ['AFP-0525', 'AFP-6832']);
+});
+
+test('place notes: the crisis line belongs to the VA group; a kind with no rows adds no note; the veteran groups say links only', () => {
+  const d = placesParsed();
+  const va = groupNotes(d, 'va');
+  assert.deepEqual(va.own.map((n) => n.id), ['crisis']);
+  assert.deepEqual(va.kinds.map((n) => n.id), ['va-care', 'check-first', 'vet-center']);
+  const store = groupNotes(d, 'store');
+  assert.ok(!store.kinds.some((n) => n.id === 'exchange-nex'), 'the Navy Exchange has no rows, so its note is not shown');
+  assert.deepEqual(store.kinds.map((n) => n.id), ['commissary', 'entry', 'check-first', 'exchange', 'exchange-mcx']);
+  assert.deepEqual(groupNotes(d, 'vetgroup').own.map((n) => n.id), ['links-only']);
+  // The crisis note is the group's, so it is never also in the folded notes.
+  assert.ok(!va.kinds.some((n) => n.id === 'crisis'));
+});
+
+test('groups with nothing behind them get no tile; link cards count as something', () => {
+  const d = placesParsed();
+  assert.equal(groupsWithContent(d).length, 4);
+  const f = placesSample();
+  f.links = [];
+  assert.deepEqual(groupsWithContent(parseMilitaryPlaces(f)).map((g) => g.key), ['base', 'store', 'va']);
+  const g = placesSample();
+  g.places = g.places.filter((p) => !p.id.startsWith('va-'));
+  assert.deepEqual(groupsWithContent(parseMilitaryPlaces(g)).map((x) => x.key), ['base', 'store', 'vetgroup']);
+  assert.deepEqual(linksForGroup(d, 'vetgroup').map((l) => l.name), ['Find a VFW post', 'Find an American Legion post', 'Find a DAV chapter', 'Find a USO center']);
+  assert.deepEqual(linksForGroup(d, 'base'), []);
+});
+
+// ---- What the box may ask for, and how it puts the words on the page (pins on the source) ----
+
+test('the places list is one public file on this website, asked about only after the map opens and downloaded only when the box is opened, with nothing about the person', () => {
+  const box = codeOf('assets/places-box.js');
+  assert.match(box, /export const PLACES_URL = '\/data\/places\.json';/, 'one file, no query string');
+  // Exactly two requests: the quick "is it there yet" check, which downloads nothing, and the download itself. Neither carries a
+  // cookie, a location, or anything typed.
+  const fetches = [...box.matchAll(/fetch\(([^)]*)\)/g)].map((m) => m[1].trim());
+  assert.deepEqual(fetches, ["PLACES_URL, { method: 'HEAD', credentials: 'omit', signal: controller.signal }", "PLACES_URL, { credentials: 'omit', signal: controller.signal }"]);
+  assert.doesNotMatch(box, /localStorage|sessionStorage|document\.cookie|indexedDB|sendBeacon|XMLHttpRequest|WebSocket|navigator\.share|navigator\.geolocation|history\.(push|replace)State|URLSearchParams/);
+  // The download starts from the box's open button (and "Try again"), nowhere else.
+  assert.match(box, /if \(open && load === 'idle'\) void download\(\);/);
+  assert.equal([...box.matchAll(/void download\(\)/g)].length, 2, 'the open button and "Try again"');
+  assert.equal([...box.matchAll(/\bdownload\(\)/g)].length, 3, 'defined once, called twice');
+  // The size and time limits are on.
+  assert.match(box, /length > MAX_PLACES_CHARS \* 2/);
+  assert.match(box, /body\.length > MAX_PLACES_CHARS/);
+  assert.match(box, /PROBE_TIMEOUT_MS/);
+  assert.match(box, /LOAD_TIMEOUT_MS/);
+  // The "is it there yet" check is made when the map opens, not when the page loads; the page never asks for the file itself.
+  const near = codeOf('assets/near.js');
+  assert.equal([...near.matchAll(/places\.probe\(\)/g)].length, 1);
+  const openMap = near.slice(near.indexOf('function openMap()'));
+  assert.ok(openMap.slice(0, openMap.indexOf('\n}\n')).includes('void places.probe();'), 'probed inside openMap');
+  assert.equal([...near.matchAll(/fetch\(/g)].length, 2, 'near.js has the same two fetches as before: the store list and the place files');
+  assert.doesNotMatch(near, /places\.json|PLACES_URL/, 'near.js never names the file; only the box does');
+});
+
+test('the box is hidden until the list exists, and pins appear only while it is open and groups are picked', () => {
+  const box = codeOf('assets/places-box.js');
+  // Nothing is drawn until the HEAD request says the file is there.
+  assert.match(box, /if \(res\.ok\) \{\s*available = true;/);
+  assert.match(box, /function draw\(\) \{\s*if \(!available\) return;/);
+  assert.match(box, /if \(!open \|\| !data\) return \[\];/, 'no pins while the box is closed or the list has not loaded');
+  assert.match(box, /pinsFor\(data, picked\)/);
+  // Closing the box takes its pins off the map and clears the place that was picked.
+  assert.match(box, /if \(!open\) selectedId = null;/);
+  // The page: the box sits under the map in the list column, and an empty slot takes no room.
+  const html = read('near.html');
+  const col = html.slice(html.indexOf('<div class="near-list-col">'));
+  assert.ok(col.indexOf('<div id="selected"></div>') < col.indexOf('<div class="places-slot" id="places-slot"></div>'), 'the slot follows the selected store card');
+  assert.ok(col.indexOf('id="places-slot"') < col.indexOf('id="loading"'), 'and comes before the store list');
+  assert.equal([...html.matchAll(/id="places-slot"/g)].length, 1);
+  assert.match(read('assets/style.css'), /\.places-slot:empty\s*\{\s*display:\s*none/);
+});
+
+test('the map draws military places as rings with a dot, and the picked place on top in gold', () => {
+  const near = codeOf('assets/near.js');
+  // The store pins stay filled dots; the military ones are hollow: a different shape, not only a different color.
+  for (const id of ['mil-clusters', 'mil-cluster-count', 'mil-pins', 'mil-dots', 'selected-pin']) assert.ok(near.includes(`id: '${id}'`), id);
+  assert.match(near, /map\.addSource\('military', \{ type: 'geojson', data: militaryFeatures\(\), cluster: true/);
+  assert.match(near, /id: 'mil-pins',[\s\S]*?'circle-color': milDisc, 'circle-stroke-width': 4, 'circle-stroke-color': milRing/);
+  const at = (id) => near.indexOf(`id: '${id}'`);
+  assert.ok(at('clusters') < at('mil-clusters') && at('store-pins') < at('mil-clusters'), 'drawn above the stores');
+  assert.ok(at('mil-dots') < at('selected-pin'), 'the gold pin is drawn on top');
+  // A tap on a military pin or circle is read like a tap on a store, and only one thing is picked at a time.
+  assert.match(near, /layers: \['clusters', 'store-pins', 'mil-clusters', 'mil-pins'\]/);
+  assert.match(near, /if \(selectedId\) places\.select\(null\);/);
+  assert.match(near, /void places\.probe\(\);/);
+  // The map says in words that it has places on it, and the box redraws only for what changes it.
+  assert.match(near, /milPins\.length \? MAP_TITLE_WITH_PLACES : MAP_TITLE/);
+});
+
+test('the box puts the list\u2019s words on the page as plain text, never as HTML, and links only to https', () => {
+  const box = codeOf('assets/places-box.js');
+  assert.doesNotMatch(box, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|createContextualFragment/);
+  // Every link in a card comes from the checked row (https only, see the parse tests), the number's digits, the website's own deal
+  // page, or the directions helper that takes the place's own position.
+  const hrefs = ['href: url,', 'href: `tel:${telNumber(place.phone)}`', 'href: place.url,', 'href: directionsLinks({ lat: place.lat, lon: place.lon, label: cityLine(place) }, place.name).web,', 'href: l.url,', 'href: `/deals.html#${d.id}`'];
+  assert.equal([...box.matchAll(/href:/g)].length, hrefs.length, 'no other kind of link in the box');
+  for (const h of hrefs) assert.ok(box.includes(h), h);
+  // Links that leave the site open in a new tab without handing over the page.
+  for (const m of box.matchAll(/target: '_blank'/g)) assert.match(box.slice(m.index, m.index + 40), /rel: 'noopener'/);
+  assert.equal([...box.matchAll(/target: '_blank'/g)].length, 4);
+  // The row checks that keep a bad link out of the box.
+  const lib = codeOf('assets/places-lib.js');
+  assert.match(lib, /startsWith\('https:\/\/'\)|https:/);
+});
+
+test('a place card has who can shop, phone, official page, directions (only with a position), the date and deal links; no logos', () => {
+  const box = codeOf('assets/places-box.js');
+  assert.match(box, /whoCanShop\(kind\?\.access \?\? null\)/);
+  assert.match(box, /`Call \$\{place\.phone\}`/);
+  assert.match(box, /'Official page'/);
+  assert.match(box, /placed\s*\?\s*el\(\s*'a',[\s\S]*?'Directions'/);
+  assert.match(box, /`Checked \$\{formatDate\(place\.checked\)\}`/);
+  assert.match(box, /'Related deals'/);
+  // Deals are looked up in the website's own list, never copied from the file, and a deal that has ended is left out.
+  assert.match(box, /all\.get\(id\)/);
+  assert.match(box, /!isExpired\(d, today\)/);
+  assert.ok(!/Image|logo/i.test(box), 'plain text names, no logos');
+  // Only a place that has a position can be shown on the map, so only its card is a button.
+  assert.match(box, /placed && !isSelected/);
+  // Picked tiles have a check mark as well as a fill.
+  assert.match(box, /icon\('check', 'tile-check'\)/);
+  assert.match(box, /'aria-pressed': String\(picked\.includes\(g\.key\)\)/);
+  assert.match(box, /Select one or all that apply/);
+  // The not-a-deal line is the file's own, with ours as a fallback.
+  assert.match(box, /This is a list of places, not deals or endorsements\./);
+  assert.match(box, /note \|\| FALLBACK_NOTE/);
+});
+
+test('the privacy policy and the delete-your-data page say what the Military places box asks for, downloads and keeps', () => {
+  const privacy = read('privacy.html');
+  assert.equal([...privacy.matchAll(/<strong>Military places list\.<\/strong>/g)].length, 2, 'one bullet for the app and one for the website');
+  assert.ok(privacy.includes('the App does three things over the internet. None of them sends your location.'));
+  assert.ok(privacy.includes('only when you first open the box, and then checks for a new copy at most about once a week'));
+  assert.ok(privacy.includes('the page downloads the list, one public file for the whole country, the same for everyone, only when you open the box'));
+  assert.ok(privacy.includes('a request that downloads nothing'));
+  assert.equal([...privacy.matchAll(/the store’s or place’s location/g)].length, 2, 'Directions in the app and on the website');
+  assert.equal([...privacy.matchAll(/military places list/gi)].length >= 7, true, 'the list is named in every place the store list is');
+  assert.ok(privacy.includes('saved store list, military places list, and map images, or uninstall the App'));
+  const del = read('delete-account.html');
+  assert.equal([...del.matchAll(/military places list/g)].length, 4);
 });
 
 // ===========================================================================================
