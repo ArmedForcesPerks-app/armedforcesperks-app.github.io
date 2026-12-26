@@ -257,6 +257,24 @@ def wide_windows(raw, summary, max_w=8):
     return [w for sc, w in found[:max_w] if sc >= 3]
 
 
+RISK = {
+    'guns': re.compile(r"\b(firearms?|ammo|ammunition|handguns?|rifles?|pistols?|shotguns?|concealed carry|gun (?:shop|store|range|safes?|sales))\b", re.I),
+    'medical': re.compile(r"\b(botox|dermal fillers?|injectables?|iv (?:therapy|drip|hydration|infusions?)|hormone (?:therapy|replacement)|bioidentical|testosterone|trt|semaglutide|tirzepatide|glp-?1|weight[- ]loss (?:program|injections?|medications?|clinic)|medical weight|peptides?|prescriptions?|med(?:ical)? ?spa|vitamin (?:shots?|injections?)|b-?12 (?:shots?|injections?)|ketamine|coolsculpt\w*|microneedling)\b", re.I),
+    'tobacco': re.compile(r"\b(tobacco|cigars?|vape|vaping|e-?cig\w*|smoke ?shops?|cannabis|marijuana|dispensary|cbd|thc|kratom|hookah|delta-?8)\b", re.I),
+    'alcohol': re.compile(r"\b(winery|wineries|brewery|breweries|distillery|distilleries|liquor (?:store|shop)|tasting room|taproom|homebrew\w*|wine club|beer club)\b", re.I),
+}
+
+
+def risk_scan(raw):
+    out = {}
+    for cat, rx in RISK.items():
+        ms = list(rx.finditer(raw))
+        if ms:
+            m = ms[0]
+            out[cat] = {'n': len(ms), 'ex': raw[max(0, m.start() - 60):m.end() + 60]}
+    return out
+
+
 def read_all(items):
     urls = sorted({it['src'] for it in items})
     print(f'reading {len(urls)} pages', flush=True)
@@ -281,6 +299,8 @@ def main():
     mode = sys.argv[3] if len(sys.argv) > 3 else ''
     if 'geo' in os.path.basename(src):
         mode = '--geo-only'
+    elif 'pages' in os.path.basename(src):
+        mode = '--pages-only'
     items = json.load(open(src, encoding='utf-8'))
     with cf.ThreadPoolExecutor(2) as ex:
         fg = ex.submit(lambda: {} if mode == '--pages-only' else geocode_all(items))
@@ -301,7 +321,7 @@ def main():
                 cands = candidates(raw, it['summary'])
                 negs = [m.group(0) for m in re.finditer(r"[^.!?|]{0,120}\b(?:military|veterans?)\b[^.!?|]{0,120}", raw, re.I) if NEG.search(m.group(0))][:2]
                 r['page'] = {'ok': True, 'len': len(raw), 'bot': bool(BOT.search(raw[:600])), 'mil': len(MIL.findall(raw)),
-                             'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
+                             'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'risk': risk_scan(raw), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
                              'city_on_page': R.norm(it['city']) in nt}
         res[k] = r
     ok = sum(1 for r in res.values() if r.get('page', {}).get('ok'))
