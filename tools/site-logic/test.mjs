@@ -763,7 +763,34 @@ test('the legal and privacy wording: commas in lists, "state" beside city and ZI
   // change both or neither.
   const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
   assert.equal(pages.length, 12);
-  const plain = (file) => read(file).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+  // The words a page shows: a plain walk over the text that steps past tags, comments, scripts, and styles (not a security filter).
+  const plain = (file) => {
+    const html = read(file);
+    const lower = html.toLowerCase();
+    let text = '';
+    let i = 0;
+    while (i < html.length) {
+      if (html[i] !== '<') {
+        text += html[i++];
+        continue;
+      }
+      text += ' ';
+      if (html.startsWith('<!--', i)) {
+        const end = html.indexOf('-->', i);
+        i = end === -1 ? html.length : end + 3;
+        continue;
+      }
+      const rawName = ['script', 'style'].find((name) => lower.startsWith(`<${name}`, i));
+      const end = html.indexOf('>', i);
+      i = end === -1 ? html.length : end + 1;
+      if (rawName) {
+        const close = lower.indexOf(`</${rawName}`, i);
+        const closeEnd = close === -1 ? -1 : html.indexOf('>', close);
+        i = closeEnd === -1 ? html.length : closeEnd + 1;
+      }
+    }
+    return text.replace(/\s+/g, ' ');
+  };
   for (const page of pages) {
     // The notice in the footer of every page, the name of the map tab, and the apostrophe are written one way.
     assert.ok(read(page).includes('not legal, financial, tax, medical, or official benefits advice'), `${page}: footer notice`);
