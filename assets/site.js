@@ -213,9 +213,9 @@
   var NEVER_SEND = [
     'Social Security number',
     'DoD ID number or military ID card',
-    'DD-214, orders or other official documents',
+    'DD-214, orders, or other official documents',
     'Medical records or VA claim details',
-    'Passwords, bank account or card numbers',
+    'Passwords, bank account, or card numbers',
   ];
 
   /** The link, but only if it really is an email (mailto:) link; anything else gives an empty text. */

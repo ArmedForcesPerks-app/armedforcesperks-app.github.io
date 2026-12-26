@@ -102,7 +102,7 @@ export function openRegister(deal) {
     ),
     el('p', {
       class: 'reg-small',
-      text: `Last checked ${formatDate(deal.lastConfirmed)}. This is a plain summary of the business’s own page. It is not a coupon, a code or proof of anything, and the business decides who qualifies. Offers can change, so the cashier’s answer wins.`,
+      text: `Last checked ${formatDate(deal.lastConfirmed)}. This is a plain summary of the business’s own page. It is not a coupon, a code, or proof of anything, and the business decides who qualifies. Offers can change, so the cashier’s answer wins.`,
     }),
     el('button', { type: 'button', class: 'btn btn-secondary btn-block', 'data-close': '' }, 'Close'),
   );
