@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { addFromLocators, addressGuessed, applyCorrections, addressKey, buildQuery, choosePoint, guardAgainstDrops, isClosed, labelFor, loadBrands, loadLocalShops, localQuery, localRows, locatorLabel, planRun, shopKey, shopsFingerprint, toStores, brandFor } from './build.mjs';
+import { fileURLToPath } from 'node:url';
+import { addFromLocators, addressGuessed, applyCorrections, addressKey, buildQuery, choosePoint, guardAgainstDrops, isClosed, labelFor, loadBrands, loadLocalShops, localQuery, localRows, locatorLabel, planRun, removedKeys, shopKey, shopsFingerprint, toStores, brandFor } from './build.mjs';
 
 const brands = loadBrands(JSON.parse(readFileSync(new URL('./brands.json', import.meta.url), 'utf8')));
 const idx = (key) => brands.findIndex((b) => b.key === key);
@@ -613,6 +614,60 @@ test('local shops leave the map when closed, renamed, gone from OpenStreetMap or
   const offline = localRows(shops, null, status);
   assert.equal(offline.rows.length, 6);
   assert.deepEqual(offline.rows.find((r) => r[2] === 'Big City Diner').slice(0, 2), [21.3, -157.8]);
+});
+
+test('shops taken off the map on purpose stay off, even listed again, whatever their offer page and OpenStreetMap say', () => {
+  const shop = (osm, name) => ({ osm, name, category: 'Food and Restaurants', offer: '10% off', source: 'https://x.example.com', quote: 'q', checked: '2026-11-27', lat: 21.3, lon: -157.8, label: 'Honolulu, HI' });
+  const placed = { ...shop('n9', 'Joe Liquor Main Street'), id: 'addr:joe-liquor-main-street' };
+  delete placed.osm;
+  const shops = [shop('n1', 'Big City Diner'), shop('n2', 'Island Brewing'), placed];
+  const elements = [
+    { type: 'node', id: 1, lat: 21.4, lon: -157.74, tags: { amenity: 'restaurant', name: 'Big City Diner' } },
+    { type: 'node', id: 2, lat: 21.5, lon: -157.7, tags: { craft: 'brewery', name: 'Island Brewing' } },
+  ];
+  // The offer page still shows both offers and OpenStreetMap still has the brewery: the monthly check would keep them.
+  const status = { shops: { n1: { seen: '2026-12-27', misses: 0 }, n2: { seen: '2026-12-27', misses: 0 }, 'addr:joe-liquor-main-street': { seen: '2026-12-27', misses: 0 } } };
+  assert.deepEqual(localRows(shops, elements, status).rows.map((r) => r[2]).sort(), ['Big City Diner', 'Island Brewing', 'Joe Liquor Main Street']);
+  const removed = removedKeys({ shops: [{ osm: 'n2', name: 'Island Brewing', why: 'x' }, { id: 'addr:joe-liquor-main-street', name: 'Joe Liquor Main Street', why: 'x' }] });
+  assert.deepEqual([...removed].sort(), ['addr:joe-liquor-main-street', 'n2']);
+  const { rows, dropped } = localRows(shops, elements, status, removed);
+  assert.deepEqual(rows.map((r) => r[2]), ['Big City Diner']);
+  assert.equal(dropped.length, 2);
+  assert.ok(dropped.every((d) => /taken off the map on purpose/.test(d)));
+  // Offline too (the saved positions are used): still off.
+  assert.deepEqual(localRows(shops, null, status, removed).rows.map((r) => r[2]), ['Big City Diner']);
+  // The list itself is checked like the others.
+  assert.throws(() => removedKeys({}), /no shops/);
+  assert.throws(() => removedKeys({ shops: [{ osm: '12', name: 'A', why: 'x' }] }), /osm id or an addr/);
+  assert.throws(() => removedKeys({ shops: [{ osm: 'n1', name: 'A' }] }), /name and why/);
+  assert.throws(() => removedKeys({ shops: [{ osm: 'n1', name: 'A', why: 'x' }, { osm: 'n1', name: 'B', why: 'x' }] }), /listed twice/);
+  assert.throws(() => removedKeys({ shops: [{ osm: 'n1', id: 'addr:a', name: 'A', why: 'x' }] }), /keep one/);
+});
+
+test('the shops taken off the map on purpose are not on the published map, the build leaves them off, and the monthly offer check skips them', () => {
+  const root = fileURLToPath(new URL('../..', import.meta.url));
+  const removedFile = JSON.parse(readFileSync(new URL('../local-shops/removed.json', import.meta.url), 'utf8'));
+  const keys = removedKeys(removedFile);
+  assert.ok(keys.size >= 17, 'the 17 pins Chris ruled out on Dec 26, 2026 (alcohol sellers and medical treatments)');
+  // Not on the published map (data/locations.json): the build leaves them off, so a rebuild keeps it that way.
+  const published = JSON.parse(readFileSync(new URL('../../data/locations.json', import.meta.url), 'utf8'));
+  for (const r of removedFile.shops) assert.ok(!published.local.some((p) => p[2] === r.name && p[3] === r.label), `${r.name} (${r.label}) is on the published map`);
+  // The build: whatever is in shops.json, none of them is published.
+  const shops = loadLocalShops(JSON.parse(readFileSync(new URL('../local-shops/shops.json', import.meta.url), 'utf8')));
+  const { rows } = localRows(shops, null, null, keys);
+  for (const r of removedFile.shops) assert.ok(!rows.some((row) => row[2] === r.name && row[3] === r.label), r.name);
+  assert.equal(rows.length, shops.filter((s) => !keys.has(shopKey(s))).length);
+  // The monthly offer check (recheck.py) never reads or records them, so a good offer page cannot put one back.
+  const py = spawnSync(
+    'python3',
+    ['-c', "import json, sys; sys.path.insert(0, 'tools/local-shops'); import recheck; shops = json.load(open('tools/local-shops/shops.json'))['shops']; removed = recheck.removed_keys(); print(json.dumps({'removed': sorted(removed), 'live': [recheck.shop_key(s) for s in recheck.live_shops(shops, removed)]}))"],
+    { cwd: root, encoding: 'utf8' },
+  );
+  assert.equal(py.status, 0, py.stderr);
+  const seen = JSON.parse(py.stdout);
+  assert.deepEqual(seen.removed, [...keys].sort());
+  assert.equal(seen.live.filter((k) => keys.has(k)).length, 0);
+  assert.equal(seen.live.length, shops.filter((s) => !keys.has(shopKey(s))).length);
 });
 
 test('the daily run: a full download once the list is old, else the missing chains, else only the local shops if shops.json changed', () => {

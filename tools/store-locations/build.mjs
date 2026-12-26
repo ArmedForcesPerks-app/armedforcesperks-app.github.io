@@ -35,6 +35,8 @@ const CORRECTIONS = join(HERE, 'corrections.json');
 // Local businesses with a military discount, checked by hand (see tools/local-shops/).
 const LOCAL_SHOPS = join(ROOT, 'tools', 'local-shops', 'shops.json');
 const LOCAL_STATUS = join(ROOT, 'data', 'local-shops-status.json');
+// Shops taken off the map on purpose (the app does not list alcohol sellers or medical treatments for now). Never published again.
+const LOCAL_REMOVED = join(ROOT, 'tools', 'local-shops', 'removed.json');
 /**
  * Which chains the last run couldn't download (or got from an out-of-date server); filled in daily.
  * Also the fingerprint of the shops.json the published local shops came from ("localShops").
@@ -984,6 +986,26 @@ export function loadLocalShops(raw) {
   });
 }
 
+/**
+ * The keys (OSM ID or addr: ID, like shops.json) of the shops taken off the map on purpose, from tools/local-shops/removed.json.
+ * localRows leaves every one of them off, even if it is still in shops.json or is added there again, and recheck.py skips them.
+ */
+export function removedKeys(raw) {
+  const list = raw?.shops;
+  if (!Array.isArray(list)) throw new Error('removed.json has no shops');
+  const keys = new Set();
+  list.forEach((r, i) => {
+    const where = `removed[${i}] (${r?.name})`;
+    const key = shopKey(r ?? {});
+    if (typeof key !== 'string' || !(/^[nwr]\d+$/.test(key) || ADDRESS_ID.test(key))) throw new Error(`${where}: needs an osm id or an addr: id`);
+    if (r.osm !== undefined && r.id !== undefined) throw new Error(`${where}: has an osm id and an addr: id; keep one`);
+    if (typeof r.name !== 'string' || !r.name.trim() || typeof r.why !== 'string' || !r.why.trim()) throw new Error(`${where}: name and why are required`);
+    if (keys.has(key)) throw new Error(`${where}: listed twice`);
+    keys.add(key);
+  });
+  return keys;
+}
+
 /** Overpass query for the shops' current OSM entries, by ID (shops placed by street address aren't asked for). */
 export function localQuery(shops) {
   const ids = (t) => shops.filter((s) => s.osm?.[0] === t).map((s) => s.osm.slice(1));
@@ -1009,12 +1031,17 @@ function nameWords(n) {
  * are used). status: data/local-shops-status.json from the monthly offer check. A shop placed by
  * its street address (not on OpenStreetMap) keeps its saved position; only the offer check applies.
  */
-export function localRows(shops, elements, status) {
+export function localRows(shops, elements, status, removed = new Set()) {
   const byId = new Map();
   for (const el of elements ?? []) byId.set(`${el.type?.[0]}${el.id}`, el);
   const rows = [];
   const dropped = [];
   for (const s of shops) {
+    // Taken off the map on purpose: nothing below can put it back (not an offer check, not OpenStreetMap).
+    if (removed.has(shopKey(s))) {
+      dropped.push(`${s.name}, ${s.label}: taken off the map on purpose (tools/local-shops/removed.json)`);
+      continue;
+    }
     const checks = status?.shops?.[shopKey(s)];
     const misses = checks?.misses ?? 0;
     if (misses >= LOCAL_MAX_MISSES) {
@@ -1417,7 +1444,8 @@ async function buildLocal(shops, download) {
       log(`Local shops: OpenStreetMap download failed (${e.message}); using their saved positions.`);
     }
   }
-  return { ...localRows(shops, elements, status), downloaded: elements !== null };
+  const removed = existsSync(LOCAL_REMOVED) ? removedKeys(JSON.parse(readFileSync(LOCAL_REMOVED, 'utf8'))) : new Set();
+  return { ...localRows(shops, elements, status, removed), downloaded: elements !== null };
 }
 
 /** The run report: printed, added to the GitHub run summary, and saved for --report. */
