@@ -954,3 +954,25 @@ test('the Deals page folds its two legal notes into one closed row, word for wor
     assert.ok(footer.includes('marked "Paid link"'), `${page}: the paid-link notice is in the footer`);
   }
 });
+
+test('on a phone the top menu leaves Contact out so it fits one row, and every page keeps Contact in its footer', () => {
+  // Chris (Dec 26): on phones the menu wrapped onto two rows up to about 400 px wide. Contact leaves the top bar on a phone (the
+  // site's phone width, 640 px and under) and stays in the footer of every page; a computer keeps the full menu.
+  const css = read('assets/style.css');
+  const phone = css.indexOf('@media (max-width:640px){');
+  assert.ok(phone > 0, 'the phone block is there');
+  const rule = '.nav a[href="/contact.html"]{display:none}';
+  const at = css.indexOf(rule);
+  assert.ok(at > phone, 'the rule is inside the phone block');
+  assert.equal(css.indexOf(rule, at + 1), -1, 'and only there');
+  assert.ok(at < css.indexOf('\n@media', phone + 1), 'before the next block starts');
+  for (const page of readdirSync(root).filter((f) => f.endsWith('.html'))) {
+    const html = read(page);
+    const navStart = html.indexOf('<nav class="nav"');
+    const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
+    assert.ok(nav.includes('<a href="/contact.html"'), `${page}: a computer still sees Contact in the top menu`);
+    assert.ok(nav.indexOf('<a href="/contact.html"') > nav.indexOf('<a href="/saved.html"'), `${page}: Contact is the last link, so hiding it leaves the five main pages in order`);
+    const footer = html.split('<footer')[1] ?? '';
+    assert.ok(footer.includes('<li><a href="/contact.html">Contact</a></li>'), `${page}: the footer has a Contact link`);
+  }
+});

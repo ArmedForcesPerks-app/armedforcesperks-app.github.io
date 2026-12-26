@@ -1008,6 +1008,9 @@ a.tile:hover{color:var(--text)}
   .brand{flex:0 1 100%;max-width:360px;margin:0 auto}
   .nav{justify-content:center;gap:0}
   .nav a{font-size:.88rem;padding:.2rem .55rem;min-height:34px}
+  /* On a phone the menu holds the five main pages on one row. Contact leaves the top bar here (Chris, Dec 26) and
+     stays in the footer of every page; a computer keeps the full menu. */
+  .nav a[href="/contact.html"]{display:none}
   .hero{padding:1rem 0 .25rem}
   .hero-home{padding:1.5rem 1.15rem 1.6rem}
   .hero-home::before{width:190px;height:190px;right:-30px;top:-36px}
@@ -1019,6 +1022,10 @@ a.tile:hover{color:var(--text)}
   .badge-row .btn{flex:1 1 100%}
   .sheet{margin-top:max(16px,6vh)}
   .sheet-body{padding:16px 16px 14px}
+}
+/* The narrowest phones (320 px): a little less room around each of the five menu words keeps them on one row. */
+@media (max-width:350px){
+  .nav a{padding:.2rem .45rem}
 }
 /* A short window (a phone turned sideways): a bar that follows would leave too little room to read. */
 @media (max-height:520px){
