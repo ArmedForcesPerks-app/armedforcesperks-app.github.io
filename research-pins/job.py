@@ -5,7 +5,7 @@
   2. reads the business's own offer page the way tools/local-shops/recheck.py reads it (robots.txt honored,
      one request at a time per website, 1.5 s pause) and lists the sentences that name the military offer,
   3. checks that each literal quote saved in the deal row is on the page, and whether the street shows on the page.
-Writes research-pins/out.json. Usage: python3 research-pins/job.py in.json out.json [--pages-only|--geo-only]"""
+Writes research-pins/out.json. Usage: python3 research-pins/job.py in.json out.json [--pages-only|--geo-only|--osm-only]"""
 import csv, concurrent.futures as cf, io, json, os, re, sys, time, urllib.parse, urllib.request, uuid
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'local-shops'))
@@ -153,12 +153,52 @@ def road_ok(q, r):
     return a == b or set(a) <= set(b) or set(b) <= set(a)
 
 
+_DIRW = {'n': 'n', 'north': 'n', 's': 's', 'south': 's', 'e': 'e', 'east': 'e', 'w': 'w', 'west': 'w', 'ne': 'ne', 'northeast': 'ne', 'nw': 'nw', 'northwest': 'nw',
+         'se': 'se', 'southeast': 'se', 'sw': 'sw', 'southwest': 'sw'}
+
+
+def dir_axes(street):
+    """North/south and east/west letters a street names right after the number or as its last word ("127 S Water St", "1656 Basin St SW")."""
+    toks = re.sub(r"[^a-z0-9 ]+", ' ', (street or '').lower()).split()
+    found = []
+    if len(toks) > 2 and toks[0].isdigit() and toks[1] in _DIRW:
+        found.append(_DIRW[toks[1]])
+    if len(toks) > 2 and toks[-1] in _DIRW:
+        found.append(_DIRW[toks[-1]])
+    return ({c for d in found for c in d if c in 'ns'}, {c for d in found for c in d if c in 'ew'})
+
+
+def dir_conflict(q, r):
+    """True when both streets name a direction on the same axis and the directions differ (S Water St vs N Water St)."""
+    a, b = dir_axes(q), dir_axes(r)
+    return bool((a[0] and b[0] and a[0] != b[0]) or (a[1] and b[1] and a[1] != b[1]))
+
+
+_STREET_TYPES = {'street', 'avenue', 'boulevard', 'road', 'drive', 'lane', 'parkway', 'highway', 'court', 'place', 'circle', 'trail', 'square', 'terrace', 'way', 'loop', 'pike', 'expressway', 'freeway'}
+
+
+def _strict_core(s):
+    toks = [t for t in re.sub(r"[^a-z0-9 ]+", ' ', (s or '').lower().replace("'", '')).split()]
+    toks = [_ORD.get(t, t) for t in toks]
+    toks = [_ABBR.get(t, t) for t in toks]
+    toks = [re.sub(r'(\d+)(?:st|nd|rd|th)$', r'\1', t) for t in toks]
+    return ''.join(t for t in toks if t not in _DIRS and t not in _STREET_TYPES)
+
+
+def strict_road_ok(q, r):
+    """Same street name (spelling slips allowed); a longer or different name ("Anastasia Park" for "Anastasia") does not count."""
+    import difflib
+    a = _strict_core(re.sub(r'^\s*\d+[A-Za-z]?\s+', '', q or ''))
+    b = _strict_core(r)
+    return bool(a and b and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.85))
+
+
 def house_num(street):
     m = re.match(r"\s*(\d+)", street or '')
     return m.group(1) if m else None
 
 
-def nominatim_one(it):
+def nominatim_one(it, strict=False):
     """Accepts a result only when its house number and street match and it is in the right state."""
     num = house_num(it['street'])
     if not num:
@@ -184,7 +224,9 @@ def nominatim_one(it):
             if not hn or hn.group(0) != num:
                 continue
             road = a.get('road') or a.get('pedestrian') or a.get('footway') or a.get('highway') or ''
-            if not road_ok(it['street'], road):
+            if not (strict_road_ok(it['street'], road) if strict else road_ok(it['street'], road)):
+                continue
+            if dir_conflict(it['street'], f"{a['house_number']} {road}"):
                 continue
             if a.get('state') != st_full:
                 continue
@@ -194,16 +236,32 @@ def nominatim_one(it):
     return {'match': 'nominatim_no_match'}
 
 
+def osm_only(items):
+    """OpenStreetMap search only, strict about the street name and the direction (for rows whose Census match was on the wrong street or side)."""
+    out = {}
+    for n, it in enumerate(items, 1):
+        out[it['k']] = nominatim_one(it, strict=True)
+        if n % 10 == 0:
+            print(f'  openstreetmap {n}/{len(items)}', flush=True)
+    return out
+
+
 def geocode_all(items):
     geo = geocode(items)
-    miss = [it for it in items if (geo.get(it['k']) or {}).get('match') != 'Match']
-    print(f'census missed {len(miss)} of {len(items)}; trying OpenStreetMap search', flush=True)
+    def other_side(it):
+        g0 = geo.get(it['k']) or {}
+        return g0.get('match') == 'Match' and dir_conflict(it['street'], (g0.get('matched') or '').split(',')[0])
+    miss = [it for it in items if (geo.get(it['k']) or {}).get('match') != 'Match' or other_side(it)]
+    print(f'census missed or put it on the other side of the street for {len(miss)} of {len(items)}; trying OpenStreetMap search', flush=True)
     for n, it in enumerate(miss, 1):
         g = nominatim_one(it)
         if g['match'] == 'Match':
             geo[it['k']] = g
         else:
-            geo.setdefault(it['k'], {'match': 'none'})['nominatim'] = g['match']
+            g0 = geo.setdefault(it['k'], {'match': 'none'})
+            g0['nominatim'] = g['match']
+            if other_side(it):
+                g0['dir_conflict'] = True
         if n % 25 == 0:
             print(f'  openstreetmap {n}/{len(miss)}', flush=True)
     return geo
@@ -297,14 +355,16 @@ def read_all(items):
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     mode = sys.argv[3] if len(sys.argv) > 3 else ''
-    if 'geo' in os.path.basename(src):
+    if 'osm' in os.path.basename(src):
+        mode = '--osm-only'
+    elif 'geo' in os.path.basename(src):
         mode = '--geo-only'
     elif 'pages' in os.path.basename(src):
         mode = '--pages-only'
     items = json.load(open(src, encoding='utf-8'))
     with cf.ThreadPoolExecutor(2) as ex:
-        fg = ex.submit(lambda: {} if mode == '--pages-only' else geocode_all(items))
-        fp = ex.submit(lambda: {} if mode == '--geo-only' else read_all(items))
+        fg = ex.submit(lambda: {} if mode == '--pages-only' else (osm_only(items) if mode == '--osm-only' else geocode_all(items)))
+        fp = ex.submit(lambda: {} if mode in ('--geo-only', '--osm-only') else read_all(items))
         geo, pages = fg.result(), fp.result()
     res = {}
     stats = {}
@@ -312,7 +372,7 @@ def main():
         k = it['k']
         r = {'geo': geo.get(k, {'match': 'none'})}
         raw, err = pages.get(it['src'], (None, 'not read'))
-        if mode != '--geo-only':
+        if mode not in ('--geo-only', '--osm-only'):
             if raw is None:
                 r['page'] = {'ok': False, 'err': err}
             else:
