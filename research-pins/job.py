@@ -320,6 +320,7 @@ RISK = {
     'medical': re.compile(r"\b(botox|dermal fillers?|injectables?|iv (?:therapy|drip|hydration|infusions?)|hormone (?:therapy|replacement)|bioidentical|testosterone|trt|semaglutide|tirzepatide|glp-?1|weight[- ]loss (?:program|injections?|medications?|clinic)|medical weight|peptides?|prescriptions?|med(?:ical)? ?spa|vitamin (?:shots?|injections?)|b-?12 (?:shots?|injections?)|ketamine|coolsculpt\w*|microneedling)\b", re.I),
     'tobacco': re.compile(r"\b(tobacco|cigars?|vape|vaping|e-?cig\w*|smoke ?shops?|cannabis|marijuana|dispensary|cbd|thc|kratom|hookah|delta-?8)\b", re.I),
     'alcohol': re.compile(r"\b(winery|wineries|brewery|breweries|distillery|distilleries|liquor (?:store|shop)|tasting room|taproom|homebrew\w*|wine club|beer club)\b", re.I),
+    'hunting': re.compile(r"\b(hunting|bow ?hunting|archery|guns?|gunsmith\w*|sporting goods|gun ?racks?)\b", re.I),
 }
 
 
