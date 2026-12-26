@@ -736,7 +736,7 @@ test('the lists in plain screen text keep their commas, and plain text uses the 
     ['index.html', 'Ideas, missing deals, and fixes, straight to the creator'],
     ['index.html', 'Affiliate, ambassador, and other disclosures'],
     ['deals.html', 'Every deal, freebie, and perk'],
-    ['deals.html', 'retirees, and military families'],
+    ['deals.html', 'Every deal, freebie, and perk in the app, with source links and last-checked dates.'],
     ['deals.html', 'then grants, aid, and payments, then everything else'],
     ['assets/deals.js', "dollarsPaid: 'Grants, aid, and payments'"],
     ['free.html', 'Free items, services, admission, and benefits for every group on this site.'],
@@ -903,4 +903,29 @@ test('every page that has a way to email us shows the "before you email us" noti
     assert.match(read(file), /<script src="\/assets\/site\.js" defer><\/script>/, `${file} loads site.js`);
   }
   assert.ok(statSync(join(root, 'assets/site.js')).size > 0);
+});
+
+test('the Deals page folds its two legal notes into one closed row, word for word, and every footer still carries them', () => {
+  // Chris (Dec 26): fold both notes into one row people tap to open, and shorten the headline, so the search box and the first
+  // deals are not two screens down on a phone. The wording inside the row did not change; the footer of every page has the notices too.
+  const html = read('deals.html');
+  const fold = html.match(/<details class="fold notes-fold" id="disclosure">([\s\S]*?)<\/details>/);
+  assert.ok(fold, 'the two notes are one <details> row');
+  assert.equal(/\sopen[\s>=]/.test(fold[0].slice(0, fold[0].indexOf('>') + 1)), false, 'the row is closed until someone taps it');
+  const label = fold[1].match(/<summary>([\s\S]*?)<\/summary>/)[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.equal(label, 'Independent, not official. Ads and paid links.');
+  const body = fold[1].replace(/\s+/g, ' ');
+  assert.ok(body.includes('<p><strong>Independent, not official.</strong> Armed Forces Perks is not affiliated with or endorsed by the Department of Defense, the VA, any branch of service, or any government agency.</p>'));
+  assert.ok(body.includes('<p><strong>Ads and paid links.</strong> Some deal links, in our app and on this website, may be affiliate or ambassador links, marked <strong>"Paid link"</strong>. If you buy after using one, we may earn a commission or other compensation from the business or its affiliate network, at no extra cost to you. What we earn never decides which deals we list or where they appear. <a href="/disclosures.html">Affiliate and ambassador disclosure</a>.</p>'));
+  assert.equal(html.includes('class="note disclose"'), false, 'no open copy of the notes is left above the list');
+  // The headline stays short: a promise, the heading, one sentence, and the no-catch line.
+  const hero = html.match(/<div class="hero-card">([\s\S]*?)<\/div>/)[1];
+  assert.equal((hero.match(/<p /g) ?? []).length, 3);
+  assert.ok(hero.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').length < 230, 'the headline box grew long again');
+  for (const page of readdirSync(root).filter((f) => f.endsWith('.html'))) {
+    const footer = read(page).split('<footer')[1] ?? '';
+    assert.ok(footer.includes('is not affiliated with, endorsed by, or sponsored by'), `${page}: the independent notice is in the footer`);
+    assert.ok(footer.includes('not legal, financial, tax, medical'), `${page}: the not-advice notice is in the footer`);
+    assert.ok(footer.includes('marked "Paid link"'), `${page}: the paid-link notice is in the footer`);
+  }
 });
