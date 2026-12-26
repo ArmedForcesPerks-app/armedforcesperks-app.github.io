@@ -701,7 +701,9 @@ test('the life moment buttons on the home page say what the rules file says', ()
   // app. If the two drift apart, a person sees one name on the home page and another on the Deals page.
   const html = read('index.html');
   const buttons = [...html.matchAll(/<a class="moment"[^>]*data-moment="([a-z]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  const decode = (t) => t.replace(/&rsquo;/g, '’').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  // One pass, so a text like "&amp;quot;" is read once (as "&quot;") and never twice.
+  const entities = { rsquo: '’', amp: '&', quot: '"' };
+  const decode = (t) => t.replace(/&(rsquo|amp|quot);/g, (_, name) => entities[name]);
   assert.deepEqual(buttons.map((b) => b[1]), MOMENTS.map((m) => m.key), 'same buttons in the same order');
   for (const [tag, key, inner] of buttons) {
     const moment = MOMENTS.find((m) => m.key === key);
