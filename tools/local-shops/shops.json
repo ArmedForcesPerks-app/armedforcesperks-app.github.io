@@ -1322,18 +1322,6 @@
       "label": "61721 State Highway 74, Mountain Center, CA"
     },
     {
-      "id": "addr:padis-jewelry-napa",
-      "name": "Padis Jewelry",
-      "category": "Jewelry and Watches",
-      "offer": "Discount for active duty, reserve, veteran and retired military, National Guard, police, firefighters and EMTs (call or visit with documentation)",
-      "source": "https://www.padisgems.com/pages/military-first-responders",
-      "quote": "we extend discounts to all first responders and military - Active Duty, Reserves, Veterans and",
-      "checked": "2026-12-26",
-      "lat": 38.29759,
-      "lon": -122.28874,
-      "label": "1400 First Street, Napa, CA"
-    },
-    {
       "osm": "n6833067244",
       "name": "California Auto Body & Frame",
       "category": "Auto",
@@ -6429,8 +6417,8 @@
       "source": "https://www.aquariusmassageoasis.com/",
       "quote": "Book Now Special Offers & Discounts Military Discount Active duty and veterans receive $10 off any massage service.",
       "checked": "2026-12-26",
-      "lat": 36.04065,
-      "lon": -114.98836,
+      "lat": 36.03322,
+      "lon": -114.98332,
       "label": "127 S Water St, Henderson, NV"
     },
     {
@@ -7113,8 +7101,8 @@
       "source": "https://elementsmassage.com/north-edmond/massage-coupons",
       "quote": "15% off If you are a Firefighter, Police Officer or Military you are entitled to 15% off your massage session.",
       "checked": "2026-12-26",
-      "lat": 35.6403,
-      "lon": -97.46052,
+      "lat": 35.66739,
+      "lon": -97.46056,
       "label": "1321 N Bryant Ave, Edmond, OK"
     },
     {
