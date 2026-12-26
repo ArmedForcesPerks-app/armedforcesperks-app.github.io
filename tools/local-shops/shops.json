@@ -1094,6 +1094,18 @@
       "label": "2822 F Street, Bakersfield, CA"
     },
     {
+      "id": "addr:rawhide-ranch-summer-overnight-camp-bonsall",
+      "name": "Rawhide Ranch Summer Overnight Camp",
+      "category": "Child Care and Family",
+      "offer": "25% off summer overnight camp for active-duty military",
+      "source": "https://www.rawhideranch.com/summer-overnight-camp.html",
+      "quote": "NEW CAMPERS) Active-Duty Military Discount : 25% off ( Please email us in order to receive",
+      "checked": "2026-12-26",
+      "lat": 33.29405,
+      "lon": -117.18011,
+      "label": "6987 West Lilac Road, Bonsall, CA"
+    },
+    {
       "id": "addr:blong-pilates-carlsbad",
       "name": "b.long Pilates Carlsbad",
       "category": "Outdoors and Fitness",
@@ -4526,6 +4538,18 @@
       "label": "187 Crystal Lake Avenue, Lake Mary, FL"
     },
     {
+      "id": "addr:camp-frontier-lake-wales",
+      "name": "Camp Frontier",
+      "category": "Child Care and Family",
+      "offer": "$100 per week off overnight camp for each camper whose mother or father is active-duty or retired U.S. military",
+      "source": "https://www.campfrontier.com/sessions-tuition",
+      "quote": "$100 per week Military Discount For each Camper whose mother or father is active-duty or retired U.S. military.",
+      "checked": "2026-12-26",
+      "lat": 27.92982,
+      "lon": -81.60813,
+      "label": "22000 US Hwy 27, Lake Wales, FL"
+    },
+    {
       "id": "addr:marathon-barber-studio-lake-wales",
       "name": "Marathon Barber Studio",
       "category": "Personal Care",
@@ -7358,6 +7382,18 @@
       "label": "7 Mayton Court, Halethorpe, MD"
     },
     {
+      "id": "addr:live-spa-hanover",
+      "name": "Live! Spa",
+      "category": "Personal Care",
+      "offer": "10% off all services and retail for veterans, active duty military, Army and Air National Guard, Armed Forces Reserves, and military and veteran spouses",
+      "source": "https://www.livech.com/maryland/hotel/live-spa/spa-specials",
+      "quote": "Spa® offers 10% off all services and retail to Veterans, Active Duty Military, members of the Army Nation Guard &",
+      "checked": "2026-12-26",
+      "lat": 39.15712,
+      "lon": -76.72119,
+      "label": "7002 Arundel Mills Circle, Hanover, MD"
+    },
+    {
       "id": "addr:spa-in-the-valley-hunt-valley",
       "name": "Spa in The Valley",
       "category": "Personal Care",
@@ -9566,6 +9602,18 @@
       "label": "8 Fairview Avenue, Little Silver, NJ"
     },
     {
+      "id": "addr:camp-coconuts-marlboro",
+      "name": "Camp Coconuts",
+      "category": "Child Care and Family",
+      "offer": "10% tuition discount for active duty military families",
+      "source": "https://www.campcoconuts.com/dates---rates.html",
+      "quote": "2nd, 3rd, 4th campers 10% Active Duty Military Families 15% Discount for Marlboro",
+      "checked": "2026-12-26",
+      "lat": 40.31318,
+      "lon": -74.22445,
+      "label": "134 Vanderburg Rd, Marlboro, NJ"
+    },
+    {
       "id": "addr:johnsons-corner-farm-medford",
       "name": "Johnson's Corner Farm",
       "category": "Retail",
@@ -9612,6 +9660,18 @@
       "lat": 40.54776,
       "lon": -74.32733,
       "label": "53 US Route 1, Metuchen, NJ"
+    },
+    {
+      "id": "addr:camp-coconuts-middletown",
+      "name": "Camp Coconuts",
+      "category": "Child Care and Family",
+      "offer": "10% tuition discount for active duty military families",
+      "source": "https://www.campcoconuts.com/dates---rates.html",
+      "quote": "2nd, 3rd, 4th campers 10% Active Duty Military Families 15% Discount for Marlboro",
+      "checked": "2026-12-26",
+      "lat": 40.40618,
+      "lon": -74.12478,
+      "label": "205 Harmony Road, Middletown, NJ"
     },
     {
       "osm": "w1132581855",
@@ -9842,6 +9902,18 @@
       "label": "5800 S Valley View Blvd, Las Vegas, NV"
     },
     {
+      "id": "addr:milan-institute-student-salon-and-spa-las-vegas",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all hair, nail, and skin care services for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/las-vegas-nevada/",
+      "quote": "Senior Citizen & Military Discounts 20% Off All Hair, Nail & Skin Care Services",
+      "checked": "2026-12-26",
+      "lat": 36.20188,
+      "lon": -115.19841,
+      "label": "2250 North Rancho Drive, Las Vegas, NV"
+    },
+    {
       "osm": "w1236685710",
       "name": "Spoiled Laser",
       "category": "Personal Care",
@@ -9912,6 +9984,18 @@
       "lat": 39.58211,
       "lon": -119.73913,
       "label": "235 Los Altos Parkway, Sparks, NV"
+    },
+    {
+      "id": "addr:milan-institute-student-salon-and-spa-sparks",
+      "name": "Milan Institute Student Salon & Spa",
+      "category": "Personal Care",
+      "offer": "20% off all skin care services and $5 off any massage for military with a military ID",
+      "source": "https://milaninstitute.edu/student-salon-spa/reno-sparks-nevada/",
+      "quote": "Senior Citizen & Military Discounts $5 Off Any Massage* 20% Off All Skin Care",
+      "checked": "2026-12-26",
+      "lat": 39.52508,
+      "lon": -119.75825,
+      "label": "950 Industrial Way, Sparks, NV"
     },
     {
       "id": "addr:center-for-natural-wellness-school-of-massage-therapy-s",
@@ -12518,6 +12602,18 @@
       "label": "185 Buck Van Huss Road, Elizabethton, TN"
     },
     {
+      "id": "addr:camp-marymount-fairview",
+      "name": "Camp Marymount",
+      "category": "Child Care and Family",
+      "offer": "10% off tuition for any summer camp session for active-duty military families",
+      "source": "https://campmarymount.com/summer-camp/registration",
+      "quote": "Yes. All active-duty military families receive a 10% tuition discount for any summer camp",
+      "checked": "2026-12-26",
+      "lat": 36.00179,
+      "lon": -87.06633,
+      "label": "1318 Fairview Blvd, Fairview, TN"
+    },
+    {
       "osm": "n12719000672",
       "name": "Studio Tenn Theatre Company",
       "category": "Entertainment",
@@ -14630,6 +14726,18 @@
       "label": "346 West Broad Street, Falls Church, VA"
     },
     {
+      "id": "addr:camp-eagle-fincastle",
+      "name": "Camp Eagle",
+      "category": "Child Care and Family",
+      "offer": "$50 off tuition for each overnight camp week and $25 off each full week of day camp for active duty military personnel",
+      "source": "https://campeagleva.org/discounts",
+      "quote": "This offer is available to any active duty personnel. Active-duty personnel may sign up their camper and receive $50 off the",
+      "checked": "2026-12-26",
+      "lat": 37.53744,
+      "lon": -79.9028,
+      "label": "411 Camp Eagle Road, Fincastle, VA"
+    },
+    {
       "osm": "w388341845",
       "name": "Fort Monroe YMCA",
       "category": "Outdoors and Fitness",
@@ -15000,6 +15108,18 @@
       "lat": 36.8587435,
       "lon": -76.2506054,
       "label": "1401 Ballentine Boulevard, Norfolk, VA"
+    },
+    {
+      "id": "addr:the-market-and-blue-moon-taphouse-norfolk",
+      "name": "The Market and Blue Moon TapHouse",
+      "category": "Food and Restaurants",
+      "offer": "25% off all food and non-alcoholic beverages every Monday for active duty and retired military",
+      "source": "https://watersidedistrict.com/eat-and-drink/the-market/weekly-specials/military-mondays",
+      "quote": "Military Monday Active Duty and Retired Military receive 25% Off",
+      "checked": "2026-12-26",
+      "lat": 36.84485,
+      "lon": -76.29147,
+      "label": "333 Waterside Drive, Norfolk, VA"
     },
     {
       "id": "addr:trimmers-and-shears-barber-shop-norfolk",
@@ -16128,6 +16248,18 @@
       "lat": 48.28851,
       "lon": -122.64794,
       "label": "790 SE Pioneer Way, Oak Harbor, WA"
+    },
+    {
+      "id": "addr:black-lake-bible-camp-olympia",
+      "name": "Black Lake Bible Camp",
+      "category": "Child Care and Family",
+      "offer": "15% off for dependents of active-duty military with a military ID",
+      "source": "https://blbcolympia.com/family-camp",
+      "quote": "Military discount: 15% off for dependents of active-duty military",
+      "checked": "2026-12-26",
+      "lat": 46.98878,
+      "lon": -122.97125,
+      "label": "6521 Fairview Rd SW, Olympia, WA"
     },
     {
       "osm": "n9015680160",
