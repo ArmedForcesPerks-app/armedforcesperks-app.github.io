@@ -1082,3 +1082,47 @@ test('the "free to use" and "no ads" lines say what is true now, with no "today"
   }
   assert.ok(seen >= 6, `expected the free and no-ads sentences to be found (found ${seen})`);
 });
+
+test('every page carries the share preview tags, and they point at a real 1200 by 630 picture', () => {
+  // Chris (Dec 26): when a link to the site is sent in a text or posted, the preview shows the app icon on navy, the name, and
+  // "Military discounts, perks, and benefits": one picture for every page. Link apps remember a picture by its address, so if it
+  // is ever redrawn, keep it 1200 x 630 and small, and give the file a new name in every page at the same time.
+  const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
+  assert.equal(pages.length, 12);
+  const png = readFileSync(join(root, 'assets/share-preview.png'));
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'assets/share-preview.png is a PNG file');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], 'the size link previews expect');
+  assert.ok(png.length <= 200 * 1024, `the picture is ${png.length} bytes; some apps skip a preview picture over 300 KB`);
+  const metaOf = (html, attr, key) => {
+    const open = `<meta ${attr}="${key}" content="`;
+    const at = html.indexOf(open);
+    if (at === -1) return undefined;
+    assert.equal(html.indexOf(open, at + 1), -1, `${key} is written once`);
+    const from = at + open.length;
+    return html.slice(from, html.indexOf('"', from));
+  };
+  const titleOf = (html) => {
+    const from = html.indexOf('<title>') + '<title>'.length;
+    return html.slice(from, html.indexOf('</title>', from));
+  };
+  for (const page of pages) {
+    const html = read(page);
+    assert.equal(metaOf(html, 'property', 'og:image'), 'https://armedforcesperks.com/assets/share-preview.png', `${page}: og:image`);
+    assert.equal(metaOf(html, 'property', 'og:image:type'), 'image/png', `${page}: og:image:type`);
+    assert.equal(metaOf(html, 'property', 'og:image:width'), '1200', `${page}: og:image:width`);
+    assert.equal(metaOf(html, 'property', 'og:image:height'), '630', `${page}: og:image:height`);
+    const alt = metaOf(html, 'property', 'og:image:alt') ?? '';
+    assert.ok(alt.includes('Armed Forces Perks') && alt.includes('Military discounts, perks, and benefits'), `${page}: the picture's description`);
+    assert.equal(metaOf(html, 'property', 'og:site_name'), 'Armed Forces Perks', `${page}: og:site_name`);
+    assert.equal(metaOf(html, 'name', 'twitter:card'), 'summary_large_image', `${page}: twitter:card`);
+    assert.equal(metaOf(html, 'property', 'og:type'), 'website', `${page}: og:type`);
+    assert.equal(metaOf(html, 'property', 'og:title'), titleOf(html), `${page}: the preview title is the page title`);
+    assert.ok((metaOf(html, 'property', 'og:description') ?? '').length > 0, `${page}: og:description`);
+    // The pages that can be searched for say where they live; the two kept out of search (Saved, Page not found) do not.
+    const kept = page === 'saved.html' || page === '404.html';
+    assert.equal(html.includes('<meta name="robots" content="noindex">'), kept, `${page}: noindex only on Saved and Page not found`);
+    const address = metaOf(html, 'property', 'og:url');
+    if (kept) assert.equal(address, undefined, `${page}: no web address of its own`);
+    else assert.equal(html.includes(`<link rel="canonical" href="${address}">`), true, `${page}: og:url is the canonical address`);
+  }
+});
