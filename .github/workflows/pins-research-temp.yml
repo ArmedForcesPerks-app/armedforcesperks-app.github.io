@@ -1,0 +1,41 @@
+# TEMPORARY research runner (never merged into main): finds each candidate local business's position with the
+# U.S. Census geocoder and reads its own offer page the way the monthly recheck does. Results are saved to this branch.
+name: Pin research (temporary)
+
+on:
+  push:
+    branches: ['claude/project-thread-dwc594-research']
+    paths: ['research-pins/in*.json', 'research-pins/job.py', '.github/workflows/pins-research-temp.yml']
+
+permissions: {}
+
+concurrency:
+  group: pins-research
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked]
+      - name: Positions and offer pages
+        run: |
+          for f in research-pins/in*.json; do
+            n=$(basename "$f" .json); n=${n#in}
+            python3 -u research-pins/job.py "$f" "research-pins/out${n}.json" ${MODE:-}
+          done
+      - name: Save the results to this branch
+        if: always()
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research-pins/out*.json
+          git commit -m "Pin research results" || { echo "nothing to save"; exit 0; }
+          for i in 1 2 3; do git pull --rebase -q origin "$BRANCH" && git push origin "HEAD:$BRANCH" && break; sleep 10; done
