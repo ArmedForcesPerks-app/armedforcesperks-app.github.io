@@ -1051,3 +1051,34 @@ test('on a phone the top menu leaves Contact out so it fits one row, and every p
     assert.ok(footer.includes('<li><a href="/contact.html">Contact</a></li>'), `${page}: the footer has a Contact link`);
   }
 });
+
+test('the "free to use" and "no ads" lines say what is true now, with no "today", "never", or "always"', () => {
+  // Chris (Dec 26): "why put today bc thats implying it could be tmrw, just drop the today." Free and no ads are facts about the
+  // present, not promises, so the sentences say them plainly and leave out "today", "never", "always", "forever", and "ever". The app
+  // says the same (its About page and Play listing are checked in the app's own tests); change both or neither.
+  const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
+  assert.equal(pages.length, 12);
+  assert.ok(read('index.html').includes('<p class="promise">Free to use.</p>'));
+  assert.ok(read('deals.html').includes('<p class="promise">Free to use.</p>'));
+  assert.ok(read('index.html').includes('Armed Forces Perks is free to use and has no banner or video ads. Some deal links, in the app and on this website, may be affiliate or ambassador links'));
+  assert.ok(read('disclosures.html').includes('The app and this website are free to use and have no banner or video ads. Some deal links'));
+  assert.ok(read('index.html').includes('Armed Forces Perks is free to use. Tips help cover'));
+  assert.ok(read('index.html').includes('It&rsquo;s free to use, and it isn&rsquo;t run by the government'));
+  // Every sentence that says the app is free, has no ads, no subscription, or no account: the words on each page, and the
+  // descriptions in its head (what a search result or a shared link shows).
+  const about = /free to use|banner or video ads|no ads|no subscription|no account|ad-free/i;
+  const promise = /\b(today|tomorrow|always|forever|ever|never)\b/i;
+  let seen = 0;
+  for (const page of pages) {
+    const html = read(page);
+    const heads = [...html.matchAll(/<meta\s[^>]*content="([^"]*)"/g)].map((m) => m[1]);
+    for (const text of [...heads, html.replace(/<[^>]*>/g, ' ')]) {
+      for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+        if (!about.test(sentence)) continue;
+        seen++;
+        assert.equal(promise.test(sentence), false, `${page} words free or no ads as a promise: ${sentence.replace(/\s+/g, ' ').slice(0, 160)}`);
+      }
+    }
+  }
+  assert.ok(seen >= 6, `expected the free and no-ads sentences to be found (found ${seen})`);
+});
