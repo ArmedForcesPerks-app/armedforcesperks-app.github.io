@@ -1,5 +1,5 @@
 {
-  "_about": "Local businesses (not chains) with a military discount, found within 20 miles of U.S. military installations, for the app's Near me map. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from OpenStreetMap, the U.S. Census Bureau's geocoder or the map on the business's own website); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
+  "_about": "Local businesses (not chains) with a military discount, for the app's Near me map. There is no distance limit from a base. Each one was checked by hand on the business's own website: 'quote' is the sentence found there on the 'checked' date, and recheck.py looks for it again every month (a shop whose page stops showing it two months running leaves the map). Positions come from OpenStreetMap by ID ('osm') at each store-list build. A business that isn't on OpenStreetMap has its own 'id' instead (\"addr:\" plus its name, like \"addr:joes-diner\"), and its pin stays at its street address ('lat' and 'lon', from OpenStreetMap, the U.S. Census Bureau's geocoder or the map on the business's own website); the monthly offer check still applies to it. Hotel and resort room rates, online-only codes, one-day offers (Veterans Day), and on-base exchanges and MWR are left out.",
   "shops": [
     {
       "osm": "w303850827",
@@ -398,6 +398,18 @@
       "label": "5401 Schillinger Rd S, Mobile, AL"
     },
     {
+      "id": "addr:intuitive-touch-massage-and-bodywork-montgomery",
+      "name": "Intuitive Touch Massage and Bodywork",
+      "category": "Personal Care",
+      "offer": "10% off all services for military and first responder clients",
+      "source": "https://intuitivetouchlmt.com/special-deals",
+      "quote": "Massage and Bodywork we want to thank our military and first responder clients by offering a 10% discount on all services.",
+      "checked": "2026-12-26",
+      "lat": 32.38132,
+      "lon": -86.30399,
+      "label": "321 North Hull Street, Montgomery, AL"
+    },
+    {
       "osm": "n13520032003",
       "name": "Paint Defender",
       "category": "Auto",
@@ -458,6 +470,18 @@
       "label": "7300 Zero Street, Fort Smith, AR"
     },
     {
+      "id": "addr:titan-auto-services-jacksonville",
+      "name": "Titan Auto Services",
+      "category": "Auto",
+      "offer": "Military and veteran discount on auto repair for active-duty service members, veterans and military spouses near Little Rock Air Force Base (ask for the amount)",
+      "source": "https://titanautoservices.com/military/",
+      "quote": "Titan Auto Services offers a military and veteran discount.",
+      "checked": "2026-12-26",
+      "lat": 34.88641,
+      "lon": -92.13623,
+      "label": "2601 General Samuels Road, Jacksonville, AR"
+    },
+    {
       "osm": "n2613796985",
       "name": "Cosmetic Surgery Center: Rhys L. Branman, MD",
       "category": "Health",
@@ -470,6 +494,30 @@
       "label": "10809 Executive Center Drive, Little Rock, AR"
     },
     {
+      "id": "addr:discount-tire-and-brake-little-rock",
+      "name": "Discount Tire & Brake",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.discounttireandbrake.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Discount Tire & Brake.",
+      "checked": "2026-12-26",
+      "lat": 34.74589,
+      "lon": -92.28427,
+      "label": "1201 West Capitol Avenue, Little Rock, AR"
+    },
+    {
+      "id": "addr:discount-tire-and-brake-little-rock-7325",
+      "name": "Discount Tire & Brake",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.discounttireandbrake.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Discount Tire & Brake.",
+      "checked": "2026-12-26",
+      "lat": 34.74179,
+      "lon": -92.35638,
+      "label": "7325 Kanis Road, Little Rock, AR"
+    },
+    {
       "osm": "n3661315344",
       "name": "Caring Critters Animal Hospital",
       "category": "Pets",
@@ -480,6 +528,18 @@
       "lat": 33.41253,
       "lon": -111.54995,
       "label": "189 West Apache Trail, Apache Junction, AZ"
+    },
+    {
+      "id": "addr:chompies-chandler",
+      "name": "Chompie's",
+      "category": "Food and Restaurants",
+      "offer": "20% off dine-in for active duty, retired and veteran U.S. military",
+      "source": "https://chompies.com/chompies-promotions/",
+      "quote": "20% off dine-in for active duty, retired, and veteran U.S. Military personnel. Thank you for your service to our country.",
+      "checked": "2026-12-26",
+      "lat": 33.29829,
+      "lon": -111.91099,
+      "label": "3481 W Frye Road, Chandler, AZ"
     },
     {
       "osm": "w136669299",
@@ -506,6 +566,42 @@
       "label": "4770 East Ray Road, Gilbert, AZ"
     },
     {
+      "id": "addr:the-melting-pot-glendale",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "Chocolate fondue portion included with any 4-course dinner (a $16.50 value) for active duty military and veterans with a military ID",
+      "source": "https://www.meltingpot.com/arrowhead-az/melting-pot-events.aspx",
+      "quote": "We thank you for your sacrifice and service. Present your military ID and receive a free portion of chocolate fondue with any purchase of a 4-course dinner ($16.50",
+      "checked": "2026-12-26",
+      "lat": 33.66162,
+      "lon": -112.18658,
+      "label": "19420 N 59th Ave, Glendale, AZ"
+    },
+    {
+      "id": "addr:superior-blinds-litchfield-park",
+      "name": "Superior Blinds",
+      "category": "Home",
+      "offer": "10% off all Hunter Douglas window coverings for active-duty military, veterans and their families",
+      "source": "https://superiorblinds.com/promotion/10-discount-for-all-military-veterans/",
+      "quote": "Superior Blinds offers a 10% Discount for ALL Military & Veterans on window coverings in Arizona.",
+      "checked": "2026-12-26",
+      "lat": 33.49181,
+      "lon": -112.34627,
+      "label": "13321 W Indian School Rd, Litchfield Park, AZ"
+    },
+    {
+      "id": "addr:gunnells-tires-and-service-center-mesa",
+      "name": "Gunnells Tires & Service Center",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.gunnellstiresandservice.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Gunnells.",
+      "checked": "2026-12-26",
+      "lat": 33.4152,
+      "lon": -111.79964,
+      "label": "1501 E Main St, Mesa, AZ"
+    },
+    {
       "osm": "n9576707911",
       "name": "El Charro Café",
       "category": "Food and Restaurants",
@@ -530,6 +626,18 @@
       "label": "1701 East Thomas Road, Phoenix, AZ"
     },
     {
+      "id": "addr:chompies-phoenix",
+      "name": "Chompie's",
+      "category": "Food and Restaurants",
+      "offer": "20% off dine-in for active duty, retired and veteran U.S. military",
+      "source": "https://chompies.com/chompies-promotions/",
+      "quote": "20% off dine-in for active duty, retired, and veteran U.S. Military personnel. Thank you for your service to our country.",
+      "checked": "2026-12-26",
+      "lat": 33.59706,
+      "lon": -112.01293,
+      "label": "3212 E Cactus Rd, Phoenix, AZ"
+    },
+    {
       "osm": "n11112978443",
       "name": "Exodus Jiu-Jitsu",
       "category": "Outdoors and Fitness",
@@ -540,6 +648,18 @@
       "lat": 33.66779,
       "lon": -112.12448,
       "label": "3045 West Agua Fria Freeway, Phoenix, AZ"
+    },
+    {
+      "id": "addr:chompies-scottsdale",
+      "name": "Chompie's",
+      "category": "Food and Restaurants",
+      "offer": "20% off dine-in for active duty, retired and veteran U.S. military",
+      "source": "https://chompies.com/chompies-promotions/",
+      "quote": "20% off dine-in for active duty, retired, and veteran U.S. Military personnel. Thank you for your service to our country.",
+      "checked": "2026-12-26",
+      "lat": 33.58248,
+      "lon": -111.88057,
+      "label": "9301 East Shea Blvd, Scottsdale, AZ"
     },
     {
       "osm": "n10767521863",
@@ -600,6 +720,18 @@
       "lat": 32.22572,
       "lon": -110.97458,
       "label": "311 North Court Avenue, Tucson, AZ"
+    },
+    {
+      "id": "addr:la-paloma-spa-and-salon-at-westin-la-paloma-tucson",
+      "name": "La Paloma Spa & Salon at Westin La Paloma",
+      "category": "Personal Care",
+      "offer": "15% off La Paloma Spa services and retail for first responders and active military members",
+      "source": "https://lapalomaresort.com/spa/promotions/",
+      "quote": "FIRST RESPONDERS AND ACTIVE MILITARY MEMBERS Receive an exclusive discount of 15% off La Paloma Spa Services and Retail.",
+      "checked": "2026-12-26",
+      "lat": 32.31509,
+      "lon": -110.91298,
+      "label": "3800 East Sunrise Drive, Tucson, AZ"
     },
     {
       "osm": "n13697315837",
@@ -674,6 +806,18 @@
       "label": "4414 East Speedway Boulevard, Tucson, AZ"
     },
     {
+      "id": "addr:tucker-tire-aliso-viejo",
+      "name": "Tucker Tire",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tuckertire.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tucker Tire.",
+      "checked": "2026-12-26",
+      "lat": 33.5589,
+      "lon": -117.72487,
+      "label": "27802 Aliso Creek Rd, Aliso Viejo, CA"
+    },
+    {
       "id": "addr:blong-pilates-carlsbad",
       "name": "b.long Pilates Carlsbad",
       "category": "Outdoors and Fitness",
@@ -696,6 +840,18 @@
       "lat": 33.08283,
       "lon": -117.23117,
       "label": "Via Montebello, Carlsbad, CA"
+    },
+    {
+      "id": "addr:jessica-buuck-cmt-carlsbad",
+      "name": "Jessica Buuck, CMT",
+      "category": "Personal Care",
+      "offer": "$30 off any massage for military",
+      "source": "https://jbmassagetherapy.com/",
+      "quote": "Pricing Discounts for Military and New Clients Military Discount $ 30 off Thank you for your service!",
+      "checked": "2026-12-26",
+      "lat": 33.15839,
+      "lon": -117.35061,
+      "label": "325 Carlsbad Village Dr, Carlsbad, CA"
     },
     {
       "osm": "n5213359316",
@@ -794,6 +950,18 @@
       "label": "150 Orange Avenue, Coronado, CA"
     },
     {
+      "id": "addr:lil-piggys-bar-b-q-coronado",
+      "name": "Lil Piggy's Bar-B-Q",
+      "category": "Food and Restaurants",
+      "offer": "10% off with a valid military ID on Military Mondays, 10:30 am to 8:30 pm",
+      "source": "https://lilpiggyscoronado.com/coronado-san-diego-lil-piggy-s-bar-b-q-happy-hours-specials",
+      "quote": "10% Off w/ a valid military ID 10:30 AM - 08:30 PM",
+      "checked": "2026-12-26",
+      "lat": 32.69811,
+      "lon": -117.17063,
+      "label": "1201 1st Street, Coronado, CA"
+    },
+    {
       "osm": "n4360930290",
       "name": "Village Pizzeria",
       "category": "Food and Restaurants",
@@ -806,6 +974,18 @@
       "label": "1206 Orange Avenue, Coronado, CA"
     },
     {
+      "id": "addr:sweet-and-smile-massage-daly-city",
+      "name": "Sweet & Smile Massage",
+      "category": "Personal Care",
+      "offer": "10% off all massage services for active duty military and veterans with a valid military or veteran ID",
+      "source": "https://www.sweetandsmilemassage.com/",
+      "quote": "Military Appreciation Discount 10% off all massage services Thank you for your service, courage and dedication.",
+      "checked": "2026-12-26",
+      "lat": 37.70681,
+      "lon": -122.45831,
+      "label": "6175 Mission St, Daly City, CA"
+    },
+    {
       "osm": "n4986070004",
       "name": "Dublin Creek Kennel",
       "category": "Pets",
@@ -816,6 +996,18 @@
       "lat": 37.69898,
       "lon": -121.93778,
       "label": "6570 Donlon Way, Dublin, CA"
+    },
+    {
+      "id": "addr:rodizio-grill-san-diego-el-cajon",
+      "name": "Rodizio Grill San Diego",
+      "category": "Food and Restaurants",
+      "offer": "10% off the whole visit, food and drinks, for military personnel plus one guest with a valid military ID",
+      "source": "https://www.rodiziogrill.com/san-diego/events-and-specials.aspx",
+      "quote": "Military personnel plus one guest will enjoy 10% off your visit (including drinks and food.) Present valid Military ID to receive discount.",
+      "checked": "2026-12-26",
+      "lat": 32.79563,
+      "lon": -116.96242,
+      "label": "110 N Magnolia Ave, El Cajon, CA"
     },
     {
       "osm": "w686945868",
@@ -1082,6 +1274,18 @@
       "label": "531 Lincoln Boulevard, Lincoln, CA"
     },
     {
+      "id": "addr:massage-therapy-center-los-angeles",
+      "name": "Massage Therapy Center",
+      "category": "Personal Care",
+      "offer": "15% off a massage or facial session with military or teacher ID for active military and veterans (also teachers)",
+      "source": "https://www.massagenow.com/services/special-offers/",
+      "quote": "*Valid Monday-Friday only Teachers, Veterans & Active Military Discount: 15% Off a Massage or Facial Session With Military or Teacher ID.",
+      "checked": "2026-12-26",
+      "lat": 34.03916,
+      "lon": -118.44201,
+      "label": "2130 Sawtelle Blvd, Los Angeles, CA"
+    },
+    {
       "osm": "n13278531063",
       "name": "The Wig Fairy",
       "category": "Personal Care",
@@ -1118,6 +1322,18 @@
       "label": "61721 State Highway 74, Mountain Center, CA"
     },
     {
+      "id": "addr:padis-jewelry-napa",
+      "name": "Padis Jewelry",
+      "category": "Jewelry and Watches",
+      "offer": "Discount for active duty, reserve, veteran and retired military, National Guard, police, firefighters and EMTs (call or visit with documentation)",
+      "source": "https://www.padisgems.com/pages/military-first-responders",
+      "quote": "we extend discounts to all first responders and military - Active Duty, Reserves, Veterans and",
+      "checked": "2026-12-26",
+      "lat": 38.29759,
+      "lon": -122.28874,
+      "label": "1400 First Street, Napa, CA"
+    },
+    {
       "osm": "n6833067244",
       "name": "California Auto Body & Frame",
       "category": "Auto",
@@ -1128,6 +1344,18 @@
       "lat": 32.66545,
       "lon": -117.10381,
       "label": "1921 Roosevelt Ave, National City, CA"
+    },
+    {
+      "id": "addr:classic-blends-barbershop-oceanside",
+      "name": "Classic Blends Barbershop",
+      "category": "Personal Care",
+      "offer": "Active duty military haircuts are $25 instead of $40",
+      "source": "https://classicblendsbarbershop.schedulista.com/",
+      "quote": "JrROTC - $25 Every 2wks haircut, just like Active duty military.",
+      "checked": "2026-12-26",
+      "lat": 33.19831,
+      "lon": -117.37597,
+      "label": "221 N Horne St, Oceanside, CA"
     },
     {
       "id": "addr:the-oceanside-gym",
@@ -1190,6 +1418,18 @@
       "label": "2435 Albatross Way, Sacramento, CA"
     },
     {
+      "id": "addr:aloha-wellness-and-movement-san-diego",
+      "name": "Aloha Wellness & Movement",
+      "category": "Personal Care",
+      "offer": "5% off bodywork and massage for active duty, reserve, retired and veteran members of the U.S. armed forces",
+      "source": "https://www.alohawellnessandmovement.com/bodywork-massagetherapy",
+      "quote": "Active duty military members, reserves, retirees and veterans of the US Armed Forces receive a 5% discount.",
+      "checked": "2026-12-26",
+      "lat": 32.81367,
+      "lon": -117.15515,
+      "label": "7898 Ostrow St, San Diego, CA"
+    },
+    {
       "osm": "n365317994",
       "name": "American Comedy Co San Diego",
       "category": "Entertainment",
@@ -1238,6 +1478,18 @@
       "label": "3601 Arey Drive, San Diego, CA"
     },
     {
+      "id": "addr:cafe-sevilla-san-diego",
+      "name": "Cafe Sevilla",
+      "category": "Food and Restaurants",
+      "offer": "15% off the food bill for active and retired military members and their families (dine-in only)",
+      "source": "https://www.cafesevilla.com/promos-san-diego/",
+      "quote": "15% Off for Service Appreciation To show our appreciation, we offer active and retired military members and their families 15% off their food bill.",
+      "checked": "2026-12-26",
+      "lat": 32.70888,
+      "lon": -117.16003,
+      "label": "353 Fifth Ave, San Diego, CA"
+    },
+    {
       "osm": "w522274417",
       "name": "Casa de Reyes",
       "category": "Food and Restaurants",
@@ -1284,6 +1536,18 @@
       "lat": 32.75389,
       "lon": -117.2058,
       "label": "3760 Riley Street, San Diego, CA"
+    },
+    {
+      "id": "addr:david-and-sons-fine-jewelers-san-diego",
+      "name": "David & Sons Fine Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "Additional discount for active military (ask for the amount)",
+      "source": "https://davidandsonsjewelers.com/about-us/",
+      "quote": "If you are active military, please contact us to receive an additional discount.",
+      "checked": "2026-12-26",
+      "lat": 32.87359,
+      "lon": -117.21002,
+      "label": "4485 La Jolla Village Dr, San Diego, CA"
     },
     {
       "osm": "n5567726400",
@@ -1344,6 +1608,18 @@
       "lat": 32.8843,
       "lon": -117.15299,
       "label": "7550 Miramar Road, San Diego, CA"
+    },
+    {
+      "id": "addr:massage-extraordinaire-san-diego",
+      "name": "Massage Extraordinaire",
+      "category": "Personal Care",
+      "offer": "10% off massage for military service members with a military ID",
+      "source": "https://www.sandiego-massage.com/rates/",
+      "quote": "Show your military ID for a 10% discount!",
+      "checked": "2026-12-26",
+      "lat": 32.77462,
+      "lon": -117.20117,
+      "label": "4848 Tecolote Rd, San Diego, CA"
     },
     {
       "osm": "n2993393933",
@@ -1442,6 +1718,18 @@
       "label": "San Diego, CA"
     },
     {
+      "id": "addr:rositas-flowers-san-diego",
+      "name": "Rosita's Flowers",
+      "category": "Retail",
+      "offer": "Military discount for active-duty service members and veterans (ask for the amount)",
+      "source": "https://www.rositasflowers.com/service-areas/",
+      "quote": "Military discount: We offer a military discount as a thank-you to San Diego's active-duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 32.696,
+      "lon": -117.13109,
+      "label": "2924 National Ave, San Diego, CA"
+    },
+    {
       "id": "addr:salvation-army-kroc-center-san-diego",
       "name": "Salvation Army Kroc Center",
       "category": "Outdoors and Fitness",
@@ -1476,6 +1764,18 @@
       "lat": 32.72894,
       "lon": -117.12994,
       "label": "2211 30th Street, San Diego, CA"
+    },
+    {
+      "id": "addr:spaterre-at-kona-kai-resort-san-diego",
+      "name": "SpaTerre at Kona Kai Resort",
+      "category": "Personal Care",
+      "offer": "15% off any spa service for active and retired military with a valid military ID",
+      "source": "https://www.resortkonakai.com/wellness/spa/spa-packages/",
+      "quote": "Enjoy 15% off any spa service when you show your valid military I.D.",
+      "checked": "2026-12-26",
+      "lat": 32.71266,
+      "lon": -117.2281,
+      "label": "1551 Shelter Island Dr, San Diego, CA"
     },
     {
       "id": "addr:stay-classy-crossfit",
@@ -1526,6 +1826,18 @@
       "label": "San Diego, CA"
     },
     {
+      "id": "addr:the-melting-pot-san-diego",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off your dinner (food only) every Sunday for you and a guest for military personnel, fire fighters, EMTs and police officers with military ID",
+      "source": "https://www.meltingpot.com/san-diego-gaslamp-ca/melting-pot-events.aspx",
+      "quote": "20% OFF your entire food bill with military ID every Sunday.",
+      "checked": "2026-12-26",
+      "lat": 32.71471,
+      "lon": -117.16008,
+      "label": "901 5th Ave, San Diego, CA"
+    },
+    {
       "osm": "n365317749",
       "name": "The Shout! House",
       "category": "Entertainment",
@@ -1548,6 +1860,18 @@
       "lat": 32.82978,
       "lon": -117.1303,
       "label": "5105 Overland Avenue, San Diego, CA"
+    },
+    {
+      "id": "addr:woodstocks-pizza-san-diego",
+      "name": "Woodstock's Pizza",
+      "category": "Food and Restaurants",
+      "offer": "10% off any order, every day, with a valid military ID (not combinable with other offers)",
+      "source": "https://www.woodstockspizza.com/locations/san-diego/deals/",
+      "quote": "military discount 10% off any order, every day!",
+      "checked": "2026-12-26",
+      "lat": 32.76213,
+      "lon": -117.06567,
+      "label": "6145 El Cajon Blvd, San Diego, CA"
     },
     {
       "id": "addr:yoga-box-college-area",
@@ -1644,6 +1968,30 @@
       "lat": 32.82183,
       "lon": -117.10183,
       "label": "10615 Tierrasanta Boulevard, San Diego, CA"
+    },
+    {
+      "id": "addr:arun-wellness-san-francisco",
+      "name": "ARUN Wellness",
+      "category": "Personal Care",
+      "offer": "15% off the massage for active-duty service members and veterans with a valid military or veteran ID",
+      "source": "https://www.arunwellnesssf.com/promotions",
+      "quote": "15% Military & Veterans 15% off the massage for active-duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 37.75151,
+      "lon": -122.42734,
+      "label": "1211 Church St, San Francisco, CA"
+    },
+    {
+      "id": "addr:padis-jewelry-san-francisco",
+      "name": "Padis Jewelry",
+      "category": "Jewelry and Watches",
+      "offer": "Discount for active duty, reserve, veteran and retired military, National Guard, police, firefighters and EMTs (call or visit with documentation)",
+      "source": "https://www.padisgems.com/pages/military-first-responders",
+      "quote": "we extend discounts to all first responders and military - Active Duty, Reserves, Veterans and",
+      "checked": "2026-12-26",
+      "lat": 37.77153,
+      "lon": -122.40524,
+      "label": "888 Brannan Street, San Francisco, CA"
     },
     {
       "osm": "n6493825931",
@@ -1802,6 +2150,18 @@
       "label": "12201 East Arapahoe Road, Centennial, CO"
     },
     {
+      "id": "addr:a-touch-above-co-colorado-springs",
+      "name": "A Touch Above Co.",
+      "category": "Personal Care",
+      "offer": "$10 off regular-price massage treatments for military, first responders and seniors over 70",
+      "source": "https://atouchaboveco.com/",
+      "quote": "Massage – 60 mins $150.00 book your appointment today Military, First Responders, and Seniors over 70 receive $10 off",
+      "checked": "2026-12-26",
+      "lat": 38.86284,
+      "lon": -104.75592,
+      "label": "2120 N Academy Circle, Colorado Springs, CO"
+    },
+    {
       "osm": "w205260375",
       "name": "Cheers Liquor Mart",
       "category": "Food and Restaurants",
@@ -1824,6 +2184,30 @@
       "lat": 38.8634,
       "lon": -104.75629,
       "label": "2163 North Academy Boulevard, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:gallery-113-colorado-springs",
+      "name": "Gallery 113",
+      "category": "Retail",
+      "offer": "10% off for military with a military ID",
+      "source": "https://www.gallery113cos.com/",
+      "quote": "Gallery 113 offers a 10% Military Discount! (Make sure to bring your Military ID to receive your discount)",
+      "checked": "2026-12-26",
+      "lat": 38.834,
+      "lon": -104.82356,
+      "label": "2 N Tejon St, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:heroes-and-dragons-comics-colorado-springs",
+      "name": "Heroes & Dragons Comics",
+      "category": "Retail",
+      "offer": "10% military discount (toys excluded)",
+      "source": "https://www.heroesanddragonscomics.com/",
+      "quote": "Military Discount 10% excluding toys",
+      "checked": "2026-12-26",
+      "lat": 38.89582,
+      "lon": -104.74941,
+      "label": "4408 Austin Bluffs Pkwy, Colorado Springs, CO"
     },
     {
       "osm": "n12795230189",
@@ -1850,6 +2234,18 @@
       "label": "2402 Waynoka Road, Colorado Springs, CO"
     },
     {
+      "id": "addr:new-panda-chinese-restaurant-colorado-springs",
+      "name": "New Panda Chinese Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "5% military discount for active duty and veterans with a military ID (not on delivery orders, lunch specials or the daily combo menu)",
+      "source": "https://www.newpanda1.com/",
+      "quote": "5% Military Discount for Active Duty & Veterans. (Exclude delivery orders, Lunch specials and daily combo menu. Military ID Required)",
+      "checked": "2026-12-26",
+      "lat": 38.78908,
+      "lon": -104.82077,
+      "label": "445 E Cheyenne Mountain Blvd, Colorado Springs, CO"
+    },
+    {
       "osm": "n4517779597",
       "name": "Northgate Animal Hospital",
       "category": "Pets",
@@ -1872,6 +2268,138 @@
       "lat": 38.77515,
       "lon": -104.81592,
       "label": "3641 Star Ranch Road, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:pizza-time-colorado-springs",
+      "name": "Pizza Time",
+      "category": "Food and Restaurants",
+      "offer": "25% off on Mondays and 10% off Tuesday through Sunday for military and family",
+      "source": "https://www.pizzatimecolorado.com/",
+      "quote": "We believe in giving back to our community. Military + Family, Police Officers & Firefighters: 25% off on Mondays, 10% Tuesday - Sunday.",
+      "checked": "2026-12-26",
+      "lat": 38.96007,
+      "lon": -104.7634,
+      "label": "8794 N Union Blvd, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:platte-furniture-colorado-springs",
+      "name": "Platte Furniture",
+      "category": "Home",
+      "offer": "10% military discount",
+      "source": "https://www.plattefurniture.com/our-store/purchase-options/",
+      "quote": "We also have a 10% military discount!",
+      "checked": "2026-12-26",
+      "lat": 38.8363,
+      "lon": -104.78775,
+      "label": "2331 E Platte Place, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:stylesome-wigs-colorado-springs",
+      "name": "Stylesome Wigs",
+      "category": "Personal Care",
+      "offer": "10% off all year for military personnel and their family members",
+      "source": "https://www.stylesome-wigs.com/",
+      "quote": "10% Veterans & Military Discount",
+      "checked": "2026-12-26",
+      "lat": 38.83957,
+      "lon": -104.76747,
+      "label": "3275 E Platte Ave, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:the-cupcake-doctor-colorado-springs",
+      "name": "The Cupcake Doctor",
+      "category": "Food and Restaurants",
+      "offer": "5% military discount with ID in the shop",
+      "source": "https://www.thecupcakedoctor.com/",
+      "quote": "We offer a 5% military discount with ID in the shop.",
+      "checked": "2026-12-26",
+      "lat": 38.8907,
+      "lon": -104.76643,
+      "label": "3312 Austin Bluffs Pkwy, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:the-local-table-colorado-springs",
+      "name": "The Local Table",
+      "category": "Food and Restaurants",
+      "offer": "Exclusive military discount (ask for the amount)",
+      "source": "https://thelocaltable719.com/menus/lunch-menu/",
+      "quote": "Exclusive Military Discount Available",
+      "checked": "2026-12-26",
+      "lat": 38.73724,
+      "lon": -104.72839,
+      "label": "215 Fontaine Blvd, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:tire-world-auto-repair-colorado-springs",
+      "name": "Tire World Auto Repair",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tireworldinc.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire World.",
+      "checked": "2026-12-26",
+      "lat": 38.89464,
+      "lon": -104.85163,
+      "label": "4420 Centennial Boulevard, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:tire-world-auto-repair-colorado-springs-509",
+      "name": "Tire World Auto Repair",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tireworldinc.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire World.",
+      "checked": "2026-12-26",
+      "lat": 38.82665,
+      "lon": -104.82187,
+      "label": "509 South Nevada Avenue, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:tire-world-auto-repair-colorado-springs-5690",
+      "name": "Tire World Auto Repair",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tireworldinc.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire World.",
+      "checked": "2026-12-26",
+      "lat": 38.85716,
+      "lon": -104.72172,
+      "label": "5690 Palmer Park Boulevard, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:tire-world-auto-repair-colorado-springs-6555",
+      "name": "Tire World Auto Repair",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tireworldinc.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire World.",
+      "checked": "2026-12-26",
+      "lat": 38.92776,
+      "lon": -104.79333,
+      "label": "6555 North Academy Boulevard, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:tire-world-auto-repair-colorado-springs-750",
+      "name": "Tire World Auto Repair",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tireworldinc.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire World.",
+      "checked": "2026-12-26",
+      "lat": 39.02126,
+      "lon": -104.81262,
+      "label": "750 Copper Center Pkwy, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:tire-world-auto-repair-colorado-springs-805",
+      "name": "Tire World Auto Repair",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tireworldinc.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire World.",
+      "checked": "2026-12-26",
+      "lat": 38.77738,
+      "lon": -104.81276,
+      "label": "805 Cheyenne Meadows Rd, Colorado Springs, CO"
     },
     {
       "osm": "w834284110",
@@ -1908,6 +2436,18 @@
       "lat": 39.67944,
       "lon": -104.9241,
       "label": "2055 South Hudson Street, Denver, CO"
+    },
+    {
+      "id": "addr:veterans-carpet-one-floor-and-home-denver",
+      "name": "Veterans Carpet One Floor & Home",
+      "category": "Home",
+      "offer": "10% off flooring materials for active and retired military",
+      "source": "https://www.veteranscarpetonedenver.com/",
+      "quote": "Veterans Carpet One proudly offers 10% off flooring materials for",
+      "checked": "2026-12-26",
+      "lat": 39.69659,
+      "lon": -104.99102,
+      "label": "280 W Mississippi Avenue, Denver, CO"
     },
     {
       "osm": "w279477073",
@@ -1956,6 +2496,18 @@
       "lat": 39.73985,
       "lon": -105.10789,
       "label": "9840 West Colfax Avenue, Lakewood, CO"
+    },
+    {
+      "id": "addr:the-melting-pot-littleton",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "25% off the food bill for the whole table every Monday for those who have served or serve in the military, with a military ID, veteran ID or DD214",
+      "source": "https://www.meltingpot.com/littleton-co/melting-pot-events.aspx",
+      "quote": "25% Military Appreciation Mondays",
+      "checked": "2026-12-26",
+      "lat": 39.61379,
+      "lon": -105.01852,
+      "label": "2707 W Main St, Littleton, CO"
     },
     {
       "osm": "n12015967759",
@@ -2054,6 +2606,18 @@
       "label": "46 West Avon Road, Avon, CT"
     },
     {
+      "id": "addr:nature-of-massage-llc-cheshire",
+      "name": "Nature of Massage LLC",
+      "category": "Personal Care",
+      "offer": "$10 off a massage session for active military, veterans and first responders",
+      "source": "https://www.natureofmassagellc.com/about-us/treatment-fees",
+      "quote": "Veterans, Military, First-Responders receive $10 off your session.",
+      "checked": "2026-12-26",
+      "lat": 41.47002,
+      "lon": -72.9069,
+      "label": "1263 South Main Street, Cheshire, CT"
+    },
+    {
       "osm": "n1646946158",
       "name": "Maine Fish Market Restaurant",
       "category": "Food and Restaurants",
@@ -2066,6 +2630,18 @@
       "label": "60 Bridge Street, East Windsor, CT"
     },
     {
+      "id": "addr:ellington-agway-ellington",
+      "name": "Ellington Agway",
+      "category": "Home",
+      "offer": "10% off eligible items, in store only, for active military, veterans and their spouses with a valid military ID or DD214",
+      "source": "https://ellingtonagway.com/pages/military-discount-program",
+      "quote": "we offer a 10% discount on eligible items* to active military, veterans, and their spouses.",
+      "checked": "2026-12-26",
+      "lat": 41.87912,
+      "lon": -72.46401,
+      "label": "74 West Road, Ellington, CT"
+    },
+    {
       "osm": "n7894840814",
       "name": "Square Peg Pizzeria",
       "category": "Food and Restaurants",
@@ -2076,6 +2652,18 @@
       "lat": 41.71742,
       "lon": -72.5747,
       "label": "1001 Hebron Avenue, Glastonbury, CT"
+    },
+    {
+      "id": "addr:everything-zen-massage-groton",
+      "name": "Everything Zen Massage",
+      "category": "Personal Care",
+      "offer": "10% off for active and retired military personnel and their spouses with military ID",
+      "source": "https://everythingzenmassage.com/services/massage-therapy/military-customized-massage-150466310",
+      "quote": "As a token of our appreciation, we extend a 10% discount to all active and retired military personnel and their spouses.",
+      "checked": "2026-12-26",
+      "lat": 41.37241,
+      "lon": -72.05285,
+      "label": "495 Gold Star Highway, Groton, CT"
     },
     {
       "osm": "w337493811",
@@ -2138,6 +2726,18 @@
       "label": "1204 H Street Northeast, Washington, DC"
     },
     {
+      "id": "addr:hillwood-estate-museum-and-gardens-museum-shop-washingt",
+      "name": "Hillwood Estate, Museum & Gardens museum shop",
+      "category": "Retail",
+      "offer": "10% off in the museum shop, and online with code Military10, for active-duty service members, veterans and their families",
+      "source": "https://hillwoodmuseum.org/visit/museum-shop",
+      "quote": "Discounts Hillwood is proud to offer a 10% military discount in the museum shop, in gratitude for all those who have served.",
+      "checked": "2026-12-26",
+      "lat": 38.94357,
+      "lon": -77.05435,
+      "label": "4155 Linnean Avenue NW, Washington, DC"
+    },
+    {
       "osm": "n744636069",
       "name": "JB Liquors",
       "category": "Food and Restaurants",
@@ -2148,6 +2748,18 @@
       "lat": 38.93906,
       "lon": -77.03302,
       "label": "3914 14th Street Northwest, Washington, DC"
+    },
+    {
+      "id": "addr:massage-bar-washington",
+      "name": "Massage Bar",
+      "category": "Personal Care",
+      "offer": "20% off for military and school IDs",
+      "source": "https://massagebar.abmp.com/services-and-rates",
+      "quote": "theragun essential oils medicinal oils I offer 20% off for military and school IDs.",
+      "checked": "2026-12-26",
+      "lat": 38.91913,
+      "lon": -77.029,
+      "label": "1228 W St NW, Washington, DC"
     },
     {
       "osm": "w1471848815",
@@ -2258,6 +2870,30 @@
       "label": "487 Main St, Dunedin, FL"
     },
     {
+      "id": "addr:lotts-furniture-fernandina-beach",
+      "name": "Lott's Furniture",
+      "category": "Home",
+      "offer": "5% off purchases for active-duty personnel, reservists and veterans with a military ID (certain exclusions apply)",
+      "source": "https://www.lottsfurniture.com/military-discount/",
+      "quote": "5% discount on your purchase to all active-duty personnel, reservists, and veterans.",
+      "checked": "2026-12-26",
+      "lat": 30.64002,
+      "lon": -81.44662,
+      "label": "2110 Sadler Square, Fernandina Beach, FL"
+    },
+    {
+      "id": "addr:good-vibes-massage-and-wellness-fort-myers",
+      "name": "Good Vibes Massage and Wellness",
+      "category": "Personal Care",
+      "offer": "$10 off any service for active or inactive US military and first responders, always",
+      "source": "https://www.goodvibesmassageswfl.com/specials-promotions",
+      "quote": "Military and First Responder Discount $10 OFF Military & First",
+      "checked": "2026-12-26",
+      "lat": 26.55447,
+      "lon": -81.87419,
+      "label": "12811 Kenwood Ln, Fort Myers, FL"
+    },
+    {
       "osm": "w512992980",
       "name": "Scotty's Automotive",
       "category": "Auto",
@@ -2268,6 +2904,54 @@
       "lat": 26.51522,
       "lon": -81.94863,
       "label": "15610 McGregor Boulevard, Fort Myers, FL"
+    },
+    {
+      "id": "addr:buccaneer-gift-shop-fort-walton-beach",
+      "name": "Buccaneer Gift Shop",
+      "category": "Retail",
+      "offer": "Military discounts for active duty service members, veterans and their families (show a military ID at checkout) (ask for the amount)",
+      "source": "https://buccaneergiftshopfl.com/Accessibility?domain=buccaneergiftshopfl",
+      "quote": "Military discounts available",
+      "checked": "2026-12-26",
+      "lat": 30.40367,
+      "lon": -86.60707,
+      "label": "152 Miracle Strip Pkwy SE, Fort Walton Beach, FL"
+    },
+    {
+      "id": "addr:fubar-pizza-bar-fort-walton-beach",
+      "name": "FUBAR Pizza Bar",
+      "category": "Food and Restaurants",
+      "offer": "Free pizza by the slice every Monday from 6 to 9 pm for active-duty military (its home page also names first responders)",
+      "source": "https://fubarfwb.com/events-specials/",
+      "quote": "FREE Slices for Active Duty Military",
+      "checked": "2026-12-26",
+      "lat": 30.39794,
+      "lon": -86.60098,
+      "label": "114 Amberjack Drive, Fort Walton Beach, FL"
+    },
+    {
+      "id": "addr:massage-works-fort-walton-beach",
+      "name": "Massage Works",
+      "category": "Personal Care",
+      "offer": "One-time offer for first-time clients: active duty, veteran and retired military members and their dependents get half off their second massage when they buy one",
+      "source": "https://massageworksfwb.com/policy/",
+      "quote": "and your next massage is 50% off!* * please present military id at time of the appointment * offer valid for 1st time",
+      "checked": "2026-12-26",
+      "lat": 30.44547,
+      "lon": -86.6059,
+      "label": "244 Racetrack Rd NE, Fort Walton Beach, FL"
+    },
+    {
+      "id": "addr:the-shack-restaurant-and-marina-fort-walton-beach",
+      "name": "The Shack Restaurant & Marina",
+      "category": "Food and Restaurants",
+      "offer": "20% off food every day of the year for active and retired military",
+      "source": "https://theshackfwb.com/",
+      "quote": "20% Off food everyday of the year to active and retired military members.",
+      "checked": "2026-12-26",
+      "lat": 30.40378,
+      "lon": -86.60897,
+      "label": "104 Miracle Strip Pkwy SW, Fort Walton Beach, FL"
     },
     {
       "osm": "n6434789188",
@@ -2318,6 +3002,42 @@
       "label": "84721 Overseas Highway, Islamorada, FL"
     },
     {
+      "id": "addr:beds-beds-beds-jacksonville",
+      "name": "Beds Beds Beds",
+      "category": "Home",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.bedsbedsbedsinc.com/specials/",
+      "quote": "Call BEDS BEDS BEDS To Find Out About Our Specials, Including Military Discounts!",
+      "checked": "2026-12-26",
+      "lat": 30.28663,
+      "lon": -81.55544,
+      "label": "9843 Beach Blvd, Jacksonville, FL"
+    },
+    {
+      "id": "addr:jacksonville-furniture-mart-jacksonville",
+      "name": "Jacksonville Furniture Mart",
+      "category": "Home",
+      "offer": "5% off everyday low prices on furniture and rugs (in stock and special orders, in store only) for military personnel, veterans, first responders and educators",
+      "source": "https://www.jacksonvillefurnituremart.com/military-discounts/",
+      "quote": "We extend a heartfelt offer to our military personnel, first responders, and educators welcoming them to enjoy a 5% discount on the original price of any furniture or rug item (exclusions above).",
+      "checked": "2026-12-26",
+      "lat": 30.31699,
+      "lon": -81.5579,
+      "label": "9230 Atlantic Blvd, Jacksonville, FL"
+    },
+    {
+      "id": "addr:jacksonville-furniture-mart-jacksonville-11815",
+      "name": "Jacksonville Furniture Mart",
+      "category": "Home",
+      "offer": "5% off everyday low prices on furniture and rugs (in stock and special orders, in store only) for military personnel, veterans, first responders and educators",
+      "source": "https://www.jacksonvillefurnituremart.com/military-discounts/",
+      "quote": "We extend a heartfelt offer to our military personnel, first responders, and educators welcoming them to enjoy a 5% discount on the original price of any furniture or rug item (exclusions above).",
+      "checked": "2026-12-26",
+      "lat": 30.45128,
+      "lon": -81.63789,
+      "label": "11815 North Main Street, Jacksonville, FL"
+    },
+    {
       "osm": "r13533165",
       "name": "Jacksonville Zoo and Gardens",
       "category": "Theme Parks and Attractions",
@@ -2328,6 +3048,18 @@
       "lat": 30.40228,
       "lon": -81.64326,
       "label": "370 Zoo Parkway, Jacksonville, FL"
+    },
+    {
+      "id": "addr:the-melting-pot-jacksonville",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "Half off your food (up to $30 per couple) every Sunday and Monday for active military, police, fire/rescue and FBI",
+      "source": "https://www.meltingpot.com/jacksonville-fl/melting-pot-events.aspx",
+      "quote": "View Details × We salute First Responders/Military The Melting Pot of Jacksonville will take half-off of your food (up to $30",
+      "checked": "2026-12-26",
+      "lat": 30.23587,
+      "lon": -81.51674,
+      "label": "7860 Gate Pkwy, Jacksonville, FL"
     },
     {
       "osm": "n3017368273",
@@ -2342,6 +3074,30 @@
       "label": "8999 Western Way, Jacksonville, FL"
     },
     {
+      "id": "addr:seaside-shoppes-jacksonville-beach",
+      "name": "Seaside Shoppes",
+      "category": "Retail",
+      "offer": "10% off at the participating artist and vendor booths (almost half of them) for US military personnel and veterans",
+      "source": "https://seasideshoppes.com/",
+      "quote": "To honor service members, almost half of the artists and vendors offer a 10%",
+      "checked": "2026-12-26",
+      "lat": 30.28446,
+      "lon": -81.39018,
+      "label": "228 4th Ave S, Jacksonville Beach, FL"
+    },
+    {
+      "id": "addr:ideal-wellness-juno-beach",
+      "name": "Ideal Wellness",
+      "category": "Personal Care",
+      "offer": "15% off massage therapy for military personnel, firefighters and police",
+      "source": "https://www.idealwellnessfl.com/specials/",
+      "quote": "15% off on any service for firefighters, police, and military personnel.",
+      "checked": "2026-12-26",
+      "lat": 26.87514,
+      "lon": -80.0549,
+      "label": "13700 US Hwy 1, Juno Beach, FL"
+    },
+    {
       "osm": "n13596906484",
       "name": "SoFlo Hot Yoga",
       "category": "Outdoors and Fitness",
@@ -2352,6 +3108,30 @@
       "lat": 28.75885,
       "lon": -81.31863,
       "label": "187 Crystal Lake Avenue, Lake Mary, FL"
+    },
+    {
+      "id": "addr:a-day-away-massage-and-spa-mary-esther",
+      "name": "A Day Away Massage and Spa",
+      "category": "Personal Care",
+      "offer": "10% off all massage services for military personnel (first responders too)",
+      "source": "https://adayawayfl.com/",
+      "quote": "a thank you to those who serve our country, we offer a 10% military discount* on all massage services.",
+      "checked": "2026-12-26",
+      "lat": 30.41344,
+      "lon": -86.65337,
+      "label": "425 Hollywood Blvd E, Mary Esther, FL"
+    },
+    {
+      "id": "addr:the-melting-pot-melbourne",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "10% off food purchases for military personnel plus a guest",
+      "source": "https://www.meltingpot.com/melbourne-fl/melting-pot-events.aspx",
+      "quote": "of our gratitude, we offer 10% off food purchases for all Military Personnel — plus a guest.",
+      "checked": "2026-12-26",
+      "lat": 28.24237,
+      "lon": -80.72797,
+      "label": "2230 Town Center Ave, Melbourne, FL"
     },
     {
       "osm": "w301895039",
@@ -2390,6 +3170,18 @@
       "label": "Miramar Beach, FL"
     },
     {
+      "id": "addr:quality-bedding-and-furniture-orange-park",
+      "name": "Quality Bedding & Furniture",
+      "category": "Home",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.qualitybeddingfurniture.com/",
+      "quote": "Quality Bedding and Furniture offers a Military Discount along with many other Promotions that Offer Huge",
+      "checked": "2026-12-26",
+      "lat": 30.13444,
+      "lon": -81.77979,
+      "label": "1045 Blanding Blvd, Orange Park, FL"
+    },
+    {
       "osm": "n11998478835",
       "name": "Affinity Med Spa",
       "category": "Personal Care",
@@ -2424,6 +3216,54 @@
       "lat": 25.98526,
       "lon": -80.17661,
       "label": "3301 West Hallandale Beach Boulevard, Pembroke Park, FL"
+    },
+    {
+      "id": "addr:nutrition-smart-pembroke-pines",
+      "name": "Nutrition Smart",
+      "category": "Retail",
+      "offer": "10% off every day for active-duty military, reservists and retired or disabled veterans",
+      "source": "https://www.nutritionsmart.com/save",
+      "quote": "10% OFF EVERY DAY Military Discount Active-duty military personnel, reservists and retired or disabled veterans get 10%",
+      "checked": "2026-12-26",
+      "lat": 26.00766,
+      "lon": -80.29327,
+      "label": "10980 Pines Boulevard, Pembroke Pines, FL"
+    },
+    {
+      "id": "addr:matco-mattress-pensacola",
+      "name": "Matco Mattress",
+      "category": "Home",
+      "offer": "Special military pricing on mattress sets, bedroom furniture and foundations, plus same-day delivery for PCS moves (visit the showroom, order online or call)",
+      "source": "https://mattresspensacola.com/military-discount",
+      "quote": "We offer special military pricing on: Mattress Sets: Twin, Full, Queen, King, and",
+      "checked": "2026-12-26",
+      "lat": 30.43472,
+      "lon": -87.27371,
+      "label": "4302 W Fairfield Dr, Pensacola, FL"
+    },
+    {
+      "id": "addr:rodizio-grill-pensacola",
+      "name": "Rodizio Grill",
+      "category": "Food and Restaurants",
+      "offer": "10% off the meal for active duty military, plus 10% off for one guest dining with them, with a valid military ID (food and drinks, lunch or dinner)",
+      "source": "https://www.rodiziogrill.com/pensacola/events-and-specials.aspx",
+      "quote": "🇺🇸 As a small thank you for your service, Active Duty Military personnel receive 10% off their meal at Rodizio Grill , plus 10%",
+      "checked": "2026-12-26",
+      "lat": 30.41769,
+      "lon": -87.20268,
+      "label": "605 E Gregory St, Pensacola, FL"
+    },
+    {
+      "id": "addr:the-melting-pot-pensacola",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off your Melting Pot meal (food only) every day for active, retired and former military with proof of service",
+      "source": "https://www.meltingpot.com/pensacola-fl/melting-pot-events.aspx",
+      "quote": "To show our appreciation, we offer military personnel (active, retired and former) 20% off of their Melting Pot meal (food only).",
+      "checked": "2026-12-26",
+      "lat": 30.41731,
+      "lon": -87.20545,
+      "label": "418 E Gregory St, Pensacola, FL"
     },
     {
       "osm": "n9268720941",
@@ -2474,6 +3314,30 @@
       "label": "1925 4th Street North, Saint Petersburg, FL"
     },
     {
+      "id": "addr:massage-studio-saint-petersburg",
+      "name": "Massage Studio",
+      "category": "Personal Care",
+      "offer": "45% off massages every Monday for active-duty, dependents and veterans (valid military ID required)",
+      "source": "https://www.massagestudiospa.com/promotion/military",
+      "quote": "Active-duty, dependents and veterans enjoy 45% off massages every Monday.",
+      "checked": "2026-12-26",
+      "lat": 27.7773,
+      "lon": -82.63847,
+      "label": "451 4th St N, Saint Petersburg, FL"
+    },
+    {
+      "id": "addr:the-melting-pot-saint-petersburg",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off the entire bill (tax, tip and alcohol excluded) for active duty military and veterans with a valid military ID, parties of up to 4, dine-in",
+      "source": "https://www.meltingpot.com/saint-petersburg-fl/melting-pot-events.aspx",
+      "quote": "Military Members Save 20%",
+      "checked": "2026-12-26",
+      "lat": 27.77123,
+      "lon": -82.64386,
+      "label": "699 Central Ave, Saint Petersburg, FL"
+    },
+    {
       "osm": "n12036831675",
       "name": "Daiquiri Deck St. Armands",
       "category": "Food and Restaurants",
@@ -2510,6 +3374,18 @@
       "label": "110 West Gasparilla Plaza, Tampa, FL"
     },
     {
+      "id": "addr:massage-studio-tampa",
+      "name": "Massage Studio",
+      "category": "Personal Care",
+      "offer": "45% off massages every Monday for active-duty, dependents and veterans (valid military ID required)",
+      "source": "https://www.massagestudiospa.com/promotion/military",
+      "quote": "Active-duty, dependents and veterans enjoy 45% off massages every Monday.",
+      "checked": "2026-12-26",
+      "lat": 27.94105,
+      "lon": -82.48518,
+      "label": "2506 W Azeele St, Tampa, FL"
+    },
+    {
       "osm": "n449094894",
       "name": "Pups Pub",
       "category": "Pets",
@@ -2520,6 +3396,18 @@
       "lat": 27.94452,
       "lon": -82.48216,
       "label": "2202 Kennedy Boulevard, Tampa, FL"
+    },
+    {
+      "id": "addr:russells-western-wear-tampa",
+      "name": "Russell's Western Wear",
+      "category": "Clothing and Shoes",
+      "offer": "10% off your purchase in store, every day, for first responders and active or retired military",
+      "source": "https://www.russells.com/pages/first-responders",
+      "quote": "First Responders and Active or Retired Military Personnel receive 10% off in-store everyday",
+      "checked": "2026-12-26",
+      "lat": 28.0027,
+      "lon": -82.50518,
+      "label": "6027 N Dale Mabry Hwy, Tampa, FL"
     },
     {
       "osm": "w904321850",
@@ -2544,6 +3432,18 @@
       "lat": 26.96078,
       "lon": -80.08531,
       "label": "150 US 1, Tequesta, FL"
+    },
+    {
+      "id": "addr:spaceforce-pizza-valparaiso",
+      "name": "SpaceForce Pizza",
+      "category": "Food and Restaurants",
+      "offer": "Discounts for military and first responders (ask for the amount)",
+      "source": "https://spaceforcepizza.com/",
+      "quote": "We offer discounts for military and first responders",
+      "checked": "2026-12-26",
+      "lat": 30.51167,
+      "lon": -86.49279,
+      "label": "258 Chicago Ave, Valparaiso, FL"
     },
     {
       "osm": "w544675428",
@@ -2618,6 +3518,30 @@
       "label": "3637 Peachtree Road Northeast, Atlanta, GA"
     },
     {
+      "id": "addr:fleet-feet-augusta-and-north-augusta-augusta",
+      "name": "Fleet Feet Augusta and North Augusta",
+      "category": "Clothing and Shoes",
+      "offer": "10% off full-priced items with a valid ID for military and law enforcement",
+      "source": "https://www.fleetfeet.com/s/augusta/about/military-law-enforcement-personal-rewards-program",
+      "quote": "Military & Law Enforcement personnel will be given a 10% discount on full priced items at time of purchase with valid ID.",
+      "checked": "2026-12-26",
+      "lat": 33.51735,
+      "lon": -82.06016,
+      "label": "229 Furys Ferry Rd, Augusta, GA"
+    },
+    {
+      "id": "addr:massages-by-sandy-llc-augusta",
+      "name": "Massages by Sandy, LLC",
+      "category": "Personal Care",
+      "offer": "$10 off a one hour massage for military, firefighters, police, nurses and teachers with valid ID",
+      "source": "https://lmtsandy.massagetherapy.com/services-and-rates",
+      "quote": "\"LIKE\" me on Facebook: www.facebook.com/sandyblacklmt Military/Firefighter/Police/ Teacher/Nurses discount-- $10 off your",
+      "checked": "2026-12-26",
+      "lat": 33.51109,
+      "lon": -82.07155,
+      "label": "211 Pleasant Home Rd, Augusta, GA"
+    },
+    {
       "osm": "w496205763",
       "name": "North Georgia Zoo & Petting Farm",
       "category": "Theme Parks and Attractions",
@@ -2628,6 +3552,18 @@
       "lat": 34.62331,
       "lon": -83.86595,
       "label": "2912 Paradise Valley Road, Cleveland, GA"
+    },
+    {
+      "id": "addr:ace-furniture-and-decor-columbus",
+      "name": "Ace Furniture and Decor",
+      "category": "Home",
+      "offer": "Military discounts (ask for the amount)",
+      "source": "https://acefurnitureanddecor.com/",
+      "quote": "We Offer Military Discounts. Thank you for your service!",
+      "checked": "2026-12-26",
+      "lat": 32.41521,
+      "lon": -84.9435,
+      "label": "3850 Victory Dr, Columbus, GA"
     },
     {
       "osm": "w958408140",
@@ -2642,6 +3578,18 @@
       "label": "2395 Whittlesey Road, Columbus, GA"
     },
     {
+      "id": "addr:darbys-patrol-base-columbus",
+      "name": "Darby's Patrol Base",
+      "category": "Food and Restaurants",
+      "offer": "10% off every day for military and first responders",
+      "source": "https://darbyspatrolbase.com/",
+      "quote": "Every day: Military & first responders. 10% off for military and first responders. Just let us know when you order.",
+      "checked": "2026-12-26",
+      "lat": 32.41005,
+      "lon": -84.94101,
+      "label": "4018 Victory Drive, Columbus, GA"
+    },
+    {
       "osm": "n9951465913",
       "name": "Novo Fitness Studio",
       "category": "Outdoors and Fitness",
@@ -2654,6 +3602,18 @@
       "label": "8186 Veterans Parkway, Columbus, GA"
     },
     {
+      "id": "addr:dallas-tire-dallas",
+      "name": "Dallas Tire",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.dallastire.net/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Dallas Tire.",
+      "checked": "2026-12-26",
+      "lat": 33.9253,
+      "lon": -84.83232,
+      "label": "216 Legion Road, Dallas, GA"
+    },
+    {
       "osm": "n5250646254",
       "name": "Georgia Racing Hall of Fame",
       "category": "Theme Parks and Attractions",
@@ -2664,6 +3624,18 @@
       "lat": 34.41824,
       "lon": -84.11263,
       "label": "Dawsonville, GA"
+    },
+    {
+      "id": "addr:hinesville-day-spa-and-wellness-center-hinesville",
+      "name": "Hinesville Day Spa and Wellness Center",
+      "category": "Personal Care",
+      "offer": "10% off for active-duty and retired military families",
+      "source": "https://www.hinesvilledayspa.com/faqs/",
+      "quote": "Active-duty and retired military families receive a 10% discount.",
+      "checked": "2026-12-26",
+      "lat": 31.82452,
+      "lon": -81.62661,
+      "label": "951 Elma G Miles Pkwy, Hinesville, GA"
     },
     {
       "osm": "n7300398013",
@@ -2750,6 +3722,42 @@
       "label": "1080 Cobb Parkway North, Marietta, GA"
     },
     {
+      "id": "addr:zhenyue-massage-pooler",
+      "name": "Zhenyue Massage",
+      "category": "Personal Care",
+      "offer": "$10 off for active-duty service members and veterans with a valid military ID",
+      "source": "https://www.zhenyuemassage.com/",
+      "quote": "$10 off For active-duty service members and veterans with a valid military ID.",
+      "checked": "2026-12-26",
+      "lat": 32.1138,
+      "lon": -81.24409,
+      "label": "301 US Hwy 80, Pooler, GA"
+    },
+    {
+      "id": "addr:the-melting-pot-savannah",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off your Melting Pot meal (food only) every day for active, retired and former military with proof of service",
+      "source": "https://www.meltingpot.com/savannah-ga/melting-pot-events.aspx",
+      "quote": "To show our appreciation, we offer military personnel (active, retired and former) 20% off of their Melting Pot meal (food only).",
+      "checked": "2026-12-26",
+      "lat": 32.07832,
+      "lon": -81.08928,
+      "label": "232 E Broughton St, Savannah, GA"
+    },
+    {
+      "id": "addr:zhenyue-relaxation-station-savannah",
+      "name": "Zhenyue Relaxation Station",
+      "category": "Personal Care",
+      "offer": "$10 off massage for active-duty service members and veterans with a valid military ID",
+      "source": "https://zhenyuerelaxation.com/",
+      "quote": "Receive $10 off with a valid military ID.",
+      "checked": "2026-12-26",
+      "lat": 31.98104,
+      "lon": -81.14868,
+      "label": "12314 Largo Dr, Savannah, GA"
+    },
+    {
       "osm": "w923075574",
       "name": "World War II Home Front Museum",
       "category": "Theme Parks and Attractions",
@@ -2798,6 +3806,18 @@
       "label": "1201 15th Avenue Southwest, Cedar Rapids, IA"
     },
     {
+      "id": "addr:soothe-massage-therapy-clive",
+      "name": "Soothe Massage Therapy",
+      "category": "Personal Care",
+      "offer": "20% military discount, listed as always available",
+      "source": "https://soothemassagetherapy.massagetherapy.com/",
+      "quote": "or www.soothemassagetherapy.massagetherapy.com Military Discount 20% always available View Larger Map 515-520-3688",
+      "checked": "2026-12-26",
+      "lat": 41.60523,
+      "lon": -93.7349,
+      "label": "8527 University Blvd, Clive, IA"
+    },
+    {
       "osm": "n600667768",
       "name": "Des Moines Art Center",
       "category": "Theme Parks and Attractions",
@@ -2820,6 +3840,18 @@
       "lat": 41.5607,
       "lon": -93.78223,
       "label": "5513 Mills Civic Parkway, West Des Moines, IA"
+    },
+    {
+      "id": "addr:elements-massage-bown-crossing-boise",
+      "name": "Elements Massage Bown Crossing",
+      "category": "Personal Care",
+      "offer": "20% off the non-member rate with military ID",
+      "source": "https://elementsmassage.com/bown-crossing/massage-coupons",
+      "quote": "With Military ID you receive 20% off our non-member rate!",
+      "checked": "2026-12-26",
+      "lat": 43.57439,
+      "lon": -116.15461,
+      "label": "3082 S Bown Way, Boise, ID"
     },
     {
       "osm": "n8331535957",
@@ -2846,6 +3878,30 @@
       "label": "2602 West Canal Street, Boise, ID"
     },
     {
+      "id": "addr:the-melting-pot-boise",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "10% off food purchases for military personnel (and first responders) plus a guest (food only, not combinable with other offers or dip certificates)",
+      "source": "https://www.meltingpot.com/boise-id/melting-pot-events.aspx",
+      "quote": "of our gratitude, we offer 10% off food purchases for all Military Personnel, Firefighters, EMTs, and Police Officers — plus",
+      "checked": "2026-12-26",
+      "lat": 43.61521,
+      "lon": -116.20028,
+      "label": "200 N 6th St, Boise, ID"
+    },
+    {
+      "id": "addr:elements-massage-eagle-eagle",
+      "name": "Elements Massage Eagle",
+      "category": "Personal Care",
+      "offer": "20% off the non-member rate with military ID",
+      "source": "https://elementsmassage.com/eagle/massage-coupons",
+      "quote": "With Military ID you receive 20% off our non-member rate!",
+      "checked": "2026-12-26",
+      "lat": 43.69306,
+      "lon": -116.3523,
+      "label": "228 E Plaza Dr, Eagle, ID"
+    },
+    {
       "osm": "n8331510832",
       "name": "Idaho Youth Ranch Thrift Store",
       "category": "Retail",
@@ -2868,6 +3924,18 @@
       "lat": 43.62088,
       "lon": -116.23752,
       "label": "3155 West Chinden Boulevard, Garden City, ID"
+    },
+    {
+      "id": "addr:elements-massage-boise-meridian-meridian",
+      "name": "Elements Massage Boise-Meridian",
+      "category": "Personal Care",
+      "offer": "20% off the non-member rate with military ID",
+      "source": "https://elementsmassage.com/meridian/massage-coupons",
+      "quote": "With Military ID you receive 20% off our non-member rate!",
+      "checked": "2026-12-26",
+      "lat": 43.59144,
+      "lon": -116.35465,
+      "label": "1505 S Eagle Rd, Meridian, ID"
     },
     {
       "osm": "w1383899840",
@@ -2942,6 +4010,18 @@
       "label": "Chicago, IL"
     },
     {
+      "id": "addr:kohler-waters-spa-at-lincoln-park-chicago",
+      "name": "Kohler Waters Spa at Lincoln Park",
+      "category": "Personal Care",
+      "offer": "15% off 50-minute spa services for active, veteran and retired military (also first responders, teachers and healthcare workers)",
+      "source": "https://www.kohlerwatersspalincolnpark.com/offers-and-events",
+      "quote": "MILITARY & essential workers RATES As a thank-you for your service and dedication, we are pleased to offer 15% off 50-minute services (excluding finishing services) year-round",
+      "checked": "2026-12-26",
+      "lat": 41.92467,
+      "lon": -87.64779,
+      "label": "2358 North Lincoln Avenue, Chicago, IL"
+    },
+    {
       "osm": "w209453980",
       "name": "Learn Scuba Chicago",
       "category": "Outdoors and Fitness",
@@ -2976,6 +4056,18 @@
       "lat": 42.09259,
       "lon": -88.25695,
       "label": "900 East Main Street, East Dundee, IL"
+    },
+    {
+      "id": "addr:cottage-hill-diamonds-elmhurst",
+      "name": "Cottage Hill Diamonds",
+      "category": "Jewelry and Watches",
+      "offer": "10% off for active military personnel with an active military ID (not on loose stones or designer brands; can't be combined with other offers)",
+      "source": "https://www.cottagehilldiamonds.com/pages/military-discount",
+      "quote": "To show our appreciation we offer a 10% discount to all active military personnel.",
+      "checked": "2026-12-26",
+      "lat": 41.90065,
+      "lon": -87.93989,
+      "label": "125 N York Street, Elmhurst, IL"
     },
     {
       "osm": "w168764391",
@@ -3060,6 +4152,18 @@
       "lat": 40.74225,
       "lon": -89.57695,
       "label": "1203 East Marietta Avenue, Peoria Heights, IL"
+    },
+    {
+      "id": "addr:trusted-cremations-schaumburg",
+      "name": "Trusted Cremations",
+      "category": "Child Care and Family",
+      "offer": "$100 off both cremation packages for active duty military, honorably discharged veterans, firefighters, police officers and federal agents",
+      "source": "https://trustedcremations.com/military-cremation-honors-illinois/",
+      "quote": "Trusted Cremations honors veterans and first responders with a $100 discount on cremation in Illinois.",
+      "checked": "2026-12-26",
+      "lat": 42.06196,
+      "lon": -88.03454,
+      "label": "1821 Walden Office Square, Schaumburg, IL"
     },
     {
       "osm": "n8279191945",
@@ -3182,6 +4286,30 @@
       "label": "8249 Dean Road, Indianapolis, IN"
     },
     {
+      "id": "addr:indy-om-massage-therapy-indianapolis",
+      "name": "Indy (OM) Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off massage services for military, and 10% off for first responders",
+      "source": "https://indyom.com/",
+      "quote": "Military Discount 10% off",
+      "checked": "2026-12-26",
+      "lat": 39.77196,
+      "lon": -86.15798,
+      "label": "320 N Meridian St, Indianapolis, IN"
+    },
+    {
+      "id": "addr:the-melting-pot-indianapolis",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off your Melting Pot meal (food only) every day for active, retired and former military with proof of service",
+      "source": "https://www.meltingpot.com/indianapolis-in/melting-pot-events.aspx",
+      "quote": "To show our appreciation, we offer military personnel (active, retired and former) 20% off of their Melting Pot meal (food only).",
+      "checked": "2026-12-26",
+      "lat": 39.91246,
+      "lon": -86.07222,
+      "label": "5650 E 86th St, Indianapolis, IN"
+    },
+    {
       "osm": "w167105538",
       "name": "Jeffersonville Aquatic Center",
       "category": "Outdoors and Fitness",
@@ -3192,6 +4320,18 @@
       "lat": 38.30179,
       "lon": -85.71022,
       "label": "2107 Middle Road, Jeffersonville, IN"
+    },
+    {
+      "id": "addr:healing-hands-spa-kokomo",
+      "name": "Healing Hands Spa",
+      "category": "Personal Care",
+      "offer": "10% off services and 5% off retail for active military and veterans, and their immediate family with military ID",
+      "source": "https://www.healinghandskokomo.net/specials",
+      "quote": "Veterans and Active Military enjoy a 10% discount on services and 5% off retail purchases excluding Young Living and SPARK products.",
+      "checked": "2026-12-26",
+      "lat": 40.48802,
+      "lon": -86.16492,
+      "label": "116 N Dixon Rd, Kokomo, IN"
     },
     {
       "osm": "w687116713",
@@ -3242,6 +4382,18 @@
       "label": "3134 East Douglas Avenue, Wichita, KS"
     },
     {
+      "id": "addr:granite-usa-wichita",
+      "name": "Granite USA",
+      "category": "Home",
+      "offer": "10% off countertops (kitchen and bathroom granite, quartz and quartzite) for active duty, veterans and military families",
+      "source": "https://graniteusaict.com/military-discount/",
+      "quote": "10% Military Discount Active duty, veterans and military families save 10% on countertops.",
+      "checked": "2026-12-26",
+      "lat": 37.64691,
+      "lon": -97.2444,
+      "label": "2560 S Rock Rd, Wichita, KS"
+    },
+    {
       "osm": "n10908637158",
       "name": "Wichita Furniture & Mattress Superstore",
       "category": "Home",
@@ -3290,6 +4442,42 @@
       "label": "2101 North Dixie Highway, Elizabethtown, KY"
     },
     {
+      "id": "addr:plumbing-doctor-elizabethtown",
+      "name": "Plumbing Doctor",
+      "category": "Home",
+      "offer": "Military and veteran plumbing discount for active duty service members, retirees, veterans and their families (ask for the amount)",
+      "source": "https://www.plumbingdoctorky.com/military-discount-plumbing-services",
+      "quote": "Active duty service members, retirees, and veterans are all eligible for our specialized savings.",
+      "checked": "2026-12-26",
+      "lat": 37.68504,
+      "lon": -85.85124,
+      "label": "615 E Dixie Ave, Elizabethtown, KY"
+    },
+    {
+      "id": "addr:the-melting-pot-louisville",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "10% off food purchases for military personnel plus a guest (food only, not combinable with other offers or dip certificates)",
+      "source": "https://www.meltingpot.com/louisville-ky/melting-pot-events.aspx",
+      "quote": "of our gratitude, we offer 10% off food purchases for all Military Personnel — plus a guest.",
+      "checked": "2026-12-26",
+      "lat": 38.21709,
+      "lon": -85.58798,
+      "label": "2045 S Hurstbourne Pkwy, Louisville, KY"
+    },
+    {
+      "id": "addr:tire-crew-bossier-city",
+      "name": "Tire Crew",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tirecrew.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire Crew.",
+      "checked": "2026-12-26",
+      "lat": 32.58437,
+      "lon": -93.73114,
+      "label": "1007 Chinaberry Drive, Bossier City, LA"
+    },
+    {
       "osm": "w722602701",
       "name": "Pickle N Pins",
       "category": "Entertainment",
@@ -3326,6 +4514,18 @@
       "label": "115 Bourbon Street, New Orleans, LA"
     },
     {
+      "id": "addr:tire-crew-shreveport",
+      "name": "Tire Crew",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.tirecrew.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Tire Crew.",
+      "checked": "2026-12-26",
+      "lat": 32.6022,
+      "lon": -93.84195,
+      "label": "5881 Old Mooringsport Road, Shreveport, LA"
+    },
+    {
       "osm": "w1335737045",
       "name": "Stine",
       "category": "Home",
@@ -3348,6 +4548,18 @@
       "lat": 42.49146,
       "lon": -71.27467,
       "label": "152 The Great Road, Bedford, MA"
+    },
+    {
+      "id": "addr:ocean-spa-cambridge",
+      "name": "Ocean Spa",
+      "category": "Personal Care",
+      "offer": "$10 off any massage, facial or waxing service for students, teachers, seniors and military (valid ID, cash only, one discount per visit)",
+      "source": "https://oceanspaus.com/promotions",
+      "quote": "$10 off for students & community Students, teachers, seniors, and military take $10 off any massage, facial, or waxing service.",
+      "checked": "2026-12-26",
+      "lat": 42.38562,
+      "lon": -71.11947,
+      "label": "1776 Massachusetts Ave, Cambridge, MA"
     },
     {
       "osm": "w1378467342",
@@ -3410,6 +4622,18 @@
       "label": "801 Chase Street, Annapolis, MD"
     },
     {
+      "id": "addr:smyth-jewelers-annapolis",
+      "name": "Smyth Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "Up to $500 off for military and first responders (in store; some exclusions)",
+      "source": "https://www.smythjewelers.com/pages/military-first-responder-discount",
+      "quote": "Save up to $500 on purchases at Smyth when you present a Military ID.",
+      "checked": "2026-12-26",
+      "lat": 38.98064,
+      "lon": -76.54031,
+      "label": "1915 Towne Centre Blvd, Annapolis, MD"
+    },
+    {
       "osm": "n4283505473",
       "name": "Arnold Veterinary Hospital",
       "category": "Pets",
@@ -3458,6 +4682,18 @@
       "label": "201 Gateway Drive, Bel Air, MD"
     },
     {
+      "id": "addr:smyth-jewelers-bel-air",
+      "name": "Smyth Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "Up to $500 off for military and first responders (in store; some exclusions)",
+      "source": "https://www.smythjewelers.com/pages/military-first-responder-discount",
+      "quote": "Save up to $500 on purchases at Smyth when you present a Military ID.",
+      "checked": "2026-12-26",
+      "lat": 39.54347,
+      "lon": -76.32608,
+      "label": "1201 East Churchville Road, Bel Air, MD"
+    },
+    {
       "osm": "n13103521404",
       "name": "Cork 57 Beer & Wine",
       "category": "Food and Restaurants",
@@ -3468,6 +4704,18 @@
       "lat": 38.98069,
       "lon": -77.09882,
       "label": "4910 Bethesda Avenue, Bethesda, MD"
+    },
+    {
+      "id": "addr:chicken-basket-burtonsville",
+      "name": "Chicken Basket",
+      "category": "Food and Restaurants",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.chickenbasketandgrill.com/",
+      "quote": "Offers Military Discount",
+      "checked": "2026-12-26",
+      "lat": 39.10694,
+      "lon": -76.93758,
+      "label": "15452 Old Columbia Pike, Burtonsville, MD"
     },
     {
       "osm": "w704024369",
@@ -3518,6 +4766,18 @@
       "label": "2113 Columbia Park Road, Edgewood, MD"
     },
     {
+      "id": "addr:smyth-jewelers-ellicott-city",
+      "name": "Smyth Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "Up to $500 off for military and first responders (in store; some exclusions)",
+      "source": "https://www.smythjewelers.com/pages/military-first-responder-discount",
+      "quote": "Save up to $500 on purchases at Smyth when you present a Military ID.",
+      "checked": "2026-12-26",
+      "lat": 39.29973,
+      "lon": -76.89699,
+      "label": "11105 Resort Rd, Ellicott City, MD"
+    },
+    {
       "osm": "n6717616775",
       "name": "Serenity Salt Spa",
       "category": "Personal Care",
@@ -3528,6 +4788,18 @@
       "lat": 39.5782,
       "lon": -76.36882,
       "label": "2216 Commerce Road, Forest Hill, MD"
+    },
+    {
+      "id": "addr:nelson-coleman-jewelers-frederick",
+      "name": "Nelson Coleman Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "10% off all jewelry for active duty, reservists, veterans and first responders",
+      "source": "https://nelsoncoleman.com/pages/military-and-first-responders-appreciation",
+      "quote": "active duty military personnel, reservists, and veterans of the U.S. Armed Forces are eligible for 10% off all",
+      "checked": "2026-12-26",
+      "lat": 39.41426,
+      "lon": -77.41119,
+      "label": "11 W Patrick St, Frederick, MD"
     },
     {
       "osm": "n6855296589",
@@ -3552,6 +4824,30 @@
       "lat": 39.23692,
       "lon": -76.70632,
       "label": "7 Mayton Court, Halethorpe, MD"
+    },
+    {
+      "id": "addr:spa-in-the-valley-hunt-valley",
+      "name": "Spa in The Valley",
+      "category": "Personal Care",
+      "offer": "10% off all products and services for active-duty service members and their spouses with valid military ID",
+      "source": "https://www.spainthevalley.com/coupons-and-discounts",
+      "quote": "Military Discount* 10% off all products and services to all ACTIVE Duty DoD and their spouses.",
+      "checked": "2026-12-26",
+      "lat": 39.49582,
+      "lon": -76.65633,
+      "label": "118 Shawan Road, Hunt Valley, MD"
+    },
+    {
+      "id": "addr:grande-buffet-and-grill-laurel",
+      "name": "GrandE Buffet & Grill",
+      "category": "Food and Restaurants",
+      "offer": "10% off dining in for active and veteran military personnel with a military ID",
+      "source": "https://grandebuffetlaurel.com/",
+      "quote": "Military Discount: With military ID, active and veteran military personnel receive a 10% discount when dining in our restaurant.",
+      "checked": "2026-12-26",
+      "lat": 39.09565,
+      "lon": -76.83874,
+      "label": "9636 Fort Meade Rd, Laurel, MD"
     },
     {
       "osm": "w1478724408",
@@ -3624,6 +4920,42 @@
       "lat": 39.62336,
       "lon": -77.41116,
       "label": "10 East Main Street, Thurmont, MD"
+    },
+    {
+      "id": "addr:smyth-jewelers-timonium",
+      "name": "Smyth Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "Up to $500 off for military and first responders (in store; some exclusions)",
+      "source": "https://www.smythjewelers.com/pages/military-first-responder-discount",
+      "quote": "Save up to $500 on purchases at Smyth when you present a Military ID.",
+      "checked": "2026-12-26",
+      "lat": 39.43739,
+      "lon": -76.62495,
+      "label": "2020 York Rd, Timonium, MD"
+    },
+    {
+      "id": "addr:nelson-coleman-jewelers-towson",
+      "name": "Nelson Coleman Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "10% off all jewelry for active duty, reservists, veterans and first responders",
+      "source": "https://nelsoncoleman.com/pages/military-and-first-responders-appreciation",
+      "quote": "active duty military personnel, reservists, and veterans of the U.S. Armed Forces are eligible for 10% off all",
+      "checked": "2026-12-26",
+      "lat": 39.40206,
+      "lon": -76.59789,
+      "label": "307 E Joppa Rd, Towson, MD"
+    },
+    {
+      "id": "addr:spa-on-the-avenue-white-marsh",
+      "name": "Spa on The Avenue",
+      "category": "Personal Care",
+      "offer": "10% off all products and services for active-duty service members and their spouses with valid military ID",
+      "source": "https://www.spaontheave.com/coupons-and-discounts",
+      "quote": "Military Discount* 10% off all products and services to all ACTIVE Duty DoD and their spouses.",
+      "checked": "2026-12-26",
+      "lat": 39.37251,
+      "lon": -76.46313,
+      "label": "8165 Honeygo Boulevard, White Marsh, MD"
     },
     {
       "osm": "n12610073281",
@@ -3708,6 +5040,18 @@
       "lat": 45.01353,
       "lon": -84.67706,
       "label": "1157 South Otsego Avenue, Gaylord, MI"
+    },
+    {
+      "id": "addr:american-flooring-holt",
+      "name": "American Flooring",
+      "category": "Home",
+      "offer": "10% off all carpets for active or inactive veterans",
+      "source": "https://www.americanflooringllc.com/veteran-discount.aspx",
+      "quote": "As a token of our gratitude, we are proud to offer a 10% Veteran Discount on all carpets exclusively for active or inactive Veterans.",
+      "checked": "2026-12-26",
+      "lat": 42.65471,
+      "lon": -84.53002,
+      "label": "4655 East Willoughby Road, Holt, MI"
     },
     {
       "osm": "n1722824935",
@@ -3830,6 +5174,18 @@
       "label": "15807 Audubon Way, Baxter, MN"
     },
     {
+      "id": "addr:bloomington-carpet-one-floor-and-home-bloomington",
+      "name": "Bloomington Carpet One Floor & Home",
+      "category": "Home",
+      "offer": "10% off all purchases (up to $200, no minimum) for current members and veterans of the US Military",
+      "source": "https://www.carpetonebloomington.com/military-discount",
+      "quote": "All current members or veterans of the US Military receive a 10% off discount on all purchases! No minimum purchase required, maximum discount of $200.",
+      "checked": "2026-12-26",
+      "lat": 44.85917,
+      "lon": -93.28354,
+      "label": "503 American Blvd W, Bloomington, MN"
+    },
+    {
       "osm": "n6796203877",
       "name": "Infinity Massage & Wellness",
       "category": "Personal Care",
@@ -3876,6 +5232,18 @@
       "lat": 44.97582,
       "lon": -93.27183,
       "label": "80 S 8th St, Minneapolis, MN"
+    },
+    {
+      "id": "addr:the-melting-pot-minneapolis",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off the entire bill (tax, tip and alcohol excluded) for active duty military and veterans with a valid military ID, parties of up to 4, dine-in",
+      "source": "https://www.meltingpot.com/minneapolis-mn/melting-pot-events.aspx",
+      "quote": "Military Members Save 20%",
+      "checked": "2026-12-26",
+      "lat": 44.97507,
+      "lon": -93.272,
+      "label": "824 Marquette Ave S, Minneapolis, MN"
     },
     {
       "osm": "n7070426443",
@@ -3998,6 +5366,30 @@
       "label": "54 Clarkson Road, Ellisville, MO"
     },
     {
+      "id": "addr:pantheon-moving-kansas-city",
+      "name": "Pantheon Moving",
+      "category": "Moving and Storage",
+      "offer": "10% off moving services for active duty, reserve and veteran service members in the Kansas City area (mention it when you reach out)",
+      "source": "https://www.pantheonmoving.com/services/military-movers/",
+      "quote": "We offer a 10% military discount for active duty, reserve, and veteran service members as a direct expression of appreciation.",
+      "checked": "2026-12-26",
+      "lat": 39.1824,
+      "lon": -94.59971,
+      "label": "1520 NW Vivion Rd, Kansas City, MO"
+    },
+    {
+      "id": "addr:helix-hands-massage-therapy-lees-summit",
+      "name": "Helix Hands Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off any service for military, veterans, police, first responders and several other professions (ID and proof required)",
+      "source": "https://www.helixhands.com/information",
+      "quote": "10% off any service, for Military, Veteran, Police, First responder, active CDL drivers, LPNs, NPs, LMTs, DCs, PTs, and",
+      "checked": "2026-12-26",
+      "lat": 38.91207,
+      "lon": -94.38728,
+      "label": "229 SW Noel St, Lee's Summit, MO"
+    },
+    {
       "osm": "n5628755369",
       "name": "Southwestern Hearing Center",
       "category": "Health",
@@ -4044,6 +5436,18 @@
       "lat": 38.79607,
       "lon": -90.61486,
       "label": "1600 Mid Rivers Mall, Saint Peters, MO"
+    },
+    {
+      "id": "addr:bodyworks-day-spa-and-boutique-sedalia",
+      "name": "Bodyworks Day Spa & Boutique",
+      "category": "Personal Care",
+      "offer": "10% off single services Monday through Thursday for military ID holders",
+      "source": "https://www.bodyworksdayspa.net/",
+      "quote": "10% Off all single services Monday through Thursday for Military ID holders- Must request Military Discount when you make your appointment.",
+      "checked": "2026-12-26",
+      "lat": 38.70853,
+      "lon": -93.26544,
+      "label": "3111 W Broadway Blvd, Sedalia, MO"
     },
     {
       "osm": "w717778052",
@@ -4154,6 +5558,30 @@
       "label": "1380 Northwest Maynard Road, Cary, NC"
     },
     {
+      "id": "addr:bravos-mexican-grill-cary",
+      "name": "Bravos Mexican Grill",
+      "category": "Food and Restaurants",
+      "offer": "10% off your order for military, first responders and teachers",
+      "source": "https://bravosmexicangrill.net/thank-you/",
+      "quote": "Welcome to Bravos Mexican GrillFirst Responders - Teachers - Military.Enjoy a 10% discount on your order.",
+      "checked": "2026-12-26",
+      "lat": 35.80337,
+      "lon": -78.77941,
+      "label": "208 Grande Heights Dr, Cary, NC"
+    },
+    {
+      "id": "addr:oak-city-massage-therapy-cary",
+      "name": "Oak City Massage Therapy",
+      "category": "Personal Care",
+      "offer": "$15 off 60 minute massages for military and first responders (and seniors 65+)",
+      "source": "https://www.oakcitymassagetherapy.com/services",
+      "quote": "massage discounts We offer a $15 discount for military and first responders as well as senior citizens age 65+.",
+      "checked": "2026-12-26",
+      "lat": 35.79874,
+      "lon": -78.81095,
+      "label": "487 James Jackson Avenue, Cary, NC"
+    },
+    {
       "osm": "n13448317101",
       "name": "Lift Up Thrift",
       "category": "Retail",
@@ -4188,6 +5616,18 @@
       "lat": 35.19213,
       "lon": -80.87475,
       "label": "3700 South Boulevard, Charlotte, NC"
+    },
+    {
+      "id": "addr:the-butchers-market-charlotte",
+      "name": "The Butcher's Market",
+      "category": "Food and Restaurants",
+      "offer": "10% off your order Monday through Thursday for military, fire, police and EMS",
+      "source": "https://thebutchermarket.com/daily-specials/",
+      "quote": "Monday–Thursday Military, fire, police, and EMS receive 10% off your order. (Must present valid ID to receive discount).",
+      "checked": "2026-12-26",
+      "lat": 35.0541,
+      "lon": -80.8119,
+      "label": "8410 Rea Road, Charlotte, NC"
     },
     {
       "id": "addr:fit4life-clayton-cleveland-road",
@@ -4310,6 +5750,18 @@
       "label": "2820 Hope Mills Road, Fayetteville, NC"
     },
     {
+      "id": "addr:hibachi-grill-and-supreme-buffet-fayetteville",
+      "name": "Hibachi Grill & Supreme Buffet",
+      "category": "Food and Restaurants",
+      "offer": "Military discount prices on the buffet with a military ID (lunch $12.49, dinner $15.49, weekend $15.99, plus tax)",
+      "source": "https://hibachibuffetfayetteville.com/",
+      "quote": "Must present ID cards for student, senior and military discount Lunch $12.49 + tax Valid for Student, Senior, Military.",
+      "checked": "2026-12-26",
+      "lat": 35.07663,
+      "lon": -78.93452,
+      "label": "3308 Bragg Boulevard, Fayetteville, NC"
+    },
+    {
       "id": "addr:fit4life-garner",
       "name": "Fit4Life Garner",
       "category": "Outdoors and Fitness",
@@ -4392,6 +5844,18 @@
       "lat": 35.0056685,
       "lon": -79.1733127,
       "label": "4550 Fayetteville Road, Raeford, NC"
+    },
+    {
+      "id": "addr:capitol-city-lumber-raleigh",
+      "name": "Capitol City Lumber",
+      "category": "Home",
+      "offer": "An additional discount on purchases for active or retired military (ask for the amount)",
+      "source": "https://www.capitolcitylumber.com/about/military-discounts/",
+      "quote": "Are you active or retired Military? Show us your military ID and receive an additional discount on your purchases.",
+      "checked": "2026-12-26",
+      "lat": 35.79499,
+      "lon": -78.69905,
+      "label": "4216 Beryl Road, Raleigh, NC"
     },
     {
       "osm": "n14118320501",
@@ -4512,6 +5976,18 @@
       "lat": 34.20659,
       "lon": -77.86299,
       "label": "Wilmington, NC"
+    },
+    {
+      "id": "addr:the-melting-pot-wilmington",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "Up to 25% off all food every Monday for active duty, reserve and retired military (not combinable with other specials or coupons)",
+      "source": "https://www.meltingpot.com/wilmington-nc/melting-pot-events.aspx",
+      "quote": "All active duty, reserve, and retired military personnel will receive up to 25% off all food.",
+      "checked": "2026-12-26",
+      "lat": 34.2429,
+      "lon": -77.8323,
+      "label": "885 Town Center Dr, Wilmington, NC"
     },
     {
       "osm": "n13427865910",
@@ -4646,6 +6122,18 @@
       "label": "Exeter, NH"
     },
     {
+      "id": "addr:rejuvenations-professional-massage-exeter",
+      "name": "Rejuvenations Professional Massage",
+      "category": "Personal Care",
+      "offer": "10% off any service for veterans and active military",
+      "source": "https://www.rejuvenationspt.com/specials-discounts",
+      "quote": "Veterans will receive a 10% discount on any service.",
+      "checked": "2026-12-26",
+      "lat": 42.9779,
+      "lon": -70.91787,
+      "label": "1 Hampton Road, Exeter, NH"
+    },
+    {
       "osm": "n14016498138",
       "name": "Anudu Salon And Spa",
       "category": "Personal Care",
@@ -4656,6 +6144,18 @@
       "lat": 43.153,
       "lon": -71.00755,
       "label": "52 Calef Highway, Lee, NH"
+    },
+    {
+      "id": "addr:massage-by-molly-milford",
+      "name": "Massage by Molly",
+      "category": "Personal Care",
+      "offer": "$10 off any massage service for active and retired military and first responders with valid ID",
+      "source": "https://www.massagebymolly.com/services-rates-discounts",
+      "quote": "at time of service *All active/retired military and first responders receive $10 off any massage service.",
+      "checked": "2026-12-26",
+      "lat": 42.82987,
+      "lon": -71.63872,
+      "label": "9 Powers St, Milford, NH"
     },
     {
       "osm": "w53256510",
@@ -4680,6 +6180,18 @@
       "lat": 42.75795,
       "lon": -71.4643,
       "label": "233 Main Street, Nashua, NH"
+    },
+    {
+      "id": "addr:oasis-hot-tub-and-sauna-nashua",
+      "name": "Oasis Hot Tub & Sauna",
+      "category": "Home",
+      "offer": "Up to $700 mail-in rebate (a check from Bullfrog Spas) on a new Bullfrog spa for active or retired military and immediate family",
+      "source": "https://www.hotspas.com/specials/military-discounts/",
+      "quote": "Rewards Program $300-700 Mail In Military Rebate Military Discount Rebate Program Bullfrog’s",
+      "checked": "2026-12-26",
+      "lat": 42.79046,
+      "lon": -71.51814,
+      "label": "455 Amherst St, Nashua, NH"
     },
     {
       "osm": "w235384366",
@@ -4778,6 +6290,18 @@
       "label": "8 Fairview Avenue, Little Silver, NJ"
     },
     {
+      "id": "addr:johnsons-corner-farm-medford",
+      "name": "Johnson's Corner Farm",
+      "category": "Retail",
+      "offer": "10% off all purchases, 7 days a week, for active service members and veterans with a military ID",
+      "source": "https://www.johnsonsfarm.com/family-activities/military-mondays-and-discounts/",
+      "quote": "we wish to thank all service members by offering a Military Discount of 10% off on all purchases 7 days a week.",
+      "checked": "2026-12-26",
+      "lat": 39.91921,
+      "lon": -74.85151,
+      "label": "133 Church Rd, Medford, NJ"
+    },
+    {
       "osm": "w204592399",
       "name": "Margaritas Mexican Restaurant",
       "category": "Food and Restaurants",
@@ -4814,6 +6338,18 @@
       "label": "100 South Street, Morristown, NJ"
     },
     {
+      "id": "addr:the-melting-pot-red-bank",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off the entire bill (tax, tip and alcohol excluded) for active duty military and veterans with a valid military ID, parties of up to 4, dine-in",
+      "source": "https://www.meltingpot.com/red-bank-nj/melting-pot-events.aspx",
+      "quote": "Military Members Save 20%",
+      "checked": "2026-12-26",
+      "lat": 40.35085,
+      "lon": -74.0754,
+      "label": "2 Bridge Ave, Red Bank, NJ"
+    },
+    {
       "osm": "n13971069347",
       "name": "Salon 518",
       "category": "Personal Care",
@@ -4824,6 +6360,18 @@
       "lat": 40.71934,
       "lon": -74.3205,
       "label": "518 Millburn Avenue, Short Hills, NJ"
+    },
+    {
+      "id": "addr:foxworth-galbraith-lumber-alamogordo",
+      "name": "Foxworth-Galbraith Lumber",
+      "category": "Home",
+      "offer": "10% off any product or service through the Hometown Heroes Program for military, government employees, educators and first responders",
+      "source": "https://www.foxgal.com/hometown-heroes/",
+      "quote": "Foxworth-Galbraith is proud to offer our Hometown Heroes Program in Alamogordo, NM - 10% off products and services - to all federal, state and local government employees, health care support employees, military, educators and first responders",
+      "checked": "2026-12-26",
+      "lat": 32.9181,
+      "lon": -105.9604,
+      "label": "2318 N White Sands Blvd, Alamogordo, NM"
     },
     {
       "osm": "w1549248157",
@@ -4874,6 +6422,30 @@
       "label": "1890 Abrazo Road Northeast, Rio Rancho, NM"
     },
     {
+      "id": "addr:aquarius-massage-oasis-henderson",
+      "name": "Aquarius Massage Oasis",
+      "category": "Personal Care",
+      "offer": "$10 off any massage service for active duty and veterans",
+      "source": "https://www.aquariusmassageoasis.com/",
+      "quote": "Book Now Special Offers & Discounts Military Discount Active duty and veterans receive $10 off any massage service.",
+      "checked": "2026-12-26",
+      "lat": 36.04065,
+      "lon": -114.98836,
+      "label": "127 S Water St, Henderson, NV"
+    },
+    {
+      "id": "addr:golden-steer-steakhouse-las-vegas",
+      "name": "Golden Steer Steakhouse",
+      "category": "Food and Restaurants",
+      "offer": "10% off the guest's check for military guests with a valid military ID",
+      "source": "https://steakco-rw5grakciip.gorgias.help/en-US/do-you-offer-a-military-discount-%7C-las-vegas-737309",
+      "quote": "We are pleased to offer a military discount of 10% off the guest's check",
+      "checked": "2026-12-26",
+      "lat": 36.1439,
+      "lon": -115.16098,
+      "label": "308 W Sahara Avenue, Las Vegas, NV"
+    },
+    {
       "osm": "n12957804807",
       "name": "Half Price Furniture",
       "category": "Home",
@@ -4896,6 +6468,18 @@
       "lat": 36.11436,
       "lon": -115.28115,
       "label": "8665 West Flamingo Road, Las Vegas, NV"
+    },
+    {
+      "id": "addr:desert-roots-massage-and-coaching-reno",
+      "name": "Desert Roots Massage & Coaching",
+      "category": "Personal Care",
+      "offer": "Member pricing instead of regular massage prices for veterans and military (also teachers and first responders) with current ID",
+      "source": "https://desertrootsmassagecoaching.abmp.com/services-and-rates",
+      "quote": "$120 120 min $200 $160 Veterans/Military, Teachers, and First Responders pay Member Pricing with current ID.",
+      "checked": "2026-12-26",
+      "lat": 39.52585,
+      "lon": -119.80468,
+      "label": "573 Mill St, Reno, NV"
     },
     {
       "osm": "n12070989115",
@@ -4932,6 +6516,18 @@
       "lat": 39.58211,
       "lon": -119.73913,
       "label": "235 Los Altos Parkway, Sparks, NV"
+    },
+    {
+      "id": "addr:mantra-wellness-therapeutic-massage-ballston-lake",
+      "name": "Mantra Wellness Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "Military discount massage rates: $75 for 60 minutes and $105 for 90 minutes, with military ID",
+      "source": "https://mantrawellnessmassage.com/services",
+      "quote": "Military Discount Massage 60 Min: $75 / 90 Min: $105 Military Discount Massage.",
+      "checked": "2026-12-26",
+      "lat": 42.90368,
+      "lon": -73.79592,
+      "label": "2 Rosell Drive, Ballston Lake, NY"
     },
     {
       "osm": "n10148665567",
@@ -5246,6 +6842,18 @@
       "label": "Wappingers Falls, NY"
     },
     {
+      "id": "addr:massage-awesome-berea",
+      "name": "Massage Awesome",
+      "category": "Personal Care",
+      "offer": "$15 off relaxation massages for veterans, first responders and senior citizens",
+      "source": "https://massageawesome.abmp.com/services-and-rates",
+      "quote": "Massage Specials : $15 Off relaxation massages for veterans, first responders and senior citizens (not applicable with",
+      "checked": "2026-12-26",
+      "lat": 41.37224,
+      "lon": -81.86745,
+      "label": "398 West Bagley Rd, Berea, OH"
+    },
+    {
       "osm": "w101458841",
       "name": "Great Lakes Science Center",
       "category": "Theme Parks and Attractions",
@@ -5330,6 +6938,18 @@
       "label": "601 Spinning Road, Dayton, OH"
     },
     {
+      "id": "addr:the-melting-pot-dayton",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off your Melting Pot meal (food only) every day for active, retired and former military with proof of service",
+      "source": "https://www.meltingpot.com/centerville-dayton-oh/melting-pot-events.aspx",
+      "quote": "To show our appreciation, we offer military personnel (active, retired and former) 20% off of their Melting Pot meal (food only).",
+      "checked": "2026-12-26",
+      "lat": 39.62799,
+      "lon": -84.17183,
+      "label": "453 Miamisburg Centerville Rd, Dayton, OH"
+    },
+    {
       "osm": "n7310634240",
       "name": "Village Discount Outlet",
       "category": "Retail",
@@ -5366,6 +6986,30 @@
       "label": "101 River Street, Grand River, OH"
     },
     {
+      "id": "addr:the-melting-pot-lyndhurst",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "10% off food purchases for military personnel plus a guest (food only, not combinable with other offers or dip certificates)",
+      "source": "https://www.meltingpot.com/lyndhurst-oh/melting-pot-events.aspx",
+      "quote": "of our gratitude, we offer 10% off food purchases for all Military Personnel — plus a guest.",
+      "checked": "2026-12-26",
+      "lat": 41.50134,
+      "lon": -81.50118,
+      "label": "24741 Cedar Rd, Lyndhurst, OH"
+    },
+    {
+      "id": "addr:signature-thai-massage-and-wellness-new-albany",
+      "name": "Signature Thai Massage & Wellness",
+      "category": "Personal Care",
+      "offer": "10% off regularly priced services for military, veterans and first responders",
+      "source": "https://www.signaturethaimassages.com/",
+      "quote": "🏷️ Military, Veteran & First Responder Appreciation — 10% Off Valid ID may be requested.",
+      "checked": "2026-12-26",
+      "lat": 40.09824,
+      "lon": -82.81807,
+      "label": "6379 Central College Rd, New Albany, OH"
+    },
+    {
       "osm": "n8944401019",
       "name": "Sgt. Clean Car Wash",
       "category": "Auto",
@@ -5376,6 +7020,18 @@
       "lat": 41.41666,
       "lon": -81.92263,
       "label": "27100 Lorain Road, North Olmsted, OH"
+    },
+    {
+      "id": "addr:corsos-flower-and-garden-center-sandusky",
+      "name": "Corso's Flower & Garden Center",
+      "category": "Retail",
+      "offer": "10% off your purchase on Wednesdays with a military ID",
+      "source": "https://www.corsos.com/military-senior-discounts",
+      "quote": "Military Discount Save on Wednesdays Please present your Military I.D to your cashier to receive 10% off of your purchase.",
+      "checked": "2026-12-26",
+      "lat": 41.42626,
+      "lon": -82.68198,
+      "label": "3404 Milan Road, Sandusky, OH"
     },
     {
       "osm": "n14095706768",
@@ -5448,6 +7104,30 @@
       "lat": 39.95541,
       "lon": -82.02489,
       "label": "1152 Newark Road, Zanesville, OH"
+    },
+    {
+      "id": "addr:elements-massage-north-edmond-edmond",
+      "name": "Elements Massage North Edmond",
+      "category": "Personal Care",
+      "offer": "15% off a massage session for military, firefighters and police officers",
+      "source": "https://elementsmassage.com/north-edmond/massage-coupons",
+      "quote": "15% off If you are a Firefighter, Police Officer or Military you are entitled to 15% off your massage session.",
+      "checked": "2026-12-26",
+      "lat": 35.6403,
+      "lon": -97.46052,
+      "label": "1321 N Bryant Ave, Edmond, OK"
+    },
+    {
+      "id": "addr:elements-massage-south-edmond-edmond",
+      "name": "Elements Massage South Edmond",
+      "category": "Personal Care",
+      "offer": "15% off a massage session for military, firefighters and police officers",
+      "source": "https://elementsmassage.com/south-edmond/massage-coupons",
+      "quote": "15% off If you are a Firefighter, Police Officer or Military you are entitled to 15% off your massage session.",
+      "checked": "2026-12-26",
+      "lat": 35.63841,
+      "lon": -97.50833,
+      "label": "2133 W 15th St, Edmond, OK"
     },
     {
       "osm": "w1056723638",
@@ -5630,6 +7310,18 @@
       "label": "2820 Southeast Ferry Slip Road, Newport, OR"
     },
     {
+      "id": "addr:automotive-outfitters-portland",
+      "name": "Automotive Outfitters",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.automotiveoutfitters.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Automotive Outfitters.",
+      "checked": "2026-12-26",
+      "lat": 45.48221,
+      "lon": -122.57756,
+      "label": "8324 SE Foster Rd, Portland, OR"
+    },
+    {
       "osm": "w368248037",
       "name": "Langlitz Leathers",
       "category": "Clothing and Shoes",
@@ -5666,6 +7358,18 @@
       "label": "915 Southwest 9th Avenue, Portland, OR"
     },
     {
+      "id": "addr:the-melting-pot-portland",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "10% off your meal every day for military personnel, fire fighters, EMTs and police officers (for themselves and their family) with ID",
+      "source": "https://www.meltingpot.com/portland-or/melting-pot-events.aspx",
+      "quote": "To show our appreciation, we offer military personnel, fire fighters, EMTs and police officers 10% off",
+      "checked": "2026-12-26",
+      "lat": 45.51671,
+      "lon": -122.67979,
+      "label": "1050 SW Sixth Avenue, Portland, OR"
+    },
+    {
       "osm": "n5118416415",
       "name": "Sanders Automotive Service",
       "category": "Auto",
@@ -5676,6 +7380,18 @@
       "lat": 45.40339,
       "lon": -122.29001,
       "label": "16584 Southeast 362nd Drive, Sandy, OR"
+    },
+    {
+      "id": "addr:harmony-haven-wellness-massage-scappoose",
+      "name": "Harmony Haven Wellness Massage",
+      "category": "Personal Care",
+      "offer": "$10 off all services for military personnel with a valid military ID or proof of service",
+      "source": "https://harmonyhaven-wellness.com/special-offers-1",
+      "quote": "As a token of our gratitude, we're offering a $10 discount on all our services for military personnel.",
+      "checked": "2026-12-26",
+      "lat": 45.75817,
+      "lon": -122.87824,
+      "label": "52561 Columbia River Hwy, Scappoose, OR"
     },
     {
       "osm": "w883928889",
@@ -5726,6 +7442,18 @@
       "label": "174 Northwest 7th Street, Toledo, OR"
     },
     {
+      "id": "addr:renaissance-day-spa-cranberry-township",
+      "name": "Renaissance Day Spa",
+      "category": "Personal Care",
+      "offer": "10% off for military with ID (not valid with memberships, gift cards, packages or other offers)",
+      "source": "https://renaissancedayspa.com/current-specials/",
+      "quote": "10% Military Discount with ID Must present ID at cheek out.",
+      "checked": "2026-12-26",
+      "lat": 40.69787,
+      "lon": -80.10445,
+      "label": "101 Smith Dr, Cranberry Township, PA"
+    },
+    {
       "osm": "w554099691",
       "name": "Lione's Pizza",
       "category": "Food and Restaurants",
@@ -5760,6 +7488,18 @@
       "lat": 40.15797,
       "lon": -76.59304,
       "label": "601 East High Street, Elizabethtown, PA"
+    },
+    {
+      "id": "addr:cookies-creamery-gibsonia",
+      "name": "Cookie's Creamery",
+      "category": "Food and Restaurants",
+      "offer": "Military discount for veterans and active-duty members (ask for the amount)",
+      "source": "https://www.cookiescreamery.com/about",
+      "quote": "all those who have served, we offer a military discount to veterans and active-duty members as a small thank you for all",
+      "checked": "2026-12-26",
+      "lat": 40.66328,
+      "lon": -80.01622,
+      "label": "650 Warrendale Rd, Gibsonia, PA"
     },
     {
       "osm": "n13118485040",
@@ -5930,6 +7670,18 @@
       "label": "9389 Krewstown Road, Philadelphia, PA"
     },
     {
+      "id": "addr:cookies-creamery-pittsburgh",
+      "name": "Cookie's Creamery",
+      "category": "Food and Restaurants",
+      "offer": "Military discount for veterans and active-duty members (ask for the amount)",
+      "source": "https://www.cookiescreamery.com/about",
+      "quote": "all those who have served, we offer a military discount to veterans and active-duty members as a small thank you for all",
+      "checked": "2026-12-26",
+      "lat": 40.51083,
+      "lon": -79.99388,
+      "label": "2199 Babcock Blvd, Pittsburgh, PA"
+    },
+    {
       "osm": "w282628116",
       "name": "National Aviary",
       "category": "Theme Parks and Attractions",
@@ -5952,6 +7704,30 @@
       "lat": 40.3362,
       "lon": -75.89211,
       "label": "141 Stokesay Castle Lane, Reading, PA"
+    },
+    {
+      "id": "addr:blue-wave-car-wash-bristol",
+      "name": "Blue Wave Car Wash",
+      "category": "Auto",
+      "offer": "Military Platinum Unlimited car wash membership is 20% off the original price, and members get 20% off any detailing service",
+      "source": "https://bluewavecarwash.com/military-platinum-unlimited/",
+      "quote": "Blue Wave Car Wash is happy to announce our new military discount Our Military Platinum Unlimited car wash is 20% off the original price.",
+      "checked": "2026-12-26",
+      "lat": 41.69309,
+      "lon": -71.2761,
+      "label": "19 Gooding Ave, Bristol, RI"
+    },
+    {
+      "id": "addr:blue-wave-car-wash-middletown",
+      "name": "Blue Wave Car Wash",
+      "category": "Auto",
+      "offer": "Military Platinum Unlimited car wash membership is 20% off the original price, and members get 20% off any detailing service",
+      "source": "https://bluewavecarwash.com/military-platinum-unlimited/",
+      "quote": "Blue Wave Car Wash is happy to announce our new military discount Our Military Platinum Unlimited car wash is 20% off the original price.",
+      "checked": "2026-12-26",
+      "lat": 41.5366,
+      "lon": -71.29201,
+      "label": "1379 West Main Rd, Middletown, RI"
     },
     {
       "osm": "n12121937310",
@@ -6014,6 +7790,30 @@
       "label": "1301 Boundary Street, Beaufort, SC"
     },
     {
+      "id": "addr:michael-read-massage-bluffton",
+      "name": "Michael Read Massage",
+      "category": "Personal Care",
+      "offer": "$20 off any normally priced 60 or 90 minute service, and 10% off packages, for active duty, retired military veterans and first responders",
+      "source": "https://michaelreadmassage.com/pricing/",
+      "quote": "I am happy to support our active duty, retired military veterans, and first responders by offering an ongoing $20 discount",
+      "checked": "2026-12-26",
+      "lat": 32.2561,
+      "lon": -80.90492,
+      "label": "4 Hampton Hall Blvd, Bluffton, SC"
+    },
+    {
+      "id": "addr:brothers-mattress-charleston",
+      "name": "Brothers Mattress",
+      "category": "Home",
+      "offer": "25% off everyday low prices for military members, first responders, nurses and teachers",
+      "source": "https://www.brosmattress.com/",
+      "quote": "Military members, first responders, nurses, and teachers receive 25%",
+      "checked": "2026-12-26",
+      "lat": 32.9204,
+      "lon": -79.8691,
+      "label": "112 Renaissance Lane, Charleston, SC"
+    },
+    {
       "osm": "n13696201172",
       "name": "Taco Boy",
       "category": "Food and Restaurants",
@@ -6050,6 +7850,18 @@
       "label": "106 East Ashley Avenue, Folly Beach, SC"
     },
     {
+      "id": "addr:a-z-massage-johns-island",
+      "name": "A-Z Massage",
+      "category": "Personal Care",
+      "offer": "15% off packages of massages for military, first responders and teachers",
+      "source": "https://a-ztherapeuticmassage.com/",
+      "quote": "3- $472.5 5- $787.5 15% off of packages for military, first responders, and teachers.",
+      "checked": "2026-12-26",
+      "lat": 32.64912,
+      "lon": -80.13573,
+      "label": "3690 Bohicket Road, Johns Island, SC"
+    },
+    {
       "osm": "n13118176404",
       "name": "Powerglow Yoga",
       "category": "Outdoors and Fitness",
@@ -6060,6 +7872,18 @@
       "lat": 32.87449,
       "lon": -79.7776,
       "label": "1110 Park West Boulevard, Mount Pleasant, SC"
+    },
+    {
+      "id": "addr:fleet-feet-augusta-and-north-augusta-north-augusta",
+      "name": "Fleet Feet Augusta and North Augusta",
+      "category": "Clothing and Shoes",
+      "offer": "10% off full-priced items with a valid ID for military and law enforcement",
+      "source": "https://www.fleetfeet.com/s/augusta/about/military-law-enforcement-personal-rewards-program",
+      "quote": "Military & Law Enforcement personnel will be given a 10% discount on full priced items at time of purchase with valid ID.",
+      "checked": "2026-12-26",
+      "lat": 33.48971,
+      "lon": -81.97246,
+      "label": "210 Georgia Ave, North Augusta, SC"
     },
     {
       "osm": "n11908271643",
@@ -6134,6 +7958,18 @@
       "label": "6144 South Lynncrest Avenue, Sioux Falls, SD"
     },
     {
+      "id": "addr:montgomerys-furniture-sioux-falls",
+      "name": "Montgomery's Furniture",
+      "category": "Home",
+      "offer": "An additional 5% off your purchase for active-duty personnel, reservists and veterans",
+      "source": "https://www.montgomerys.com/military-discount/",
+      "quote": "5% discount on your purchase. Please present your Military ID at checkout.",
+      "checked": "2026-12-26",
+      "lat": 43.5148,
+      "lon": -96.74743,
+      "label": "1725 W 41st St, Sioux Falls, SD"
+    },
+    {
       "osm": "n14056801208",
       "name": "Pomegranate Market",
       "category": "Food and Restaurants",
@@ -6180,6 +8016,18 @@
       "lat": 36.52551,
       "lon": -87.36137,
       "label": "136 Commerce Street, Clarksville, TN"
+    },
+    {
+      "id": "addr:furniture-connection-clarksville",
+      "name": "Furniture Connection",
+      "category": "Home",
+      "offer": "Military discount on eligible purchases (ask for the amount)",
+      "source": "https://furnitureconnectionclarksville.com/",
+      "quote": "Furniture Connection proudly offers a military discount on eligible purchases.",
+      "checked": "2026-12-26",
+      "lat": 36.57083,
+      "lon": -87.30522,
+      "label": "115 Merchants Blvd, Clarksville, TN"
     },
     {
       "osm": "w603159631",
@@ -6350,6 +8198,30 @@
       "label": "161 Rains Avenue, Nashville, TN"
     },
     {
+      "id": "addr:the-work-massage-nashville",
+      "name": "The Work Massage",
+      "category": "Personal Care",
+      "offer": "10% off for active duty, veterans and first responders with a valid ID",
+      "source": "https://theworkmassage.com/faqs/",
+      "quote": "A: Yes, we offer a 10% discount for active duty, veterans, and first responders with a valid ID.",
+      "checked": "2026-12-26",
+      "lat": 36.07325,
+      "lon": -86.92457,
+      "label": "7097 Old Harding Pike, Nashville, TN"
+    },
+    {
+      "id": "addr:ooltewah-nursery-and-landscape-co-ooltewah",
+      "name": "Ooltewah Nursery & Landscape Co.",
+      "category": "Home",
+      "offer": "5% off regularly priced plants every day for active-duty military and veterans",
+      "source": "https://www.ooltewahnursery.com/discounts",
+      "quote": "Military may receive a 5% discount on regularly priced plants...",
+      "checked": "2026-12-26",
+      "lat": 35.07867,
+      "lon": -85.05987,
+      "label": "5829 Main Street, Ooltewah, TN"
+    },
+    {
       "osm": "w928495739",
       "name": "Smyrna Bowling Center",
       "category": "Entertainment",
@@ -6506,6 +8378,18 @@
       "label": "2004 Windy Terrace, Cedar Park, TX"
     },
     {
+      "id": "addr:angry-owl-southwest-grill-and-cantina-el-paso",
+      "name": "Angry Owl Southwest Grill & Cantina",
+      "category": "Food and Restaurants",
+      "offer": "25% off with the military discount every Monday",
+      "source": "https://angryowlgrill.com/",
+      "quote": "MONDAY: 25% OFF Military Discount",
+      "checked": "2026-12-26",
+      "lat": 31.80669,
+      "lon": -106.50945,
+      "label": "4799 North Mesa Street, El Paso, TX"
+    },
+    {
       "osm": "n14366273391",
       "name": "Caballero Mattress",
       "category": "Home",
@@ -6516,6 +8400,30 @@
       "lat": 31.73767,
       "lon": -106.36161,
       "label": "7710 North Loop Drive, El Paso, TX"
+    },
+    {
+      "id": "addr:sacramento-cmt-el-paso",
+      "name": "Sacramento CMT",
+      "category": "Personal Care",
+      "offer": "20% off integrative-therapeutic massage for active duty, dependents and military veterans with valid military ID",
+      "source": "https://yllife4u.abmp.com/rates-and-services",
+      "quote": "Military 20% Discount STRONG AND RESILIENT Prepared To Meet Any Challenge **** Offer limited to active duty, dependents & military veterans for Intergrative - Therapeutic Massage, client must provide a valid military ID",
+      "checked": "2026-12-26",
+      "lat": 31.83354,
+      "lon": -106.54023,
+      "label": "6633 N Mesa St, El Paso, TX"
+    },
+    {
+      "id": "addr:snooze-mattress-wellness-el-paso",
+      "name": "Snooze Mattress + Wellness",
+      "category": "Home",
+      "offer": "Exclusive in-store savings, free local delivery and priority setup for active-duty service members, veterans and their families (ask for the amount)",
+      "source": "https://elpaso.snoozemattresscompany.com/",
+      "quote": "At Snooze Mattress + Wellness, we're proud to support active-duty service members, Veterans, and their families with exclusive in-store savings, free local delivery, and priority setup.",
+      "checked": "2026-12-26",
+      "lat": 31.75417,
+      "lon": -106.3471,
+      "label": "10501 Gateway Blvd W, El Paso, TX"
     },
     {
       "osm": "w1422510410",
@@ -6578,6 +8486,30 @@
       "label": "3200 Chapel Creek Boulevard, Fort Worth, TX"
     },
     {
+      "id": "addr:bonnette-neuromuscular-therapy-and-bodywork-galveston",
+      "name": "Bonnette Neuromuscular Therapy & Bodywork",
+      "category": "Personal Care",
+      "offer": "20% off a massage session for military, veterans and first responders",
+      "source": "https://www.bonnettenmt.com/",
+      "quote": "MILITARY DISCOUNT We honor the service and sacrifice of all our military, veterans and first responders with a 20%",
+      "checked": "2026-12-26",
+      "lat": 29.27376,
+      "lon": -94.83515,
+      "label": "6511 Stewart Road, Galveston, TX"
+    },
+    {
+      "id": "addr:cheeva-som-retreat-spa-houston",
+      "name": "Cheeva Som Retreat Spa",
+      "category": "Personal Care",
+      "offer": "$10 off any service for military and veterans with valid ID",
+      "source": "https://www.cheevasomretreatspa.com/promotions",
+      "quote": "Military & Veterans $10 OFF $10 off any service for military and veterans — every day, with valid ID.",
+      "checked": "2026-12-26",
+      "lat": 29.7489,
+      "lon": -95.4106,
+      "label": "1915 South Shepherd Drive, Houston, TX"
+    },
+    {
       "osm": "w217678285",
       "name": "Houston Museum of Natural Science",
       "category": "Theme Parks and Attractions",
@@ -6588,6 +8520,42 @@
       "lat": 29.7221,
       "lon": -95.3899,
       "label": "5555 Hermann Park Drive, Houston, TX"
+    },
+    {
+      "id": "addr:mango-massage-wellness-and-training-houston",
+      "name": "Mango Massage Wellness & Training",
+      "category": "Personal Care",
+      "offer": "35% off all sessions for veterans and active duty military (also teachers, first responders and healthcare workers)",
+      "source": "https://www.mangomassagetherapy.com/mango-honors-program",
+      "quote": "35% off All sessions for teachers, veterans, active duty military, first responders (fire, EMS, law enforcement), and healthcare workers.",
+      "checked": "2026-12-26",
+      "lat": 29.73497,
+      "lon": -95.33112,
+      "label": "708 Telephone Rd, Houston, TX"
+    },
+    {
+      "id": "addr:pineforest-jewelry-houston",
+      "name": "Pineforest Jewelry",
+      "category": "Jewelry and Watches",
+      "offer": "10% off online and in-store purchases for active duty, reserve, veteran and retired US military and first responders",
+      "source": "https://www.pineforestjewelry.com/pages/first-responders-military-discount",
+      "quote": "10% off your online and in-store purchases... available to all active duty, reserve, veteran, and retired US military personnel and",
+      "checked": "2026-12-26",
+      "lat": 29.82473,
+      "lon": -95.16797,
+      "label": "6840 E Sam Houston Pkwy N, Houston, TX"
+    },
+    {
+      "id": "addr:pineforest-jewelry-houston-1141",
+      "name": "Pineforest Jewelry",
+      "category": "Jewelry and Watches",
+      "offer": "10% off online and in-store purchases for active duty, reserve, veteran and retired US military and first responders",
+      "source": "https://www.pineforestjewelry.com/pages/first-responders-military-discount",
+      "quote": "10% off your online and in-store purchases... available to all active duty, reserve, veteran, and retired US military personnel and",
+      "checked": "2026-12-26",
+      "lat": 29.77367,
+      "lon": -95.18648,
+      "label": "1141 Uvalde Rd, Houston, TX"
     },
     {
       "osm": "n7671932482",
@@ -6626,6 +8594,30 @@
       "label": "828 West 1st Street, Justin, TX"
     },
     {
+      "id": "addr:divine-touch-spa-killeen",
+      "name": "Divine Touch Spa",
+      "category": "Personal Care",
+      "offer": "10% off any service for active-duty, guard and reserve members, veterans and retirees with ID",
+      "source": "https://www.divinetouchtx.com/spa-specials-killeen-tx",
+      "quote": "“Military Special” Save 10% In Spa SAVE 10% on ANY service when you present your active, retired, guard/reserve or veteran ID.",
+      "checked": "2026-12-26",
+      "lat": 31.07646,
+      "lon": -97.70348,
+      "label": "4008 E Stan Schlueter Loop, Killeen, TX"
+    },
+    {
+      "id": "addr:drift-away-therapeutic-massage-killeen",
+      "name": "Drift Away Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "10% off any massage session of an hour or longer for military personnel, veterans, first responders and seniors (60+) (ID required)",
+      "source": "https://www.driftawaytherapeuticmassage.com/membership",
+      "quote": "10% OFF Discounts: All Military personnel, Veterans, first responders and senior citizens ( 60+) always receive 10%",
+      "checked": "2026-12-26",
+      "lat": 31.10224,
+      "lon": -97.74655,
+      "label": "1010 West Jasper Drive, Killeen, TX"
+    },
+    {
       "osm": "w1082558603",
       "name": "Super Cobra Auto Detailing",
       "category": "Auto",
@@ -6636,6 +8628,18 @@
       "lat": 31.11567,
       "lon": -97.7252,
       "label": "704A East Veterans Memorial Boulevard, Killeen, TX"
+    },
+    {
+      "id": "addr:the-savings-furniture-store-killeen",
+      "name": "The Savings Furniture Store",
+      "category": "Home",
+      "offer": "Military discounts (ask for the amount)",
+      "source": "https://the-savings-furniture-store.ueniweb.com/about-us/top-furniture-store-in-killeen-6409692",
+      "quote": "We also offer military discounts, so make you ask us about those.",
+      "checked": "2026-12-26",
+      "lat": 31.11716,
+      "lon": -97.72763,
+      "label": "117 N 8th St, Killeen, TX"
     },
     {
       "osm": "w1410211803",
@@ -6672,6 +8676,18 @@
       "lat": 29.95886,
       "lon": -93.99296,
       "label": "2707 Avenue H, Nederland, TX"
+    },
+    {
+      "id": "addr:happy-feet-reflexology-and-spa-new-braunfels",
+      "name": "Happy Feet Reflexology and Spa",
+      "category": "Personal Care",
+      "offer": "10% off for all military personnel, teachers and first responders",
+      "source": "https://www.yourhappyfeetreflexology.com/",
+      "quote": "and Spa, we are proud to offer a 10% discount to all military personnel, teachers, and first responders as a token of",
+      "checked": "2026-12-26",
+      "lat": 29.7423,
+      "lon": -98.09519,
+      "label": "1067 FM 306, New Braunfels, TX"
     },
     {
       "osm": "n9580853104",
@@ -6734,6 +8750,18 @@
       "label": "26495 Natural Bridge Caverns Road, San Antonio, TX"
     },
     {
+      "id": "addr:petes-billiards-san-antonio",
+      "name": "Pete's Billiards",
+      "category": "Retail",
+      "offer": "10% off any purchase for military",
+      "source": "https://www.petesbilliards.com/",
+      "quote": "Military receive a 10% discount on any purchase.",
+      "checked": "2026-12-26",
+      "lat": 29.46804,
+      "lon": -98.5078,
+      "label": "2318 Blanco Road, San Antonio, TX"
+    },
+    {
       "osm": "n5309530168",
       "name": "Service Cuts Barbershop",
       "category": "Personal Care",
@@ -6756,6 +8784,30 @@
       "lat": 29.51475,
       "lon": -98.69624,
       "label": "7915 West Loop 1604 North, San Antonio, TX"
+    },
+    {
+      "id": "addr:vogue-shoes-seguin",
+      "name": "Vogue Shoes",
+      "category": "Clothing and Shoes",
+      "offer": "10% off your entire purchase for military",
+      "source": "https://vogueshoes.com/pages/military-discount",
+      "quote": "10% Off your entire purchase. In-store only with valid military ID.",
+      "checked": "2026-12-26",
+      "lat": 29.56897,
+      "lon": -97.96511,
+      "label": "114 W Court St, Seguin, TX"
+    },
+    {
+      "id": "addr:jays-tire-pros-bountiful",
+      "name": "Jays Tire Pros",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.jaystirepros.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Jays Tire Pros.",
+      "checked": "2026-12-26",
+      "lat": 40.88267,
+      "lon": -111.89229,
+      "label": "620 S 500 W, Bountiful, UT"
     },
     {
       "osm": "w1020287308",
@@ -6804,6 +8856,30 @@
       "lat": 40.38655,
       "lon": -111.83685,
       "label": "785 East 200 South, Lehi, UT"
+    },
+    {
+      "id": "addr:rockys-tire-murray",
+      "name": "Rocky's Tire",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.rockystire.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Rocky's Tire.",
+      "checked": "2026-12-26",
+      "lat": 40.68607,
+      "lon": -111.88817,
+      "label": "3939 S State St, Murray, UT"
+    },
+    {
+      "id": "addr:rockys-tire-orem",
+      "name": "Rocky's Tire",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees and veterans (not extended to spouses or family)",
+      "source": "https://www.rockystire.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Rocky's Tire.",
+      "checked": "2026-12-26",
+      "lat": 40.30438,
+      "lon": -111.69823,
+      "label": "397 N State St, Orem, UT"
     },
     {
       "osm": "w1425384455",
@@ -6950,6 +9026,18 @@
       "label": "23583 Fleetwood Road, Aldie, VA"
     },
     {
+      "id": "addr:baddpizza-alexandria",
+      "name": "baddpizza",
+      "category": "Food and Restaurants",
+      "offer": "10% off for military on Mondays",
+      "source": "https://baddpizza.com/faq",
+      "quote": "Yes! We appreciate your service and every Monday we offer a 10% discount for military personnel for orders up to $100.",
+      "checked": "2026-12-26",
+      "lat": 38.7422,
+      "lon": -77.16283,
+      "label": "6453 Old Beulah St, Alexandria, VA"
+    },
+    {
       "osm": "n11352220956",
       "name": "Euro Motor Service",
       "category": "Auto",
@@ -6974,6 +9062,30 @@
       "label": "8632 Richmond Highway, Alexandria, VA"
     },
     {
+      "id": "addr:origins-thai-spa-alexandria",
+      "name": "Origins Thai Spa",
+      "category": "Personal Care",
+      "offer": "10% off services or 5% off a membership plan with valid ID for military",
+      "source": "https://originsthaispa.com/",
+      "quote": "Military discount 10% off services or 5% off a membership plan.",
+      "checked": "2026-12-26",
+      "lat": 38.80386,
+      "lon": -77.05713,
+      "label": "1452 Duke St, Alexandria, VA"
+    },
+    {
+      "id": "addr:the-fountains-day-spa-alexandria",
+      "name": "The Fountains Day Spa",
+      "category": "Personal Care",
+      "offer": "First-visit offer: active-duty service members get 15 percent off their first regular-priced spa service (massage or facial of 50 minutes or longer, Tuesday to Thursday)",
+      "source": "https://fountainsdayspa.com/active-military-spa-discount/",
+      "quote": "Get our military spa discount: 15% off your first massage or facial at Fountains Day Spa in Old Town Alexandria, VA.",
+      "checked": "2026-12-26",
+      "lat": 38.80134,
+      "lon": -77.04769,
+      "label": "422 S Washington Street, Alexandria, VA"
+    },
+    {
       "osm": "n14077647494",
       "name": "Z's Boxing Gym",
       "category": "Outdoors and Fitness",
@@ -6996,6 +9108,18 @@
       "lat": 38.86386,
       "lon": -77.0828,
       "label": "2301 Columbia Pike, Arlington, VA"
+    },
+    {
+      "id": "addr:origins-thai-spa-arlington",
+      "name": "Origins Thai Spa",
+      "category": "Personal Care",
+      "offer": "10% off services or 5% off a membership plan with valid ID for military",
+      "source": "https://originsthaispa.com/",
+      "quote": "Military discount 10% off services or 5% off a membership plan.",
+      "checked": "2026-12-26",
+      "lat": 38.88327,
+      "lon": -77.09345,
+      "label": "925 N Garfield St, Arlington, VA"
     },
     {
       "osm": "w171973453",
@@ -7106,6 +9230,18 @@
       "label": "4626 Taylor Road, Chesapeake, VA"
     },
     {
+      "id": "addr:tidewater-diamond-chesapeake",
+      "name": "Tidewater Diamond",
+      "category": "Jewelry and Watches",
+      "offer": "10% off in store for active duty service members and veterans with a military ID",
+      "source": "https://tidewaterdiamond.com/pages/contact",
+      "quote": "Yes. Active duty service members and veterans get 10% off in store with a military ID. Excludes Rolex. Not available on online orders.",
+      "checked": "2026-12-26",
+      "lat": 36.73154,
+      "lon": -76.24013,
+      "label": "437 Battlefield Blvd N, Chesapeake, VA"
+    },
+    {
       "osm": "n9558317684",
       "name": "YMCA at Edinburgh",
       "category": "Outdoors and Fitness",
@@ -7130,6 +9266,18 @@
       "label": "Culpeper, VA"
     },
     {
+      "id": "addr:baddpizza-falls-church",
+      "name": "baddpizza",
+      "category": "Food and Restaurants",
+      "offer": "10% off for military on Mondays",
+      "source": "https://baddpizza.com/faq",
+      "quote": "Yes! We appreciate your service and every Monday we offer a 10% discount for military personnel for orders up to $100.",
+      "checked": "2026-12-26",
+      "lat": 38.88458,
+      "lon": -77.17461,
+      "label": "346 West Broad Street, Falls Church, VA"
+    },
+    {
       "osm": "w388341845",
       "name": "Fort Monroe YMCA",
       "category": "Outdoors and Fitness",
@@ -7140,6 +9288,18 @@
       "lat": 37.0036449,
       "lon": -76.3106716,
       "label": "8 Ruckman Road, Fort Monroe, VA"
+    },
+    {
+      "id": "addr:the-melting-pot-fredericksburg",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "$25 off a 4-course dinner for two every Monday with a valid military ID (regular menu only; mention it when you reserve)",
+      "source": "https://www.meltingpot.com/fredericksburg-va/melting-pot-events.aspx",
+      "quote": "Present a valid military ID for $25 off a 4 course dinner for 2! Valid only on our",
+      "checked": "2026-12-26",
+      "lat": 38.30469,
+      "lon": -77.50914,
+      "label": "1618 Carl D Silver Pkwy, Fredericksburg, VA"
     },
     {
       "osm": "n2311206366",
@@ -7286,6 +9446,18 @@
       "label": "10450 Dumfries Road, Manassas, VA"
     },
     {
+      "id": "addr:baddpizza-mclean",
+      "name": "baddpizza",
+      "category": "Food and Restaurants",
+      "offer": "10% off for military on Mondays",
+      "source": "https://baddpizza.com/faq",
+      "quote": "Yes! We appreciate your service and every Monday we offer a 10% discount for military personnel for orders up to $100.",
+      "checked": "2026-12-26",
+      "lat": 38.92026,
+      "lon": -77.15144,
+      "label": "6263 Old Dominion Drive, McLean, VA"
+    },
+    {
       "osm": "w239273038",
       "name": "Craftsman Auto Care",
       "category": "Auto",
@@ -7322,6 +9494,18 @@
       "label": "467 Denbigh Boulevard, Newport News, VA"
     },
     {
+      "id": "addr:north-carolina-furniture-and-mattress-newport-news",
+      "name": "North Carolina Furniture & Mattress",
+      "category": "Home",
+      "offer": "Extra 5% off for active and retired military",
+      "source": "https://www.ncfurniture.com/military-discount/",
+      "quote": "Discount 5% Military Discount Are you an active or retired military member?",
+      "checked": "2026-12-26",
+      "lat": 37.12997,
+      "lon": -76.53543,
+      "label": "421 Denbigh Blvd, Newport News, VA"
+    },
+    {
       "osm": "n14007134966",
       "name": "Qing Shu Hot Pot",
       "category": "Food and Restaurants",
@@ -7332,6 +9516,18 @@
       "lat": 37.12739,
       "lon": -76.53837,
       "label": "14359 Old Courthouse Way, Newport News, VA"
+    },
+    {
+      "id": "addr:the-melting-pot-newport-news",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off regularly priced food every Monday evening for active and retired military (reservation required) (alcohol excluded)",
+      "source": "https://www.meltingpot.com/peninsula-va/melting-pot-events.aspx",
+      "quote": "Active and retired military personnel receive 20% off of regularly priced menu items with reservation.",
+      "checked": "2026-12-26",
+      "lat": 37.11112,
+      "lon": -76.4987,
+      "label": "12233 Jefferson Ave, Newport News, VA"
     },
     {
       "osm": "w333001759",
@@ -7442,6 +9638,18 @@
       "label": "4900 High Street West, Portsmouth, VA"
     },
     {
+      "id": "addr:moons-massage-spa-reston",
+      "name": "Moon's Massage Spa",
+      "category": "Personal Care",
+      "offer": "10% off all services for veterans and all military personnel",
+      "source": "https://moonsmassagespa.com/special-promotions/",
+      "quote": "Book Now Veteran's Discount 10% on all services for all military personnel.",
+      "checked": "2026-12-26",
+      "lat": 38.96224,
+      "lon": -77.35393,
+      "label": "11701 Bowman Green Dr, Reston, VA"
+    },
+    {
       "osm": "n3751094145",
       "name": "Blue Sage Bridal",
       "category": "Clothing and Shoes",
@@ -7452,6 +9660,18 @@
       "lat": 37.54236,
       "lon": -77.43818,
       "label": "424 East Grace Street, Richmond, VA"
+    },
+    {
+      "id": "addr:boots-to-suits-richmond",
+      "name": "Boots to Suits",
+      "category": "Clothing and Shoes",
+      "offer": "Free career clothes: two outfits for transitioning service members and veterans, fitted in person",
+      "source": "https://bootstosuits.org/appointments",
+      "quote": "Boots to Suits provides veterans with two complimentary career outfits, enabling them to",
+      "checked": "2026-12-26",
+      "lat": 37.56375,
+      "lon": -77.48638,
+      "label": "710 N Hamilton St, Richmond, VA"
     },
     {
       "osm": "w345031039",
@@ -7574,6 +9794,30 @@
       "label": "275 Decatur Road, Stafford, VA"
     },
     {
+      "id": "addr:stafford-wings-stafford",
+      "name": "Stafford Wings",
+      "category": "Food and Restaurants",
+      "offer": "20% off every Monday (\"Military Monday\") for active duty military",
+      "source": "https://staffordwings.com/",
+      "quote": "Military Monday: 20% off for Active Duty Military",
+      "checked": "2026-12-26",
+      "lat": 38.47488,
+      "lon": -77.42886,
+      "label": "432 Garrisonville Rd, Stafford, VA"
+    },
+    {
+      "id": "addr:origins-thai-spa-sterling",
+      "name": "Origins Thai Spa",
+      "category": "Personal Care",
+      "offer": "10% off services or 5% off a membership plan with valid ID for military",
+      "source": "https://originsthaispa.com/",
+      "quote": "Military discount 10% off services or 5% off a membership plan.",
+      "checked": "2026-12-26",
+      "lat": 39.03473,
+      "lon": -77.4016,
+      "label": "46179 Westlake Dr, Sterling, VA"
+    },
+    {
       "osm": "w1469660183",
       "name": "Pinstack",
       "category": "Entertainment",
@@ -7632,6 +9876,18 @@
       "lat": 36.81677,
       "lon": -75.98793,
       "label": "801 General Booth Boulevard, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:beach-spa-virginia-beach",
+      "name": "Beach Spa",
+      "category": "Personal Care",
+      "offer": "10% off for active-duty, guard and reserve members, veterans and a family member or guest they bring, always",
+      "source": "https://beach-spa.net/",
+      "quote": "10% Military & Veteran Discount A permanent 10% discount for active duty, veterans, Guard, Reserve, and a family member or guest they bring.",
+      "checked": "2026-12-26",
+      "lat": 36.82057,
+      "lon": -76.06899,
+      "label": "2720 N Mall Dr, Virginia Beach, VA"
     },
     {
       "osm": "n7946399953",
@@ -7754,6 +10010,18 @@
       "label": "717 General Booth Boulevard, Virginia Beach, VA"
     },
     {
+      "id": "addr:waynes-home-furniture-mattresses-and-more-virginia-beac",
+      "name": "Wayne's Home Furniture, Mattresses & More",
+      "category": "Home",
+      "offer": "Military discount on furniture and mattresses (ask for the amount)",
+      "source": "https://mywayneshome.com/pages/military",
+      "quote": "With easy financing options, a military discount, and delivery, our Marines and their families can enjoy their Coastal Virginia assignment in comfort.",
+      "checked": "2026-12-26",
+      "lat": 36.8204,
+      "lon": -76.0693,
+      "label": "2728 N Mall Dr, Virginia Beach, VA"
+    },
+    {
       "osm": "n11484352231",
       "name": "Deja Brew Café",
       "category": "Food and Restaurants",
@@ -7788,6 +10056,18 @@
       "lat": 37.27918,
       "lon": -76.74063,
       "label": "4919 Courthouse Street, Williamsburg, VA"
+    },
+    {
+      "id": "addr:north-carolina-furniture-and-mattress-williamsburg",
+      "name": "North Carolina Furniture & Mattress",
+      "category": "Home",
+      "offer": "Extra 5% off for active and retired military",
+      "source": "https://www.ncfurniture.com/military-discount/",
+      "quote": "Discount 5% Military Discount Are you an active or retired military member?",
+      "checked": "2026-12-26",
+      "lat": 37.34744,
+      "lon": -76.75992,
+      "label": "6692C Richmond Rd, Williamsburg, VA"
     },
     {
       "id": "addr:rf-wilkinson-family-ymca",
@@ -7826,6 +10106,18 @@
       "label": "210 Fort Collier Road, Winchester, VA"
     },
     {
+      "id": "addr:quinns-goldsmith-woodbridge",
+      "name": "Quinn's Goldsmith",
+      "category": "Jewelry and Watches",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.quinnsgoldsmith.com/",
+      "quote": "Military & Senior Discounts.",
+      "checked": "2026-12-26",
+      "lat": 38.63037,
+      "lon": -77.28865,
+      "label": "14901 Potomac Town Place, Woodbridge, VA"
+    },
+    {
       "osm": "w370113555",
       "name": "Victory Family YMCA",
       "category": "Outdoors and Fitness",
@@ -7862,6 +10154,18 @@
       "label": "626 120th Avenue Northeast, Bellevue, WA"
     },
     {
+      "id": "addr:the-melting-pot-bellevue",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off the food bill for the whole table every day for military who have served or currently serve, with a valid military ID",
+      "source": "https://www.meltingpot.com/bellevue-wa/melting-pot-events.aspx",
+      "quote": "20% off the food bill for the entire table. Just provide a valid military I.D. and we'll take care of the rest.",
+      "checked": "2026-12-26",
+      "lat": 47.6125,
+      "lon": -122.19614,
+      "label": "302 108th Ave NE, Bellevue, WA"
+    },
+    {
       "osm": "n5219922722",
       "name": "Elevated Sportz",
       "category": "Outdoors and Fitness",
@@ -7872,6 +10176,18 @@
       "lat": 47.83173,
       "lon": -122.20784,
       "label": "18311 Bothell-Everett Highway, Bothell, WA"
+    },
+    {
+      "id": "addr:gr8-bodywork-bremerton",
+      "name": "Gr8 Bodywork",
+      "category": "Personal Care",
+      "offer": "20% off massage for active duty military (and police, fire and first responders) and 10% off for veterans",
+      "source": "https://www.gr8bodywork.com/rates",
+      "quote": "Veterans Discounts: I offer an ample 20% Active Duty Military",
+      "checked": "2026-12-26",
+      "lat": 47.5746,
+      "lon": -122.64117,
+      "label": "1715 15th St, Bremerton, WA"
     },
     {
       "osm": "n9770606244",
@@ -7898,6 +10214,18 @@
       "label": "2000 South 314th Street, Federal Way, WA"
     },
     {
+      "id": "addr:brownes-home-center-friday-harbor",
+      "name": "Browne's Home Center",
+      "category": "Home",
+      "offer": "5% off any item (up to $500 per purchase) for active-duty military and Guard and Reserve members (in-store only; not on gift cards)",
+      "source": "https://www.browneshomecenter.com/policies-military-discount/",
+      "quote": "5% discount to those individuals who currently serve our country in the US Armed Forces. This discount is only available to active military.",
+      "checked": "2026-12-26",
+      "lat": 48.52672,
+      "lon": -123.02309,
+      "label": "860 Mullis Street, Friday Harbor, WA"
+    },
+    {
       "osm": "w1381472814",
       "name": "Auto Star Garage",
       "category": "Auto",
@@ -7920,6 +10248,18 @@
       "lat": 47.53221,
       "lon": -122.03637,
       "label": "172 Front Street North, Issaquah, WA"
+    },
+    {
+      "id": "addr:the-garage-massage-issaquah",
+      "name": "The Garage Massage",
+      "category": "Personal Care",
+      "offer": "15% off one-hour massages for military families",
+      "source": "https://www.thegaragemassage.com/mpricing",
+      "quote": "15% off Military Discount We offer all of our military families an extra 15",
+      "checked": "2026-12-26",
+      "lat": 47.53764,
+      "lon": -122.0442,
+      "label": "710 5th Ave NW, Issaquah, WA"
     },
     {
       "osm": "n1639982913",
@@ -7982,6 +10322,18 @@
       "label": "26625 Maple Valley-Black Diamond Road Southeast, Maple Valley, WA"
     },
     {
+      "id": "addr:flooring-direct-marysville",
+      "name": "Flooring Direct",
+      "category": "Home",
+      "offer": "10% off all flooring material for active military and veterans (also law enforcement and other first responders)",
+      "source": "https://flooringdirectnw.com/",
+      "quote": "10% Off Materials for Military & First Responders",
+      "checked": "2026-12-26",
+      "lat": 48.06646,
+      "lon": -122.177,
+      "label": "1347 State Ave, Marysville, WA"
+    },
+    {
       "osm": "n13088539107",
       "name": "KlickWay Athletics",
       "category": "Outdoors and Fitness",
@@ -8028,6 +10380,18 @@
       "lat": 47.53805,
       "lon": -122.16496,
       "label": "13018 Newcastle Way, Newcastle, WA"
+    },
+    {
+      "id": "addr:camp-kid-oak-harbor",
+      "name": "Camp Kid",
+      "category": "Clothing and Shoes",
+      "offer": "10% off for active duty military, veterans and immediate family members",
+      "source": "https://www.campkid.shop/",
+      "quote": "To honor those who serve, Camp Kid proudly offers a 10% discount for all active duty military, veterans, and their immediate family members.",
+      "checked": "2026-12-26",
+      "lat": 48.28851,
+      "lon": -122.64794,
+      "label": "790 SE Pioneer Way, Oak Harbor, WA"
     },
     {
       "osm": "n9015680160",
@@ -8208,6 +10572,18 @@
       "lat": 47.08519,
       "lon": -122.29463,
       "label": "18810 Meridian East, South Hill, WA"
+    },
+    {
+      "id": "addr:the-melting-pot-spokane",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "10% off food purchases for military personnel (and first responders) plus a guest (food only, not combinable with other offers or dip certificates)",
+      "source": "https://www.meltingpot.com/spokane-wa/melting-pot-events.aspx",
+      "quote": "of our gratitude, we offer 10% off food purchases for all Military Personnel, Firefighters, EMTs, and Police Officers — plus",
+      "checked": "2026-12-26",
+      "lat": 47.65898,
+      "lon": -117.42225,
+      "label": "707 W Main Ave, Spokane, WA"
     },
     {
       "osm": "n13012215001",
@@ -8402,6 +10778,18 @@
       "label": "7 West Main Street, Madison, WI"
     },
     {
+      "id": "addr:the-melting-pot-madison",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off your Melting Pot meal (food only) every day for active, retired and former military with proof of service",
+      "source": "https://www.meltingpot.com/madison-wi/melting-pot-events.aspx",
+      "quote": "To show our appreciation, we offer military personnel (active, retired and former) 20% off of their Melting Pot meal (food only).",
+      "checked": "2026-12-26",
+      "lat": 43.05667,
+      "lon": -89.49936,
+      "label": "6816 Odana Rd, Madison, WI"
+    },
+    {
       "osm": "w1039751010",
       "name": "New Berlin Animal Hospital",
       "category": "Pets",
@@ -8424,6 +10812,18 @@
       "lat": 43.08996,
       "lon": -88.04997,
       "label": "10948 West Capitol Drive, Wauwatosa, WI"
+    },
+    {
+      "id": "addr:elements-massage-whitefish-bay-whitefish-bay",
+      "name": "Elements Massage Whitefish Bay",
+      "category": "Personal Care",
+      "offer": "40% off the regular price of massages (one session a month) for active military and veterans",
+      "source": "https://elementsmassage.com/whitefish-bay/massage-coupons",
+      "quote": "All active military and veterans save 40% off our regular price for massages.",
+      "checked": "2026-12-26",
+      "lat": 43.11857,
+      "lon": -87.90631,
+      "label": "312 E Silver Spring Dr, Whitefish Bay, WI"
     },
     {
       "osm": "w237760474",
