@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""TEMPORARY research job (never merged into main): for each candidate address (research-pins/in.json)
-  1. finds its position with the U.S. Census Bureau's free batch geocoder,
+"""TEMPORARY research job (never merged into main): for each candidate address (research-pins/in*.json)
+  1. finds its position with the U.S. Census Bureau's free batch geocoder (and, for the addresses it cannot find,
+     OpenStreetMap's free Nominatim search at no more than 1 request a second, accepted only on a matching house number, street and state),
   2. reads the business's own offer page the way tools/local-shops/recheck.py reads it (robots.txt honored,
      one request at a time per website, 1.5 s pause) and lists the sentences that name the military offer,
   3. checks that each literal quote saved in the deal row is on the page, and whether the street shows on the page.
@@ -62,15 +63,21 @@ def geocode(items, size=250):
 
 
 def raw_text(url):
-    """(raw visible text, error). Same reader as recheck.py."""
-    try:
-        if not R.allowed(url):
-            return None, 'robots'
-        p = R.Text()
-        p.feed(R.get(url))
-        return re.sub(r'\s+', ' ', ' '.join(p.out)).strip(), None
-    except Exception as e:  # noqa: BLE001
-        return None, f'{type(e).__name__}: {str(e)[:80]}'
+    """(raw visible text, error). Same reader as recheck.py; only a timeout, a 429 or a dropped connection is tried again (never a 403 or a robots refusal)."""
+    err = None
+    for attempt in range(3):
+        try:
+            if not R.allowed(url):
+                return None, 'robots'
+            p = R.Text()
+            p.feed(R.get(url))
+            return re.sub(r'\s+', ' ', ' '.join(p.out)).strip(), None
+        except Exception as e:  # noqa: BLE001
+            err = f'{type(e).__name__}: {str(e)[:80]}'
+            if not re.search(r'timed out|Timeout|Too Many Requests|reset|Connection|RemoteDisconnected', err):
+                break
+            time.sleep(6 * (attempt + 1))
+    return None, err
 
 
 def candidates(raw, summary):
@@ -110,6 +117,136 @@ def street_on_page(street, norm_text):
     return bool(re.search(rf"\b{num}\s+(?:(?:n|s|e|w|ne|nw|se|sw|north|south|east|west)\s+)?{re.escape(word)}\b", norm_text))
 
 
+
+NOMINATIM = 'https://nominatim.openstreetmap.org/search'
+NOM_UA = 'address-position-check/1.0'
+STATE_NAMES = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'DC': 'District of Columbia', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming'}
+_ABBR = {'st': 'street', 'ave': 'avenue', 'av': 'avenue', 'blvd': 'boulevard', 'rd': 'road', 'dr': 'drive', 'ln': 'lane', 'pkwy': 'parkway', 'hwy': 'highway', 'ct': 'court', 'pl': 'place', 'cir': 'circle', 'trl': 'trail', 'sq': 'square', 'ter': 'terrace', 'expy': 'expressway', 'fwy': 'freeway', 'mt': 'mount', 'ft': 'fort', 'n': 'north', 's': 'south', 'e': 'east', 'w': 'west', 'ne': 'northeast', 'nw': 'northwest', 'se': 'southeast', 'sw': 'southwest', 'saint': 'st'}
+_SUFFIX = {'street', 'avenue', 'boulevard', 'road', 'drive', 'lane', 'parkway', 'highway', 'court', 'place', 'circle', 'trail', 'square', 'terrace', 'way', 'loop', 'pike', 'expressway', 'freeway', 'plaza', 'row', 'alley', 'path', 'run', 'pass', 'crossing', 'center', 'centre', 'park', 'route'}
+_DIRS = {'north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest'}
+
+
+_ORD = {'first': '1', 'second': '2', 'third': '3', 'fourth': '4', 'fifth': '5', 'sixth': '6', 'seventh': '7', 'eighth': '8', 'ninth': '9', 'tenth': '10', 'eleventh': '11', 'twelfth': '12'}
+
+
+def _core(s):
+    toks = [t for t in re.sub(r"[^a-z0-9 ]+", ' ', (s or '').lower().replace("'", '')).split()]
+    toks = [_ORD.get(t, t) for t in toks]
+    toks = [_ABBR.get(t, t) for t in toks]
+    toks = [re.sub(r'(\d+)(?:st|nd|rd|th)$', r'\1', t) for t in toks]
+    return [t for t in toks if t not in _DIRS and t not in _SUFFIX]
+
+
+def road_ok(q, r):
+    a, b = _core(re.sub(r'^\s*\d+[A-Za-z]?\s+', '', q or '')), _core(r)
+    if not a or not b:
+        return False
+    return a == b or set(a) <= set(b) or set(b) <= set(a)
+
+
+def house_num(street):
+    m = re.match(r"\s*(\d+)", street or '')
+    return m.group(1) if m else None
+
+
+def nominatim_one(it):
+    """Accepts a result only when its house number and street match and it is in the right state."""
+    num = house_num(it['street'])
+    if not num:
+        return {'match': 'no_house_number'}
+    st_full = STATE_NAMES.get(it['state'])
+    city = re.split(r',| and ', it['city'])[0].strip()
+    tries = [{'street': it['street'], 'city': city, 'state': st_full, 'country': 'United States'}]
+    if it.get('zip'):
+        tries.append({'street': it['street'], 'postalcode': it['zip'], 'country': 'United States'})
+    tries.append({'q': f"{it['street']}, {city}, {st_full}"})
+    for t in tries:
+        qs = urllib.parse.urlencode({**t, 'format': 'jsonv2', 'addressdetails': 1, 'limit': 3, 'countrycodes': 'us'})
+        time.sleep(1.1)
+        try:
+            req = urllib.request.Request(f'{NOMINATIM}?{qs}', headers={'User-Agent': NOM_UA, 'Accept-Language': 'en'})
+            res = json.loads(urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'replace'))
+        except Exception as e:  # noqa: BLE001
+            return {'match': f'nominatim_error {type(e).__name__}'}
+        for r in res:
+            a = r.get('address') or {}
+            hn = re.match(r'\d+', a.get('house_number') or '')
+            if not hn or hn.group(0) != num:
+                continue
+            road = a.get('road') or a.get('pedestrian') or a.get('footway') or a.get('highway') or ''
+            if not road_ok(it['street'], road):
+                continue
+            if a.get('state') != st_full:
+                continue
+            c = a.get('city') or a.get('town') or a.get('village') or a.get('hamlet') or a.get('municipality') or a.get('suburb') or a.get('county') or ''
+            return {'match': 'Match', 'type': 'Exact', 'via': 'OpenStreetMap search', 'matched': f"{a['house_number']} {road}, {c}, {it['state']}, {(a.get('postcode') or '')[:5]}".upper(),
+                    'lat': round(float(r['lat']), 5), 'lon': round(float(r['lon']), 5), 'osm': f"{r.get('osm_type')}/{r.get('osm_id')}", 'name': r.get('name') or ''}
+    return {'match': 'nominatim_no_match'}
+
+
+def geocode_all(items):
+    geo = geocode(items)
+    miss = [it for it in items if (geo.get(it['k']) or {}).get('match') != 'Match']
+    print(f'census missed {len(miss)} of {len(items)}; trying OpenStreetMap search', flush=True)
+    for n, it in enumerate(miss, 1):
+        g = nominatim_one(it)
+        if g['match'] == 'Match':
+            geo[it['k']] = g
+        else:
+            geo.setdefault(it['k'], {'match': 'none'})['nominatim'] = g['match']
+        if n % 25 == 0:
+            print(f'  openstreetmap {n}/{len(miss)}', flush=True)
+    return geo
+
+
+def _trim(raw, a, b):
+    """Cut raw[a:b] to whole words."""
+    if a > 0 and raw[a - 1] != ' ':
+        sp = raw.find(' ', a)
+        a = sp + 1 if sp != -1 else a
+    if b < len(raw) and raw[b] != ' ':
+        sp = raw.rfind(' ', a, b)
+        b = sp if sp != -1 else b
+    return raw[a:b].strip(' |•-–—:;,*')
+
+
+def wide_windows(raw, summary, max_w=8):
+    """Windows of text around each military word, and around each deal amount that sits near a military word.
+    Every window is a literal piece of the page text (so recheck.py's norm() finds it)."""
+    want = [re.sub(r'\s', '', n) for n in NUM.findall(summary or '')]
+    mils = list(MIL.finditer(raw))
+    found = []
+    seen = set()
+
+    def add(w, bonus=0):
+        if not (25 <= len(w) <= 300):
+            return
+        nk = R.norm(w)
+        if nk in seen or not nk:
+            return
+        seen.add(nk)
+        got = set(re.sub(r'\s', '', n) for n in NUM.findall(w))
+        score = (3 if OFFER.search(w) else 0) + (3 if any(x in got for x in want) else 0) + bonus - (3 if NEG.search(w) else 0) - (1 if len(w) > 220 else 0)
+        found.append((score, w))
+
+    for m in mils[:60]:
+        add(_trim(raw, max(0, m.start() - 150), min(len(raw), m.end() + 190)))
+        add(_trim(raw, max(0, m.start() - 70), min(len(raw), m.end() + 110)), 1)
+    if want and mils:
+        for w in set(want):
+            digits = re.escape(re.sub(r'[^\d.]', '', w))
+            pat = (rf'\$\s?{digits}\b' if w.startswith('$') else rf'\b{digits}\s?(?:%|percent)')
+            for nm in re.finditer(pat, raw, re.I):
+                near = [m for m in mils if abs(m.start() - nm.start()) <= 230]
+                if not near:
+                    continue
+                m = min(near, key=lambda x: abs(x.start() - nm.start()))
+                a, b = min(nm.start(), m.start()) - 25, max(nm.end(), m.end()) + 45
+                add(_trim(raw, max(0, a), min(len(raw), b)), 2)
+    found.sort(key=lambda t: -t[0])
+    return [w for sc, w in found[:max_w] if sc >= 3]
+
+
 def read_all(items):
     urls = sorted({it['src'] for it in items})
     print(f'reading {len(urls)} pages', flush=True)
@@ -133,8 +270,10 @@ def main():
     src, dst = sys.argv[1], sys.argv[2]
     mode = sys.argv[3] if len(sys.argv) > 3 else ''
     items = json.load(open(src, encoding='utf-8'))
-    geo = {} if mode == '--pages-only' else geocode(items)
-    pages = {} if mode == '--geo-only' else read_all(items)
+    with cf.ThreadPoolExecutor(2) as ex:
+        fg = ex.submit(lambda: {} if mode == '--pages-only' else geocode_all(items))
+        fp = ex.submit(lambda: {} if mode == '--geo-only' else read_all(items))
+        geo, pages = fg.result(), fp.result()
     res = {}
     stats = {}
     for it in items:
@@ -150,7 +289,7 @@ def main():
                 cands = candidates(raw, it['summary'])
                 negs = [m.group(0) for m in re.finditer(r"[^.!?|]{0,120}\b(?:military|veterans?)\b[^.!?|]{0,120}", raw, re.I) if NEG.search(m.group(0))][:2]
                 r['page'] = {'ok': True, 'len': len(raw), 'bot': bool(BOT.search(raw[:600])), 'mil': len(MIL.findall(raw)),
-                             'quote_hits': hits, 'cands': cands, 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
+                             'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
                              'city_on_page': R.norm(it['city']) in nt}
         res[k] = r
     ok = sum(1 for r in res.values() if r['page'].get('ok'))
