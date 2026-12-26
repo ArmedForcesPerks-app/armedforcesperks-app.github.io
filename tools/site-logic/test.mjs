@@ -795,6 +795,14 @@ test('Remind me is offered only for a deal that has not ended', () => {
   assert.equal(canRemind({ ...wild, expires: '2026-02-31' }, '2026-01-01'), false);
 });
 
+test('every page that shows deal cards can tell a screen reader what Remind me and Copy did', () => {
+  // Remind me and Copy speak their result through <p id="announce"> (announce() in ui.js does nothing without it). The Deals and Free
+  // pages had no such place, so a screen reader heard nothing there after tapping Remind me.
+  for (const page of ['deals.html', 'free.html', 'saved.html', 'near.html']) {
+    assert.ok(read(page).includes('<p class="visually-hidden" id="announce" aria-live="polite"></p>'), `${page} needs the announcement area`);
+  }
+});
+
 test('the calendar file is valid: lines folded at 75 bytes, special characters escaped, a stable UID', () => {
   const now = new Date('2026-12-25T12:34:56Z');
   const ics = reminderIcs(wild, now);
