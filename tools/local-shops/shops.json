@@ -842,6 +842,18 @@
       "label": "1962 Yukon Drive, Fairbanks, AK"
     },
     {
+      "id": "addr:alyeska-nordic-spa-girdwood",
+      "name": "Alyeska Nordic Spa",
+      "category": "Personal Care",
+      "offer": "25% off Full-Day Hydrotherapy Access every Monday for active and veteran military members and their spouses (military or dependent ID at check-in)",
+      "source": "https://anordicspa.com/military-discount/",
+      "quote": "In honor of service, military members & spouses get 25% off Full-Day Hydrotherapy every Monday—pools, saunas & steam rooms included.",
+      "checked": "2026-12-27",
+      "lat": 60.97069,
+      "lon": -149.09594,
+      "label": "1000 Arlberg Avenue, Girdwood, AK"
+    },
+    {
       "osm": "w959682151",
       "name": "Metal Creek Auto Body",
       "category": "Auto",
@@ -1140,6 +1152,18 @@
       "lat": 34.73993,
       "lon": -86.59346,
       "label": "650 Pratt Avenue NW, Huntsville, AL"
+    },
+    {
+      "id": "addr:u-s-space-and-rocket-center-huntsville",
+      "name": "U.S. Space & Rocket Center",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military personnel: $20 admission instead of the $30 adult price, with ID shown in person (individual only, not the whole party)",
+      "source": "https://rocketcenter.com/admission/",
+      "quote": "Pricing Adult (Ages 13+): $30 Senior (65+) *: $20 Military Personnel *: $20 Child (Ages 5-12): $20 Members: FREE Children 4 & under: FREE * Must show ID in person; discount is only for the individual, not the entire party.",
+      "checked": "2026-12-27",
+      "lat": 34.71136,
+      "lon": -86.65461,
+      "label": "1 Tranquility Base, Huntsville, AL"
     },
     {
       "id": "addr:crossfit-oddity-madison",
@@ -2198,6 +2222,18 @@
       "label": "1660 S Alma School Rd, Mesa, AZ"
     },
     {
+      "id": "addr:arizona-museum-of-natural-history-mesa",
+      "name": "Arizona Museum of Natural History",
+      "category": "Theme Parks and Attractions",
+      "offer": "Veterans and active military: $12 admission instead of the $16 adult price (individual service member only)",
+      "source": "https://www.azmnh.org/plan-a-visit",
+      "quote": "Adult: $16 Child 3-12 years : $9 Child 0-2 years: Free Senior (65+): $13 Student with ID: $13 Veterans/Active Military: $12 Individual service member only.",
+      "checked": "2026-12-27",
+      "lat": 33.41669,
+      "lon": -111.83366,
+      "label": "53 N MacDonald, Mesa, AZ"
+    },
+    {
       "id": "addr:commemorative-air-force-airbase-arizona-mesa",
       "name": "Commemorative Air Force Airbase Arizona",
       "category": "Theme Parks and Attractions",
@@ -2808,6 +2844,18 @@
       "lat": 33.61885,
       "lon": -111.90119,
       "label": "14575 N 83rd Pl, Scottsdale, AZ"
+    },
+    {
+      "id": "addr:odysea-aquarium-scottsdale",
+      "name": "OdySea Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "$5 off general admission for adults with a military or veteran ID",
+      "source": "https://www.odyseaaquarium.com/plan-your-visit/guest-policies/",
+      "quote": "There is a $5.00 discount off General Admission tickets for any adult with a military or veteran ID.",
+      "checked": "2026-12-27",
+      "lat": 33.55469,
+      "lon": -111.87741,
+      "label": "9500 East Via De Ventura, Scottsdale, AZ"
     },
     {
       "id": "addr:superior-blinds-scottsdale",
@@ -3662,6 +3710,18 @@
       "label": "111 Crossroads Boulevard, Carmel, CA"
     },
     {
+      "id": "addr:cafe-carmel-carmel-by-the-sea",
+      "name": "Café Carmel",
+      "category": "Food and Restaurants",
+      "offer": "10% off all orders with a military ID",
+      "source": "https://www.cafecarmel.com/10-military-discount/",
+      "quote": "Café Carmel has instituted a 10 percent military discount on all orders. Customers who show their military IDs will receive the discount (7:30 a.m. to 9 p.m.) as gratitude for their service.",
+      "checked": "2026-12-27",
+      "lat": 36.55527,
+      "lon": -121.92142,
+      "label": "465 Ocean Avenue, Carmel-by-the-Sea, CA"
+    },
+    {
       "id": "addr:go-kart-world-carson",
       "name": "Go Kart World",
       "category": "Entertainment",
@@ -4392,6 +4452,18 @@
       "lat": 39.21416,
       "lon": -121.06182,
       "label": "262 South Auburn Street, Grass Valley, CA"
+    },
+    {
+      "id": "addr:ripleys-believe-it-or-not-hollywood-hollywood",
+      "name": "Ripley's Believe It or Not! Hollywood",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off for active military, veterans, and their immediate family (spouses and children)",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-hollywood/faq",
+      "quote": "We offer 30% off for active military, veterans, and their immediate family (spouses and children).",
+      "checked": "2026-12-27",
+      "lat": 34.10137,
+      "lon": -118.3385,
+      "label": "6780 Hollywood Boulevard, Hollywood, CA"
     },
     {
       "id": "addr:homewood-mountain-resort-homewood",
@@ -6242,6 +6314,18 @@
       "label": "450 A Street, San Diego, CA"
     },
     {
+      "id": "addr:mingei-international-museum-san-diego",
+      "name": "Mingei International Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Admission for $10 with ID instead of the $15 adult price for military members, educators, and students",
+      "source": "https://mingei.org/visit",
+      "quote": "Adults (18 years and older) $15 Seniors (65+) $10 Educators, Students, and Military (all with ID) $10",
+      "checked": "2026-12-27",
+      "lat": 32.73101,
+      "lon": -117.15103,
+      "label": "1439 El Prado, San Diego, CA"
+    },
+    {
       "id": "addr:mira-mesa-chiropractic-san-diego",
       "name": "Mira Mesa Chiropractic",
       "category": "Health",
@@ -6480,6 +6564,30 @@
       "lat": 32.72752,
       "lon": -117.15351,
       "label": "2080 Pan American Plaza, San Diego, CA"
+    },
+    {
+      "id": "addr:san-diego-model-railroad-museum-san-diego",
+      "name": "San Diego Model Railroad Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission for $14 with military ID instead of the $20 adult price (active-duty, veterans, and spouses of uniform service)",
+      "source": "https://www.sdmrm.org/yourvisit",
+      "quote": "General Admission Adult (Ages 13+): $20.00 Senior (Ages 65+): $14.00 Military (Active-Duty, Veterans, Spouses of uniform service, with military I.D.): $14.00",
+      "checked": "2026-12-27",
+      "lat": 32.73116,
+      "lon": -117.14874,
+      "label": "1649 El Prado, San Diego, CA"
+    },
+    {
+      "id": "addr:san-diego-museum-of-art-san-diego",
+      "name": "San Diego Museum of Art",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active and retired military with ID, plus one guest",
+      "source": "https://www.sdmart.org/visit-sdma/",
+      "quote": "Current Students, with ID | Free Military, active, retired with ID, plus one guest | Free SDMA only: Adults $25 | Seniors, 65 and older with ID $15",
+      "checked": "2026-12-27",
+      "lat": 32.73217,
+      "lon": -117.15045,
+      "label": "1450 El Prado, San Diego, CA"
     },
     {
       "id": "addr:san-diego-whale-watch-san-diego",
@@ -6890,6 +6998,18 @@
       "label": "888 Brannan Street, San Francisco, CA"
     },
     {
+      "id": "addr:san-francisco-zoo-san-francisco",
+      "name": "San Francisco Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active and retired military pay the San Francisco resident rate with a valid military ID at the ticket window (ask for the amount)",
+      "source": "https://www.sfzoo.org/visit-the-zoo/tickets-hours/",
+      "quote": "Military discount Retired and active military personnel receive SF resident rates. Please present valid military ID at the ticket window.",
+      "checked": "2026-12-27",
+      "lat": 37.73275,
+      "lon": -122.50239,
+      "label": "Sloat Blvd at The Great Highway, San Francisco, CA"
+    },
+    {
       "id": "addr:sfmoma-san-francisco",
       "name": "SFMOMA",
       "category": "Theme Parks and Attractions",
@@ -7116,6 +7236,18 @@
       "lat": 34.42276,
       "lon": -119.70354,
       "label": "1130 State Street, Santa Barbara, CA"
+    },
+    {
+      "id": "addr:pacific-park-santa-monica",
+      "name": "Pacific Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "A discount on wristband purchases for active duty military and the immediate family members with them, with a U.S. military ID at the ticket booth (ask for the amount)",
+      "source": "https://pacpark.com/visit/faq/",
+      "quote": "Pacific Park offers a discount on wristband purchases to all active duty military personnel and immediate family members accompanying them.",
+      "checked": "2026-12-27",
+      "lat": 34.00854,
+      "lon": -118.4978,
+      "label": "380 Santa Monica Pier, Santa Monica, CA"
     },
     {
       "id": "addr:stokes-tire-service-santa-monica",
@@ -8784,6 +8916,18 @@
       "lat": 40.12125,
       "lon": -104.93975,
       "label": "8310 Colorado Blvd, Firestone, CO"
+    },
+    {
+      "id": "addr:fort-collins-nursery-fort-collins",
+      "name": "Fort Collins Nursery",
+      "category": "Home",
+      "offer": "10% off all regularly priced items for U.S. military service men and women with a military ID",
+      "source": "https://fortcollinsnursery.com/customer-discounts/",
+      "quote": "Military Discount We offer a 10% discount to our U.S. Military Service men and women on all regularly priced* items. Present your Military I.D. when you get to the check out and we will gladly give you your discount.",
+      "checked": "2026-12-27",
+      "lat": 40.57999,
+      "lon": -105.03766,
+      "label": "2121 East Mulberry Street, Fort Collins, CO"
     },
     {
       "id": "addr:frisco-animal-hospital-frisco",
@@ -11808,6 +11952,18 @@
       "lat": 28.57166,
       "lon": -81.36821,
       "label": "777 E Princeton Street, Orlando, FL"
+    },
+    {
+      "id": "addr:ripleys-believe-it-or-not-orlando-orlando",
+      "name": "Ripley's Believe It or Not! Orlando",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets for active military, veterans, first responders, and their immediate family (spouses and children)",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-orlando/faq",
+      "quote": "We offer 30% off for active military, veterans, first responders, and their immediate family (spouses and children).",
+      "checked": "2026-12-27",
+      "lat": 28.44622,
+      "lon": -81.47039,
+      "label": "8201 International Drive, Orlando, FL"
     },
     {
       "id": "addr:the-salt-room-oviedo-oviedo",
@@ -15638,6 +15794,18 @@
       "label": "2827 West Cermak Road, Chicago, IL"
     },
     {
+      "id": "addr:timeline-theatre-chicago",
+      "name": "TimeLine Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "Tickets for $30 for U.S. military personnel, veterans, and first responders and their spouses and children (ticketing fees apply to online and credit card orders)",
+      "source": "https://timelinetheatre.com/discounts/",
+      "quote": "TimeLine extends a special welcome to U.S. military personnel, U.S. veterans, and first responders, along with their spouses and children, offering $30 tickets to qualified individuals.",
+      "checked": "2026-12-27",
+      "lat": 41.97383,
+      "lon": -87.65934,
+      "label": "5035 North Broadway, Chicago, IL"
+    },
+    {
       "id": "addr:homehero-roofing-downers-grove-2333",
       "name": "HomeHero Roofing",
       "category": "Home",
@@ -16934,6 +17102,18 @@
       "label": "4000 E Market St, Logansport, IN"
     },
     {
+      "id": "addr:marengo-cave-marengo",
+      "name": "Marengo Cave",
+      "category": "Theme Parks and Attractions",
+      "offer": "$2 off per person for all U.S. military and their dependents with a valid military ID (not valid with other discounts)",
+      "source": "https://www.marengocave.com/individuals/specials",
+      "quote": "Save $2 per person All U.S. Military and their dependents can receive a discount of $2 off per person by simply showing valid military ID. Call for further details or questions. Must present military ID. Not valid when other discounts apply.",
+      "checked": "2026-12-27",
+      "lat": 38.37552,
+      "lon": -86.3395,
+      "label": "400 East State Road 64, Marengo, IN"
+    },
+    {
       "id": "addr:hacienda-mexican-restaurant-michigan-city",
       "name": "Hacienda Mexican Restaurant",
       "category": "Food and Restaurants",
@@ -17952,6 +18132,18 @@
       "lat": 29.92524,
       "lon": -90.12899,
       "label": "6500 Magazine Street, New Orleans, LA"
+    },
+    {
+      "id": "addr:new-orleans-museum-of-art-new-orleans",
+      "name": "New Orleans Museum of Art",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active-duty military with ID pay $13 (in-state) or $18 (out-of-state) for general admission",
+      "source": "https://noma.org/visit/visitor-information/free-and-discounted-admission/",
+      "quote": "Discounted Admission for Active Military with ID General museum admission for in-state, active-duty military personnel is $13, while admission for out-of-state, active-duty military personnel is $18.",
+      "checked": "2026-12-27",
+      "lat": 29.98643,
+      "lon": -90.09343,
+      "label": "1 Collins Diboll Circle, New Orleans, LA"
     },
     {
       "osm": "n3342572991",
@@ -19274,6 +19466,18 @@
       "label": "1021 Old Fallston Rd, Fallston, MD"
     },
     {
+      "id": "addr:forest-hill-lanes-forest-hill",
+      "name": "Forest Hill Lanes",
+      "category": "Entertainment",
+      "offer": "$3 per person per game with shoes included, every day until 5:30 pm, for veterans, active duty military, and first responders with official ID",
+      "source": "https://foresthillbowl.com/?page_id=304",
+      "quote": "Offered to our First Responders: Police, Firefighters, EMT/EMS Personnel, Veterans and Active Duty Military. All 7 days a week, from when we open to 5:30 pm, First Responders bowl for $3 per person, per game, with shoes included.",
+      "checked": "2026-12-27",
+      "lat": 39.57223,
+      "lon": -76.38177,
+      "label": "1 Maurice Drive, Forest Hill, MD"
+    },
+    {
       "osm": "n6717616775",
       "name": "Serenity Salt Spa",
       "category": "Personal Care",
@@ -19826,6 +20030,18 @@
       "label": "3303 South 3rd Avenue, Alpena, MI"
     },
     {
+      "id": "addr:habitat-for-humanity-northeast-michigan-restore-alpena",
+      "name": "Habitat for Humanity Northeast Michigan ReStore",
+      "category": "Home",
+      "offer": "Discounts on Tuesdays and Thursdays at the Habitat for Humanity ReStore for veterans, active military personnel, and seniors (ask for the amount)",
+      "source": "https://www.habitatnemi.org/restore",
+      "quote": "We proudly offer discounts on Tuesdays and Thursdays for Veterans, Active MIlitary Personnel, and Seniors.",
+      "checked": "2026-12-27",
+      "lat": 45.03548,
+      "lon": -83.46464,
+      "label": "2630 South State Avenue, Alpena, MI"
+    },
+    {
       "id": "addr:habitat-for-humanity-of-huron-valley-restore-ann-arbor",
       "name": "Habitat for Humanity of Huron Valley ReStore",
       "category": "Home",
@@ -19848,6 +20064,18 @@
       "lat": 42.25153,
       "lon": -83.68073,
       "label": "2512 Carpenter Road, Ann Arbor, MI"
+    },
+    {
+      "id": "addr:legoland-discovery-center-michigan-auburn-hills",
+      "name": "LEGOLAND Discovery Center Michigan",
+      "category": "Theme Parks and Attractions",
+      "offer": "50% off walk-up general admission with a valid military ID, up to 6 tickets (not available online)",
+      "source": "https://www.legolanddiscoverycenter.com/michigan/plan-your-day/information/discounts/",
+      "quote": "MILITARY DISCOUNT Save 50% on walk-up General Admission tickets. Your valid military ID card must be presented at the time of purchase to receive discount. Up to six total tickets. Based on the availability of walk-up tickets. Not available online.",
+      "checked": "2026-12-27",
+      "lat": 42.70195,
+      "lon": -83.29691,
+      "label": "4240 Baldwin Road, Auburn Hills, MI"
     },
     {
       "id": "addr:sea-life-michigan-auburn-hills",
@@ -24386,6 +24614,18 @@
       "label": "1333 Atlantic Avenue, Atlantic City, NJ"
     },
     {
+      "id": "addr:hard-rock-cafe-atlantic-city",
+      "name": "Hard Rock Cafe",
+      "category": "Food and Restaurants",
+      "offer": "15% off food and non-alcoholic drinks for everyone in the party with an active or retired U.S. military ID (dine in only)",
+      "source": "https://cafe.hardrock.com/atlantic-city/",
+      "quote": "VETERANS, ACTIVE & RETIRED MILITARY: WE SALUTE YOU! Hard Rock Cafe honors our country's service men and women, both past and present, with a 15% discount on food and non-alcoholic beverages for everyone in the party all day, every day, 365 days a year.",
+      "checked": "2026-12-27",
+      "lat": 39.35914,
+      "lon": -74.41991,
+      "label": "1000 Atlantic City Boardwalk, Atlantic City, NJ"
+    },
+    {
       "osm": "w1049708496",
       "name": "Vagabond AC",
       "category": "Food and Restaurants",
@@ -24602,6 +24842,18 @@
       "label": "8 Fairview Avenue, Little Silver, NJ"
     },
     {
+      "id": "addr:lumberton-school-of-music-lumberton",
+      "name": "Lumberton School of Music",
+      "category": "Entertainment",
+      "offer": "A special lesson discount for active duty military families (ask for the amount)",
+      "source": "https://www.lumbertonschoolofmusic.com/about-us/",
+      "quote": "We are happy to offer a special lesson discount to all active duty military families, so be sure to give us a call of stop by and inquire about our active duty military discount.",
+      "checked": "2026-12-27",
+      "lat": 39.98132,
+      "lon": -74.79757,
+      "label": "1 Rockland Terrace, Lumberton, NJ"
+    },
+    {
       "id": "addr:shakespeare-theatre-of-new-jersey-madison",
       "name": "Shakespeare Theatre of New Jersey",
       "category": "Sports and Event Tickets",
@@ -24756,6 +25008,18 @@
       "lat": 39.99217,
       "lon": -74.79258,
       "label": "72 Washington St, Mount Holly, NJ"
+    },
+    {
+      "id": "addr:the-funplex-mount-laurel-mount-laurel",
+      "name": "The Funplex Mount Laurel",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active military: 25% off single-day wristbands with the code MILITARY25OFF and a valid military ID, redeemed in person at the Admissions counter",
+      "source": "https://thefunplex.com/mount-laurel/specials-discounts",
+      "quote": "Active Military Discount What you get 25% off Single Day Wristbands How to get it This discount can be purchased online using the code MILITARY25OFF , but must be redeemed in person at the Admissions counter with a Guest Services team member.",
+      "checked": "2026-12-27",
+      "lat": 39.96749,
+      "lon": -74.89153,
+      "label": "3320 Route 38, Mount Laurel, NJ"
     },
     {
       "id": "addr:state-theatre-new-jersey-new-brunswick",
@@ -25164,6 +25428,18 @@
       "lat": 34.4103,
       "lon": -103.1789,
       "label": "1208 N Norris Street, Clovis, NM"
+    },
+    {
+      "id": "addr:corrales-kennel-corrales",
+      "name": "Corrales Kennel",
+      "category": "Pets",
+      "offer": "5% off the total boarding fee for active and retired military and first responders",
+      "source": "https://corraleskennel.com/",
+      "quote": "Military and First Responders Discount 5% of the total boarding fee for Military (active/retired) and First Responders.",
+      "checked": "2026-12-27",
+      "lat": 35.23179,
+      "lon": -106.60225,
+      "label": "490 East Valverde Road, Corrales, NM"
     },
     {
       "osm": "w737452069",
@@ -26366,6 +26642,18 @@
       "label": "750 Lexington Ave, New York, NY"
     },
     {
+      "id": "addr:edge-nyc-new-york",
+      "name": "Edge NYC",
+      "category": "Theme Parks and Attractions",
+      "offer": "Buy one, get one free general admission for active-duty military and veterans with a valid military ID, onsite only, up to 4 tickets per transaction",
+      "source": "https://www.edgenyc.com/offers-discounts/",
+      "quote": "Edge is proud to honor our military community with special onsite offers for Edge, available exclusively to active duty service members and veterans of the U.S. military. Offer includes: Buy One, Get One Free Edge General Admission Ticket",
+      "checked": "2026-12-27",
+      "lat": 40.75395,
+      "lon": -74.00067,
+      "label": "30 Hudson Yards, New York, NY"
+    },
+    {
       "id": "addr:empire-state-building-new-york",
       "name": "Empire State Building",
       "category": "Theme Parks and Attractions",
@@ -26424,6 +26712,18 @@
       "lat": 40.79253,
       "lon": -73.9518,
       "label": "1220 Fifth Avenue, New York, NY"
+    },
+    {
+      "id": "addr:one-world-observatory-new-york",
+      "name": "One World Observatory",
+      "category": "Theme Parks and Attractions",
+      "offer": "50% off one ticket and 20% off up to 4 more for active duty, retirees, and veterans",
+      "source": "https://www.oneworldobservatory.com/buy-tickets/community-offers/",
+      "quote": "Military All active duty, retired military, and veterans receive 50% off one (1) ticket and 20% off up to four (4) additional tickets.",
+      "checked": "2026-12-27",
+      "lat": 40.71295,
+      "lon": -74.01304,
+      "label": "285 Fulton Street, New York, NY"
     },
     {
       "osm": "n2745482884",
@@ -26738,6 +27038,18 @@
       "label": "136 North Avenue, Rochester, NY"
     },
     {
+      "id": "addr:nassau-county-museum-of-art-roslyn-harbor",
+      "name": "Nassau County Museum of Art",
+      "category": "Outdoors and Fitness",
+      "offer": "Free park entrance for U.S. military vets (general visitors pay a fee per vehicle)",
+      "source": "https://nassaumuseum.org/plan-your-visit/",
+      "quote": "The following will continue to have free entry to the park: residents of Roslyn Harbor, U.S. military vets, all members of NCMA, museum and Manes Center program registrants, Library pass holders, NARM members, Nassau County employees, docents, and volunteers.",
+      "checked": "2026-12-27",
+      "lat": 40.80963,
+      "lon": -73.64274,
+      "label": "1 Museum Drive, Roslyn Harbor, NY"
+    },
+    {
       "id": "addr:plattekill-mountain-roxbury",
       "name": "Plattekill Mountain",
       "category": "Outdoors and Fitness",
@@ -26760,6 +27072,18 @@
       "lat": 43.057,
       "lon": -73.80475,
       "label": "110 Avenue Of The Pines, Saratoga Springs, NY"
+    },
+    {
+      "id": "addr:national-lighthouse-museum-staten-island",
+      "name": "National Lighthouse Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military and veterans pay $5 instead of the $8 adult admission",
+      "source": "https://lighthousemuseum.org/planyourvisit/",
+      "quote": "GENERAL ADMISSION Adults $8 Seniors (65+) $5 Military $5 Veterans $5 Students (12+) $5 Children under 12 FREE",
+      "checked": "2026-12-27",
+      "lat": 40.64073,
+      "lon": -74.07341,
+      "label": "200 Bay Street Landing, Staten Island, NY"
     },
     {
       "id": "addr:staten-island-zoo-military-admission-for-active-duty-an",
@@ -27638,6 +27962,18 @@
       "label": "261 W High Ave, New Philadelphia, OH"
     },
     {
+      "id": "addr:burger-farm-and-garden-center-newtown",
+      "name": "Burger Farm & Garden Center",
+      "category": "Home",
+      "offer": "10% off for active military and veterans",
+      "source": "https://www.burgerfarms.com/",
+      "quote": "Military and veterans get a 10% discount.",
+      "checked": "2026-12-27",
+      "lat": 39.12392,
+      "lon": -84.33579,
+      "label": "7849 Main Street, Newtown, OH"
+    },
+    {
       "id": "addr:maps-air-museum-north-canton",
       "name": "MAPS Air Museum",
       "category": "Theme Parks and Attractions",
@@ -27828,6 +28164,18 @@
       "lat": 41.67461,
       "lon": -83.70422,
       "label": "6725 West Central Avenue, Toledo, OH"
+    },
+    {
+      "id": "addr:toledo-zoo-and-aquarium-toledo",
+      "name": "Toledo Zoo & Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for military with ID, plus $1 off for immediate family (show the dependent card at the gate)",
+      "source": "https://www.toledozoo.org/discounts",
+      "quote": "Military Free admission Show your military ID at the gate. $1 off immediate family For family members of active or veteran military personnel, please show your dependent card at the admission gate to be eligible for the $1 discount.",
+      "checked": "2026-12-27",
+      "lat": 41.61795,
+      "lon": -83.58029,
+      "label": "2 Hippo Way, Toledo, OH"
     },
     {
       "id": "addr:park-n-go-dayton-airport-parking-vandalia",
@@ -29426,6 +29774,18 @@
       "label": "401 Hollow Road, East Stroudsburg, PA"
     },
     {
+      "id": "addr:crayola-experience-easton-easton",
+      "name": "Crayola Experience Easton",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free annual pass for all military, firefighters, law enforcement, and EMTs (spouses and family members are not eligible)",
+      "source": "https://www.crayolaexperience.com/easton/plan-your-visit/special-offers/true-blue-heroes-annual-pass",
+      "quote": "We salute our True Blue Heroes! All military, firefighters, law enforcement, and EMTs are eligible for a FREE Annual Pass!",
+      "checked": "2026-12-27",
+      "lat": 40.6908,
+      "lon": -75.20987,
+      "label": "30 Bank Street, Easton, PA"
+    },
+    {
       "id": "addr:two-ts-mini-golf-and-family-entertainment-center-easton",
       "name": "Two T's Mini Golf & Family Entertainment Center",
       "category": "Entertainment",
@@ -30156,6 +30516,18 @@
       "lat": 39.95007,
       "lon": -75.19144,
       "label": "3260 South Street, Philadelphia, PA"
+    },
+    {
+      "id": "addr:please-touch-museum-philadelphia",
+      "name": "Please Touch Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "$2 off each ticket, up to 6 tickets, for active military and veterans with military and photo ID at the admission desk",
+      "source": "https://www.pleasetouchmuseum.org/join-renew/ways-to-save/",
+      "quote": "Military & Veteran Discount Throughout the year, a discount of $2 off (up to 6 tickets) is available for active military and veterans.",
+      "checked": "2026-12-27",
+      "lat": 39.97947,
+      "lon": -75.20913,
+      "label": "4231 Avenue of the Republic, Philadelphia, PA"
     },
     {
       "id": "addr:v-and-s-lanes-philadelphia",
@@ -32174,6 +32546,54 @@
       "label": "1001 Parkway, Gatlinburg, TN"
     },
     {
+      "id": "addr:ripleys-believe-it-or-not-gatlinburg-gatlinburg",
+      "name": "Ripley's Believe It or Not! Gatlinburg",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service, extendable to up to four guests",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-gatlinburg/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.7113,
+      "lon": -83.51837,
+      "label": "800 Parkway, Gatlinburg, TN"
+    },
+    {
+      "id": "addr:ripleys-haunted-adventure-gatlinburg",
+      "name": "Ripley's Haunted Adventure",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service, extendable to up to four guests",
+      "source": "https://www.ripleys.com/attractions/ripleys-haunted-adventure-gatlinburg/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.71057,
+      "lon": -83.51894,
+      "label": "908 Parkway, Gatlinburg, TN"
+    },
+    {
+      "id": "addr:ripleys-motion-blaster-gatlinburg",
+      "name": "Ripley's Motion Blaster",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service, extendable to up to four guests",
+      "source": "https://www.ripleys.com/attractions/ripleys-motion-blaster-moving-theater-gatlinburg/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.71068,
+      "lon": -83.51889,
+      "label": "904 Parkway, Gatlinburg, TN"
+    },
+    {
+      "id": "addr:ripleys-super-fun-zone-gatlinburg",
+      "name": "Ripley's Super Fun Zone",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service, extendable to up to four guests",
+      "source": "https://www.ripleys.com/attractions/ripleys-super-fun-zone-gatlinburg/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.71321,
+      "lon": -83.51128,
+      "label": "542 Parkway, Gatlinburg, TN"
+    },
+    {
       "id": "addr:andrew-jacksons-hermitage-hermitage",
       "name": "Andrew Jackson's Hermitage",
       "category": "Theme Parks and Attractions",
@@ -32546,6 +32966,18 @@
       "label": "3777 Nolensville Pike, Nashville, TN"
     },
     {
+      "id": "addr:national-museum-of-african-american-music-nashville",
+      "name": "National Museum of African American Music",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military and first responder admission for $31.33 with ID, in person only",
+      "source": "https://www.nmaam.org/visit/",
+      "quote": "$31.33 Military & First Responders Discount price only available when purchasing tickets in person, with valid ID.",
+      "checked": "2026-12-27",
+      "lat": 36.16082,
+      "lon": -86.77922,
+      "label": "510 Broadway, Nashville, TN"
+    },
+    {
       "id": "addr:shanes-classic-barber-shop-nashville",
       "name": "Shane's Classic Barber Shop",
       "category": "Personal Care",
@@ -32678,6 +33110,18 @@
       "label": "2530 Parkway, Pigeon Forge, TN"
     },
     {
+      "id": "addr:ripleys-illusion-lab-pigeon-forge",
+      "name": "Ripley's Illusion Lab",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service, extendable to up to four guests",
+      "source": "https://www.ripleys.com/attractions/ripleys-illusion-lab-pigeon-forge/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.82511,
+      "lon": -83.57698,
+      "label": "1950 Parkway, Pigeon Forge, TN"
+    },
+    {
       "id": "addr:the-comedy-barn-theater-pigeon-forge",
       "name": "The Comedy Barn Theater",
       "category": "Sports and Event Tickets",
@@ -32796,6 +33240,18 @@
       "lat": 35.36193,
       "lon": -86.21071,
       "label": "129 W Lincoln St, Tullahoma, TN"
+    },
+    {
+      "id": "addr:discovery-park-of-america-union-city",
+      "name": "Discovery Park of America",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military personnel get $2 off adult general admission and the VIP Discovery and Explorer Plus packages with a valid ID, at the ticket counter only",
+      "source": "https://discoveryparkofamerica.com/visit/tickets-information/",
+      "quote": "*AAA members, military personnel, adults 65+, educators, and college students receive $2 off Adult General Admission, the VIP Discovery Package, and the Explorer Plus Package with valid ID. ONLY available on tickets purchased at the ticket counter.",
+      "checked": "2026-12-27",
+      "lat": 36.43882,
+      "lon": -89.06983,
+      "label": "830 Everett Blvd, Union City, TN"
     },
     {
       "id": "addr:white-house-recreation-center-white-house",
@@ -33818,6 +34274,18 @@
       "label": "10893 Dyer St, El Paso, TX"
     },
     {
+      "id": "addr:el-paso-zoo-el-paso",
+      "name": "El Paso Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active duty military and spouses with ID: $10.95 admission",
+      "source": "https://elpasozoo.org/visit/plan-your-visit",
+      "quote": "Senior 60+ yrs Non-Resident $10.95 $12.95 Active Duty & Spouse w/ID $10.95",
+      "checked": "2026-12-27",
+      "lat": 31.76889,
+      "lon": -106.44225,
+      "label": "4001 East Paisano Drive, El Paso, TX"
+    },
+    {
       "id": "addr:escapology-el-paso",
       "name": "Escapology",
       "category": "Theme Parks and Attractions",
@@ -34380,6 +34848,18 @@
       "lat": 32.55419,
       "lon": -96.85673,
       "label": "1938 S Hampton Road, Glenn Heights, TX"
+    },
+    {
+      "id": "addr:andretti-indoor-karting-and-games-grand-prairie",
+      "name": "Andretti Indoor Karting & Games",
+      "category": "Entertainment",
+      "offer": "20% off races and attractions plus 10% off food and non-alcoholic drinks for active and retired military and veterans (show valid Service Member or Veteran ID)",
+      "source": "https://andrettikarting.com/grandprairie/pricing",
+      "quote": "THANK YOU FOR YOUR SERVICE Andretti Karting is saluting those who serve and protect us every day with a 20% discount for all active and retired Military, Veterans, Police, Fire, and EMS personnel on all race and attraction purchases in-store and 10% discount on food and N/A beverages .",
+      "checked": "2026-12-27",
+      "lat": 32.68284,
+      "lon": -97.02172,
+      "label": "3750 South State Highway 161, Grand Prairie, TX"
     },
     {
       "id": "addr:meow-wolf-the-real-unreal-grapevine",
@@ -35282,6 +35762,18 @@
       "label": "1522 Texas Parkway, Missouri City, TX"
     },
     {
+      "id": "addr:ninja-nation-murphy",
+      "name": "Ninja Nation",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for military and first responders",
+      "source": "https://www.murphy.ninjanation.com/price-and-promotions",
+      "quote": "Military & First Responders 10% Membership Discount",
+      "checked": "2026-12-27",
+      "lat": 33.01007,
+      "lon": -96.61058,
+      "label": "150 East FM 544, Murphy, TX"
+    },
+    {
       "osm": "n9738972186",
       "name": "Harris Florist",
       "category": "Retail",
@@ -35570,6 +36062,18 @@
       "label": "1700 Walger Ave, Rosenberg, TX"
     },
     {
+      "id": "addr:escapology-round-rock",
+      "name": "Escapology",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% off escape room bookings every day for military with a valid military ID",
+      "source": "https://www.escapology.com/en/austin-tx/deals",
+      "quote": "10% Off Military Discount We salute our military guests with a 10% off discount for bookings each day of the week. Use code MILITARY for 10% off. Must show Military ID at check-in.",
+      "checked": "2026-12-27",
+      "lat": 30.48939,
+      "lon": -97.68019,
+      "label": "2000 S IH-35, Round Rock, TX"
+    },
+    {
       "osm": "w1241222347",
       "name": "Iron Forge Gym",
       "category": "Outdoors and Fitness",
@@ -35676,6 +36180,18 @@
       "lat": 29.61049,
       "lon": -98.59508,
       "label": "17802 La Cantera Pkwy, San Antonio, TX"
+    },
+    {
+      "id": "addr:andretti-indoor-karting-and-games-san-antonio",
+      "name": "Andretti Indoor Karting & Games",
+      "category": "Entertainment",
+      "offer": "20% off races and attractions plus 10% off food and non-alcoholic drinks for active and retired military and veterans (show valid Service Member or Veteran ID)",
+      "source": "https://andrettikarting.com/sanantonio/pricing",
+      "quote": "THANK YOU FOR YOUR SERVICE Andretti Karting is saluting those who serve and protect us every day with a 20% discount for all active and retired Military, Veterans, Police, Fire, and EMS personnel on all race and attraction purchases in-store and 10% discount on food and N/A beverages .",
+      "checked": "2026-12-27",
+      "lat": 29.59318,
+      "lon": -98.59415,
+      "label": "5527 North Loop 1604 West, San Antonio, TX"
     },
     {
       "osm": "n3434790394",
@@ -38126,6 +38642,18 @@
       "label": "13507 East Boundary Road, Midlothian, VA"
     },
     {
+      "id": "addr:encore-studio-midlothian",
+      "name": "Encore Studio",
+      "category": "Entertainment",
+      "offer": "10% discount for active duty military families enrolled in the EnCORE program",
+      "source": "https://www.encorestudio.com/tuition-and-fees",
+      "quote": "Discounts We honor our Military Families with a 10% discount for all active duty military families enrolled in our EnCORE program.",
+      "checked": "2026-12-27",
+      "lat": 37.5139,
+      "lon": -77.6937,
+      "label": "15584 Westchester Commons Way, Midlothian, VA"
+    },
+    {
       "id": "addr:prestige-gymnastics-academy-moneta",
       "name": "Prestige Gymnastics Academy",
       "category": "Outdoors and Fitness",
@@ -39504,6 +40032,18 @@
       "lat": 37.334808,
       "lon": -76.73964,
       "label": "301 Sentara Circle, Williamsburg, VA"
+    },
+    {
+      "id": "addr:ripleys-believe-it-or-not-williamsburg-williamsburg",
+      "name": "Ripley's Believe It or Not! Williamsburg",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off admission for active and retired military members, plus up to four guests (in person only, with a military ID at the ticket counter)",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-williamsburg/faq",
+      "quote": "Active and retired military members receive 30% off admission at Ripley's Believe It or Not, Mirror Maze, and Catfish Cove Mini Golf in Williamsburg, VA. Plus, up to four guests receive the same discount. Valid in person only, with a military ID presented at the ticket counter.",
+      "checked": "2026-12-27",
+      "lat": 37.29538,
+      "lon": -76.72481,
+      "label": "1735 Richmond Road, Williamsburg, VA"
     },
     {
       "osm": "n11989144546",
@@ -41856,6 +42396,18 @@
       "lat": 39.43579,
       "lon": -77.81962,
       "label": "104 Maddex Square Dr, Shepherdstown, WV"
+    },
+    {
+      "id": "addr:sarges-dive-shop-summersville",
+      "name": "Sarge's Dive Shop",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off the retail price on scuba gear every day for military, law enforcement, and first responders",
+      "source": "https://www.sarges.net/",
+      "quote": "15% Off the Retail Price on scuba gear everyday for all military, law enforcement and first responders (304) 872-1782",
+      "checked": "2026-12-27",
+      "lat": 38.24101,
+      "lon": -80.88222,
+      "label": "1706 Airport Road, Summersville, WV"
     },
     {
       "id": "addr:grand-targhee-resort-alta",
