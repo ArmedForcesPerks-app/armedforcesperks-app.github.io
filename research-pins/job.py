@@ -129,6 +129,31 @@ def ld_addresses(html):
 
 
 LINKS = {}
+LINKSALL = {}
+WANT_ALL = set()
+
+
+def links_all(html, base, cap=600):
+    """Every same-site link (url, text), for items that ask for linkpat (a location directory)."""
+    from urllib.parse import urljoin, urlparse
+    host = urlparse(base).netloc.lower()
+    host = host[4:] if host.startswith('www.') else host
+    out, seen = [], set()
+    for m in re.finditer(r'<a\b[^>]*?href=["\']([^"\'#>]+)["\'][^>]*>(.*?)</a>', html, re.S | re.I):
+        href = m.group(1).strip()
+        if href.lower().startswith(('mailto:', 'tel:', 'javascript:')):
+            continue
+        u = urljoin(base, href).split('#')[0]
+        pu = urlparse(u)
+        h = pu.netloc.lower()
+        h = h[4:] if h.startswith('www.') else h
+        if pu.scheme not in ('http', 'https') or h != host or u in seen:
+            continue
+        seen.add(u)
+        out.append([u[:200], re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(2))).strip()[:60]])
+        if len(out) >= cap:
+            break
+    return out
 
 
 def links_of(html, base):
@@ -175,6 +200,11 @@ def raw_text(url):
                 LINKS[url] = links_of(html, url)
             except Exception:  # noqa: BLE001
                 LINKS[url] = []
+            if url in WANT_ALL:
+                try:
+                    LINKSALL[url] = links_all(html, url)
+                except Exception:  # noqa: BLE001
+                    LINKSALL[url] = []
             p = R.Text()
             p.feed(html)
             return re.sub(r'\s+', ' ', ' '.join(p.out)).strip(), None
@@ -456,6 +486,7 @@ def risk_scan(raw):
 
 def read_all(items):
     urls = sorted({it['src'] for it in items})
+    WANT_ALL.update(it['src'] for it in items if it.get('linkpat'))
     print(f'reading {len(urls)} pages', flush=True)
     done = [0]
 
@@ -527,6 +558,9 @@ def main():
                     r['page']['ld'] = LD.get(it.get('src'), [])
                 if it.get('links'):
                     r['page']['links'] = LINKS.get(it.get('src'), [])
+                if it.get('linkpat'):
+                    lp = re.compile(it['linkpat'], re.I)
+                    r['page']['linksall'] = [l for l in LINKSALL.get(it.get('src'), []) if lp.search(l[0])][:it.get('linkmax', 200)]
                 if it.get('dump'):
                     mw, last = [], -10**6
                     for m in MIL.finditer(raw):
