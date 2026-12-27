@@ -4298,6 +4298,18 @@
       "label": "7600 Fay Avenue, La Jolla, CA"
     },
     {
+      "id": "addr:la-jolla-playhouse-la-jolla-2910",
+      "name": "La Jolla Playhouse",
+      "category": "Sports and Event Tickets",
+      "offer": "Tickets for $30 each ($25 plus a $5 fee, two per order, Area 2 seats) to most shows for military personnel and their immediate families",
+      "source": "https://lajollaplayhouse.org/ticket-opportunities/",
+      "quote": "Hover over the seat map for Area 2 seating 3. Add Military $30 tickets ($25 ticket plus $5 fee) to your cart (limit 2) and check out",
+      "checked": "2026-12-27",
+      "lat": 32.87016,
+      "lon": -117.24151,
+      "label": "2910 La Jolla Village Drive, La Jolla, CA"
+    },
+    {
       "id": "addr:lawrence-family-jcc-la-jolla",
       "name": "Lawrence Family JCC",
       "category": "Outdoors and Fitness",
@@ -5772,6 +5784,18 @@
       "lat": 32.70512,
       "lon": -117.0975,
       "label": "151 YMCA Way, San Diego, CA"
+    },
+    {
+      "id": "addr:japanese-friendship-garden-and-museum-of-san-diego-s-2",
+      "name": "Japanese Friendship Garden & Museum of San Diego",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active military admission for $14 with valid ID (general admission is $16)",
+      "source": "https://www.niwa.org/visit",
+      "quote": "General $16 Student $14 | Senior (65+) $14 | Active Military $14 | EBT/SNAP $14",
+      "checked": "2026-12-27",
+      "lat": 32.72842,
+      "lon": -117.15205,
+      "label": "2215 Pan American Rd E, San Diego, CA"
     },
     {
       "id": "addr:legacy-gymnastics-academy",
@@ -8114,6 +8138,18 @@
       "label": "100 W 14th Ave Pkwy, Denver, CO"
     },
     {
+      "id": "addr:denver-botanic-gardens-denver-1007",
+      "name": "Denver Botanic Gardens",
+      "category": "Theme Parks and Attractions",
+      "offer": "$3.75 off York Street admission for military with ID: $12.50 instead of $16.25 for adults",
+      "source": "https://www.botanicgardens.org/tickets-log",
+      "quote": "Adults $16.25 Seniors (65+) & Military (w/ID) $12.50 Children (3-15) & Students (w/ID) $12 Children 2 and Under Free Location 1007 York Street",
+      "checked": "2026-12-27",
+      "lat": 39.73171,
+      "lon": -104.95991,
+      "label": "1007 York Street, Denver, CO"
+    },
+    {
       "osm": "w34414979",
       "name": "Denver Museum of Nature and Science",
       "category": "Theme Parks and Attractions",
@@ -8220,6 +8256,18 @@
       "lat": 39.56795,
       "lon": -104.83731,
       "label": "13005 Wings Way, Englewood, CO"
+    },
+    {
+      "id": "addr:erie-community-center-erie-450",
+      "name": "Erie Community Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Active-duty military and veterans get 10% off adult, couple, 60+, and family memberships at the Erie Community Center (ID required as proof)",
+      "source": "https://www.erieco.gov/2249/Admission-and-Fees",
+      "quote": "This discount is good for any active-duty military member and veterans. ID is required as proof to receive the discount. This only applies to adult, couple, adult (60+), adult couple (60+), and family memberships. Day pass: $3 10% off membership price",
+      "checked": "2026-12-27",
+      "lat": 40.0376,
+      "lon": -105.05233,
+      "label": "450 Powers Street, Erie, CO"
     },
     {
       "id": "addr:massage-superior-firestone",
@@ -9062,6 +9110,18 @@
       "label": "1204 H Street Northeast, Washington, DC"
     },
     {
+      "id": "addr:folger-shakespeare-library-washington-201",
+      "name": "Folger Shakespeare Library",
+      "category": "Sports and Event Tickets",
+      "offer": "50% off Folger Theatre, Folger Music, and Poetry Series tickets (code BLUESTAR) for veterans, active duty military, and dependents, based on availability",
+      "source": "https://www.folger.edu/tickets/ticket-discounts/",
+      "quote": "Veterans, active duty members of the military, and dependents can receive 50% off Folger Theatre, Folger Music, the O.B. Hardison Poetry Series, and selected other event tickets through our participation in the Blue Star Theatre Program.",
+      "checked": "2026-12-27",
+      "lat": 38.88942,
+      "lon": -77.00279,
+      "label": "201 East Capitol Street SE, Washington, DC"
+    },
+    {
       "id": "addr:hillwood-estate-museum-and-gardens-museum-shop-washingt",
       "name": "Hillwood Estate, Museum & Gardens museum shop",
       "category": "Retail",
@@ -9132,6 +9192,18 @@
       "lat": 38.90042,
       "lon": -77.02884,
       "label": "1250 New York Ave NW, Washington, DC"
+    },
+    {
+      "id": "addr:studio-theatre-washington-1501",
+      "name": "Studio Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "20% off tickets (code MILITARY) for U.S. military veterans, personnel, and their families through Studio Theatre's Blue Star Theatres program in Washington, DC",
+      "source": "https://studiotheatre.org/visit/discount-programs",
+      "quote": "Blue Star Theatres Military Discount Studio welcomes US military veterans, personnel, and their families can receive a 20% discount on tickets with promo code MILITARY .",
+      "checked": "2026-12-27",
+      "lat": 38.90971,
+      "lon": -77.03188,
+      "label": "1501 14th Street NW, Washington, DC"
     },
     {
       "id": "addr:the-phillips-collection-washington",
@@ -9422,6 +9494,18 @@
       "label": "838 E Jefferson St, Brooksville, FL"
     },
     {
+      "id": "addr:pet-paradise-bunnell-23",
+      "name": "Pet Paradise",
+      "category": "Pets",
+      "offer": "20% off day camp and boarding and 10% off NewDay Veterinary Care services for military, veterans, and spouses (not on day camp packages, grooming, or training)",
+      "source": "https://www.petparadise.com/locations/florida/palm-coast",
+      "quote": "we're offering 20% off day camp and boarding, and 10% off on individual NewDay Veterinary Care services.* This is valid for all active and retired military members, Veterans and their spouses or partners, including Reservists.",
+      "checked": "2026-12-27",
+      "lat": 29.5297,
+      "lon": -81.26439,
+      "label": "23 Enterprise Dr, Bunnell, FL"
+    },
+    {
       "id": "addr:paw-paws-country-pet-resort-bushnell",
       "name": "Paw Paws Country Pet Resort",
       "category": "Pets",
@@ -9456,6 +9540,18 @@
       "lat": 30.58165,
       "lon": -87.29599,
       "label": "1757 North Tate School Road, Cantonment, FL"
+    },
+    {
+      "id": "addr:stella-fishing-co-clearwater-25",
+      "name": "Stella Fishing Co.",
+      "category": "Outdoors and Fitness",
+      "offer": "Exceptional discounts for military veterans on private fishing charters (ask for the amount)",
+      "source": "https://stellafishingco.com/",
+      "quote": "Families are welcome (all ages, no minimum age) and we offer exceptional discounts to military veterans, police, ambulance, fire service personnel, and other first responders.",
+      "checked": "2026-12-27",
+      "lat": 27.97707,
+      "lon": -82.82864,
+      "label": "25 Causeway Blvd, Clearwater, FL"
     },
     {
       "osm": "n12891706540",
@@ -9804,6 +9900,18 @@
       "lat": 30.39794,
       "lon": -86.60098,
       "label": "114 Amberjack Drive, Fort Walton Beach, FL"
+    },
+    {
+      "id": "addr:gulfarium-marine-adventure-park-fort-walton-beach-1010",
+      "name": "Gulfarium Marine Adventure Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military prices from $33.46 for adults, $32.56 for seniors, and $24.46 for children (the price varies by date)",
+      "source": "https://gulfarium.com/general-admissions/",
+      "quote": "Military Discount Adult (Ages 13 – 61) $33.46-$35.26 Military Discount Child (Ages 3 – 12) $24.46-$26.26 Military Discount Senior (Ages 62 and up) $32.56-$34.36",
+      "checked": "2026-12-27",
+      "lat": 30.39613,
+      "lon": -86.59411,
+      "label": "1010 Miracle Strip Parkway SE, Fort Walton Beach, FL"
     },
     {
       "id": "addr:massage-works-fort-walton-beach",
@@ -10368,6 +10476,18 @@
       "lat": 30.28751,
       "lon": -81.39321,
       "label": "408 Beach Boulevard, Jacksonville Beach, FL"
+    },
+    {
+      "id": "addr:seaside-power-yoga-jacksonville-beach-1524",
+      "name": "Seaside Power Yoga",
+      "category": "Outdoors and Fitness",
+      "offer": "Military: $100 instead of $129 a month for unlimited yoga (3-month minimum; buy and validate with an ID in the studio)",
+      "source": "https://www.seasidepoweryoga.com/copy-of-pricing",
+      "quote": "Minimum 3-month commitment REGULAR RATE $129 ADD TO CART STUDENT/MILITARY/SCHOOL TEACHER $100* *Must purchase & validate with an ID in studio",
+      "checked": "2026-12-27",
+      "lat": 30.30234,
+      "lon": -81.39468,
+      "label": "1524 3rd St N, Jacksonville Beach, FL"
     },
     {
       "id": "addr:seaside-shoppes-jacksonville-beach",
@@ -11570,6 +11690,18 @@
       "label": "1517 Vortex Spring Lane, Ponce de Leon, FL"
     },
     {
+      "id": "addr:hydrolight-lounge-ponte-vedra-40",
+      "name": "HydroLight Lounge",
+      "category": "Health",
+      "offer": "20% off a single core service (cold plunge, infrared sauna, contrast, light, or red light therapy) for active-duty military and veterans with valid ID",
+      "source": "https://www.hydrolightlounge.com/faqs",
+      "quote": "20% off a single core service for all active-duty military and veterans with valid ID",
+      "checked": "2026-12-27",
+      "lat": 30.11134,
+      "lon": -81.42194,
+      "label": "40 Tavernier Drive, Ponte Vedra, FL"
+    },
+    {
       "id": "addr:lika-hair-ponte-vedra-beach",
       "name": "Lika Hair",
       "category": "Personal Care",
@@ -11882,6 +12014,18 @@
       "label": "3 Aviles Street, St. Augustine, FL"
     },
     {
+      "id": "addr:st-augustine-alligator-farm-zoological-park-st-augus-2",
+      "name": "St. Augustine Alligator Farm Zoological Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% off admission for AAA members, military, and senior citizens",
+      "source": "https://alligatorfarm.com/tickets-info/ticket-pricing",
+      "quote": "DISCOUNTED RATES AAA, military, and senior citizens 10%",
+      "checked": "2026-12-27",
+      "lat": 29.88141,
+      "lon": -81.28761,
+      "label": "999 Anastasia Blvd, St. Augustine, FL"
+    },
+    {
       "id": "addr:villa-zorayda-museum-st-augustine",
       "name": "Villa Zorayda Museum",
       "category": "Theme Parks and Attractions",
@@ -12144,6 +12288,18 @@
       "lat": 27.94225,
       "lon": -82.44991,
       "label": "801 Water Street, Tampa, FL"
+    },
+    {
+      "id": "addr:tampa-lx-limo-tampa-550",
+      "name": "Tampa LX Limo",
+      "category": "Travel",
+      "offer": "10% off chauffeured limo and car service for military service members, including active duty",
+      "source": "https://tampalxlimo.com/promotions/",
+      "quote": "We offer a 10% discount on chauffeured transportation services for military service members, including active-duty personnel.",
+      "checked": "2026-12-27",
+      "lat": 27.94932,
+      "lon": -82.53656,
+      "label": "550 North Reo Street, Tampa, FL"
     },
     {
       "id": "addr:the-beauty-lounge-salon-blow-dry-bar-tampa",
@@ -12660,6 +12816,18 @@
       "lat": 33.80522,
       "lon": -84.4373,
       "label": "1800 Marietta Blvd NW, Atlanta, GA"
+    },
+    {
+      "id": "addr:woodruff-arts-center-alliance-theatre-atlanta-sympho-2",
+      "name": "Woodruff Arts Center: Alliance Theatre, Atlanta Symphony and High Museum",
+      "category": "Sports and Event Tickets",
+      "offer": "Active-duty military and veterans with a military ID: two free tickets per household to select Alliance Theatre and Atlanta Symphony shows, and free High Museum entry",
+      "source": "https://www.woodruffcenter.org/veterans/",
+      "quote": "Thanks to the generous support of The Home Depot Foundation, we are proud to offer complimentary access to the arts for all active-duty military and veterans with a military ID.",
+      "checked": "2026-12-27",
+      "lat": 33.78941,
+      "lon": -84.38446,
+      "label": "1280 Peachtree Street NE, Atlanta, GA"
     },
     {
       "id": "addr:world-of-coca-cola-atlanta",
@@ -14222,6 +14390,18 @@
       "label": "5513 Mills Civic Parkway, West Des Moines, IA"
     },
     {
+      "id": "addr:clothesline-cleaners-boise-244",
+      "name": "Clothesline Cleaners",
+      "category": "Home",
+      "offer": "10% off for active duty, former service members, and reserves (20% off for recipients of military awards and decorations)",
+      "source": "https://clotheslinecleaners.com/pricing-specials/",
+      "quote": "Military Discount 10% Off Active duty, former service members, and reserves. U.S. Armed Forces Awards 20% Off Recipients of military awards and decorations.",
+      "checked": "2026-12-27",
+      "lat": 43.60223,
+      "lon": -116.24341,
+      "label": "244 S Orchard St, Boise, ID"
+    },
+    {
       "id": "addr:elements-massage-bown-crossing-boise",
       "name": "Elements Massage Bown Crossing",
       "category": "Personal Care",
@@ -14376,6 +14556,30 @@
       "lat": 43.49047,
       "lon": -112.03843,
       "label": "200 N Eastern Ave, Idaho Falls, ID"
+    },
+    {
+      "id": "addr:clothesline-cleaners-meridian-1800",
+      "name": "Clothesline Cleaners",
+      "category": "Home",
+      "offer": "10% off for active duty, former service members, and reserves (20% off for recipients of military awards and decorations)",
+      "source": "https://clotheslinecleaners.com/pricing-specials/",
+      "quote": "Military Discount 10% Off Active duty, former service members, and reserves. U.S. Armed Forces Awards 20% Off Recipients of military awards and decorations.",
+      "checked": "2026-12-27",
+      "lat": 43.58907,
+      "lon": -116.39272,
+      "label": "1800 S Meridian Rd, Meridian, ID"
+    },
+    {
+      "id": "addr:clothesline-cleaners-meridian-2",
+      "name": "Clothesline Cleaners",
+      "category": "Home",
+      "offer": "10% off for active duty, former service members, and reserves (20% off for recipients of military awards and decorations)",
+      "source": "https://clotheslinecleaners.com/pricing-specials/",
+      "quote": "Military Discount 10% Off Active duty, former service members, and reserves. U.S. Armed Forces Awards 20% Off Recipients of military awards and decorations.",
+      "checked": "2026-12-27",
+      "lat": 43.66519,
+      "lon": -116.41362,
+      "label": "6700 N Linder Rd, Meridian, ID"
     },
     {
       "id": "addr:elements-massage-boise-meridian-meridian",
@@ -14894,6 +15098,18 @@
       "label": "2827 West Cermak Road, Chicago, IL"
     },
     {
+      "id": "addr:homehero-roofing-downers-grove-2333",
+      "name": "HomeHero Roofing",
+      "category": "Home",
+      "offer": "3% off a full roof replacement for veterans, active-duty military, and first responders (show proof of service before you sign)",
+      "source": "https://homeheroroofing.com/deals/",
+      "quote": "Our Heroes Discount takes 3% off a full roof replacement for veterans, active-duty military and first responders, including police, firefighters, EMTs and paramedics.",
+      "checked": "2026-12-27",
+      "lat": 41.78964,
+      "lon": -88.04182,
+      "label": "2333 Wisconsin Ave, Downers Grove, IL"
+    },
+    {
       "id": "addr:pure-chiropractic-downers-grove",
       "name": "Pure Chiropractic",
       "category": "Health",
@@ -15048,6 +15264,18 @@
       "lat": 41.56392,
       "lon": -88.16157,
       "label": "2318 Essington Road, Joliet, IL"
+    },
+    {
+      "id": "addr:homehero-roofing-la-grange-14",
+      "name": "HomeHero Roofing",
+      "category": "Home",
+      "offer": "3% off a full roof replacement for veterans, active-duty military, and first responders (show proof of service before you sign)",
+      "source": "https://homeheroroofing.com/deals/",
+      "quote": "Our Heroes Discount takes 3% off a full roof replacement for veterans, active-duty military and first responders, including police, firefighters, EMTs and paramedics.",
+      "checked": "2026-12-27",
+      "lat": 41.81586,
+      "lon": -87.8699,
+      "label": "14 W Burlington Ave, La Grange, IL"
     },
     {
       "id": "addr:community-park-district-fitness-center-la-grange-park",
@@ -17210,6 +17438,18 @@
       "label": "1034 Ignace Doucet Rd, Saint Martinville, LA"
     },
     {
+      "id": "addr:anytime-fitness-shreveport-5795",
+      "name": "Anytime Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Service members: 15% off dues (also for frontline workers and teachers)",
+      "source": "https://www.anytimefitness.com/locations/shreveport-louisiana-1982",
+      "quote": "15% off dues for ALL frontline workers, service members, and teachers.",
+      "checked": "2026-12-27",
+      "lat": 32.59995,
+      "lon": -93.83976,
+      "label": "5795 N Market St, Shreveport, LA"
+    },
+    {
       "id": "addr:sci-port-discovery-center-shreveport",
       "name": "Sci-Port Discovery Center",
       "category": "Theme Parks and Attractions",
@@ -17412,6 +17652,18 @@
       "lat": 42.35715,
       "lon": -71.05847,
       "label": "310 Washington Street, Boston, MA"
+    },
+    {
+      "id": "addr:zoo-new-england-military-membership-boston-1",
+      "name": "Zoo New England military membership",
+      "category": "Theme Parks and Attractions",
+      "offer": "Up to $35 off a Zoo New England membership for active military, verified with ID.me (also good at Stone Zoo in Stoneham)",
+      "source": "https://www.zoonewengland.org/visit/membership/discounts/",
+      "quote": "Active Military Save up to $35 off your membership! To receive this discounted membership, you will need to verify your eligibility prior to purchasing.",
+      "checked": "2026-12-27",
+      "lat": 42.30233,
+      "lon": -71.08735,
+      "label": "1 Franklin Park Rd, Boston, MA"
     },
     {
       "id": "addr:cape-cod-museum-of-natural-history-brewster",
@@ -17856,6 +18108,18 @@
       "lat": 42.47912,
       "lon": -71.10028,
       "label": "395 Main Street, Stoneham, MA"
+    },
+    {
+      "id": "addr:zoo-new-england-military-membership-stoneham-149",
+      "name": "Zoo New England military membership",
+      "category": "Theme Parks and Attractions",
+      "offer": "Up to $35 off a Zoo New England membership for active military, verified with ID.me (also good at Franklin Park Zoo in Boston)",
+      "source": "https://www.zoonewengland.org/visit/membership/discounts/",
+      "quote": "Active Military Save up to $35 off your membership! To receive this discounted membership, you will need to verify your eligibility prior to purchasing.",
+      "checked": "2026-12-27",
+      "lat": 42.46351,
+      "lon": -71.09203,
+      "label": "149 Pond St, Stoneham, MA"
     },
     {
       "id": "addr:marthas-vineyard-playhouse-vineyard-haven",
@@ -18612,6 +18876,18 @@
       "lat": 39.08267,
       "lon": -76.69307,
       "label": "1215 Annapolis Road, Odenton, MD"
+    },
+    {
+      "id": "addr:whole-yoga-and-pilates-odenton-1202",
+      "name": "Whole Yoga & Pilates",
+      "category": "Outdoors and Fitness",
+      "offer": "Active-duty military and first responders: 10% off drop-in yoga and Pilates classes, 10-class packs, and workshops (email the studio to get verified)",
+      "source": "https://www.wholeyoga.net/studio-policies",
+      "quote": "We are pleased to offer 10% off* drop-in classes, 10-class packs, and workshops for Active-duty military and first responders",
+      "checked": "2026-12-27",
+      "lat": 39.08282,
+      "lon": -76.69137,
+      "label": "1202 Annapolis Rd, Odenton, MD"
     },
     {
       "id": "addr:jcc-of-greater-baltimore-owings-mills",
@@ -20438,6 +20714,18 @@
       "label": "423 Fairy Cave Lane, Branson West, MO"
     },
     {
+      "id": "addr:the-melting-pot-chesterfield-294",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off the entire bill (tax, tip, and alcohol excluded) for active duty military and veterans with a valid military ID, parties of up to 4, dine-in",
+      "source": "https://www.meltingpot.com/town-and-country-mo/melting-pot-events.aspx",
+      "quote": "Military Members Save 20% As a thank you for your service, active duty military members and veterans receive 20% off the entire bill for parties of up to 4, including the qualifying member. Only one qualifying guest is required. Present valid military ID. Dine-in only. Excludes tax, tip and alcohol.",
+      "checked": "2026-12-27",
+      "lat": 38.62488,
+      "lon": -90.51703,
+      "label": "294 Lamp and Lantern Village, Chesterfield, MO"
+    },
+    {
       "osm": "w1571872032",
       "name": "Timberwinds Nursery",
       "category": "Home",
@@ -20472,6 +20760,18 @@
       "lat": 38.86379,
       "lon": -91.93507,
       "label": "1715 Wood Street, Fulton, MO"
+    },
+    {
+      "id": "addr:tint-master-custom-window-tinting-gladstone-7404",
+      "name": "Tint Master Custom Window Tinting",
+      "category": "Auto",
+      "offer": "Discounted rates on all window tinting for active military and veterans; mention the military discount when you schedule (ask for the amount)",
+      "source": "https://www.tintmasterkc.com/automotive-tinting",
+      "quote": "Active military members and veterans receive special discounted rates on all window tinting services. Contact us today to learn more about your military discount and schedule your appointment.",
+      "checked": "2026-12-27",
+      "lat": 39.22868,
+      "lon": -94.57615,
+      "label": "7404 N Oak Trfy, Gladstone, MO"
     },
     {
       "id": "addr:breakaway-boat-rentals-gravois-mills",
@@ -20858,6 +21158,18 @@
       "label": "1 Government Drive, St. Louis, MO"
     },
     {
+      "id": "addr:st-louis-symphony-orchestra-st-louis-718",
+      "name": "St. Louis Symphony Orchestra",
+      "category": "Sports and Event Tickets",
+      "offer": "Two free classical concert tickets for active and retired military, police officers, and firefighters (subject to availability)",
+      "source": "https://slso.org/en/tickets/special-offers",
+      "quote": "2 for the Badge Program Police officers, firefighters, and active/retired military personnel can receive two complimentary tickets to a classical concert, subject to availability.",
+      "checked": "2026-12-27",
+      "lat": 38.64029,
+      "lon": -90.23053,
+      "label": "718 N Grand Blvd, St. Louis, MO"
+    },
+    {
       "id": "addr:the-black-rep-st-louis",
       "name": "The Black Rep",
       "category": "Sports and Event Tickets",
@@ -20942,6 +21254,18 @@
       "label": "13901 Manchester Road, Town & Country, MO"
     },
     {
+      "id": "addr:amp-up-action-park-town-and-country-13901",
+      "name": "Amp Up Action Park",
+      "category": "Entertainment",
+      "offer": "10% off most purchases every day for active duty and retired military with a military ID",
+      "source": "https://ampupactionpark.com/pricing/",
+      "quote": "Military & First Responders Discount We salute our police, fire fighters and fellow retired and active duty military with a 10% discount off most purchases every day at Amp Up.",
+      "checked": "2026-12-27",
+      "lat": 38.5967,
+      "lon": -90.48524,
+      "label": "13901 Manchester Rd, Town and Country, MO"
+    },
+    {
       "osm": "n5264019596",
       "name": "Southwestern Hearing Centers",
       "category": "Health",
@@ -20976,6 +21300,18 @@
       "lat": 38.77303,
       "lon": -93.73262,
       "label": "405 E Russell Ave, Warrensburg, MO"
+    },
+    {
+      "id": "addr:the-repertory-theatre-of-st-louis-webster-groves-130",
+      "name": "The Repertory Theatre of St. Louis",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off Mainstage and Studio shows for military (Blue Star Discount), through the Box Office only",
+      "source": "https://repstl.org/ways-to-save/",
+      "quote": "Military Discount Blue Star Discount Save 10% on Mainstage and Studio shows. Discount valid through the Box Office only, not available online.",
+      "checked": "2026-12-27",
+      "lat": 38.58855,
+      "lon": -90.3448,
+      "label": "130 Edgar Road, Webster Groves, MO"
     },
     {
       "osm": "n5628789377",
@@ -24878,6 +25214,18 @@
       "label": "4517 Main Street, Buffalo, NY"
     },
     {
+      "id": "addr:dip-n-dive-buffalo-25",
+      "name": "Dip N Dive",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted scuba course rates for active, retired, and veteran military, law enforcement, and first responders (ask for the amount)",
+      "source": "https://dipndive.com/pages/learn-to-scuba-dive",
+      "quote": "Active/Retired (Veteran) Military, Law Enforcement & First Responders ALSO get a discount!",
+      "checked": "2026-12-27",
+      "lat": 43.03371,
+      "lon": -78.80176,
+      "label": "25 Pineview Dr, Buffalo, NY"
+    },
+    {
       "id": "addr:suffolk-county-vanderbilt-museum-centerport",
       "name": "Suffolk County Vanderbilt Museum",
       "category": "Theme Parks and Attractions",
@@ -24900,6 +25248,18 @@
       "lat": 41.31865,
       "lon": -74.28674,
       "label": "1368 Kings Highway, Chester, NY"
+    },
+    {
+      "id": "addr:pearce-bespoke-cicero-8839",
+      "name": "Pearce Bespoke",
+      "category": "Clothing and Shoes",
+      "offer": "Year-round 5% discount for veterans (veteran-owned custom suit tailor)",
+      "source": "https://pearcebespoke.com/syracuse",
+      "quote": "We honor the sacrifices made by American servicemen and servicewomen with a year-round 5% discount for veterans.",
+      "checked": "2026-12-27",
+      "lat": 43.19487,
+      "lon": -76.04489,
+      "label": "8839 Lombardi Drive, Cicero, NY"
     },
     {
       "id": "addr:thrifty-shopper-and-3fifteen-thrift-stores-cicero",
@@ -24960,6 +25320,18 @@
       "lat": 42.58384,
       "lon": -76.21235,
       "label": "3654 State Rte 281, Cortland, NY"
+    },
+    {
+      "id": "addr:benjamin-franklin-plumbing-heroes-club-deer-park-569",
+      "name": "Benjamin Franklin Plumbing Heroes Club",
+      "category": "Home",
+      "offer": "Free Heroes Club for active and retired military, police, firefighters, and first responders: 10% off repairs and services, an annual inspection, and tune-ups",
+      "source": "https://www.benjaminfranklinplumbing.com/suffolk-county/about-us/heros-club/",
+      "quote": "Membership Benefits Benjamin Franklin Plumbing One Hour Heating & Air Conditioning Annual Plumbing Inspection Annual Heating Tune-Up Water Heater Tune-Up Annual Cooling Tune-Up *10% Discount on Repair & Services *10% Discount on Repairs & Services",
+      "checked": "2026-12-27",
+      "lat": 40.7586,
+      "lon": -73.3423,
+      "label": "569 Acorn Street, Deer Park, NY"
     },
     {
       "id": "addr:one-hour-heating-and-air-conditioning-deer-park",
@@ -26402,6 +26774,18 @@
       "label": "9550 Sperry Road, Kirtland, OH"
     },
     {
+      "id": "addr:countryside-ymca-lebanon-1699",
+      "name": "Countryside YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty military not covered by the DOD program: up to $80 in savings plus 10% off a membership; veterans join without the joiner fee",
+      "source": "https://countrysideymca.org/military-discount/",
+      "quote": "If you are active duty military and do not qualify for the DOD program, you are still eligible for a savings of up to $80, plus 10% off your membership! Veterans are also eligible to join without paying the joiner fee.",
+      "checked": "2026-12-27",
+      "lat": 39.40963,
+      "lon": -84.20865,
+      "label": "1699 Deerfield Road, Lebanon, OH"
+    },
+    {
       "id": "addr:honestly-maid-cleaning-co-loveland",
       "name": "Honestly Maid Cleaning Co",
       "category": "Home",
@@ -26976,6 +27360,18 @@
       "lat": 35.23155,
       "lon": -97.47939,
       "label": "2400 Westport Dr, Norman, OK"
+    },
+    {
+      "id": "addr:american-banjo-museum-oklahoma-city-9",
+      "name": "American Banjo Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military: $3 off admission ($5 instead of $8)",
+      "source": "https://americanbanjomuseum.com/plan-your-visit/",
+      "quote": "Admission Museum Members FREE! Become a Member Adults $8 Seniors (55+) & Students $7 Youth (5-17) $6 Children (under 5) Free Family (2 adults+2 children) $15 Military $5 Tour Groups (over 15 individuals)",
+      "checked": "2026-12-27",
+      "lat": 35.46652,
+      "lon": -97.51222,
+      "label": "9 E Sheridan Ave, Oklahoma City, OK"
     },
     {
       "osm": "n1952912913",
@@ -27962,6 +28358,18 @@
       "label": "1900 7th Avenue, Beaver Falls, PA"
     },
     {
+      "id": "addr:healing-hands-massage-berwyn-1155",
+      "name": "Healing Hands Massage",
+      "category": "Personal Care",
+      "offer": "$15 off 60- and 90-minute massages scheduled 9am-3pm Monday to Thursday for veterans (also police, firefighters, and EMTs)",
+      "source": "https://www.hhmassage.com/specials/",
+      "quote": "Police, Firefighters, EMTs & Veterans Discount Receive $15 off of 60 and 90 minute massages scheduled during the hours of 9am-3pm, Monday-Thursday.",
+      "checked": "2026-12-27",
+      "lat": 40.04317,
+      "lon": -75.45213,
+      "label": "1155 Lancaster Ave, Berwyn, PA"
+    },
+    {
       "id": "addr:the-melting-pot-bethlehem",
       "name": "The Melting Pot",
       "category": "Food and Restaurants",
@@ -28092,6 +28500,18 @@
       "lat": 40.69787,
       "lon": -80.10445,
       "label": "101 Smith Dr, Cranberry Township, PA"
+    },
+    {
+      "id": "addr:healing-hands-massage-downingtown-506",
+      "name": "Healing Hands Massage",
+      "category": "Personal Care",
+      "offer": "$15 off 60- and 90-minute massages scheduled 9am-3pm Monday to Thursday for veterans (also police, firefighters, and EMTs)",
+      "source": "https://www.hhmassage.com/specials/",
+      "quote": "Police, Firefighters, EMTs & Veterans Discount Receive $15 off of 60 and 90 minute massages scheduled during the hours of 9am-3pm, Monday-Thursday.",
+      "checked": "2026-12-27",
+      "lat": 40.0116,
+      "lon": -75.69511,
+      "label": "506 E Lancaster Ave, Downingtown, PA"
     },
     {
       "osm": "w554099691",
@@ -28656,6 +29076,18 @@
       "lat": 40.11407,
       "lon": -76.44706,
       "label": "2050 Auction Road, Manheim, PA"
+    },
+    {
+      "id": "addr:healing-hands-massage-media-415",
+      "name": "Healing Hands Massage",
+      "category": "Personal Care",
+      "offer": "$15 off 60- and 90-minute massages scheduled 9am-3pm Monday to Thursday for veterans (also police, firefighters, and EMTs)",
+      "source": "https://www.hhmassage.com/specials/",
+      "quote": "Police, Firefighters, EMTs & Veterans Discount Receive $15 off of 60 and 90 minute massages scheduled during the hours of 9am-3pm, Monday-Thursday.",
+      "checked": "2026-12-27",
+      "lat": 39.91595,
+      "lon": -75.38278,
+      "label": "415 E Baltimore Ave, Media, PA"
     },
     {
       "id": "addr:tyler-arboretum-media",
@@ -29244,6 +29676,18 @@
       "lat": 40.16566,
       "lon": -75.06154,
       "label": "473 East County Line Road, Warminster, PA"
+    },
+    {
+      "id": "addr:healing-hands-massage-west-chester-1127",
+      "name": "Healing Hands Massage",
+      "category": "Personal Care",
+      "offer": "$15 off 60- and 90-minute massages scheduled 9am-3pm Monday to Thursday for veterans (also police, firefighters, and EMTs)",
+      "source": "https://www.hhmassage.com/specials/",
+      "quote": "Police, Firefighters, EMTs & Veterans Discount Receive $15 off of 60 and 90 minute massages scheduled during the hours of 9am-3pm, Monday-Thursday.",
+      "checked": "2026-12-27",
+      "lat": 39.96923,
+      "lon": -75.57037,
+      "label": "1127 West Chester Pike, West Chester, PA"
     },
     {
       "id": "addr:sheller-propane-west-chester",
@@ -29858,6 +30302,18 @@
       "label": "500 Wildlife Parkway, Columbia, SC"
     },
     {
+      "id": "addr:benjamin-franklin-plumbing-heroes-club-conway-2318",
+      "name": "Benjamin Franklin Plumbing Heroes Club",
+      "category": "Home",
+      "offer": "Free Heroes Club for South Carolina residents who are military, first responders, or teachers: 10% off service, an annual plumbing inspection, and priority scheduling",
+      "source": "https://www.benjaminfranklinplumbing.com/myrtle-beach/about-us/heroes-club/",
+      "quote": "A preferred 10% service discount. A membership with Benjamin Franklin Plumbing’s Society Membership Program. Where? If you are a resident of South Carolina. Who? If you are currently serving in the United States military or reserves, or are honorably discharged",
+      "checked": "2026-12-27",
+      "lat": 33.74451,
+      "lon": -79.02254,
+      "label": "2318 State Hwy 544, Conway, SC"
+    },
+    {
       "id": "addr:the-dream-center-thrift-stores-easley",
       "name": "The Dream Center Thrift Stores",
       "category": "Retail",
@@ -30036,6 +30492,18 @@
       "lat": 32.87449,
       "lon": -79.7776,
       "label": "1110 Park West Boulevard, Mount Pleasant, SC"
+    },
+    {
+      "id": "addr:segway-of-charleston-active-military-discount-mount-2",
+      "name": "Segway of Charleston Active Military Discount",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active military (not retired or family) pay a discounted $85 for a 1-hour or $95 for a 2-hour Segway tour",
+      "source": "https://segwayofcharleston.com/",
+      "quote": "Active Military (this does not include retired military or military family) $85.00/person A discounted price extended to active military personnel.",
+      "checked": "2026-12-27",
+      "lat": 32.79206,
+      "lon": -79.87025,
+      "label": "695 Coleman Blvd, Mount Pleasant, SC"
     },
     {
       "id": "addr:patriots-point-naval-and-maritime-museum-mt-pleasant",
@@ -30756,6 +31224,18 @@
       "lat": 36.62637,
       "lon": -87.43304,
       "label": "2853 Fort Campbell Blvd, Clarksville, TN"
+    },
+    {
+      "id": "addr:the-sauna-and-soak-lounge-clarksville-2670",
+      "name": "The Sauna & Soak Lounge",
+      "category": "Health",
+      "offer": "10% off memberships for all military, veterans, teachers, and police officers with valid ID",
+      "source": "https://www.saunaandsoaklounge.com/floattherapy",
+      "quote": "10% off Memberships for all Military, Veterans, Teachers & Police Officers with valid ID.",
+      "checked": "2026-12-27",
+      "lat": 36.50423,
+      "lon": -87.2548,
+      "label": "2670 Madison Street, Clarksville, TN"
     },
     {
       "osm": "n14205577061",
@@ -38750,6 +39230,18 @@
       "label": "114 Anthes Ave, Langley, WA"
     },
     {
+      "id": "addr:whidbey-island-language-art-and-stem-center-langley-723",
+      "name": "Whidbey Island Language, Art & STEM Center",
+      "category": "Child Care and Family",
+      "offer": "10% off any class booking with the code MILITARY for active duty, retirees, veterans, and military spouses and dependents (military ID required)",
+      "source": "https://wilasc.com/whidbey-summer-camp-payment-scholarship",
+      "quote": "10% discount for any class booking for active duty, retirees, veterans, and military spouses and dependents. Please use code MILITARY to apply the discount, or contact us. Military ID required.",
+      "checked": "2026-12-27",
+      "lat": 48.0337,
+      "lon": -122.40231,
+      "label": "723 Camano Avenue, Langley, WA"
+    },
+    {
       "id": "addr:marson-and-marson-lumber-leavenworth",
       "name": "Marson & Marson Lumber",
       "category": "Home",
@@ -38988,6 +39480,18 @@
       "lat": 48.29852,
       "lon": -122.65196,
       "label": "520 E Whidbey Ave, Oak Harbor, WA"
+    },
+    {
+      "id": "addr:pacific-northwest-naval-air-museum-oak-harbor-545",
+      "name": "Pacific Northwest Naval Air Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Veterans pay $13 instead of $15; Blue Star Families active duty plus up to 5 guests get in free (ask if the free entry runs year-round)",
+      "source": "https://pnwnam.org/location-hours/",
+      "quote": "Adults $15 Seniors (60+) $13 Veterans $13 Children (6-17) $8 Groups (10+) $12/guest PBY Tours* $5 Children under 12 : Free Children Under 6 FREE Museum Members FREE Blue Star Families Active Duty + up to 5 guests FREE",
+      "checked": "2026-12-27",
+      "lat": 48.32585,
+      "lon": -122.64472,
+      "label": "545 W Ault Field Rd, Oak Harbor, WA"
     },
     {
       "id": "addr:black-lake-bible-camp-olympia",
