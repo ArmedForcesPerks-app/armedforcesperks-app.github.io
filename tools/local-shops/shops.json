@@ -4670,6 +4670,18 @@
       "label": "10625 Scripps Poway Parkway, San Diego, CA"
     },
     {
+      "id": "addr:enhanced-automotive-san-diego",
+      "name": "Enhanced Automotive",
+      "category": "Auto",
+      "offer": "10% off the service total on paint protection film, ceramic coating, window tinting, vinyl wraps, and detailing for active duty, veterans, retirees, Guard, and Reserve",
+      "source": "https://www.enhancedautosd.com/military-first-responder-discount/",
+      "quote": "Discount — 10% Off in San Diego 10% Off for Military & First Responders!",
+      "checked": "2026-12-26",
+      "lat": 32.8375422,
+      "lon": -117.1387583,
+      "label": "5640 Kearny Mesa Rd, San Diego, CA"
+    },
+    {
       "id": "addr:focus-nails-and-spa-san-diego",
       "name": "Focus Nails & Spa",
       "category": "Personal Care",
@@ -5318,6 +5330,18 @@
       "label": "1211 Church St, San Francisco, CA"
     },
     {
+      "id": "addr:buddha-bliss-massage-and-wellness-san-francisco",
+      "name": "Buddha Bliss Massage & Wellness",
+      "category": "Personal Care",
+      "offer": "15% off massage sessions of 60 minutes or longer for police and military (also first responders, teachers, seniors, and students), with ID or proof of employment",
+      "source": "https://www.buddhablisssf.com/offers",
+      "quote": "Police and Military Appreciation",
+      "checked": "2026-12-26",
+      "lat": 37.78838,
+      "lon": -122.41481,
+      "label": "873 Sutter St, San Francisco, CA"
+    },
+    {
       "id": "addr:california-academy-of-sciences-san-francisco",
       "name": "California Academy of Sciences",
       "category": "Theme Parks and Attractions",
@@ -5328,6 +5352,18 @@
       "lat": 37.77028,
       "lon": -122.46665,
       "label": "55 Music Concourse Drive, San Francisco, CA"
+    },
+    {
+      "id": "addr:hard-rock-cafe-san-francisco",
+      "name": "Hard Rock Cafe",
+      "category": "Food and Restaurants",
+      "offer": "15% off food and non-alcoholic drinks for everyone in your party, for U.S. service members past and present, every day of the year",
+      "source": "https://cafe.hardrock.com/san-francisco/",
+      "quote": "Hard Rock Cafe San Francisco proudly honors all U.S. service members—past and present—with 15% off",
+      "checked": "2026-12-26",
+      "lat": 37.8086628,
+      "lon": -122.409827,
+      "label": "Pier 39, San Francisco, CA"
     },
     {
       "id": "addr:padis-jewelry-san-francisco",
@@ -12458,6 +12494,18 @@
       "label": "180 N Michigan Ave, Chicago, IL"
     },
     {
+      "id": "addr:chicago-history-museum-chicago",
+      "name": "Chicago History Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission with relevant ID, shown at the Ticket Desk, for active-duty military and all veterans",
+      "source": "https://www.chicagohistory.org/visit-us/",
+      "quote": "US Armed Services: All active-duty military and all veterans",
+      "checked": "2026-12-26",
+      "lat": 41.91125,
+      "lon": -87.63162,
+      "label": "1601 N. Clark St, Chicago, IL"
+    },
+    {
       "osm": "n8936283290",
       "name": "Family Dental",
       "category": "Health",
@@ -13872,6 +13920,18 @@
       "lat": 41.2287783,
       "lon": -85.796383,
       "label": "3805 Lake City Hwy, Warsaw, IN"
+    },
+    {
+      "id": "addr:eisenhower-presidential-library-and-museum-abilene",
+      "name": "Eisenhower Presidential Library and Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active duty military, and discounted admission for veterans and retirees with proof of status (ask for the amount)",
+      "source": "https://www.eisenhowerlibrary.gov/visit/visit-us",
+      "quote": "Military Discounts Active duty military receive free admission. Discounted admission is offered with proof of veteran or retired status.",
+      "checked": "2026-12-26",
+      "lat": 38.9114814,
+      "lon": -97.2107962,
+      "label": "200 SE 4th Street, Abilene, KS"
     },
     {
       "id": "addr:rock-river-rapids-derby-recreation-commission-derby",
@@ -18600,6 +18660,18 @@
       "lat": 35.88,
       "lon": -78.85119,
       "label": "5412 South Miami Boulevard, Durham, NC"
+    },
+    {
+      "id": "addr:durham-performing-arts-center-dpac-durham",
+      "name": "Durham Performing Arts Center (DPAC)",
+      "category": "Sports and Event Tickets",
+      "offer": "Special pricing on most Broadway shows for military members and first responders, bought with ID at the DPAC ticket center (ask for the amount)",
+      "source": "https://www.dpacnc.com/suntrust-broadway/special-offers/military-first-responders",
+      "quote": "Military / First Responders As a thank you for your service, bring your Military ID, Fire or Law Enforcement ID to the Blue Cross NC - Ticket Center at DPAC and receive special pricing for most Broadway shows.",
+      "checked": "2026-12-26",
+      "lat": 35.9932676,
+      "lon": -78.9022327,
+      "label": "123 S Mangum St, Durham, NC"
     },
     {
       "osm": "n6340319841",
@@ -24278,6 +24350,18 @@
       "label": "3200 Ridge Pike, Eagleville, PA"
     },
     {
+      "id": "addr:fashion-cents-consignment-east-earl",
+      "name": "Fashion Cents Consignment",
+      "category": "Retail",
+      "offer": "10% off every day for veterans and military with a valid state or government ID showing a veteran or military designation",
+      "source": "https://www.fashioncentsconsignment.com/",
+      "quote": "Veteran / Military Discount Veterans and Military receive 10% off",
+      "checked": "2026-12-26",
+      "lat": 40.1168639,
+      "lon": -76.0438404,
+      "label": "4315 Division Hwy, East Earl, PA"
+    },
+    {
       "id": "addr:legacy-barber-co-east-stroudsburg",
       "name": "Legacy Barber Co.",
       "category": "Personal Care",
@@ -24324,6 +24408,18 @@
       "lat": 40.15066,
       "lon": -76.6083,
       "label": "133 W High Street, Elizabethtown, PA"
+    },
+    {
+      "id": "addr:fashion-cents-consignment-ephrata",
+      "name": "Fashion Cents Consignment",
+      "category": "Retail",
+      "offer": "10% off every day for veterans and military with a valid state or government ID showing a veteran or military designation",
+      "source": "https://www.fashioncentsconsignment.com/",
+      "quote": "Veteran / Military Discount Veterans and Military receive 10% off",
+      "checked": "2026-12-26",
+      "lat": 40.1900315,
+      "lon": -76.1799603,
+      "label": "240 N. Reading Road, Ephrata, PA"
     },
     {
       "id": "addr:a-compassionate-hart-massage-therapy-erie",
@@ -24698,6 +24794,18 @@
       "label": "515 Painter Road, Media, PA"
     },
     {
+      "id": "addr:fashion-cents-consignment-morgantown",
+      "name": "Fashion Cents Consignment",
+      "category": "Retail",
+      "offer": "10% off every day for veterans and military with a valid state or government ID showing a veteran or military designation",
+      "source": "https://www.fashioncentsconsignment.com/",
+      "quote": "Veteran / Military Discount Veterans and Military receive 10% off",
+      "checked": "2026-12-26",
+      "lat": 40.1516688,
+      "lon": -75.8944701,
+      "label": "150 Morview Blvd, Morgantown, PA"
+    },
+    {
       "id": "addr:the-spa-at-mount-airy-mount-pocono",
       "name": "The Spa at Mount Airy",
       "category": "Personal Care",
@@ -25034,6 +25142,18 @@
       "label": "1208 Juniper Street, Quakertown, PA"
     },
     {
+      "id": "addr:fashion-cents-consignment-quarryville",
+      "name": "Fashion Cents Consignment",
+      "category": "Retail",
+      "offer": "10% off every day for veterans and military with a valid state or government ID showing a veteran or military designation",
+      "source": "https://www.fashioncentsconsignment.com/",
+      "quote": "Veteran / Military Discount Veterans and Military receive 10% off",
+      "checked": "2026-12-26",
+      "lat": 39.91616,
+      "lon": -76.1859,
+      "label": "585 Camargo Rd, Quarryville, PA"
+    },
+    {
       "id": "addr:luxe-laundromat-reading",
       "name": "Luxe Laundromat",
       "category": "Home",
@@ -25128,6 +25248,18 @@
       "lat": 40.25027,
       "lon": -76.23441,
       "label": "455 Camp Rd, Stevens, PA"
+    },
+    {
+      "id": "addr:fashion-cents-consignment-strasburg",
+      "name": "Fashion Cents Consignment",
+      "category": "Retail",
+      "offer": "10% off every day for veterans and military with a valid state or government ID showing a veteran or military designation",
+      "source": "https://www.fashioncentsconsignment.com/",
+      "quote": "Veteran / Military Discount Veterans and Military receive 10% off",
+      "checked": "2026-12-26",
+      "lat": 39.9878483,
+      "lon": -76.1800247,
+      "label": "255 N. Decatur St, Strasburg, PA"
     },
     {
       "id": "addr:elk-mountain-union-dale",
@@ -27348,6 +27480,18 @@
       "lat": 30.28418,
       "lon": -97.72758,
       "label": "2313 Red River St, Austin, TX"
+    },
+    {
+      "id": "addr:limitless-massage-therapy-austin",
+      "name": "Limitless Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off all services for active duty, VA, and retired military, police officers, and firefighters, and 20% off for disabled veterans",
+      "source": "https://www.limitlessatx.com/austin-massage-therapy",
+      "quote": "HERO discount : 10% off ALL services to Active Duty/VA/Retired Military, Police Officers, Firefighters. 20% off to all Disabled Veterans.",
+      "checked": "2026-12-26",
+      "lat": 30.185074,
+      "lon": -97.817405,
+      "label": "8700 Menchaca Road, Austin, TX"
     },
     {
       "id": "addr:parker-animal-care-austin",
