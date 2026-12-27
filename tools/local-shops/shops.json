@@ -1850,6 +1850,18 @@
       "label": "1501 E Main St, Mesa, AZ"
     },
     {
+      "id": "addr:pristine-barbershop-mesa",
+      "name": "Pristine Barbershop",
+      "category": "Personal Care",
+      "offer": "$10 off the standard haircut for active-duty military and first responders (active duty only)",
+      "source": "https://pristinebarbershops.com/",
+      "quote": "Active-duty military and first responders, seniors 55+, and kids 13 & under each have a $26 haircut.",
+      "checked": "2026-12-26",
+      "lat": 33.40073,
+      "lon": -111.6846,
+      "label": "801 S Power Rd, Mesa, AZ"
+    },
+    {
       "id": "addr:uptown-jungle-fun-park-mesa",
       "name": "Uptown Jungle Fun Park",
       "category": "Entertainment",
@@ -2294,6 +2306,18 @@
       "label": "Tempe, AZ"
     },
     {
+      "id": "addr:good-enough-mine-tours-tombstone",
+      "name": "Good Enough Mine Tours",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military, first responders, and seniors save $2 on the underground mine tour, $3 on the trolley tour, and $5 on the mine and trolley combo",
+      "source": "https://goodenoughsilvermine.com/tours/all-tours.html",
+      "quote": "Cost: Adults: $30 Seniors, Military, First Responders: $25 Children (6-12): $15",
+      "checked": "2026-12-26",
+      "lat": 31.71148,
+      "lon": -110.0663,
+      "label": "501 E Toughnut Street, Tombstone, AZ"
+    },
+    {
       "id": "addr:arizona-sonora-desert-museum-tucson",
       "name": "Arizona-Sonora Desert Museum",
       "category": "Theme Parks and Attractions",
@@ -2570,6 +2594,18 @@
       "label": "4414 East Speedway Boulevard, Tucson, AZ"
     },
     {
+      "id": "addr:tucson-botanical-gardens-tucson",
+      "name": "Tucson Botanical Gardens",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active military pay the senior rate: $18 instead of $20 for the gardens, $20 instead of $25 for the combo ticket, and $7 instead of $10 for Yume Japanese Gardens",
+      "source": "https://tucsonbotanical.org/visit/",
+      "quote": "Adults $25 Seniors (62 +) & Active Military $20 Children (17 and under) $1 2 Children 2 and under Free TBG Ticket Adults $20 Seniors (62 +) & Active Military $18 Children (17 and under) $10 Children 2 and under Free Yume Ticket Adults $10 Seniors (62 +) & Active Military $7",
+      "checked": "2026-12-26",
+      "lat": 32.24798,
+      "lon": -110.90965,
+      "label": "2150 North Alvernon Way, Tucson, AZ"
+    },
+    {
       "id": "addr:tucson-military-vehicle-museum-tucson",
       "name": "Tucson Military Vehicle Museum",
       "category": "Theme Parks and Attractions",
@@ -2580,6 +2616,18 @@
       "lat": 32.1415,
       "lon": -110.86475,
       "label": "6000 East Valencia Road, Tucson, AZ"
+    },
+    {
+      "id": "addr:tucson-museum-of-art-tucson",
+      "name": "Tucson Museum of Art",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for veterans and military, with ID (general admission is $15)",
+      "source": "https://www.tucsonmuseumofart.org/admissions/",
+      "quote": "General $15 Senior and Educator $12 College Student $10 Individuals under the ages of 17, veterans, military",
+      "checked": "2026-12-26",
+      "lat": 32.22353,
+      "lon": -110.97554,
+      "label": "140 North Main Avenue, Tucson, AZ"
     },
     {
       "id": "addr:tucson-symphony-orchestra-tucson",
@@ -2604,6 +2652,18 @@
       "lat": 32.23434,
       "lon": -110.95505,
       "label": "1025 North Olive Road, Tucson, AZ"
+    },
+    {
+      "id": "addr:colossal-cave-mountain-park-vail",
+      "name": "Colossal Cave Mountain Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active military adults pay $22 instead of $24 for the Classic Cave Tour, with ID",
+      "source": "https://colossalcave.com/tours/",
+      "quote": "Adults: $24 • Children (5-12 yrs): $14 • Active Military Adult with ID: $22",
+      "checked": "2026-12-26",
+      "lat": 32.05694,
+      "lon": -110.61657,
+      "label": "16721 East Old Spanish Trail, Vail, AZ"
     },
     {
       "id": "addr:wickenburg-veterinary-clinic-wickenburg",
@@ -14928,6 +14988,18 @@
       "lat": 42.58729,
       "lon": -72.59687,
       "label": "451 Main Street, Greenfield, MA"
+    },
+    {
+      "id": "addr:starland-fun-park-hanover",
+      "name": "Starland Fun Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "1 free attraction for active-duty service members and veterans with a valid ID",
+      "source": "https://starlandsports.com/fun-park/pricing-passes/",
+      "quote": "1 FREE Attraction We are proud to offer a military discount to Active-Duty Service Members & Veterans. Must show a valid ID.",
+      "checked": "2026-12-26",
+      "lat": 42.12381,
+      "lon": -70.82559,
+      "label": "637 Washington St, Hanover, MA"
     },
     {
       "id": "addr:harmony-integrative-bodywork-haverhill",
@@ -33456,6 +33528,18 @@
       "lat": 47.9121,
       "lon": -122.21399,
       "label": "1425 SE Everett Mall Way, Everett, WA"
+    },
+    {
+      "id": "addr:imagine-childrens-museum-everett",
+      "name": "Imagine Children's Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission is $19.50 with ID, instead of the $22.50 general admission",
+      "source": "https://www.imaginecm.org/faq/",
+      "quote": "Military: $19.50 (ID required) Seniors: $19.50 (Age 65 and over)",
+      "checked": "2026-12-26",
+      "lat": 47.97777,
+      "lon": -122.20988,
+      "label": "1502 Wall Street, Everett, WA"
     },
     {
       "osm": "n6084951987",
