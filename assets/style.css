@@ -1049,6 +1049,12 @@ a.tile:hover{color:var(--text)}
   html{scroll-padding-top:0}
   .near-map-col{top:12px}
 }
+/* Big text on a small screen: the menu words wrap onto several rows, and a bar that follows would cover too much of the window.
+   assets/site.js adds this class to the page once the part of the bar that stays on screen is more than a quarter of the window's
+   height; the bar then scrolls away with the page, as it does in a short window. Normal text never gets there (about a tenth). */
+html.bar-tall .site-header{position:static}
+html.bar-tall{scroll-padding-top:0}
+html.bar-tall .near-map-col{top:12px}
 @media (prefers-reduced-motion:reduce){
   .deal-more>summary .ic,.fold-chev,.switch,.switch::before{transition:none}
   .spinner{animation-duration:3s}

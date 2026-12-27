@@ -10,6 +10,18 @@ import { baseTokens, contrast, gradientColors, loadCss, over, parseColor, SCHEME
 
 const css = loadCss();
 const SCHEMES = Object.keys(SCHEME_SELECTORS);
+
+/** Every declaration the stylesheet gives a selector, without spaces ('position:static'), from all of its rules (media blocks too). */
+function declarationsOf(selector) {
+  const found = [];
+  for (const chunk of css.replace(/\/\*[\s\S]*?\*\//g, '').split('}')) {
+    const open = chunk.lastIndexOf('{');
+    if (open < 0) continue;
+    const selectors = chunk.slice(chunk.lastIndexOf('{', open - 1) + 1, open).split(',').map((s) => s.trim());
+    if (selectors.includes(selector)) found.push(...chunk.slice(open + 1).split(';').map((d) => d.replace(/\s+/g, '')).filter(Boolean));
+  }
+  return found;
+}
 const WORDS = 4.5;
 const PARTS = 3;
 
@@ -177,17 +189,6 @@ test('big text: nothing on a page may be wider than a phone, even at 150% to 300
   // screen, and the email address on the Contact page did not wrap at 150%. Words that cannot break, buttons that cannot
   // shrink and a grid column that grows to its widest card are what push a page wider than the screen. The real check
   // (tools/big-text-check) opens every page in Chrome; this one keeps the style rules it depends on from being removed.
-  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  const declarationsOf = (selector) => {
-    const found = [];
-    for (const chunk of stripped.split('}')) {
-      const open = chunk.lastIndexOf('{');
-      if (open < 0) continue;
-      const selectors = chunk.slice(chunk.lastIndexOf('{', open - 1) + 1, open).split(',').map((s) => s.trim());
-      if (selectors.includes(selector)) found.push(...chunk.slice(open + 1).split(';').map((d) => d.replace(/\s+/g, '')).filter(Boolean));
-    }
-    return found;
-  };
   const needs = (selector, declaration, why) => assert.ok(declarationsOf(selector).includes(declaration), `${selector} needs ${declaration}: ${why}`);
   needs('.deal-list', 'grid-template-columns:minmax(0,1fr)', 'one wide card must not stretch every card');
   needs('.look-btn', 'max-width:100%', 'the Appearance button may not be wider than the screen');
@@ -209,4 +210,26 @@ test('big text: nothing on a page may be wider than a phone, even at 150% to 300
   }
   // The words of the Appearance button are one run of text (not two boxes side by side), so they wrap together.
   assert.match(readFileSync('assets/site.js', 'utf8'), /h\('span', \{ class: 'look-text' \}, 'Appearance: ', h\('span', \{ 'data-look-now': ''/);
+});
+
+test('big text: a menu bar that would cover more than a quarter of the window scrolls away instead of following', () => {
+  // At 200% text the menu words wrap onto several rows and the bar that follows the visitor down the page covered over a
+  // third of a small phone. site.js adds a class to the page once the bar passes a quarter of the window; the stylesheet
+  // lets the bar go with the page then. Without scripts, and at normal text size, the bar follows as it always did.
+  // The real check (tools/big-text-check) measures it in Chrome; this one keeps the two files in step.
+  const script = readFileSync('assets/site.js', 'utf8');
+  const toggled = /root\.classList\.toggle\('([a-z-]+)', windowHeight > 0 && staysOnScreen > windowHeight \* BAR_MAX_SHARE\)/.exec(script);
+  assert.ok(toggled, 'site.js adds one class to the page when the bar is more than BAR_MAX_SHARE of the window');
+  const share = /var BAR_MAX_SHARE = ([0-9.]+);/.exec(script);
+  assert.ok(share && Number(share[1]) === 0.25, 'the bar may cover at most a quarter of the window');
+  const cls = `html.${toggled[1]}`;
+  assert.ok(declarationsOf(`${cls} .site-header`).includes('position:static'), `${cls} .site-header needs position:static so the bar scrolls away`);
+  assert.ok(declarationsOf(cls).includes('scroll-padding-top:0'), `${cls} needs scroll-padding-top:0: nothing is covering the top of the window`);
+  assert.ok(declarationsOf(`${cls} .near-map-col`).includes('top:12px'), `${cls} .near-map-col needs top:12px: the map no longer sits under a bar`);
+  // The default is unchanged: the bar sticks to the top, and so does a short window's (that one already let it go).
+  assert.ok(declarationsOf('.site-header').includes('position:sticky') && declarationsOf('.site-header').includes('top:0'), 'the bar follows the visitor unless the class is on the page');
+  // The phone's scrolled-away logo is part of the same sum site.js and near.js make: what stays on screen is the height plus the (negative) top.
+  assert.match(script, /staysOnScreen = bar\.offsetHeight \+ \(parseFloat\(getComputedStyle\(bar\)\.top\) \|\| 0\)/);
+  assert.match(script, /window\.addEventListener\('resize', fitMenuBar\)/);
+  assert.match(script, /new ResizeObserver\(fitMenuBar\)\.observe\(bar\)/);
 });

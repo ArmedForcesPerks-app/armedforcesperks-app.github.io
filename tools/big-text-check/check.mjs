@@ -5,8 +5,11 @@
 //     screen, except inside a box that is meant to scroll (the tables);
 //  3. the same holds with every "details" box open (a deal's "How to get it", the Home page's lists);
 //  4. the Near me page still fits after a real search, and the boxes the site opens on top of a page
-//     (Appearance, "Before you email us", "I used this", "Show at the register") fit the screen too.
-// It also checks itself: a box made too wide on purpose has to be caught, or the check fails.
+//     (Appearance, "Before you email us", "I used this", "Show at the register") fit the screen too;
+//  5. the menu bar still follows the visitor down the page at normal text size, and scrolls away with the page
+//     once big text would make it cover more than a quarter of the window (assets/site.js, BAR_MAX_SHARE).
+// It also checks itself: a box made too wide on purpose, or a menu bar left following at 300% text, has to be
+// caught, or the check fails.
 //
 // Nothing leaves this computer. The check serves this copy of the site itself and blocks every other
 // request (the map's pictures are stood in for by a blank map style).
@@ -27,6 +30,12 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const WIDTHS = [320, 360];
 /** Text sizes, in percent of normal. */
 const SIZES = [150, 200];
+/** The menu bar's windows (width x height): a small phone, a common phone, a tall phone, a tablet and a laptop. */
+const BAR_WINDOWS = [[320, 568], [360, 640], [390, 844], [768, 1024], [1280, 800]];
+const BAR_SIZES = [100, 150, 200, 300];
+/** The most of the window's height the bar may keep (assets/site.js), and the band around it where either answer is fine. */
+const BAR_MAX_SHARE = 0.25;
+const BAR_BAND = 0.03;
 /** The same file types GitHub Pages sends, for this copy's test server. */
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -45,6 +54,7 @@ const BLANK_MAP = JSON.stringify({ version: 8, name: 'blank', sources: {}, layer
 
 const problems = [];
 let views = 0;
+let barViews = 0;
 
 async function serve() {
   const notFound = await readFile(join(ROOT, '404.html'));
@@ -146,8 +156,8 @@ async function checkDialog(page, label, width) {
   for (const line of result.out.slice(0, 4)) problems.push(`${label}: ${line}`);
 }
 
-async function newPhone(browser, origin, width) {
-  const context = await browser.newContext({ viewport: { width, height: 720 } });
+async function newPhone(browser, origin, width, height = 720) {
+  const context = await browser.newContext({ viewport: { width, height } });
   // Only this copy of the site. The map style is a blank stand-in; every other request is blocked.
   await context.route('**/*', (route) => {
     const url = route.request().url();
@@ -156,6 +166,100 @@ async function newPhone(browser, origin, width) {
     return route.abort();
   });
   return context;
+}
+
+/**
+ * Runs inside the page: how much of the window the menu bar keeps once the page has scrolled (its height, less the logo
+ * that slides away on a phone), and whether it really is still on screen after a long scroll.
+ */
+function measureBar() {
+  const bar = document.querySelector('.site-header');
+  const style = getComputedStyle(bar);
+  const share = (bar.offsetHeight + (parseFloat(style.top) || 0)) / document.documentElement.clientHeight;
+  window.scrollTo(0, 4000);
+  const seen = { share, position: style.position, follows: bar.getBoundingClientRect().bottom > 1, scrolled: window.scrollY, height: bar.offsetHeight, padding: getComputedStyle(document.documentElement).scrollPaddingTop };
+  window.scrollTo(0, 0);
+  return seen;
+}
+
+/** What is wrong with the menu bar, if anything. `mustFollow` is true, false, or undefined when only the rule decides. */
+function barProblems(label, seen, mustFollow) {
+  const out = [];
+  const percent = `${Math.round(seen.share * 100)}%`;
+  if (seen.scrolled < seen.height + 100) out.push(`${label}: the page is too short to tell (it scrolled only ${seen.scrolled}px)`);
+  if (seen.follows !== (seen.position === 'sticky')) out.push(`${label}: the bar's style says ${seen.position}, but it ${seen.follows ? 'stayed' : 'did not stay'} on screen`);
+  if (seen.share > BAR_MAX_SHARE + BAR_BAND && seen.follows) out.push(`${label}: the bar keeps ${percent} of the window and still follows (over a quarter should scroll away)`);
+  if (seen.share < BAR_MAX_SHARE - BAR_BAND && !seen.follows) out.push(`${label}: the bar keeps only ${percent} of the window yet scrolled away (it should follow)`);
+  if (mustFollow === true && !seen.follows) out.push(`${label}: the bar has to follow here and did not`);
+  if (mustFollow === false && seen.follows) out.push(`${label}: the bar has to scroll away here and still follows`);
+  // The room kept for a bar that follows (scroll-padding-top) goes with it, or links to a part of a page stop short.
+  if (!seen.follows && seen.padding !== '0px') out.push(`${label}: the bar scrolled away but the page still keeps ${seen.padding} clear at the top`);
+  if (seen.follows && seen.padding === '0px') out.push(`${label}: the bar follows but the page keeps no room for it at the top`);
+  return out;
+}
+
+/** The menu bar at normal and big text, on windows from a small phone to a laptop, and while the text or the window changes. */
+async function checkMenuBar(browser, origin) {
+  const seenBar = async (page, label, mustFollow) => {
+    await page.waitForTimeout(300);
+    const seen = await page.evaluate(measureBar);
+    barViews++;
+    problems.push(...barProblems(label, seen, mustFollow));
+    return seen;
+  };
+  for (const [width, height] of BAR_WINDOWS) {
+    const context = await newPhone(browser, origin, width, height);
+    const page = await context.newPage();
+    for (const size of BAR_SIZES) {
+      await page.goto(`${origin}/index.html`, { waitUntil: 'load' });
+      await settle(page);
+      await bigger(page, size);
+      // Normal text: always follows. 300%: every one of these windows loses the bar. In between, the rule (a quarter of the window) decides.
+      await seenBar(page, `the menu bar in a ${width}x${height} window, text ${size}%`, size === 100 ? true : size === 300 ? false : undefined);
+    }
+    await context.close();
+  }
+
+  // Changing while the page is open: the text made bigger and back (the bar's own size changes), then the window made shorter and taller.
+  {
+    const context = await newPhone(browser, origin, 320, 568);
+    const page = await context.newPage();
+    await page.goto(`${origin}/index.html`, { waitUntil: 'load' });
+    await settle(page);
+    await seenBar(page, 'the menu bar in a 320x568 window, text 100% when the page opens', true);
+    await bigger(page, 300);
+    await seenBar(page, 'the menu bar in a 320x568 window after the text is made 300%', false);
+    await bigger(page, 100);
+    await seenBar(page, 'the menu bar in a 320x568 window after the text is made normal again', true);
+    await context.close();
+  }
+  {
+    const context = await newPhone(browser, origin, 1280, 2000);
+    const page = await context.newPage();
+    await page.goto(`${origin}/index.html`, { waitUntil: 'load' });
+    await settle(page);
+    await bigger(page, 300);
+    await seenBar(page, 'the menu bar at text 300% in a tall 1280x2000 window', true);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seenBar(page, 'the menu bar at text 300% after the window is made 1280x800', false);
+    await page.setViewportSize({ width: 1280, height: 2000 });
+    await seenBar(page, 'the menu bar at text 300% after the window is made tall again', true);
+    await context.close();
+  }
+
+  // The check has to be able to see a problem: a bar kept following at 300% text on a small phone must be caught.
+  {
+    const context = await newPhone(browser, origin, 320, 568);
+    const page = await context.newPage();
+    await page.goto(`${origin}/index.html`, { waitUntil: 'load' });
+    await settle(page);
+    await bigger(page, 300);
+    await page.evaluate(() => document.querySelector('.site-header').style.setProperty('position', 'sticky', 'important'));
+    await page.waitForTimeout(300);
+    const seen = await page.evaluate(measureBar);
+    if (!barProblems('self-check', seen, false).length) problems.push(`the check itself is broken: it did not notice a menu bar still following at 300% text (it saw ${JSON.stringify(seen)})`);
+    await context.close();
+  }
 }
 
 async function main() {
@@ -181,6 +285,8 @@ async function main() {
       if (seen.sideways < 100 || !seen.out.some((line) => line.includes('p#too-wide'))) problems.push(`the check itself is broken: it did not notice a box 900px wide (it saw ${JSON.stringify(seen)})`);
       await context.close();
     }
+
+    await checkMenuBar(browser, origin);
 
     for (const width of WIDTHS) {
       const context = await newPhone(browser, origin, width);
@@ -242,14 +348,14 @@ async function main() {
     server.close();
   }
 
-  console.log(`${views} screens checked at ${WIDTHS.join(' and ')} pixels wide with text ${SIZES.join('% and ')}% bigger.`);
+  console.log(`${views} screens checked at ${WIDTHS.join(' and ')} pixels wide with text ${SIZES.join('% and ')}% bigger, and ${barViews} looks at the menu bar.`);
   if (problems.length) {
     console.log(`\n${problems.length} problem(s):`);
     for (const line of problems) console.log(`  - ${line}`);
-    console.log('\nSomething on a page is wider than a phone screen once the text is big. Words that cannot break, a button that cannot shrink,\nor a grid column that grows to its widest card are the usual causes. See the rules under "Big text" in assets/style.css.');
+    console.log('\nSomething breaks once the text is big. For a page wider than the screen: words that cannot break, a button that cannot shrink,\nor a grid column that grows to its widest card are the usual causes (see the rules under "Big text" in assets/style.css).\nFor the menu bar: see fitMenuBar in assets/site.js and html.bar-tall in assets/style.css.');
     process.exitCode = 1;
   } else {
-    console.log('Nothing is wider than the screen.');
+    console.log('Nothing is wider than the screen, and the menu bar follows at normal size and scrolls away when it would cover over a quarter of the window.');
   }
 }
 
