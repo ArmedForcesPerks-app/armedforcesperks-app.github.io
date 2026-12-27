@@ -7814,6 +7814,18 @@
       "label": "501 15th St E, Bradenton, FL"
     },
     {
+      "id": "addr:sunshine-thrift-stores-bradenton",
+      "name": "Sunshine Thrift Stores",
+      "category": "Retail",
+      "offer": "25% off all clothing every Wednesday (Military Day) for active-duty military, veterans, first responders, and law enforcement with a valid ID",
+      "source": "https://www.sunshinethrift.com/faq",
+      "quote": "Every Wednesday is Military Day — active duty military, veterans, first responders, and law enforcement receive 25%",
+      "checked": "2026-12-26",
+      "lat": 27.46783,
+      "lon": -82.56285,
+      "label": "3611 1st Street East, Bradenton, FL"
+    },
+    {
       "osm": "n10727172694",
       "name": "Daiquiri Deck Raw Bar",
       "category": "Food and Restaurants",
@@ -7956,6 +7968,18 @@
       "lat": 30.39536,
       "lon": -86.51272,
       "label": "214 Harbor Blvd, Destin, FL"
+    },
+    {
+      "id": "addr:militia-fitness-destin",
+      "name": "Militia Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.militiafitness.com/fort-walton-beach-gym/",
+      "quote": "Military discounts, all levels, real body changes without the misery.",
+      "checked": "2026-12-26",
+      "lat": 30.3914115,
+      "lon": -86.4812077,
+      "label": "837 Harbor Blvd, Destin, FL"
     },
     {
       "id": "addr:rock-out-climbing-gym-destin",
@@ -8184,6 +8208,18 @@
       "lat": 30.44547,
       "lon": -86.6059,
       "label": "244 Racetrack Rd NE, Fort Walton Beach, FL"
+    },
+    {
+      "id": "addr:militia-fitness-fort-walton-beach",
+      "name": "Militia Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.militiafitness.com/fort-walton-beach-gym/",
+      "quote": "Military discounts, all levels, real body changes without the misery.",
+      "checked": "2026-12-26",
+      "lat": 30.41326,
+      "lon": -86.61658,
+      "label": "29 Jet Drive, Fort Walton Beach, FL"
     },
     {
       "id": "addr:the-shack-restaurant-and-marina-fort-walton-beach",
@@ -9948,6 +9984,18 @@
       "lat": 27.78976,
       "lon": -82.63849,
       "label": "1825 4th St N, St. Petersburg, FL"
+    },
+    {
+      "id": "addr:sunshine-thrift-stores-st-petersburg",
+      "name": "Sunshine Thrift Stores",
+      "category": "Retail",
+      "offer": "25% off all clothing every Wednesday (Military Day) for active-duty military, veterans, first responders, and law enforcement with a valid ID",
+      "source": "https://www.sunshinethrift.com/faq",
+      "quote": "Every Wednesday is Military Day — active duty military, veterans, first responders, and law enforcement receive 25%",
+      "checked": "2026-12-26",
+      "lat": 27.7972825,
+      "lon": -82.6804201,
+      "label": "2808 34th Street North, St. Petersburg, FL"
     },
     {
       "id": "addr:kyras-solo-hair-studio-stuart",
@@ -13142,6 +13190,18 @@
       "label": "100 N Naperville Rd, Wheaton, IL"
     },
     {
+      "id": "addr:wheaton-park-district-wheaton-1509",
+      "name": "Wheaton Park District",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships (Cosley Zoo, DuPage County Historical Museum, Parks Plus Fitness), pool and water park admission, and mini golf for active-duty military and veterans",
+      "source": "https://wheatonparkdistrict.com/general/military-discounts/",
+      "quote": "country, any and all active duty military personnel and veterans are eligible for a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.880223,
+      "lon": -88.1089601,
+      "label": "1509 N West Street, Wheaton, IL"
+    },
+    {
       "id": "addr:digi-cell-phone-repair-wheeling",
       "name": "Digi-Cell Phone Repair",
       "category": "Electronics",
@@ -13250,6 +13310,18 @@
       "label": "56199 Parkway Ave, Elkhart, IN"
     },
     {
+      "id": "addr:hacienda-mexican-restaurant-elkhart",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.69041,
+      "lon": -85.96693,
+      "label": "186 Easy Shopping Place, Elkhart, IN"
+    },
+    {
       "id": "addr:signature-lanes-elkhart",
       "name": "Signature Lanes",
       "category": "Entertainment",
@@ -13260,6 +13332,54 @@
       "lat": 41.67055,
       "lon": -85.8894,
       "label": "1180 Fremont Ct, Elkhart, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-evansville",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 38.09384,
+      "lon": -87.5525,
+      "label": "600 E Boonville-New Harmony Rd, Evansville, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-evansville-711",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 37.98412,
+      "lon": -87.57489,
+      "label": "711 North First Ave, Evansville, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-evansville-990",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 37.9628163,
+      "lon": -87.4920481,
+      "label": "990 S Green River Rd, Evansville, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-evansville-5440",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 37.97374,
+      "lon": -87.64408,
+      "label": "5440 Pearl Dr, Evansville, IN"
     },
     {
       "osm": "w637697130",
@@ -13308,6 +13428,18 @@
       "lat": 39.48058,
       "lon": -86.05323,
       "label": "153 East Jefferson Street, Franklin, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-goshen",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.5850719,
+      "lon": -85.8448405,
+      "label": "618 West Lincoln Avenue, Goshen, IN"
     },
     {
       "id": "addr:penrose-physical-therapy-granger",
@@ -13490,6 +13622,18 @@
       "label": "2107 Middle Road, Jeffersonville, IN"
     },
     {
+      "id": "addr:hacienda-mexican-restaurant-kokomo",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 40.46334,
+      "lon": -86.11578,
+      "label": "2006 South Plate St, Kokomo, IN"
+    },
+    {
       "id": "addr:healing-hands-spa-kokomo",
       "name": "Healing Hands Spa",
       "category": "Personal Care",
@@ -13514,6 +13658,18 @@
       "label": "4000 E Market St, Logansport, IN"
     },
     {
+      "id": "addr:hacienda-mexican-restaurant-michigan-city",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.7391242,
+      "lon": -86.8543547,
+      "label": "2148 N Karwick Road, Michigan City, IN"
+    },
+    {
       "id": "addr:naturally-wood-furniture-and-mattress-michigan-city",
       "name": "Naturally Wood Furniture & Mattress",
       "category": "Home",
@@ -13524,6 +13680,30 @@
       "lat": 41.68753,
       "lon": -86.8744,
       "label": "1106 US Hwy 20, Michigan City, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-mishawaka",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.66084,
+      "lon": -86.18946,
+      "label": "706 Lincoln Way West, Mishawaka, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-mishawaka-5836",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.71327,
+      "lon": -86.18757,
+      "label": "5836 Grape Rd, Mishawaka, IN"
     },
     {
       "id": "addr:stonewater-acupuncture-and-chiropractic-new-albany",
@@ -13548,6 +13728,18 @@
       "lat": 39.7028,
       "lon": -86.4031,
       "label": "200 W Main St, Plainfield, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-plymouth",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.35976,
+      "lon": -86.34364,
+      "label": "2862 Miller Dr, Plymouth, IN"
     },
     {
       "id": "addr:crooked-creek-trails-horseback-riding-royal-center",
@@ -13586,6 +13778,30 @@
       "label": "1098 E 236th St, Sheridan, IN"
     },
     {
+      "id": "addr:hacienda-mexican-restaurant-south-bend",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.62746,
+      "lon": -86.23469,
+      "label": "4650 Miami St, South Bend, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-south-bend-3903",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.72791,
+      "lon": -86.28947,
+      "label": "3903 Portage Ave, South Bend, IN"
+    },
+    {
       "id": "addr:mind-body-wellness-spa-valparaiso",
       "name": "MIND BODY wellness spa",
       "category": "Personal Care",
@@ -13596,6 +13812,18 @@
       "lat": 41.48546,
       "lon": -87.04767,
       "label": "1101 E Glendale Blvd, Valparaiso, IN"
+    },
+    {
+      "id": "addr:hacienda-mexican-restaurant-warsaw",
+      "name": "Hacienda Mexican Restaurant",
+      "category": "Food and Restaurants",
+      "offer": "10% off all year for U.S. veterans and active duty military",
+      "source": "https://www.haciendafiesta.com/promos-and-events/",
+      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
+      "checked": "2026-12-26",
+      "lat": 41.2287783,
+      "lon": -85.796383,
+      "label": "3805 Lake City Hwy, Warsaw, IN"
     },
     {
       "id": "addr:rock-river-rapids-derby-recreation-commission-derby",
@@ -16574,6 +16802,18 @@
       "label": "3675 Arboretum Drive, Chaska, MN"
     },
     {
+      "id": "addr:macs-hardware-detroit-lakes",
+      "name": "MAC'S Hardware",
+      "category": "Home",
+      "offer": "10% off regular-priced items, in store only, for anyone with an active or retired military ID (active, reserve, National Guard, or retired status)",
+      "source": "https://www.macshardware.com/militarydiscount",
+      "quote": "an active or retired military identification*. The 10% discount applies to in-store purchases only",
+      "checked": "2026-12-26",
+      "lat": 46.813372,
+      "lon": -95.8337631,
+      "label": "501 Highway 10 E, Detroit Lakes, MN"
+    },
+    {
       "osm": "n6796203877",
       "name": "Infinity Massage & Wellness",
       "category": "Personal Care",
@@ -16788,6 +17028,18 @@
       "lat": 46.83524,
       "lon": -96.76563,
       "label": "937 37th Avenue South, Moorhead, MN"
+    },
+    {
+      "id": "addr:macs-hardware-moorhead",
+      "name": "MAC'S Hardware",
+      "category": "Home",
+      "offer": "10% off regular-priced items, in store only, for anyone with an active or retired military ID (active, reserve, National Guard, or retired status)",
+      "source": "https://www.macshardware.com/militarydiscount",
+      "quote": "an active or retired military identification*. The 10% discount applies to in-store purchases only",
+      "checked": "2026-12-26",
+      "lat": 46.87576,
+      "lon": -96.74248,
+      "label": "2537 Highway 10 East, Moorhead, MN"
     },
     {
       "osm": "n12960401416",
@@ -23378,6 +23630,18 @@
       "label": "2820 Southeast Ferry Slip Road, Newport, OR"
     },
     {
+      "id": "addr:tum-a-lum-lumber-pendleton",
+      "name": "Tum-A-Lum Lumber",
+      "category": "Home",
+      "offer": "5% off any item (up to $500 per purchase) for active-duty military and Guard and Reserve members (in-store only; not on gift cards)",
+      "source": "https://www.tumalum.com/military-discount/",
+      "quote": "5% discount to those individuals who currently serve our country in the US Armed Forces. This discount is only available to active military.",
+      "checked": "2026-12-26",
+      "lat": 45.6726716,
+      "lon": -118.7593688,
+      "label": "2470 SE Court Avenue, Pendleton, OR"
+    },
+    {
       "id": "addr:artists-repertory-theatre-portland",
       "name": "Artists Repertory Theatre",
       "category": "Sports and Event Tickets",
@@ -26400,6 +26664,18 @@
       "lat": 36.16146,
       "lon": -86.776,
       "label": "119 3rd Ave S, Nashville, TN"
+    },
+    {
+      "id": "addr:nashville-ballet-tpac-box-office-nashville",
+      "name": "Nashville Ballet (TPAC box office)",
+      "category": "Sports and Event Tickets",
+      "offer": "15% off Nashville Ballet tickets for active duty military, bought in person with a valid military ID at TPAC's downtown box office",
+      "source": "https://www.nashvilleballet.com/ticket-information",
+      "quote": "15% off tickets to Nashville Ballet performances at TPAC. Military discounts must be purchased in-person with a valid military ID at TPAC",
+      "checked": "2026-12-26",
+      "lat": 36.16519,
+      "lon": -86.78163,
+      "label": "505 Deaderick Street, Nashville, TN"
     },
     {
       "osm": "n5066745290",
@@ -29918,6 +30194,18 @@
       "label": "785 East 200 South, Lehi, UT"
     },
     {
+      "id": "addr:discount-tire-and-automotive-logan",
+      "name": "Discount Tire & Automotive",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees, and veterans (not extended to spouses or family)",
+      "source": "https://www.webtires.net/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Discount Tire.",
+      "checked": "2026-12-26",
+      "lat": 41.7478399,
+      "lon": -111.8349316,
+      "label": "885 N Main Street, Logan, UT"
+    },
+    {
       "id": "addr:in-the-cut-barbershop-midvale",
       "name": "In The Cut Barbershop",
       "category": "Personal Care",
@@ -30060,6 +30348,18 @@
       "lat": 41.30446,
       "lon": -111.98646,
       "label": "380 West 2650 North, Pleasant View, UT"
+    },
+    {
+      "id": "addr:discount-tire-and-automotive-providence",
+      "name": "Discount Tire & Automotive",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees, and veterans (not extended to spouses or family)",
+      "source": "https://www.webtires.net/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Discount Tire.",
+      "checked": "2026-12-26",
+      "lat": 41.7060037,
+      "lon": -111.8339968,
+      "label": "110 South Highway 165, Providence, UT"
     },
     {
       "osm": "w464035719",
@@ -30372,6 +30672,18 @@
       "lat": 38.83415,
       "lon": -77.06003,
       "label": "3145 Mount Vernon Avenue, Alexandria, VA"
+    },
+    {
+      "id": "addr:sportrock-climbing-centers-alexandria",
+      "name": "Sportrock Climbing Centers",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and families: $49 off (no activation fee) on a Sportrock climbing membership, with no freeze charge if you're reassigned or deployed",
+      "source": "https://www.sportrock.com/military-membership",
+      "quote": "for the next meetup Military Membership Perks! Save $49 with no Activation Fee! No freeze charge if",
+      "checked": "2026-12-26",
+      "lat": 38.801127,
+      "lon": -77.126143,
+      "label": "5308 Eisenhower Avenue, Alexandria, VA"
     },
     {
       "id": "addr:the-fountains-day-spa-alexandria",
@@ -31092,6 +31404,18 @@
       "lat": 39.09057,
       "lon": -77.5265,
       "label": "1609 Village Market Blvd SE, Leesburg, VA"
+    },
+    {
+      "id": "addr:sportrock-climbing-centers-lorton",
+      "name": "Sportrock Climbing Centers",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and families: $49 off (no activation fee) on a Sportrock climbing membership, with no freeze charge if you're reassigned or deployed",
+      "source": "https://www.sportrock.com/military-membership",
+      "quote": "for the next meetup Military Membership Perks! Save $49 with no Activation Fee! No freeze charge if",
+      "checked": "2026-12-26",
+      "lat": 38.7133205,
+      "lon": -77.233766,
+      "label": "9030 Power House Road, Lorton, VA"
     },
     {
       "osm": "n13003426625",
