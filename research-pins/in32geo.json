@@ -1,0 +1,35 @@
+[
+ {
+  "k": "AFP-3606#1~a",
+  "id": "AFP-3606",
+  "name": "Blitz Chiropractic Center",
+  "street": "100 Overlook Dr",
+  "city": "Monroe Twp",
+  "state": "NJ",
+  "zip": "08831",
+  "src": "https://www.blitzchiropractic.com/",
+  "_why": "second pass"
+ },
+ {
+  "k": "AFP-3606#1~b",
+  "id": "AFP-3606",
+  "name": "Blitz Chiropractic Center",
+  "street": "100 Overlook Drive",
+  "city": "Monroe Township",
+  "state": "NJ",
+  "zip": "08831",
+  "src": "https://www.blitzchiropractic.com/",
+  "_why": "second pass"
+ },
+ {
+  "k": "AFP-3606#1~c",
+  "id": "AFP-3606",
+  "name": "Blitz Chiropractic Center",
+  "street": "100 Overlook Dr",
+  "city": "Monroe",
+  "state": "NJ",
+  "zip": "08831",
+  "src": "https://www.blitzchiropractic.com/",
+  "_why": "second pass"
+ }
+]
