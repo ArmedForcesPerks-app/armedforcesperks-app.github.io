@@ -1,0 +1,34 @@
+[
+{
+"k": "TT:Maryland Heights",
+"queries": [
+"Telle Tire, Maryland Heights, Missouri",
+"Telle Tire & Auto Centers, Maryland Heights, MO",
+"11738 Administration Drive, Maryland Heights, Missouri"
+]
+},
+{
+"k": "TT:Covington",
+"queries": [
+"Telle Tire, Covington, Tennessee",
+"Telle Tire & Auto Centers, Covington, TN",
+"2054 TN-3, Covington, Tennessee"
+]
+},
+{
+"k": "TT:Ripley",
+"queries": [
+"Telle Tire, Ripley, Tennessee",
+"Telle Tire & Auto Centers, Ripley, TN",
+"901 US-51, Ripley, Tennessee"
+]
+},
+{
+"k": "TT:North Dyersburg",
+"queries": [
+"Telle Tire, Dyersburg, Tennessee",
+"Telle Tire & Auto Centers, Dyersburg, TN",
+"450 US 51 Bypass, Dyersburg, Tennessee"
+]
+}
+]
