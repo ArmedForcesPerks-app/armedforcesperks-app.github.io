@@ -23606,6 +23606,18 @@
       "label": "1527 Rockville Pike, Suite 127, Rockville, MD"
     },
     {
+      "id": "addr:star-hair-design-dominican-barbershop-rockville",
+      "name": "STAR HAIR DESIGN Dominican Barbershop",
+      "category": "Personal Care",
+      "offer": "Seniors and military: the Senior/Military service for $30 (30 minutes)",
+      "source": "https://booksy.com/en-us/1767924_star-hair-design-dominican-barbershop_barber-shop_22804_rockville",
+      "quote": "Senior/Military $30.00 30min Book",
+      "checked": "2026-12-27",
+      "lat": 39.06268,
+      "lon": -77.11843,
+      "label": "5700 B Fishers Ln, Rockville, MD"
+    },
+    {
       "osm": "n6446607152",
       "name": "The Bottle Shop",
       "category": "Food and Restaurants",
@@ -41774,6 +41786,18 @@
       "label": "5600 Dyer St, El Paso, TX"
     },
     {
+      "id": "addr:eclip-915-el-paso",
+      "name": "Eclip$915",
+      "category": "Personal Care",
+      "offer": "Military on Mondays: the Military Monday service (simple cut, taper, or fade) for $25, 45 minutes (add-ons are extra)",
+      "source": "https://booksy.com/en-us/429410_eclip-915_barber-shop_36604_el-paso",
+      "quote": "Military Monday Simple cut a taper , fade , any add one will be extra. $25.00 45min Book",
+      "checked": "2026-12-27",
+      "lat": 31.72819,
+      "lon": -106.34734,
+      "label": "8100 Northloop, El Paso, TX"
+    },
+    {
       "id": "addr:el-paso-tool-rental-el-paso",
       "name": "El Paso Tool Rental",
       "category": "Home",
@@ -45564,6 +45588,18 @@
       "lat": 41.08921,
       "lon": -112.04405,
       "label": "926 W 1700 S, Clearfield, UT"
+    },
+    {
+      "id": "addr:shear-madness-clearfield",
+      "name": "Shear Madness",
+      "category": "Personal Care",
+      "offer": "Military, police, and firefighters: the Military/police/firefighter service for $19 (30 minutes; the Mens haircut is $22)",
+      "source": "https://booksy.com/en-us/1724179_shear-madness_hair-salon_37708_clearfield",
+      "quote": "Military/police/firefighter $19.00 30min Book",
+      "checked": "2026-12-27",
+      "lat": 41.08122,
+      "lon": -111.97335,
+      "label": "1454 N Hill Field Rd, Unit 6, Clearfield, UT"
     },
     {
       "id": "addr:loveland-living-planet-aquarium-draper",
