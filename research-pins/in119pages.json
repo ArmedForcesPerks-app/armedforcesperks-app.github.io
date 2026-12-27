@@ -1,0 +1,72 @@
+[
+ {
+  "k": "B119:AFP-2238#1",
+  "src": "https://booksy.com/en-us/609157_supreme-kutz-master-barber-jr_barber-shop_38489_norfolk",
+  "quotes": [
+   "military"
+  ],
+  "summary": "Military: $5 off haircuts ($30 instead of $35) at Supreme Kutz Master Barber (JR) in Norfolk, Virginia",
+  "street": "8202 Hampton Blvd",
+  "city": "Norfolk",
+  "name": "Supreme Kutz Master Barber (JR)",
+  "dump": true,
+  "ld": true
+ },
+ {
+  "k": "B119:AFP-2474#1",
+  "src": "https://booksy.com/en-us/528227_tkc-the-barber-surgeon_barber-shop_14977_colorado-springs",
+  "quotes": [
+   "military"
+  ],
+  "summary": "Military: $20 off haircuts ($30 instead of $50) at Tkc The Barber Surgeon in Colorado Springs, Colorado",
+  "street": "6130 Barnes Rd",
+  "city": "Colorado Springs",
+  "name": "Tkc The Barber Surgeon",
+  "dump": true,
+  "ld": true
+ },
+ {
+  "k": "B119:AFP-3183#1",
+  "src": "https://booksy.com/en-us/1410554_don-jon-fades_barber-shop_134789_san-antonio",
+  "quotes": [
+   "military"
+  ],
+  "summary": "Active military and students: $5 off haircuts ($30 instead of $35) at Don Jon Fades in San Antonio, Texas",
+  "street": "4425 De Zavala Rd",
+  "city": "San Antonio",
+  "name": "Don Jon Fades",
+  "dump": true,
+  "ld": true
+ },
+ {
+  "k": "B119:AFP-3444#1",
+  "src": "https://booksy.com/en-us/1062204_life-change-cutz_barber-shop_15705_pensacola",
+  "quotes": [
+   "Military Discount First Time",
+   "First-time military clients get 50% OFF their first cut + beard service. Includes precision military-grade cut, hot towel massage, and complimentary body oil sample."
+  ],
+  "summary": "Military clients: 50% off a first cut and beard service ($40), first visit only, at Life Change Cutz in Pensacola, Florida",
+  "street": "2100 E Olive Rd",
+  "city": "Pensacola",
+  "name": "Life Change Cutz",
+  "dump": true,
+  "ld": true
+ },
+ {
+  "k": "B119:AFP-5964#1",
+  "src": "https://booksy.com/en-us/1821928_monica-diaz_barber-shop_37712_layton",
+  "quotes": [
+   "Active Duty Military Haircut",
+   "Haircut tailored to military standards or your preferred style.",
+   "at $35 for 45 minutes, so the active-duty service is $5 lower for the same 45 minutes. The page doesn't say what proof of active duty is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your active-duty military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $30 for 45 minutes (described"
+  ],
+  "summary": "Active duty: $5 off a haircut ($30 instead of $35) at Monica Diaz in Layton, Utah",
+  "street": "2984 N Hill Field Rd",
+  "city": "Layton",
+  "name": "Monica Diaz",
+  "dump": true,
+  "ld": true
+ }
+]

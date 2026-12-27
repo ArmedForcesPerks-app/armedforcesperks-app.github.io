@@ -6,13 +6,68 @@
      one request at a time per website, 1.5 s pause) and lists the sentences that name the military offer,
   3. checks that each literal quote saved in the deal row is on the page, and whether the street shows on the page.
 Writes research-pins/out.json. Usage: python3 research-pins/job.py in.json out.json [--pages-only|--geo-only|--osm-only]"""
-import csv, concurrent.futures as cf, io, json, os, re, sys, time, urllib.parse, urllib.request, uuid
+import csv, concurrent.futures as cf, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, uuid
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'local-shops'))
 import recheck as R  # noqa: E402
 
 GEO_URL = 'https://geocoding.geo.census.gov/geocoder/locations/addressbatch'
 UA = R.UA
+
+# --- A gentle pace for sites that rate-limit us (booksy.com): one request every SLOW_PAUSE seconds in all, and
+# the whole site is skipped for the rest of the run (and for later input files in the same run) after its first
+# 403 or 429. A refusal is never retried and never routed around.
+SLOW_PAUSE = {'booksy.com': float(os.environ.get('BOOKSY_PAUSE', '6'))}
+TRIPPED = {}
+
+
+def _slow_key(host):
+    host = (host or '').lower()
+    return next((h for h in SLOW_PAUSE if host == h or host.endswith('.' + h)), None)
+
+
+def _tripfile(key):
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), '.tripped-' + key)
+
+
+def _skip_if_tripped(key):
+    if key in TRIPPED or os.path.exists(_tripfile(key)):
+        TRIPPED.setdefault(key, 'earlier in this run')
+        raise RuntimeError(f'skipped: {key} refused us {TRIPPED[key]}')
+
+
+_orig_polite, _orig_get = R.polite, R.get
+
+
+def _polite(host):
+    key = _slow_key(host)
+    if key is None:
+        return _orig_polite(host)
+    _skip_if_tripped(key)
+    with R._lock:
+        now = time.time()
+        wait = max(0.0, R._next.get(key, 0) - now)
+        R._next[key] = max(now, R._next.get(key, 0)) + SLOW_PAUSE[key]
+    if wait:
+        time.sleep(wait)
+    _skip_if_tripped(key)  # a page ahead of this one may have been refused while it waited its turn
+
+
+def _get(url):
+    try:
+        return _orig_get(url)
+    except urllib.error.HTTPError as e:
+        key = _slow_key(urllib.parse.urlsplit(url).hostname)
+        if key and e.code in (403, 429):
+            TRIPPED.setdefault(key, f'with HTTP {e.code}')
+            try:
+                open(_tripfile(key), 'w').write(TRIPPED[key])
+            except OSError:
+                pass
+        raise
+
+
+R.polite, R.get = _polite, _get
 
 MIL = re.compile(r"\b(military|veterans?|active[- ]duty|active military|service ?members?|armed forces|dd[- ]?214|troops?|first responders?|heroes?)\b", re.I)
 OFFER = re.compile(r"(%|\$\s?\d|\bdiscounts?\b|\boff\b|\bsave\b|\bsavings?\b|\bfree\b|\bspecial\b|\bhalf\b|\brates?\b|\bwaive|\bcomplimentary|\bperks?\b|\bbenefits?\b|\breduced|\bprice|\bdeals?\b)", re.I)
