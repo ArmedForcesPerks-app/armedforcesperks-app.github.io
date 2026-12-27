@@ -7142,6 +7142,18 @@
       "label": "1201 Meriden Waterbury Tpke, Plantsville, CT"
     },
     {
+      "id": "addr:get-fresh-laundromat-vernon-rockville",
+      "name": "Get Fresh Laundromat",
+      "category": "Home",
+      "offer": "10% off wash and fold laundry service for military",
+      "source": "https://getfreshlaundromat.com/",
+      "quote": "If you are in the military we offer you a 10% discount on wash & fold laundry service.",
+      "checked": "2026-12-26",
+      "lat": 41.86566,
+      "lon": -72.45037,
+      "label": "40 West Main Street, Rockville, CT"
+    },
+    {
       "id": "addr:kiddie-academy-of-rocky-hill-rocky-hill",
       "name": "Kiddie Academy of Rocky Hill",
       "category": "Child Care and Family",
@@ -7200,18 +7212,6 @@
       "lat": 41.45432,
       "lon": -72.10614,
       "label": "1031 Norwich New London Tpke, Uncasville, CT"
-    },
-    {
-      "id": "addr:get-fresh-laundromat-vernon-rockville",
-      "name": "Get Fresh Laundromat",
-      "category": "Home",
-      "offer": "10% off wash and fold laundry service for military",
-      "source": "https://getfreshlaundromat.com/",
-      "quote": "If you are in the military we offer you a 10% discount on wash & fold laundry service.",
-      "checked": "2026-12-26",
-      "lat": 41.86566,
-      "lon": -72.45037,
-      "label": "40 West Main Street, Rockville, CT"
     },
     {
       "osm": "n8762471020",
@@ -13766,6 +13766,18 @@
       "label": "4560 Essen Lane, Baton Rouge, LA"
     },
     {
+      "id": "addr:the-laundry-van-millerville",
+      "name": "The Laundry Van",
+      "category": "Home",
+      "offer": "20% off pickup and delivery laundry for first responders, military personnel, and veterans",
+      "source": "https://thelaundryvan.com/pricing/",
+      "quote": "Military Personnel and Veterans get 20% off. Students get 10% off every Wednesday.",
+      "checked": "2026-12-26",
+      "lat": 30.45835,
+      "lon": -91.00845,
+      "label": "736 O'Neal Lane, Baton Rouge, LA"
+    },
+    {
       "id": "addr:north-airline-animal-hospital-bossier-city",
       "name": "North Airline Animal Hospital",
       "category": "Pets",
@@ -13860,18 +13872,6 @@
       "lat": 30.00381,
       "lon": -90.2177,
       "label": "6930 Veterans Memorial Boulevard, Metairie, LA"
-    },
-    {
-      "id": "addr:the-laundry-van-millerville",
-      "name": "The Laundry Van",
-      "category": "Home",
-      "offer": "20% off pickup and delivery laundry for first responders, military personnel, and veterans",
-      "source": "https://thelaundryvan.com/pricing/",
-      "quote": "Military Personnel and Veterans get 20% off. Students get 10% off every Wednesday.",
-      "checked": "2026-12-26",
-      "lat": 30.45835,
-      "lon": -91.00845,
-      "label": "736 O'Neal Lane, Baton Rouge, LA"
     },
     {
       "osm": "n3342572991",
@@ -15470,18 +15470,6 @@
       "label": "5401 Woodward Ave, Detroit, MI"
     },
     {
-      "id": "addr:grace-centers-of-hope-thrift-stores-detroit",
-      "name": "Grace Centers of Hope Thrift Stores",
-      "category": "Retail",
-      "offer": "Military discount (ask for the amount)",
-      "source": "https://gracecentersofhope.org/Thrift-Stores/",
-      "quote": "Do you offer discounts for seniors or military personnel?",
-      "checked": "2026-12-26",
-      "lat": 42.46058,
-      "lon": -83.18209,
-      "label": "23119 Coolidge Hwy, Oak Park, MI"
-    },
-    {
       "id": "addr:st-vincent-de-paul-detroit-thrift-stores-detroit",
       "name": "St. Vincent de Paul Detroit Thrift Stores",
       "category": "Retail",
@@ -15828,6 +15816,18 @@
       "lat": 42.67563,
       "lon": -82.77227,
       "label": "33497 23 Mile Rd, New Baltimore, MI"
+    },
+    {
+      "id": "addr:grace-centers-of-hope-thrift-stores-detroit",
+      "name": "Grace Centers of Hope Thrift Stores",
+      "category": "Retail",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://gracecentersofhope.org/Thrift-Stores/",
+      "quote": "Do you offer discounts for seniors or military personnel?",
+      "checked": "2026-12-26",
+      "lat": 42.46058,
+      "lon": -83.18209,
+      "label": "23119 Coolidge Hwy, Oak Park, MI"
     },
     {
       "id": "addr:bittersweet-resort-otsego",
@@ -19334,18 +19334,6 @@
       "label": "300 South Ave, Garwood, NJ"
     },
     {
-      "osm": "w1284129925",
-      "name": "Holmdel Swim Club",
-      "category": "Outdoors and Fitness",
-      "offer": "10% military discount on recreation programs and discounted swim fees",
-      "source": "https://holmdeltownship.com/702/Veterans-Committee",
-      "quote": "The Holmdel Recreation Department offers a 10% military discount for recreation programs and discounted Swim Fees",
-      "checked": "2026-11-27",
-      "lat": 40.39907,
-      "lon": -74.18287,
-      "label": "21 Bailey Lane, Holmdel, NJ"
-    },
-    {
       "id": "addr:escapology-holmdel-township",
       "name": "Escapology",
       "category": "Theme Parks and Attractions",
@@ -19356,6 +19344,18 @@
       "lat": 40.36442,
       "lon": -74.16695,
       "label": "101 Crawfords Corner Road, Holmdel, NJ"
+    },
+    {
+      "osm": "w1284129925",
+      "name": "Holmdel Swim Club",
+      "category": "Outdoors and Fitness",
+      "offer": "10% military discount on recreation programs and discounted swim fees",
+      "source": "https://holmdeltownship.com/702/Veterans-Committee",
+      "quote": "The Holmdel Recreation Department offers a 10% military discount for recreation programs and discounted Swim Fees",
+      "checked": "2026-11-27",
+      "lat": 40.39907,
+      "lon": -74.18287,
+      "label": "21 Bailey Lane, Holmdel, NJ"
     },
     {
       "id": "addr:liberty-science-center-jersey-city",
@@ -20366,6 +20366,18 @@
       "label": "36-01 35 Ave, Astoria, NY"
     },
     {
+      "id": "addr:thrifty-shopper-and-3fifteen-thrift-stores-auburn",
+      "name": "Thrifty Shopper and 3fifteen Thrift Stores",
+      "category": "Retail",
+      "offer": "25% off your purchase every Tuesday for military members, active and non-active duty (seniors 55+ get the same)",
+      "source": "https://www.ishopthrifty.org/faq/discounts/",
+      "quote": "Receive 25% off your purchase at Thrifty Shopper or 3fifteen every Tuesday as a senior (55+) or military member (active and non-active duty).",
+      "checked": "2026-12-26",
+      "lat": 42.95064,
+      "lon": -76.5486,
+      "label": "217 Grant Avenue, Auburn, NY"
+    },
+    {
       "id": "addr:mantra-wellness-therapeutic-massage-ballston-lake",
       "name": "Mantra Wellness Therapeutic Massage",
       "category": "Personal Care",
@@ -20582,30 +20594,6 @@
       "label": "569 Acorn Street, Deer Park, NY"
     },
     {
-      "id": "addr:american-airpower-museum-east-farmingdale",
-      "name": "American Airpower Museum",
-      "category": "Theme Parks and Attractions",
-      "offer": "Free admission for active duty military with a DoD CAC, and $15 instead of $18 for retired military and veterans with a DoD ID or proof of service",
-      "source": "https://americanairpowermuseum.org/visit-us/general-admission-hours/",
-      "quote": "Older Retired Military & Veterans $15 With Valid DoD ID Card or Proof of Service",
-      "checked": "2026-12-26",
-      "lat": 40.73744,
-      "lon": -73.41343,
-      "label": "1230 New Hwy, Farmingdale, NY"
-    },
-    {
-      "id": "addr:the-melting-pot-east-farmingdale",
-      "name": "The Melting Pot",
-      "category": "Food and Restaurants",
-      "offer": "20% off the entire bill (tax, tip, and alcohol excluded) for active duty military and veterans with a valid military ID, parties of up to 4, dine-in",
-      "source": "https://www.meltingpot.com/farmingdale-ny/melting-pot-events.aspx",
-      "quote": "Military Members Save 20%",
-      "checked": "2026-12-26",
-      "lat": 40.75552,
-      "lon": -73.42134,
-      "label": "2377 Broadhollow Rd, Farmingdale, NY"
-    },
-    {
       "id": "addr:patchogue-jewelers-and-service-center-east-patchogue",
       "name": "Patchogue Jewelers and Service Center",
       "category": "Jewelry and Watches",
@@ -20630,6 +20618,18 @@
       "label": "112 East Manlius Street, East Syracuse, NY"
     },
     {
+      "id": "addr:american-airpower-museum-east-farmingdale",
+      "name": "American Airpower Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active duty military with a DoD CAC, and $15 instead of $18 for retired military and veterans with a DoD ID or proof of service",
+      "source": "https://americanairpowermuseum.org/visit-us/general-admission-hours/",
+      "quote": "Older Retired Military & Veterans $15 With Valid DoD ID Card or Proof of Service",
+      "checked": "2026-12-26",
+      "lat": 40.73744,
+      "lon": -73.41343,
+      "label": "1230 New Hwy, Farmingdale, NY"
+    },
+    {
       "id": "addr:rpm-raceway-farmingdale",
       "name": "RPM Raceway",
       "category": "Theme Parks and Attractions",
@@ -20640,6 +20640,18 @@
       "lat": 40.74729,
       "lon": -73.42428,
       "label": "40 Daniel St, Farmingdale, NY"
+    },
+    {
+      "id": "addr:the-melting-pot-east-farmingdale",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off the entire bill (tax, tip, and alcohol excluded) for active duty military and veterans with a valid military ID, parties of up to 4, dine-in",
+      "source": "https://www.meltingpot.com/farmingdale-ny/melting-pot-events.aspx",
+      "quote": "Military Members Save 20%",
+      "checked": "2026-12-26",
+      "lat": 40.75552,
+      "lon": -73.42134,
+      "label": "2377 Broadhollow Rd, Farmingdale, NY"
     },
     {
       "id": "addr:freeport-marine-supply-freeport",
@@ -21240,18 +21252,6 @@
       "lat": 43.04659,
       "lon": -76.13823,
       "label": "820 East Genesee Street, Syracuse, NY"
-    },
-    {
-      "id": "addr:thrifty-shopper-and-3fifteen-thrift-stores-auburn",
-      "name": "Thrifty Shopper and 3fifteen Thrift Stores",
-      "category": "Retail",
-      "offer": "25% off your purchase every Tuesday for military members, active and non-active duty (seniors 55+ get the same)",
-      "source": "https://www.ishopthrifty.org/faq/discounts/",
-      "quote": "Receive 25% off your purchase at Thrifty Shopper or 3fifteen every Tuesday as a senior (55+) or military member (active and non-active duty).",
-      "checked": "2026-12-26",
-      "lat": 42.95064,
-      "lon": -76.5486,
-      "label": "217 Grant Avenue, Auburn, NY"
     },
     {
       "osm": "w157284288",
@@ -23510,6 +23510,18 @@
       "label": "1155 Easton Road, Horsham, PA"
     },
     {
+      "id": "addr:good-stuff-thrift-upper-moreland-township",
+      "name": "Good Stuff Thrift",
+      "category": "Retail",
+      "offer": "15% off with a valid ID for veterans and first responders",
+      "source": "https://www.goodstuffthrift.org/sales-promos",
+      "quote": "♡ Veterans, firefighters, police, and EMS first responders receive a 15%",
+      "checked": "2026-12-26",
+      "lat": 40.17055,
+      "lon": -75.07333,
+      "label": "2170 E County Line Rd, Huntingdon Valley, PA"
+    },
+    {
       "osm": "w1104516008",
       "name": "Hollywood Tans",
       "category": "Personal Care",
@@ -24060,18 +24072,6 @@
       "lat": 41.72341,
       "lon": -75.55342,
       "label": "344 Elk Mountain Rd, Union Dale, PA"
-    },
-    {
-      "id": "addr:good-stuff-thrift-upper-moreland-township",
-      "name": "Good Stuff Thrift",
-      "category": "Retail",
-      "offer": "15% off with a valid ID for veterans and first responders",
-      "source": "https://www.goodstuffthrift.org/sales-promos",
-      "quote": "♡ Veterans, firefighters, police, and EMS first responders receive a 15%",
-      "checked": "2026-12-26",
-      "lat": 40.17055,
-      "lon": -75.07333,
-      "label": "2170 E County Line Rd, Huntingdon Valley, PA"
     },
     {
       "id": "addr:habitat-for-humanity-of-bucks-county-restore-warminster",
@@ -32090,6 +32090,18 @@
       "label": "1225 Ruddell Rd SE, Lacey, WA"
     },
     {
+      "id": "addr:momentum-dance-olympia",
+      "name": "Momentum Dance",
+      "category": "Outdoors and Fitness",
+      "offer": "5% off all tuition within the family when you present a military ID at the front desk",
+      "source": "https://www.dance-momentum.com/prices",
+      "quote": "family -OR- present your Military ID at the front desk to receive 5% off all tuition within the family.",
+      "checked": "2026-12-26",
+      "lat": 47.05413,
+      "lon": -122.77259,
+      "label": "7839 Martin Way East, Lacey, WA"
+    },
+    {
       "id": "addr:frontier-village-veterinary-clinic-lake-stevens",
       "name": "Frontier Village Veterinary Clinic",
       "category": "Pets",
@@ -32376,18 +32388,6 @@
       "lat": 46.98878,
       "lon": -122.97125,
       "label": "6521 Fairview Rd SW, Olympia, WA"
-    },
-    {
-      "id": "addr:momentum-dance-olympia",
-      "name": "Momentum Dance",
-      "category": "Outdoors and Fitness",
-      "offer": "5% off all tuition within the family when you present a military ID at the front desk",
-      "source": "https://www.dance-momentum.com/prices",
-      "quote": "family -OR- present your Military ID at the front desk to receive 5% off all tuition within the family.",
-      "checked": "2026-12-26",
-      "lat": 47.05413,
-      "lon": -122.77259,
-      "label": "7839 Martin Way East, Lacey, WA"
     },
     {
       "osm": "n9015680160",
@@ -33014,6 +33014,18 @@
       "label": "1004 S Olde Oneida St, Appleton, WI"
     },
     {
+      "id": "addr:the-melting-pot-goerkes-corners",
+      "name": "The Melting Pot",
+      "category": "Food and Restaurants",
+      "offer": "20% off your Melting Pot meal (food only) every day for active, retired, and former military with proof of service",
+      "source": "https://www.meltingpot.com/brookfield-wi/melting-pot-events.aspx",
+      "quote": "appreciation, we offer military personnel (active, retired and former) 20% off of their Melting Pot meal (food only).",
+      "checked": "2026-12-26",
+      "lat": 43.03666,
+      "lon": -88.15931,
+      "label": "19850 W Bluemound Rd, Brookfield, WI"
+    },
+    {
       "id": "addr:cross-plains-family-chiropractic-cross-plains",
       "name": "Cross Plains Family Chiropractic",
       "category": "Health",
@@ -33108,18 +33120,6 @@
       "lat": 43.0993,
       "lon": -87.9197,
       "label": "701 West Glendale Avenue, Glendale, WI"
-    },
-    {
-      "id": "addr:the-melting-pot-goerkes-corners",
-      "name": "The Melting Pot",
-      "category": "Food and Restaurants",
-      "offer": "20% off your Melting Pot meal (food only) every day for active, retired, and former military with proof of service",
-      "source": "https://www.meltingpot.com/brookfield-wi/melting-pot-events.aspx",
-      "quote": "appreciation, we offer military personnel (active, retired and former) 20% off of their Melting Pot meal (food only).",
-      "checked": "2026-12-26",
-      "lat": 43.03666,
-      "lon": -88.15931,
-      "label": "19850 W Bluemound Rd, Brookfield, WI"
     },
     {
       "id": "addr:kohler-waters-spa-at-lodge-kohler-green-bay",
