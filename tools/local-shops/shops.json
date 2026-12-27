@@ -4046,6 +4046,18 @@
       "label": "9817 Maine Avenue, Lakeside, CA"
     },
     {
+      "id": "addr:victorum-athletics-lancaster",
+      "name": "Victorum Athletics",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounts on jiu-jitsu classes for military, veterans, first responders, and educators (ask for the amount)",
+      "source": "https://www.victorumathletics.com/schedule-lancaster-ca",
+      "quote": "Discounts for Military, Vets, 1st Res-ponders and Educators are available",
+      "checked": "2026-12-26",
+      "lat": 34.65312,
+      "lon": -118.15102,
+      "label": "1125 W Ave L-8, Lancaster, CA"
+    },
+    {
       "id": "addr:the-body-shop-health-club-lemoore",
       "name": "The Body Shop Health Club",
       "category": "Outdoors and Fitness",
@@ -4320,6 +4332,18 @@
       "lat": 41.37552,
       "lon": -122.37121,
       "label": "5821 Truck Village Dr, Mt Shasta, CA"
+    },
+    {
+      "id": "addr:generational-barbering-murrieta",
+      "name": "Generational Barbering",
+      "category": "Personal Care",
+      "offer": "Active military haircut for $30 instead of the $35 regular cut",
+      "source": "https://generationalbarbering.com/services",
+      "quote": "Active Military $30 Tight and up to regulations Regular Cut $35",
+      "checked": "2026-12-26",
+      "lat": 33.55228,
+      "lon": -117.13811,
+      "label": "29910 Murrieta Hot Springs Rd, Murrieta, CA"
     },
     {
       "id": "addr:uptown-jungle-fun-park-murrieta",
@@ -10502,6 +10526,18 @@
       "label": "9600 N Oceanshore Blvd, St. Augustine, FL"
     },
     {
+      "id": "addr:oldest-house-museum-complex-st-augustine",
+      "name": "Oldest House Museum Complex",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission for $10.95 with ID instead of the $15.95 adult price",
+      "source": "https://staughs.com/oldest-house-museum-complex/",
+      "quote": "Military (with ID) : $10.95",
+      "checked": "2026-12-26",
+      "lat": 29.88803,
+      "lon": -81.31006,
+      "label": "14 St Francis Street, St. Augustine, FL"
+    },
+    {
       "id": "addr:ripleys-red-train-tours-st-augustine",
       "name": "Ripley's Red Train Tours",
       "category": "Theme Parks and Attractions",
@@ -14160,6 +14196,18 @@
       "lat": 41.72296,
       "lon": -86.17803,
       "label": "6910 N Main St, Granger, IN"
+    },
+    {
+      "id": "addr:escapology-greenwood",
+      "name": "Escapology",
+      "category": "Theme Parks and Attractions",
+      "offer": "15% off any game, any day, for military, veterans, police, and all first responders with ID proof at check-in",
+      "source": "https://www.escapology.com/en/greenwood-in/deals",
+      "quote": "MILITARY, POLICE, VETERANS & ALL FIRST RESPONDERS ID proof required at check in, get 15% off any game, any day!",
+      "checked": "2026-12-26",
+      "lat": 39.63697,
+      "lon": -86.15834,
+      "label": "8923 S Meridian St, Greenwood, IN"
     },
     {
       "id": "addr:greenwood-christian-martial-arts-greenwood",
@@ -21614,6 +21662,18 @@
       "label": "1286 Ski Run Road, Alto, NM"
     },
     {
+      "id": "addr:sacramento-mountains-museum-and-pioneer-village-cloudcr",
+      "name": "Sacramento Mountains Museum & Pioneer Village",
+      "category": "Theme Parks and Attractions",
+      "offer": "$1 off admission per person for military with a valid ID (adults $5, children 6 to 12 $3)",
+      "source": "https://cloudcroftmuseum.com/",
+      "quote": "Military with valid ID will receive $1.00 discount per person",
+      "checked": "2026-12-26",
+      "lat": 32.95809,
+      "lon": -105.73598,
+      "label": "1000 Highway 82, Cloudcroft, NM"
+    },
+    {
       "id": "addr:hillcrest-park-zoo-clovis",
       "name": "Hillcrest Park Zoo",
       "category": "Theme Parks and Attractions",
@@ -23340,6 +23400,18 @@
       "lat": 39.28365,
       "lon": -84.46727,
       "label": "11330 Princeton Pike, Cincinnati, OH"
+    },
+    {
+      "id": "addr:my-image-barber-studio-cincinnati",
+      "name": "My Image Barber Studio",
+      "category": "Personal Care",
+      "offer": "15% off for active duty, reservists, veterans, police, and firefighters, for the clients of one barber only (ask which barber)",
+      "source": "https://myimagebarberstudio.com/",
+      "quote": "Offering a 15% discount to all in uniform *Clients of Joey only* Active duty/ Reservists and Veterans Police Fire Fighters",
+      "checked": "2026-12-26",
+      "lat": 39.09533,
+      "lon": -84.61008,
+      "label": "5026 Delhi Pike, Cincinnati, OH"
     },
     {
       "id": "addr:cleveland-ballet-cleveland",
@@ -27326,6 +27398,18 @@
       "label": "301 S Main Ave, Sioux Falls, SD"
     },
     {
+      "id": "addr:westside-recreation-center-veteran-pass-sioux-falls",
+      "name": "Westside Recreation Center Veteran Pass",
+      "category": "Outdoors and Fitness",
+      "offer": "Veteran passes for $3 a day, $13 a month, or $126 a year instead of the adult $8, $43, or $415, sold in person with a military ID or other proof of service",
+      "source": "https://www.siouxfalls.gov/activities-recreation/recreation/westside/passes",
+      "quote": "Adult (Ages 18-64) $8 $43 $415 Senior (Ages 65+) $3 $13 $126 Veteran $3 $13 $126",
+      "checked": "2026-12-26",
+      "lat": 43.52126,
+      "lon": -96.83437,
+      "label": "West 32nd Street, Sioux Falls, SD"
+    },
+    {
       "id": "addr:macs-hardware-watertown",
       "name": "MAC'S Hardware",
       "category": "Home",
@@ -28682,6 +28766,18 @@
       "label": "2004 Windy Terrace, Cedar Park, TX"
     },
     {
+      "id": "addr:nuspine-chiropractic-cibolo",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/cibolo",
+      "quote": "We proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 29.60293,
+      "lon": -98.27411,
+      "label": "18238 I-35 N, Cibolo, TX"
+    },
+    {
       "id": "addr:first-tire-and-automotive-cinco-ranch",
       "name": "First Tire & Automotive",
       "category": "Auto",
@@ -30014,6 +30110,18 @@
       "label": "117 N 8th St, Killeen, TX"
     },
     {
+      "id": "addr:showroom-windows-and-doors-lakeway",
+      "name": "Showroom Windows & Doors",
+      "category": "Home",
+      "offer": "3% off window and door services for active-duty personnel, veterans, and military families, at an in-home consultation with valid ID",
+      "source": "https://www.showroomwindows.com/specials/austin-energy-rebate/",
+      "quote": "Showroom Windows & Doors proudly offers a 3% military discount on window and door replacements.",
+      "checked": "2026-12-26",
+      "lat": 30.35254,
+      "lon": -97.96228,
+      "label": "1017 Ranch Rd 620 S, Lakeway, TX"
+    },
+    {
       "id": "addr:dm-pest-control-leander",
       "name": "DM Pest Control",
       "category": "Home",
@@ -30192,6 +30300,18 @@
       "lat": 32.57465,
       "lon": -97.072,
       "label": "717 North Holland Road, Mansfield, TX"
+    },
+    {
+      "id": "addr:highland-lakes-veterinary-clinic-marble-falls",
+      "name": "Highland Lakes Veterinary Clinic",
+      "category": "Pets",
+      "offer": "10% off services for active-duty military members and veterans",
+      "source": "https://www.highlandlakesvet.com/promotions",
+      "quote": "We proudly offer a 10% discount for services to all active-duty military members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 30.57954,
+      "lon": -98.27549,
+      "label": "1110 W FM 1431, Marble Falls, TX"
     },
     {
       "id": "addr:aria-nail-bar-mckinney",
@@ -31622,6 +31742,18 @@
       "label": "339 E 2250 S St, Ogden, UT"
     },
     {
+      "id": "addr:greek-garden-eatery-ogden-3651",
+      "name": "Greek Garden Eatery",
+      "category": "Food and Restaurants",
+      "offer": "20% off one item per card shown for military and veterans with a military or veteran card",
+      "source": "https://www.greekgardeneatery.com/",
+      "quote": "20% Military & Veteran Discount Bring in your military or veteran card and receive 20% off 1 item per card shown",
+      "checked": "2026-12-26",
+      "lat": 41.19639,
+      "lon": -111.97953,
+      "label": "3651 Wall Ave, Ogden, UT"
+    },
+    {
       "id": "addr:the-bike-shoppe-ogden",
       "name": "The Bike Shoppe",
       "category": "Outdoors and Fitness",
@@ -32676,6 +32808,18 @@
       "lat": 37.63996,
       "lon": -77.51459,
       "label": "9175 Staples Mill Road, Henrico, VA"
+    },
+    {
+      "id": "addr:the-gardener-nursery-henrico",
+      "name": "The Gardener Nursery",
+      "category": "Home",
+      "offer": "5% off total retail plant purchases for veterans and active military personnel (not combinable with other discounts)",
+      "source": "https://www.gardenernursery.com/discounts",
+      "quote": "All veterans and active military personnel receive 5% off of their total retail plant purchases.",
+      "checked": "2026-12-26",
+      "lat": 37.66531,
+      "lon": -77.66043,
+      "label": "12685 Broad Street Rd, Henrico, VA"
     },
     {
       "id": "addr:dominion-animal-hospital-herndon",
