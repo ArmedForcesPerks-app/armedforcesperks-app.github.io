@@ -124,10 +124,11 @@ jobs:
         timeout-minutes: 100
         run: python3 tools/store-locations/atp-extract.py atp-stores.geojson
       # Re-reads each local shop's offer page (skipped if it was done in the last 20 days).
+      # About 3,500 pages take roughly 15 minutes; the limit was 20 when the list had about 700 shops.
       - name: Check local shops' offers
         if: steps.due.outputs.run == 'true'
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 45
         run: python3 tools/local-shops/recheck.py
       - name: Build store list
         if: steps.due.outputs.run == 'true'
