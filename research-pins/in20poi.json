@@ -1,0 +1,303 @@
+[
+{
+"k": "AFP-7470#1",
+"name": "Nashville Ballet",
+"city": "Nashville",
+"state": "TN",
+"queries": [
+"Tennessee Performing Arts Center, Nashville, Tennessee",
+"TPAC, 505 Deaderick Street, Nashville, Tennessee"
+]
+},
+{
+"k": "AFP-9129#2",
+"name": "Sunshine Thrift Stores",
+"city": "St. Petersburg",
+"state": "FL",
+"queries": [
+"Sunshine Thrift, St. Petersburg, Florida"
+]
+},
+{
+"k": "AFP-9129#3",
+"name": "Sunshine Thrift Stores",
+"city": "Bradenton",
+"state": "FL",
+"queries": [
+"Sunshine Thrift, Bradenton, Florida"
+]
+},
+{
+"k": "AFP-9689#3",
+"name": "Legend's Fit",
+"city": "Forney",
+"state": "TX",
+"queries": [
+"Legend's Fit, Forney, Texas",
+"Legends Fit, Forney, Texas"
+]
+},
+{
+"k": "AFP-5576#11",
+"name": "MAC'S Hardware",
+"city": "Devils Lake",
+"state": "ND",
+"queries": [
+"MAC'S Hardware, Devils Lake, North Dakota"
+]
+},
+{
+"k": "AFP-5576#12",
+"name": "MAC'S Hardware",
+"city": "Detroit Lakes",
+"state": "MN",
+"queries": [
+"MAC'S Hardware, Detroit Lakes, Minnesota"
+]
+},
+{
+"k": "AFP-5576#13",
+"name": "MAC'S Hardware",
+"city": "Moorhead",
+"state": "MN",
+"queries": [
+"MAC'S Hardware, Moorhead, Minnesota"
+]
+},
+{
+"k": "AFP-5576#14",
+"name": "MAC'S Hardware",
+"city": "Albany",
+"state": "MN",
+"queries": [
+"MAC'S Hardware, Albany, Minnesota"
+]
+},
+{
+"k": "AFP-2086#2",
+"name": "Militia Fitness",
+"city": "Fort Walton Beach",
+"state": "FL",
+"queries": [
+"Militia Fitness, Fort Walton Beach, Florida"
+]
+},
+{
+"k": "AFP-2086#3",
+"name": "Militia Fitness",
+"city": "Destin",
+"state": "FL",
+"queries": [
+"Militia Fitness, Destin, Florida"
+]
+},
+{
+"k": "AFP-1661#3",
+"name": "Sportrock Climbing Centers",
+"city": "Alexandria",
+"state": "VA",
+"queries": [
+"Sportrock Climbing Center, Alexandria, Virginia"
+]
+},
+{
+"k": "AFP-1661#4",
+"name": "Sportrock Climbing Centers",
+"city": "Lorton",
+"state": "VA",
+"queries": [
+"Sportrock Climbing Center, Lorton, Virginia"
+]
+},
+{
+"k": "AFP-5891#3",
+"name": "Discount Tire & Automotive",
+"city": "Logan",
+"state": "UT",
+"queries": [
+"Discount Tire, Logan, Utah"
+]
+},
+{
+"k": "AFP-5891#1",
+"name": "Discount Tire & Automotive",
+"city": "Providence",
+"state": "UT",
+"queries": [
+"Discount Tire, Providence, Utah"
+]
+},
+{
+"k": "AFP-5874#3",
+"name": "Discount Tire & Brake",
+"city": "North Little Rock",
+"state": "AR",
+"queries": [
+"Discount Tire & Brake, North Little Rock, Arkansas",
+"Discount Tire, North Little Rock, Arkansas"
+]
+},
+{
+"k": "AFP-5117#1",
+"name": "Builders Supply & Home Center",
+"city": "Airway Heights",
+"state": "WA",
+"queries": [
+"Builders Supply & Home Center, Airway Heights, Washington"
+]
+},
+{
+"k": "AFP-5503#2",
+"name": "Tum-A-Lum Lumber",
+"city": "Pendleton",
+"state": "OR",
+"queries": [
+"Tum-A-Lum Lumber, Pendleton, Oregon"
+]
+},
+{
+"k": "AFP-8581#2",
+"name": "St. Vincent de Paul Detroit Thrift Stores",
+"city": "Madison Heights",
+"state": "MI",
+"queries": [
+"St. Vincent de Paul, Madison Heights, Michigan"
+]
+},
+{
+"k": "AFP-6431#4",
+"name": "Wheaton Park District",
+"city": "Wheaton",
+"state": "IL",
+"queries": [
+"Northside Park Aquatic Center, Wheaton, Illinois",
+"Northside Park, Wheaton, Illinois"
+]
+},
+{
+"k": "AFP-4864#21",
+"name": "Hacienda Mexican Restaurants",
+"city": "Mishawaka",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Mishawaka, Indiana"
+]
+},
+{
+"k": "AFP-4864#22",
+"name": "Hacienda Mexican Restaurants",
+"city": "South Bend",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, South Bend, Indiana"
+]
+},
+{
+"k": "AFP-4864#23",
+"name": "Hacienda Mexican Restaurants",
+"city": "Mishawaka",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Mishawaka, Indiana"
+]
+},
+{
+"k": "AFP-4864#24",
+"name": "Hacienda Mexican Restaurants",
+"city": "South Bend",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, South Bend, Indiana"
+]
+},
+{
+"k": "AFP-4864#25",
+"name": "Hacienda Mexican Restaurants",
+"city": "Elkhart",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Elkhart, Indiana"
+]
+},
+{
+"k": "AFP-4864#26",
+"name": "Hacienda Mexican Restaurants",
+"city": "Goshen",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Goshen, Indiana"
+]
+},
+{
+"k": "AFP-4864#27",
+"name": "Hacienda Mexican Restaurants",
+"city": "Plymouth",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Plymouth, Indiana"
+]
+},
+{
+"k": "AFP-4864#28",
+"name": "Hacienda Mexican Restaurants",
+"city": "Michigan City",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Michigan City, Indiana"
+]
+},
+{
+"k": "AFP-4864#29",
+"name": "Hacienda Mexican Restaurants",
+"city": "Warsaw",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Warsaw, Indiana"
+]
+},
+{
+"k": "AFP-4864#30",
+"name": "Hacienda Mexican Restaurants",
+"city": "Kokomo",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Kokomo, Indiana"
+]
+},
+{
+"k": "AFP-4864#31",
+"name": "Hacienda Mexican Restaurants",
+"city": "Evansville",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Evansville, Indiana"
+]
+},
+{
+"k": "AFP-4864#32",
+"name": "Hacienda Mexican Restaurants",
+"city": "Evansville",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Evansville, Indiana"
+]
+},
+{
+"k": "AFP-4864#33",
+"name": "Hacienda Mexican Restaurants",
+"city": "Evansville",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Evansville, Indiana"
+]
+},
+{
+"k": "AFP-4864#34",
+"name": "Hacienda Mexican Restaurants",
+"city": "Evansville",
+"state": "IN",
+"queries": [
+"Hacienda Mexican Restaurant, Evansville, Indiana"
+]
+}
+]
