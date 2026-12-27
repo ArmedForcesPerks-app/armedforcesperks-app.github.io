@@ -246,6 +246,28 @@ def osm_only(items):
     return out
 
 
+def poi_only(items):
+    """OpenStreetMap place search by NAME for places whose street address no lookup could find (museums, parks, ski areas, shops in new centers).
+    Saves the raw top results for each query; the caller decides which one to trust (name, state, and distance are checked by hand)."""
+    out = {}
+    for n, it in enumerate(items, 1):
+        tried = []
+        for q in it['queries']:
+            qs = urllib.parse.urlencode({'q': q, 'format': 'jsonv2', 'addressdetails': 1, 'limit': 5, 'countrycodes': 'us'})
+            time.sleep(1.1)
+            try:
+                req = urllib.request.Request(f'{NOMINATIM}?{qs}', headers={'User-Agent': NOM_UA, 'Accept-Language': 'en'})
+                res = json.loads(urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'replace'))
+            except Exception as e:  # noqa: BLE001
+                tried.append({'q': q, 'error': type(e).__name__})
+                continue
+            tried.append({'q': q, 'results': [{k: r.get(k) for k in ('name', 'display_name', 'lat', 'lon', 'class', 'type', 'osm_type', 'osm_id', 'importance', 'address')} for r in res]})
+        out[it['k']] = {'match': 'poi_raw', 'tried': tried}
+        if n % 20 == 0:
+            print(f'  place search {n}/{len(items)}', flush=True)
+    return out
+
+
 def geocode_all(items):
     geo = geocode(items)
     def other_side(it):
@@ -357,7 +379,9 @@ def read_all(items):
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     mode = sys.argv[3] if len(sys.argv) > 3 else ''
-    if 'osm' in os.path.basename(src):
+    if 'poi' in os.path.basename(src):
+        mode = '--poi-only'
+    elif 'osm' in os.path.basename(src):
         mode = '--osm-only'
     elif 'geo' in os.path.basename(src):
         mode = '--geo-only'
@@ -365,8 +389,8 @@ def main():
         mode = '--pages-only'
     items = json.load(open(src, encoding='utf-8'))
     with cf.ThreadPoolExecutor(2) as ex:
-        fg = ex.submit(lambda: {} if mode == '--pages-only' else (osm_only(items) if mode == '--osm-only' else geocode_all(items)))
-        fp = ex.submit(lambda: {} if mode in ('--geo-only', '--osm-only') else read_all(items))
+        fg = ex.submit(lambda: {} if mode == '--pages-only' else (poi_only(items) if mode == '--poi-only' else (osm_only(items) if mode == '--osm-only' else geocode_all(items))))
+        fp = ex.submit(lambda: {} if mode in ('--geo-only', '--osm-only', '--poi-only') else read_all(items))
         geo, pages = fg.result(), fp.result()
     res = {}
     stats = {}
@@ -374,7 +398,7 @@ def main():
         k = it['k']
         r = {'geo': geo.get(k, {'match': 'none'})}
         raw, err = pages.get(it['src'], (None, 'not read'))
-        if mode not in ('--geo-only', '--osm-only'):
+        if mode not in ('--geo-only', '--osm-only', '--poi-only'):
             if raw is None:
                 r['page'] = {'ok': False, 'err': err}
             else:
