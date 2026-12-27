@@ -2702,6 +2702,18 @@
       "label": "2425 E Camelback Rd, Phoenix, AZ"
     },
     {
+      "id": "addr:phoenix-symphony-phoenix-75",
+      "name": "Phoenix Symphony",
+      "category": "Sports and Event Tickets",
+      "offer": "50% off tickets (limit four per concert) to Pops and Classics concerts for active military and veterans (call Patron Services to reserve)",
+      "source": "https://phoenixsymphony.org/?p=9110",
+      "quote": "Active Military and Veterans can receive 50% off tickets to Phoenix Symphony Pops and Classics Concerts in Symphony Hall and the Orpheum Theatre. Limit four tickets per concert.",
+      "checked": "2026-12-27",
+      "lat": 33.44904,
+      "lon": -112.07121,
+      "label": "75 North Second Street, Phoenix, AZ"
+    },
+    {
       "id": "addr:phoenix-zoo-phoenix",
       "name": "Phoenix Zoo",
       "category": "Theme Parks and Attractions",
@@ -9470,6 +9482,18 @@
       "label": "317 West Avenue, Rifle, CO"
     },
     {
+      "id": "addr:thornton-carpenter-recreation-center-thornton-11151",
+      "name": "Thornton Carpenter Recreation Center",
+      "category": "Outdoors and Fitness",
+      "offer": "50% off recreation center admission fees for veterans and active military, their spouse and minor children (current military ID required)",
+      "source": "https://www.thorntonco.gov/parks-recreation/recreation-facilities/carpenter-recreation-center",
+      "quote": "Military Discount Any veteran or active member of the United States military, their spouse and minor children will receive a 50% discount on recreation center admission fees.",
+      "checked": "2026-12-27",
+      "lat": 39.89881,
+      "lon": -104.94038,
+      "label": "11151 Colorado Blvd, Thornton, CO"
+    },
+    {
       "osm": "n11643150232",
       "name": "Continental Cleaners",
       "category": "Retail",
@@ -9612,6 +9636,18 @@
       "lat": 41.87912,
       "lon": -72.46401,
       "label": "74 West Road, Ellington, CT"
+    },
+    {
+      "id": "addr:quick-center-for-the-arts-at-fairfield-university-fa-2",
+      "name": "Quick Center for the Arts at Fairfield University",
+      "category": "Sports and Event Tickets",
+      "offer": "50% off the regular ticket price (not on subscriptions or some special events) for active duty and veteran U.S. military personnel and their immediate families",
+      "source": "https://quickcenter.fairfield.edu/box-office/discounts-group-sales/blue-star-theatre",
+      "quote": "Fairfield University has a long-standing commitment to the military personnel in our community, and we warmly welcome you to our theatre. The discount provided is 50% off Regular Ticket Price (not eligible on subscriptions, Open VISIONS Forum, The Met: Live in HD, and NT Live).",
+      "checked": "2026-12-27",
+      "lat": 41.16087,
+      "lon": -73.25393,
+      "label": "1073 North Benson Road, Fairfield, CT"
     },
     {
       "osm": "n7894840814",
@@ -20462,6 +20498,18 @@
       "label": "10 East Main Street, Thurmont, MD"
     },
     {
+      "id": "addr:rebounders-gymnastics-timonium-7",
+      "name": "Rebounders Gymnastics",
+      "category": "Outdoors and Fitness",
+      "offer": "10% military discount for families where a parent or guardian is active or a veteran of any military branch",
+      "source": "https://rebounders.com/registration-membership-policies/",
+      "quote": "We offer a 10% military discount to families that the parent and/or guardian is an active or veteran of any military branch.",
+      "checked": "2026-12-27",
+      "lat": 39.43326,
+      "lon": -76.6261,
+      "label": "7 West Aylesbury Road, Timonium, MD"
+    },
+    {
       "id": "addr:smyth-jewelers-timonium",
       "name": "Smyth Jewelers",
       "category": "Jewelry and Watches",
@@ -28440,6 +28488,18 @@
       "lat": 40.05142,
       "lon": -83.04674,
       "label": "1005 Old Henderson Road, Columbus, OH"
+    },
+    {
+      "id": "addr:national-veterans-memorial-and-museum-columbus-300",
+      "name": "National Veterans Memorial and Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for U.S. military veterans, active-duty military members, and Gold Star families",
+      "source": "https://nationalvmm.org/visit/tickets/",
+      "quote": "National Veterans Memorial & Museum Admission is FREE for U.S. military Veterans, active-duty military members and Gold Star families.",
+      "checked": "2026-12-27",
+      "lat": 39.96129,
+      "lon": -83.00878,
+      "label": "300 West Broad Street, Columbus, OH"
     },
     {
       "osm": "w605599752",
@@ -40860,6 +40920,18 @@
       "lat": 36.8350527,
       "lon": -76.1554829,
       "label": "5000 Corporate Woods Drive, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:studio-110-photography-virginia-beach",
+      "name": "Studio 110 Photography",
+      "category": "Retail",
+      "offer": "Free portrait session on Military Mondays for the men and women who serve in the armed forces (studio is by appointment only)",
+      "source": "https://studio110photography.com/military-mondays-free-portrait/",
+      "quote": "Honoring Our Heroes: Military Mondays - Free Portrait At Studio 110 Photography , we believe in expressing our gratitude and appreciation to the brave men and women who serve in the armed forces.",
+      "checked": "2026-12-27",
+      "lat": 36.82653,
+      "lon": -76.1317,
+      "label": "485 South Independence Blvd, Virginia Beach, VA"
     },
     {
       "osm": "n7946399822",
