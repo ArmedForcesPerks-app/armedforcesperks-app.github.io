@@ -426,6 +426,16 @@ def main():
                 r['page'] = {'ok': True, 'len': len(raw), 'bot': bool(BOT.search(raw[:600])), 'mil': len(MIL.findall(raw)),
                              'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'risk': risk_scan(raw), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
                              'city_on_page': R.norm(it['city']) in nt}
+                if it.get('dump'):
+                    mw, last = [], -10**6
+                    for m in MIL.finditer(raw):
+                        if m.start() - last < 140:
+                            continue
+                        last = m.start()
+                        mw.append(raw[max(0, m.start() - 220):m.end() + 320].replace('\n', ' '))
+                        if len(mw) >= 14:
+                            break
+                    r['page']['milwin'] = mw
         res[k] = r
     ok = sum(1 for r in res.values() if r.get('page', {}).get('ok'))
     mt = sum(1 for r in res.values() if r['geo'].get('match') == 'Match')
