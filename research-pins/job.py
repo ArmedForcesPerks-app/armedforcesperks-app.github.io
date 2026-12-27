@@ -663,10 +663,10 @@ def main():
                     rxx = re.compile(it['dump_rx'], re.I)
                     mw2, last2 = [], -10**6
                     for m in rxx.finditer(raw):
-                        if m.start() - last2 < 60:
+                        if m.start() - last2 < it.get('dump_gap', 60):
                             continue
                         last2 = m.start()
-                        mw2.append(raw[max(0, m.start() - 160):m.end() + 200].replace('\n', ' '))
+                        mw2.append(raw[max(0, m.start() - it.get('dump_before', 160)):m.end() + it.get('dump_after', 200)].replace('\n', ' '))
                         if len(mw2) >= it.get('dump_n', 12):
                             break
                     r['page']['rxwin'] = mw2
