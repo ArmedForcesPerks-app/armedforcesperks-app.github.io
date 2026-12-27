@@ -385,11 +385,13 @@ def main():
         mode = '--osm-only'
     elif 'geo' in os.path.basename(src):
         mode = '--geo-only'
+    elif 'status' in os.path.basename(src):
+        mode = '--status-only'
     elif 'pages' in os.path.basename(src):
         mode = '--pages-only'
     items = json.load(open(src, encoding='utf-8'))
     with cf.ThreadPoolExecutor(2) as ex:
-        fg = ex.submit(lambda: {} if mode == '--pages-only' else (poi_only(items) if mode == '--poi-only' else (osm_only(items) if mode == '--osm-only' else geocode_all(items))))
+        fg = ex.submit(lambda: {} if mode in ('--pages-only', '--status-only') else (poi_only(items) if mode == '--poi-only' else (osm_only(items) if mode == '--osm-only' else geocode_all(items))))
         fp = ex.submit(lambda: {} if mode in ('--geo-only', '--osm-only', '--poi-only') else read_all(items))
         geo, pages = fg.result(), fp.result()
     res = {}
@@ -398,6 +400,21 @@ def main():
         k = it['k']
         r = {'geo': geo.get(k, {'match': 'none'})}
         raw, err = pages.get(it.get('src'), (None, 'not read'))
+        if mode == '--status-only':
+            if raw is None:
+                r['status'] = {'ok': False, 'err': err}
+            else:
+                rx = re.compile(r"(now open|we'?re open|we are open|open (?:daily|today|for the season|every day|7 days)|opening (?:day|date)|opened (?:on|for)|season (?:opens|begins|starts|ends)|reopen\w*|temporarily closed|closed (?:for the (?:season|winter)|until|through|for the year)|snow report|lifts? (?:open|running)|trails? open)", re.I)
+                wins = []
+                for m in rx.finditer(raw):
+                    w = raw[max(0, m.start() - 110):m.end() + 130].replace('\n', ' ')
+                    if not any(w[:60] in x for x in wins):
+                        wins.append(w)
+                    if len(wins) >= 8:
+                        break
+                r['status'] = {'ok': True, 'len': len(raw), 'head': raw[:500].replace('\n', ' '), 'wins': wins}
+            res[k] = r
+            continue
         if mode not in ('--geo-only', '--osm-only', '--poi-only'):
             if raw is None:
                 r['page'] = {'ok': False, 'err': err}
