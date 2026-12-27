@@ -86,6 +86,9 @@ const PLACE_TEXT = {
   nonePlace: 'We couldn’t find that place. Check the spelling, add the state (like Norfolk, VA), or try a ZIP code.',
   military:
     'ZIP codes that start with 09, 340, or 962 to 966 are for APO, FPO, and DPO military mail, so they don’t point to one place. Type the city or town instead.',
+  // Guam's ZIP codes are on the map and so are a few of its stores, so this says "by name" (the app's draft says it doesn't have Guam).
+  overseas:
+    'Near Me finds places by name in the 50 states, Washington, DC, and Puerto Rico. It can’t look up Guam, other U.S. territories, or bases overseas by name. For a territory, try a ZIP code.',
   failed: 'We couldn’t look that up just now. Check your connection and try again.',
 };
 
@@ -907,6 +910,8 @@ async function searchPlace(text) {
       return placeMiss(PLACE_TEXT.military);
     case 'none':
       return placeMiss(kind === 'zip' ? PLACE_TEXT.noneZip : PLACE_TEXT.nonePlace);
+    case 'overseas':
+      return placeMiss(PLACE_TEXT.overseas);
     default:
       // Nothing typed, a single letter, or digits that aren't a ZIP code: back to the box.
       els.placeInput.focus();

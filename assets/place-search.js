@@ -236,6 +236,22 @@ export function statesFor(text) {
   return none;
 }
 
+/**
+ * Words for places this page has no places for: U.S. territories other than Puerto Rico, and the countries where U.S. bases are.
+ * Whole words or phrases, in plain form. They matter only when nothing at all was found, so a real U.S. town with one of these
+ * names (Samoa, CA; Germany, PA; Italy, TX; England, AR) is still found as a place.
+ */
+const OVERSEAS_WORDS = [
+  'guam', 'saipan', 'tinian', 'samoa', 'mariana', 'marianas', 'northern mariana islands', 'virgin islands', 'usvi',
+  'okinawa', 'japan', 'korea', 'germany', 'italy', 'spain', 'england', 'united kingdom', 'bahrain', 'djibouti', 'overseas',
+];
+
+/** Does what was typed name a territory or a place overseas? ("Naples, Italy", "Guam", "okinawa japan") */
+export function isOverseas(text) {
+  const words = ` ${plainWords(text)} `;
+  return OVERSEAS_WORDS.some((w) => words.includes(` ${w} `));
+}
+
 /** APO, FPO and DPO mail codes aren't places. */
 export const isMilitaryMailZip = (zip) => /^(09\d|340|96[2-6])/.test(zip);
 
@@ -249,6 +265,8 @@ const place = (label, lat, lon) => ({ label, lat, lon });
  * something typed: unknown places and odd files come back as a status the page can word.
  *
  *  { status: 'empty' | 'short' | 'badzip' | 'none' | 'military-zip' }
+ *  { status: 'overseas' }                   nothing was found, and the words are a territory (Guam) or a country with
+ *                                           U.S. bases (isOverseas), so "check the spelling" would be the wrong answer
  *  { status: 'found', picks }               picks[0] is the match. With no state typed, the rest are places
  *                                           with the same name in other states, biggest first (for "Not the
  *                                           one you meant?"); with a state typed, only places in that state.
@@ -309,5 +327,6 @@ export async function findPlace(input, loadShard) {
       return { status: 'found', picks: picks.slice(0, 6) };
     }
   }
+  if (result.status === 'none' && isOverseas(q.typed)) return { status: 'overseas' };
   return result;
 }

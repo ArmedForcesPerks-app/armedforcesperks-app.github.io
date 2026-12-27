@@ -418,6 +418,7 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
         await page.fill('#place-input', 'Guam');
         await page.click('#place-go');
         await page.waitForSelector('#place-status[data-tone="problem"]');
+        ok(/^Near Me finds places by name in the 50 states, Washington, DC, and Puerto Rico\./.test((await page.textContent('#place-status')).trim()), `${label}: Guam gets the line about what Near Me finds by name`);
         const miss = await look(page);
         ok(miss.rows === 0 && (await page.isHidden('#list-title')), `${label}: no store list under the message`, `${miss.rows} stores`);
         ok(await page.locator('#near-app[data-nomatch]').count() === 1, `${label}: the page is marked as having no match`);

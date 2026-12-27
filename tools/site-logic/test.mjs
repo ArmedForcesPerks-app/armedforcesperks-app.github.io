@@ -15,7 +15,7 @@ import { byReach, CATEGORY_GROUPS, checkDealsFile, EMPTY_FILTERS, filterDeals, p
 import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
-import { findPlace, isMilitaryMailZip, MAX_TYPED, normalizeName, parseQuery, shardKey, STATE_VIEWS, STATES, statesFor } from '../../assets/place-search.js';
+import { findPlace, isMilitaryMailZip, isOverseas, MAX_TYPED, normalizeName, parseQuery, shardKey, STATE_VIEWS, STATES, statesFor } from '../../assets/place-search.js';
 import { canRemind, fold, reminderFileName, reminderIcs, reminderParts } from '../../assets/reminder.js';
 import { dealPageUrl, dealShareText, reportProblemUrl } from '../../assets/share.js';
 import { orList } from '../../assets/ui.js';
@@ -223,6 +223,34 @@ test('big bases are found by name, ahead of a town that shares it', async () => 
   assert.equal((await find('Oceana')).picks[0].label, 'Oceana, VA', 'the base, not the West Virginia town');
 });
 
+test('a territory or a place overseas gets its own answer, and a real town with that name is still found', async () => {
+  const overseas = [
+    'Guam', 'guam', 'GUAM', 'Hagatna, Guam', 'Saipan', 'Tinian', 'American Samoa', 'Pago Pago, American Samoa', 'Northern Mariana Islands',
+    'Virgin Islands', 'US Virgin Islands', 'St. Thomas, USVI', 'Okinawa', 'Kadena, Okinawa, Japan', 'Japan', 'Seoul, Korea', 'South Korea',
+    'Ramstein, Germany', 'Naples, Italy', 'Rota, Spain', 'Lakenheath, England', 'London, United Kingdom', 'Manama, Bahrain', 'Djibouti',
+    'overseas', 'Overseas bases',
+  ];
+  for (const typed of overseas) assert.equal((await find(typed)).status, 'overseas', typed);
+  // A real town with one of those names wins, with or without its state.
+  for (const [typed, first] of [['Samoa, CA', 'Samoa, CA'], ['Samoa', 'Samoa, CA'], ['Germany, PA', 'Germany, PA'], ['Germany', 'Germany, PA'], ['Italy, TX', 'Italy, TX'], ['Italy', 'Italy, TX'], ['England, AR', 'England, AR'], ['England', 'England, AR']]) {
+    const r = await find(typed);
+    assert.equal(r.status, 'found', typed);
+    assert.equal(r.picks[0].label, first, typed);
+  }
+  // Puerto Rico is on the map (the page's line says so), and other misses still say "check the spelling".
+  assert.equal((await find('San Juan, PR')).status, 'found');
+  assert.equal((await find('Puerto Rico')).status, 'found');
+  for (const typed of ['qwzxv', 'Narnia', 'Paris, France', 'Springfield, Mars']) assert.equal((await find(typed)).status, 'none', typed);
+  // A ZIP code, a state that has no such place, and a half-typed search are never "overseas". (Guam's ZIP codes are on the map.)
+  assert.equal((await find('96910')).status, 'found');
+  assert.equal((await find('00000')).status, 'none');
+  assert.equal((await find('Kittery, VA')).status, 'other-state');
+  assert.equal((await find('1234')).status, 'badzip');
+  // Whole words only.
+  for (const typed of ['Koreatown', 'Samoans', 'Guama', 'Italyville', 'overseer']) assert.equal(isOverseas(typed), false, typed);
+  for (const typed of ['okinawa japan', 'NAPLES, ITALY', 'a  guam   b', 'U.S. Virgin Islands']) assert.equal(isOverseas(typed), true, typed);
+});
+
 test('a name that is not found, or found only in other states, says so', async () => {
   assert.equal((await find('qwzxv')).status, 'none');
   assert.equal((await find('Route 66 and 1234')).status, 'none');
@@ -373,7 +401,7 @@ test('whatever is typed, only a zip/NN.json or name/xx.json file is ever asked f
   ];
   for (const typed of nasty) {
     const r = await find(typed);
-    assert.ok(['found', 'other-state', 'none', 'military-zip', 'short', 'empty', 'badzip'].includes(r.status), typed);
+    assert.ok(['found', 'other-state', 'none', 'overseas', 'military-zip', 'short', 'empty', 'badzip'].includes(r.status), typed);
     for (const p of r.picks ?? []) assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lon) && typeof p.label === 'string' && p.label.length <= 80, typed);
   }
   assert.ok(asked.length > 0);
@@ -489,6 +517,8 @@ test('a search that finds no place hides the stores of the place before it, and 
   assert.match(near, /case 'other-state':[\s\S]*?return placeMiss\(`We couldn’t find that place in/);
   assert.match(near, /case 'military-zip':\s*return placeMiss\(PLACE_TEXT\.military\);/);
   assert.match(near, /case 'none':\s*return placeMiss\(/);
+  assert.match(near, /case 'overseas':\s*return placeMiss\(PLACE_TEXT\.overseas\);/);
+  assert.match(near, /overseas:\s*'Near Me finds places by name in the 50 states, Washington, DC, and Puerto Rico\. It can’t look up Guam, other U\.S\. territories, or bases overseas by name\. For a territory, try a ZIP code\.'/);
   assert.match(near, /default:[\s\S]*?return placeProblem\(PLACE_TEXT\[result\.status\]/);
   // A miss hides the list (and the picked store, and the Military places box through the style sheet); the map stays.
   assert.match(near, /const showList = ready && !!listCenter && !noMatch;/);
