@@ -1898,6 +1898,18 @@
       "label": "5102 W Pauline Whitaker Pkwy, Rogers, AR"
     },
     {
+      "id": "addr:russellville-massage-clinic-russellville",
+      "name": "Russellville Massage Clinic",
+      "category": "Health",
+      "offer": "20% off all regular-price massage services for service members and students; bring a valid ID to check out (can't be combined with other discounts)",
+      "source": "https://www.massagebook.com/therapists/RussellvilleMassageClinic",
+      "quote": "To show appreciation for our service members and students, we offer a 20% discount on all regular-price massage services. Bring a valid ID to check out and enjoy the savings.",
+      "checked": "2026-12-27",
+      "lat": 35.28118,
+      "lon": -93.12673,
+      "label": "601 E Parkway Dr, Russellville, AR"
+    },
+    {
       "id": "addr:carevet-of-springdale-springdale",
       "name": "CareVet of Springdale",
       "category": "Pets",
@@ -3218,6 +3230,18 @@
       "label": "6745 S Harl Ave, Tempe, AZ"
     },
     {
+      "id": "addr:stormies-massage-llc-tempe",
+      "name": "Stormie's Massage LLC",
+      "category": "Personal Care",
+      "offer": "10% discount for active military, veterans, and spouses (and new clients)",
+      "source": "https://stormiesmassage.glossgenius.com/about",
+      "quote": "10% Discount for active military, veterans + spouses and new clients.",
+      "checked": "2026-12-27",
+      "lat": 33.33462,
+      "lon": -111.91123,
+      "label": "9030 S. McClintock Dr, Suite 105, Tempe, AZ"
+    },
+    {
       "osm": "n319993485",
       "name": "YC's Mongolian Grill",
       "category": "Food and Restaurants",
@@ -4464,6 +4488,18 @@
       "lat": 32.81342,
       "lon": -116.94234,
       "label": "1150 Greenfield Dr, El Cajon, CA"
+    },
+    {
+      "id": "addr:just-b-massage-and-reiki-el-cajon",
+      "name": "Just B Massage and Reiki",
+      "category": "Personal Care",
+      "offer": "Discounted custom therapeutic massage for medical, first responder, and military clients (no amount listed, ask for the amount)",
+      "source": "https://www.massagebook.com/therapists/just-b-massage-and-reiki/services",
+      "quote": "Custom Therapeutic massage- Medical/First Responder/Military Discount View Deal View details Relaxtion focused or injury relieving.",
+      "checked": "2026-12-27",
+      "lat": 32.82414,
+      "lon": -116.91295,
+      "label": "12970 Highway 8 Business, Suite 122, El Cajon, CA"
     },
     {
       "id": "addr:rancho-san-diego-eyestyles-el-cajon",
@@ -8510,6 +8546,18 @@
       "label": "9609 E County Line Rd, Centennial, CO"
     },
     {
+      "id": "addr:balance-bodyworks-llc-colorado-city",
+      "name": "Balance Bodyworks LLC",
+      "category": "Health",
+      "offer": "20% off for veterans with a veteran ID or proof of service, applied at checkout (do not prepay)",
+      "source": "https://www.massagebook.com/therapists/teresa-rankin/services",
+      "quote": "20% discount available for Veterans of our Country! Veteran ID or proof of service is required to qualify. Discount applied at checkout. DO NOT PREPAY.",
+      "checked": "2026-12-27",
+      "lat": 37.94571,
+      "lon": -104.83662,
+      "label": "4491 Bent Brothers Blvd, Suite B, Colorado City, CO"
+    },
+    {
       "id": "addr:10th-planet-jiu-jitsu-colorado-springs-colorado-springs",
       "name": "10th Planet Jiu Jitsu Colorado Springs",
       "category": "Outdoors and Fitness",
@@ -10958,6 +11006,18 @@
       "label": "107 Bridge Street, Bradenton Beach, FL"
     },
     {
+      "id": "addr:mica-wellness-center-brandon",
+      "name": "Mica Wellness Center",
+      "category": "Personal Care",
+      "offer": "Special promotional price on a 60- or 90-minute deep tissue, Swedish, or relaxation massage for veterans (also first responders, teachers, and retired seniors 67+)",
+      "source": "https://www.massagebook.com/therapists/MicaWellnessCenter/services",
+      "quote": "Special Promotional Price Available for First Responders, Veterans, Teachers, and Retired Senior Citizens (67+) on a fixed income.",
+      "checked": "2026-12-27",
+      "lat": 27.93403,
+      "lon": -82.29951,
+      "label": "1111 Oakfield Dr, Suite 115H, Brandon, FL"
+    },
+    {
       "id": "addr:russells-western-wear-brooksville",
       "name": "Russell's Western Wear",
       "category": "Clothing and Shoes",
@@ -11604,6 +11664,18 @@
       "lat": 30.40155,
       "lon": -86.98693,
       "label": "5701 Gulf Breeze Parkway, Gulf Breeze, FL"
+    },
+    {
+      "id": "addr:proper-hair-llc-gulf-breeze",
+      "name": "Proper Hair LLC",
+      "category": "Personal Care",
+      "offer": "Men's Military Discounted Haircut for active duty and prior service members: $30+ (25+ minutes), instead of $35+ for the precision haircut",
+      "source": "https://properhair.glossgenius.com/services",
+      "quote": "Mens Military Discounted Haircut Select Discounted rate for active duty/prior service members 2 options Price: $30+ Duration: 25+ min",
+      "checked": "2026-12-27",
+      "lat": 30.35733,
+      "lon": -87.16259,
+      "label": "913 Gulf Breeze Pkwy, Unit 22, Gulf Breeze, FL"
     },
     {
       "id": "addr:american-stone-and-tiles-hernando",
@@ -12516,6 +12588,18 @@
       "lat": 28.22552,
       "lon": -80.71465,
       "label": "8225 North Wickham Road, Melbourne, FL"
+    },
+    {
+      "id": "addr:healing-hands-massage-therapy-melbourne",
+      "name": "Healing Hands Massage Therapy",
+      "category": "Personal Care",
+      "offer": "Heroes massage rate for active-duty military and disabled veterans (also nurses, K-12 teachers, law enforcement, and firefighters); show your service ID or badge",
+      "source": "https://www.massagebook.com/therapists/hhmtus/services",
+      "quote": "Show me your Service ID / Badge / Lic. etc.. and save! [ACTIVE Duty] Nurses / Military / K-12 Teachers / Law Enforcement / Firefighters / and DISABLED Veterans.",
+      "checked": "2026-12-27",
+      "lat": 28.22796,
+      "lon": -80.67819,
+      "label": "3270 Suntree Blvd, Suite 1130, Melbourne, FL"
     },
     {
       "id": "addr:on-the-edge-rock-climbing-melbourne",
@@ -13946,6 +14030,18 @@
       "label": "875 62nd Ave NE, St. Petersburg, FL"
     },
     {
+      "id": "addr:peaceful-warriors-wellness-center-st-petersburg",
+      "name": "Peaceful Warriors Wellness Center",
+      "category": "Personal Care",
+      "offer": "Discounted therapeutic massage for all military, law enforcement, fire, EMS, and PSTA employees; verify on request (prices are on the page)",
+      "source": "https://www.massagebook.com/therapists/PeacefulWarriorsWellnessCenter/services",
+      "quote": "Therapeutic Massage - First Responders and PSTA Employees Discount View details All Military, LEO, FD, EMS & PSTA Employees - must verify upon request.",
+      "checked": "2026-12-27",
+      "lat": 27.79137,
+      "lon": -82.70005,
+      "label": "2150 49th Street North, Suite B, St. Petersburg, FL"
+    },
+    {
       "id": "addr:scuba-host-st-petersburg",
       "name": "SCUBA Host",
       "category": "Outdoors and Fitness",
@@ -14568,6 +14664,18 @@
       "lat": 34.11122,
       "lon": -84.23684,
       "label": "1360 Union Hill Road, Alpharetta, GA"
+    },
+    {
+      "id": "addr:divineitouch-massage-suite-alpharetta",
+      "name": "DivineiTouch Massage Suite",
+      "category": "Personal Care",
+      "offer": "$15 off through the Community Appreciation Discount for seniors (65+), veterans, and first responders; valid ID at checkout",
+      "source": "https://www.massagebook.com/therapists/TheDivineTouch",
+      "quote": "As a thank you to those who serve and support our community, I proudly offer a $15 Community Appreciation Discount for seniors (65+), veterans, and first responders with valid ID at checkout.",
+      "checked": "2026-12-27",
+      "lat": 34.08721,
+      "lon": -84.26647,
+      "label": "5530 Windward Pkwy, Suite 400e, Suite 110, Alpharetta, GA"
     },
     {
       "id": "addr:iron-horse-bjj-alpharetta",
@@ -15818,6 +15926,18 @@
       "label": "11262 Ford Avenue, Richmond Hill, GA"
     },
     {
+      "id": "addr:balance-and-release-rincon",
+      "name": "Balance and Release",
+      "category": "Personal Care",
+      "offer": "Thank You For Your Service one-hour massage for active and retired military and first responders, $70; ID required at time of service",
+      "source": "https://balanceandrelease.glossgenius.com/services",
+      "quote": "Thank You For Your Service Select Active And Retired Military and First Responders one hour massage. Id required at time of service. Price: $70 Duration: 60 min",
+      "checked": "2026-12-27",
+      "lat": 32.27056,
+      "lon": -81.22218,
+      "label": "812 Towne Park Dr, Suite 400, Rincon, GA"
+    },
+    {
       "id": "addr:empire-gym-rincon",
       "name": "Empire Gym",
       "category": "Outdoors and Fitness",
@@ -16202,6 +16322,18 @@
       "label": "1910 Eagle Dr, Woodstock, GA"
     },
     {
+      "id": "addr:knead-massage-therapy-adel",
+      "name": "Knead Massage Therapy",
+      "category": "Personal Care",
+      "offer": "$15 off a 60-, 90-, or 120-minute custom therapeutic massage for military and first responders (current or former); proof of service on the first appointment",
+      "source": "https://www.massagebook.com/therapists/KneadMassageTherapy/services",
+      "quote": "Military and First Responders Special View details Thank you for your service! Choose a 60, 90 or 120 minute Custom Therapeutic Massage at a $15 discount. (Valid for those currently or formerly serving - law enforcement, fire department and EMT; proof of service needed on first appointment).",
+      "checked": "2026-12-27",
+      "lat": 41.61527,
+      "lon": -94.01619,
+      "label": "309 S 7th Street, Suite A, Adel, IA"
+    },
+    {
       "id": "addr:reiman-gardens-ames",
       "name": "Reiman Gardens",
       "category": "Theme Parks and Attractions",
@@ -16224,6 +16356,18 @@
       "lat": 41.68947,
       "lon": -93.60111,
       "label": "7050 Northeast 14th Street, Ankeny, IA"
+    },
+    {
+      "id": "addr:salty-hair-co-boone",
+      "name": "Salty Hair Co.",
+      "category": "Personal Care",
+      "offer": "Military and first responders: a haircut for $29 (no shampoo) or $33 (with shampoo and hot towels); the page calls it a $5 discount",
+      "source": "https://saltyhairco.glossgenius.com/services",
+      "quote": "Haircut-Military & First Responders Select We appreciate your service. $5 discount. Either $29 with no shampoo or $33 with shampoo & hot towels. Price: $29+ Duration: 30 min",
+      "checked": "2026-12-27",
+      "lat": 42.063,
+      "lon": -93.88108,
+      "label": "722 Keeler St, Boone, IA"
     },
     {
       "id": "addr:hanson-chiropractic-cedar-falls",
@@ -19466,6 +19610,18 @@
       "label": "4089 Iron Works Parkway, Lexington, KY"
     },
     {
+      "id": "addr:wildflower-massage-therapy-lexington",
+      "name": "Wildflower Massage Therapy",
+      "category": "Personal Care",
+      "offer": "15% off 60- and 90-minute massages for military and first responders with ID at checkout (60 minutes $98, 90 minutes $136)",
+      "source": "https://wildflowermassagelex.glossgenius.com/services",
+      "quote": "Military & First Responder - 60 Min Select $50.00 deposit required 15% off with presentation of ID at checkout - 60 minutes of bodywork tailored to your preferences and the needs of your body.",
+      "checked": "2026-12-27",
+      "lat": 37.98996,
+      "lon": -84.51391,
+      "label": "3493 Lansdowne Drive, Suite 5, Lexington, KY"
+    },
+    {
       "id": "addr:frazier-kentucky-history-museum-louisville",
       "name": "Frazier Kentucky History Museum",
       "category": "Theme Parks and Attractions",
@@ -21194,6 +21350,18 @@
       "label": "11105 Resort Rd, Ellicott City, MD"
     },
     {
+      "id": "addr:the-rest-stop-therapeutic-massage-and-bodywork-ellicott",
+      "name": "The Rest Stop Therapeutic Massage & Bodywork",
+      "category": "Personal Care",
+      "offer": "Every Wednesday: 15% off total spa services for current teachers, doctors, nurses, EMTs, military, and law enforcement; valid ID required",
+      "source": "https://thereststop.glossgenius.com/about",
+      "quote": "Every Wednesday, we offer a 15% discount on Spa services total for CURRENT teachers, doctors, nurses, EMT's, military and law enforcement. Thank you to our community partners. *A valid ID is required to receive this offer.",
+      "checked": "2026-12-27",
+      "lat": 39.24311,
+      "lon": -76.83511,
+      "label": "5084 Dorsey Hall Drive, Suite 105, Ellicott City, MD"
+    },
+    {
       "id": "addr:touched-by-sharron-ellicott-city",
       "name": "Touched by Sharron",
       "category": "Health",
@@ -21420,6 +21588,18 @@
       "lat": 39.09565,
       "lon": -76.83874,
       "label": "9636 Fort Meade Rd, Laurel, MD"
+    },
+    {
+      "id": "addr:california-total-body-massage-leonardtown",
+      "name": "California Total Body Massage",
+      "category": "Personal Care",
+      "offer": "10% off for active duty or retired military; text the therapist to schedule, and do not prepay (prepaying loses the discount)",
+      "source": "https://www.massagebook.com/therapists/california-total-body-massage",
+      "quote": "* If you are military- active duty or retired, please text me to schedule, so you receive 10% off. If you prepay, you loose the discount.",
+      "checked": "2026-12-27",
+      "lat": 38.30276,
+      "lon": -76.64168,
+      "label": "23000 Moakley Street, Suite 203-C, Leonardtown, MD"
     },
     {
       "id": "addr:patuxent-river-naval-air-museum-lexington-park",
@@ -21902,6 +22082,18 @@
       "label": "4316 Baldwin Rd, Auburn Hills, MI"
     },
     {
+      "id": "addr:invigorating-touch-llc-battle-creek",
+      "name": "Invigorating Touch LLC",
+      "category": "Personal Care",
+      "offer": "$15 off your choice of massage through the Military Discount promotion; it requires prepayment, and restrictions may apply (see Promotion Details)",
+      "source": "https://www.massagebook.com/InvigoratingTouchLLC/massage/deals/Military-Discount/161121",
+      "quote": "Military Discount Offer ends Dec 31, 2050 As a thank you for your services, we would like to offer you $15 off your choice of massage.",
+      "checked": "2026-12-27",
+      "lat": 42.29749,
+      "lon": -85.22301,
+      "label": "1346 W Columbia Ave, Suite 205, Battle Creek, MI"
+    },
+    {
       "id": "addr:michigan-flight-museum-belleville",
       "name": "Michigan Flight Museum",
       "category": "Theme Parks and Attractions",
@@ -22236,6 +22428,30 @@
       "lat": 42.44209,
       "lon": -85.42208,
       "label": "6865 W Hickory Road, Hickory Corners, MI"
+    },
+    {
+      "id": "addr:ideal-bodyworks-massage-llc-holland",
+      "name": "Ideal Bodyworks Massage LLC",
+      "category": "Personal Care",
+      "offer": "Discounted massage for seniors 60+ and for veterans who have served or are serving in the armed forces; present proof of age or military ID",
+      "source": "https://www.massagebook.com/therapists/IdealBodyworks/services",
+      "quote": "This Discounted massage is for Seniors age 60yrs and older, It is also intended for Veterans who have actively served or are serving in the armed forces, please present proof of age or military ID for this discount.",
+      "checked": "2026-12-27",
+      "lat": 42.78326,
+      "lon": -86.08091,
+      "label": "603 E 16th St, Suite 240, Holland, MI"
+    },
+    {
+      "id": "addr:the-healing-toadstool-pllc-holland",
+      "name": "The Healing Toadstool, PLLC",
+      "category": "Personal Care",
+      "offer": "Discounted massage for seniors 60+ and for veterans who have served or been discharged from active or reserve duty; present proof of age or military ID",
+      "source": "https://www.massagebook.com/therapists/TheHealingToadstoolPLLC/services",
+      "quote": "This Discounted massage is for Seniors age 60yrs and older, It is also intended for Veterans who have actively served or have been discharged from active or reserve duty. Please present proof of age or military ID for this discount.",
+      "checked": "2026-12-27",
+      "lat": 42.7904,
+      "lon": -86.07655,
+      "label": "720 E. 8th Street, Suite 1, Holland, MI"
     },
     {
       "id": "addr:american-flooring-holt",
@@ -22728,6 +22944,18 @@
       "lat": 44.77177,
       "lon": -85.50126,
       "label": "5872 US-31 North, Williamsburg, MI"
+    },
+    {
+      "id": "addr:blissful-journey-massage-woodhaven",
+      "name": "Blissful Journey Massage",
+      "category": "Personal Care",
+      "offer": "Service member massage for veterans, police, nurses, EMS, and firefighters: 60 minutes $70 (regular $80), 90 minutes $110 (regular $120)",
+      "source": "https://blissfuljourneymassage.glossgenius.com/services",
+      "quote": "SERVICE MEMBER 60 Minute Massage VETERANS/POLICE/NURSES/EMS/FIREFIGHTERS $70 60 min select 60 Minute Massage $80 60 min select SERVICE MEMBER 90 Minute Massage VETERANS/POLICE/FIREFIGHTER/NURSES/EMS $110 90 min select 90 Minute Massage $120",
+      "checked": "2026-12-27",
+      "lat": 42.14285,
+      "lon": -83.22619,
+      "label": "22713 Allen Rd, Suite 39, Woodhaven, MI"
     },
     {
       "id": "addr:wyandotte-chiropractic-clinic-wyandotte",
@@ -24278,6 +24506,18 @@
       "label": "1323 Big Bend Blvd, Richmond Heights, MO"
     },
     {
+      "id": "addr:mayday-massage-llc-saint-peters",
+      "name": "Mayday Massage LLC",
+      "category": "Personal Care",
+      "offer": "Military Discount massage (Swedish, deep tissue, sports, prenatal, MFR, or lymphatic drainage): 60 minutes $70, 90 minutes $100, 120 minutes $140",
+      "source": "https://www.massagebook.com/therapists/MaydaymassageLLC/services",
+      "quote": "Military Discount View details Swedish, deep tissue, sports, prenatal, MFR, or lymphatic drain . 60min $70 90min $100 120min $140",
+      "checked": "2026-12-27",
+      "lat": 38.75219,
+      "lon": -90.5502,
+      "label": "1600 Heritage Landing, #111, Saint Peters, MO"
+    },
+    {
       "osm": "w547988354",
       "name": "Renaissance Plastic Surgery",
       "category": "Health",
@@ -25250,6 +25490,18 @@
       "label": "6500 South New Hope Road, Belmont, NC"
     },
     {
+      "id": "addr:willow-tree-massage-and-wellness-belville",
+      "name": "Willow Tree Massage & Wellness",
+      "category": "Personal Care",
+      "offer": "15% off massage for military, veterans, and first responders (law enforcement, EMS, and fire); valid ID required at time of service",
+      "source": "https://www.massagebook.com/therapists/willow-tree-massage-wellness/services",
+      "quote": "Military/ First Responders/Law Enforcement Massage 15% Off View details Thank You all for your service!! This Massage will be customized to meet your needs, MILITARY/FIRST RESPONDERS ( VALID ID REQUIRED AT TIME OF SERVICE)",
+      "checked": "2026-12-27",
+      "lat": 34.21786,
+      "lon": -78.0228,
+      "label": "143 Poole Road, Unit E, Belville, NC"
+    },
+    {
       "osm": "n10083937600",
       "name": "Fit4Life Cameron",
       "category": "Outdoors and Fitness",
@@ -25682,6 +25934,18 @@
       "label": "6415 Camden Rd, Fayetteville, NC"
     },
     {
+      "id": "addr:love-tonya-wellness-fayetteville",
+      "name": "Love, Tonya Wellness",
+      "category": "Personal Care",
+      "offer": "Local Hero Special massage (60 minutes) for active and retired military, spouses, pastors, firefighters, teachers, EMTs, and nurses (price is on the page)",
+      "source": "https://www.massagebook.com/therapists/love-tonya-wellness/services",
+      "quote": "Local Hero Special View details This one’s for our everyday heroes: active and retired military, hardworking spouses, pastors, firefighters, teachers, EMTs, and nurses.",
+      "checked": "2026-12-27",
+      "lat": 35.05357,
+      "lon": -78.88101,
+      "label": "308 Hay Street, Suite C, Fayetteville, NC"
+    },
+    {
       "id": "addr:revels-chiropractic-fayetteville",
       "name": "Revels Chiropractic",
       "category": "Health",
@@ -25728,6 +25992,18 @@
       "lat": 35.33571,
       "lon": -81.86971,
       "label": "269 W Main Street, Forest City, NC"
+    },
+    {
+      "id": "addr:sja-bodywork-fuquay-varina",
+      "name": "SJA Bodywork",
+      "category": "Personal Care",
+      "offer": "Military Member Massage for veterans and active military: a custom massage at a discounted rate with all add-ons included free",
+      "source": "https://www.massagebook.com/therapists/sja-bodywork/services",
+      "quote": "Military Member Massage- Veterans and Active Military View details Custom Massage at a discounted rate. All add-ons included for free.",
+      "checked": "2026-12-27",
+      "lat": 35.61654,
+      "lon": -78.73462,
+      "label": "2912 N. Main St, #116, Suite 6, Fuquay-Varina, NC"
     },
     {
       "id": "addr:fit4life-garner",
@@ -26208,6 +26484,18 @@
       "lat": 35.25643,
       "lon": -78.96584,
       "label": "6791 Overhills Rd, Spring Lake, NC"
+    },
+    {
+      "id": "addr:body-and-soul-massage-and-bodywork-therapy-statesville",
+      "name": "Body & Soul Massage and Bodywork Therapy",
+      "category": "Personal Care",
+      "offer": "20% off for military (active or veteran), law enforcement, and firefighters; ID required (listed under the shop's Special Offers)",
+      "source": "https://www.massagebook.com/therapists/BodySoulMassageTherapy",
+      "quote": "20% off to all Law Enforcement, Firefighters, and Military (Active/Veteran) ID Required",
+      "checked": "2026-12-27",
+      "lat": 35.81777,
+      "lon": -80.83113,
+      "label": "276 Old Mocksville Road, Suite 600, Statesville, NC"
     },
     {
       "id": "addr:sugar-mountain-resort-sugar-mountain",
@@ -27384,6 +27672,18 @@
       "lat": 38.94646,
       "lon": -74.90816,
       "label": "1430 Texas Ave, Cape May, NJ"
+    },
+    {
+      "id": "addr:thompsons-barber-beauty-shop-cape-may-court-house",
+      "name": "Thompson's Barber Beauty Shop",
+      "category": "Personal Care",
+      "offer": "$3 off haircuts (listed at $45) for seniors, military, and active duty customers",
+      "source": "https://thompsonsbarberbeautyshop.glossgenius.com/services",
+      "quote": "Any type of Fade/Taper, Shear work, line up & mustache only -$3 off for Senior, military, and active duty customers Price: $45 Duration: 30 min",
+      "checked": "2026-12-27",
+      "lat": 39.08037,
+      "lon": -74.8247,
+      "label": "108 S Main St, Cape May Court House, NJ"
     },
     {
       "id": "addr:mkperformance-cherry-hill",
@@ -33050,6 +33350,18 @@
       "label": "1986 Lincoln Way E, Chambersburg, PA"
     },
     {
+      "id": "addr:andrew-cuts-barber-shop-collegeville",
+      "name": "Andrew Cuts Barber Shop",
+      "category": "Personal Care",
+      "offer": "Discounted haircut for military, police, and veterans: $33 (30 minutes); haircut and beard for military and police: $40 (40 minutes)",
+      "source": "https://andrewcuts.glossgenius.com/services",
+      "quote": "Haircut Military, Police & Veteran Select Discounted haircut for military, police, and veterans Price: $33 Duration: 30 min Haircut + Beard Military, Police Select Price: $40 Duration: 40 min",
+      "checked": "2026-12-27",
+      "lat": 40.22762,
+      "lon": -75.4534,
+      "label": "651 Gravel Pike, Collegeville, PA"
+    },
+    {
       "id": "addr:the-barn-yard-indoor-playground-collegeville",
       "name": "The Barn Yard Indoor Playground",
       "category": "Entertainment",
@@ -34044,6 +34356,18 @@
       "lat": 40.45215,
       "lon": -80.00349,
       "label": "1 Allegheny Ave, Pittsburgh, PA"
+    },
+    {
+      "id": "addr:lr-fades-pittsburgh",
+      "name": "LR Fades",
+      "category": "Personal Care",
+      "offer": "$2 off men's haircuts (listed at $27 and $32) for military and first responders",
+      "source": "https://lrfades.glossgenius.com/services",
+      "quote": "Men's Haircut Select A classic cut tailored to your style and preferences. Includes cut, quick wash to remove loose hair and style. Ages 11+ *$2 off for military and first responders Price: $27 Duration: 25 min",
+      "checked": "2026-12-27",
+      "lat": 40.53339,
+      "lon": -80.06,
+      "label": "495 Lowries Run Road, Pittsburgh, PA"
     },
     {
       "osm": "w282628116",
@@ -35906,6 +36230,18 @@
       "label": "3801 S Western Ave, Sioux Falls, SD"
     },
     {
+      "id": "addr:unwind-bodywork-llc-sioux-falls",
+      "name": "Unwind Bodywork LLC",
+      "category": "Personal Care",
+      "offer": "15% off a 60- or 90-minute therapeutic (Swedish or deep tissue) or Thai massage for those currently serving or who have served",
+      "source": "https://www.massagebook.com/therapists/unwind-bodywork-llc/services",
+      "quote": "Military Discount View details As a thank you for currently serving or having served our country, 15% off your choice of either a 60 or 90 minute massage.",
+      "checked": "2026-12-27",
+      "lat": 43.5062,
+      "lon": -96.72991,
+      "label": "408 W Lotta St, Suite 4, Sioux Falls, SD"
+    },
+    {
       "id": "addr:washington-pavilion-sioux-falls",
       "name": "Washington Pavilion",
       "category": "Theme Parks and Attractions",
@@ -35928,6 +36264,18 @@
       "lat": 43.52126,
       "lon": -96.83437,
       "label": "West 32nd Street, Sioux Falls, SD"
+    },
+    {
+      "id": "addr:peak-performance-massage-spearfish",
+      "name": "Peak Performance Massage",
+      "category": "Personal Care",
+      "offer": "20% off listed 60-, 90-, and 120-minute massages for medical, military, police, and firefighters; show ID at the first session",
+      "source": "https://peakperformance.glossgenius.com/services",
+      "quote": "Medical,Military, Police, and firefighters ALWAYS enjoy 20% off! Must show appropriate ID at time of first session!",
+      "checked": "2026-12-27",
+      "lat": 44.51816,
+      "lon": -103.88895,
+      "label": "3105 West Fairgrounds Loop, Suite 5, Spearfish, SD"
     },
     {
       "id": "addr:macs-hardware-watertown",
@@ -35964,6 +36312,18 @@
       "lat": 35.62562,
       "lon": -86.34119,
       "label": "132 Matt Drive, Bell Buckle, TN"
+    },
+    {
+      "id": "addr:identity-barbering-lounge-brentwood",
+      "name": "Identity Barbering Lounge",
+      "category": "Personal Care",
+      "offer": "15% off haircuts (men's haircut listed at $45) for seniors and military",
+      "source": "https://identitybarberinglounge.glossgenius.com/services",
+      "quote": "Men’s Haircut Select Consultation, custom haircut, hot lather shave on back of neck, steamed hot towel, blow dry & style *Senior & military discount of 15% available Price: $45 Duration: 30 min",
+      "checked": "2026-12-27",
+      "lat": 36.03648,
+      "lon": -86.8011,
+      "label": "18 Cadillac Drive, Studio 24, Brentwood, TN"
     },
     {
       "osm": "w122697233",
@@ -37862,6 +38222,18 @@
       "label": "1801 Decker Dr, Baytown, TX"
     },
     {
+      "id": "addr:myofascial-kneads-massage-bedford",
+      "name": "Myofascial Kneads Massage",
+      "category": "Personal Care",
+      "offer": "Military Special 60-minute massage when pre-booked monthly (the page names the Bedford and Fort Worth locations); the price is on the page",
+      "source": "https://www.massagebook.com/therapists/MyofascialKneadsMassage/services",
+      "quote": "MILITARY SPECIAL- When pre-booked monthly at Bedford & Ft. Worth Location View details A massage which is offered with the goal of obtaining a therapeutic benefit.",
+      "checked": "2026-12-27",
+      "lat": 32.83742,
+      "lon": -97.14397,
+      "label": "1501 Airport Fwy, Suite 207, Bedford, TX"
+    },
+    {
       "id": "addr:crossfit-central-houston-bellaire",
       "name": "CrossFit Central Houston",
       "category": "Outdoors and Fitness",
@@ -37932,6 +38304,18 @@
       "lat": 32.28564,
       "lon": -99.82766,
       "label": "133 N William Street, Buffalo Gap, TX"
+    },
+    {
+      "id": "addr:resilient-therapeutic-massage-bulverde",
+      "name": "Resilient Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "10% off for active, reserve, retired, and veteran military (also firefighters, police, and EMS)",
+      "source": "https://www.massagebook.com/therapists/ResilientTherapeuticMassage",
+      "quote": "*Military ( Reserve, Active, Retired, Veteran ) and emergency service workers ( Firefighter, Police, EMS ) always receive 10% off !!",
+      "checked": "2026-12-27",
+      "lat": 29.74241,
+      "lon": -98.44055,
+      "label": "2877 Bulverde Road, Suite 105, Bulverde, TX"
     },
     {
       "id": "addr:burleson-recreation-center-brick-burleson",
@@ -38556,6 +38940,18 @@
       "lat": 31.83354,
       "lon": -106.54023,
       "label": "6633 N Mesa St, El Paso, TX"
+    },
+    {
+      "id": "addr:selflove-wellness-spa-el-paso",
+      "name": "SelfLove Wellness Spa",
+      "category": "Personal Care",
+      "offer": "Free add-on (cupping, hot stones on the back, or deep muscle therapy) with a Swedish or deep tissue massage for military; show proof of military ID on the day of service",
+      "source": "https://www.massagebook.com/therapists/SelfLoveWellnessSpa/services",
+      "quote": "Military Appreciation Deal View details Enjoy a swedish or deep tissue massage with a Free add on of cupping, hot stones on back or deep muscle therapy. **Day of service, must show proof of military ID for Free add on**",
+      "checked": "2026-12-27",
+      "lat": 31.79171,
+      "lon": -106.40062,
+      "label": "6500 Boeing Dr, Suite T-5, El Paso, TX"
     },
     {
       "id": "addr:snooze-mattress-wellness-el-paso",
@@ -39816,6 +40212,18 @@
       "lat": 31.11716,
       "lon": -97.72763,
       "label": "117 N 8th St, Killeen, TX"
+    },
+    {
+      "id": "addr:unguento-massage-therapy-killeen",
+      "name": "Ungüento Massage Therapy",
+      "category": "Personal Care",
+      "offer": "Exclusive military rates on a 60-minute hot stone and cupping therapeutic massage for those who serve; $30 deposit required",
+      "source": "https://debora.glossgenius.com/services",
+      "quote": "Offer Military Members & Their Fam Select $30.00 deposit required Benefit from a personalized therapeutic massage catered to your needs, with exclusive military rates for those who serve our country.",
+      "checked": "2026-12-27",
+      "lat": 31.0725,
+      "lon": -97.73921,
+      "label": "1200 E Stan Schlueter Loop, Suite 102, Killeen, TX"
     },
     {
       "id": "addr:showroom-windows-and-doors-lakeway",
@@ -44906,6 +45314,18 @@
       "label": "4921 George Washington Memorial Highway, Yorktown, VA"
     },
     {
+      "id": "addr:santi-massage-and-natural-wellness-yorktown",
+      "name": "Santi-Massage & Natural Wellness",
+      "category": "Personal Care",
+      "offer": "15% military discount (can't be combined with promotional offers or current discounted services)",
+      "source": "https://www.massagebook.com/therapists/ExperienceSanti",
+      "quote": "DISCOUNTS 15% Military discount-May not be combined with promotional offers or current discounted services.",
+      "checked": "2026-12-27",
+      "lat": 37.1598,
+      "lon": -76.46357,
+      "label": "5629 George Washington Memorial Hwy, Suite C, Yorktown, VA"
+    },
+    {
       "osm": "w370113555",
       "name": "Victory Family YMCA",
       "category": "Outdoors and Fitness",
@@ -45096,6 +45516,18 @@
       "lat": 48.7943,
       "lon": -122.48608,
       "label": "4225 Meridian St, Bellingham, WA"
+    },
+    {
+      "id": "addr:straight-edge-barber-co-bellingham",
+      "name": "Straight Edge Barber Co.",
+      "category": "Personal Care",
+      "offer": "Military veterans and first responders: a 30-minute haircut for $30 instead of $35",
+      "source": "https://straightedgebarberco.glossgenius.com/services",
+      "quote": "Military & First Responders Select (Discounted price for all military veterans and first responders) Includes any haircut of your choice, eyebrow and ear hair trim, finished with a straight razor lineup Price: $30 Duration: 30 min",
+      "checked": "2026-12-27",
+      "lat": 48.79513,
+      "lon": -122.48753,
+      "label": "127 W Kellogg Rd, Bellingham, WA"
     },
     {
       "osm": "n5219922722",
@@ -46980,6 +47412,18 @@
       "lat": 42.71588,
       "lon": -88.98182,
       "label": "3136 Humes Rd, Janesville, WI"
+    },
+    {
+      "id": "addr:wicked-fades-barbershop-janesville",
+      "name": "Wicked Fades Barbershop",
+      "category": "Personal Care",
+      "offer": "Discounts for military members, first responders, and educators (no amount listed, ask the shop for the amount)",
+      "source": "https://wickedfadesbarbershop.glossgenius.com/about",
+      "quote": "I proudly offer discounts for military members, first responders, and educators.",
+      "checked": "2026-12-27",
+      "lat": 42.72224,
+      "lon": -88.9942,
+      "label": "2431 Morse St, Suite 108, Janesville, WI"
     },
     {
       "id": "addr:ymca-of-northern-rock-county-janesville-janesville",
