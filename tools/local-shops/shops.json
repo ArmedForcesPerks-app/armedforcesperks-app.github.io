@@ -17474,6 +17474,18 @@
       "label": "2991 S Livernois Rd, Rochester Hills, MI"
     },
     {
+      "id": "addr:stardust-lanes-saginaw",
+      "name": "Stardust Lanes",
+      "category": "Entertainment",
+      "offer": "15% off bowling and laser tag with an active duty military ID",
+      "source": "https://www.stardustfun.com/bowling-in-saginaw/",
+      "quote": "Military Discount: Receive 15% off bowling, and laser tag with presentation of active duty military ID.",
+      "checked": "2026-12-26",
+      "lat": 43.46214,
+      "lon": -83.97547,
+      "label": "3750 Bay Road, Saginaw, MI"
+    },
+    {
       "id": "addr:gearheads-haircuts-for-men-saint-clair-shores",
       "name": "Gearheads Haircuts For Men",
       "category": "Personal Care",
@@ -22668,6 +22680,18 @@
       "lat": 43.03369,
       "lon": -78.97423,
       "label": "2660 Grand Island Blvd, Grand Island, NY"
+    },
+    {
+      "id": "addr:mosquito-squad-of-buffalo-grand-island",
+      "name": "Mosquito Squad of Buffalo",
+      "category": "Home",
+      "offer": "25% off qualifying pest protection services for active-duty military members, veterans, first responders, teachers, healthcare workers, and seniors age 65+",
+      "source": "https://www.mosquitosquad.com/buffalo/special-offers/",
+      "quote": "We're proud to offer 25% savings to active-duty military members, veterans, first responders, teachers, healthcare workers, and seniors age 65+.",
+      "checked": "2026-12-26",
+      "lat": 43.02004,
+      "lon": -78.97615,
+      "label": "2160 Alvin Rd, Grand Island, NY"
     },
     {
       "id": "addr:gnh-lumber-and-home-greenville",
