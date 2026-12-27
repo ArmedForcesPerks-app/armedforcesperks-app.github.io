@@ -1,0 +1,22 @@
+[
+{
+"k": "AFP-10186#1",
+"name": "St. Mary's Montessori School",
+"city": "Rancho Cucamonga",
+"state": "CA",
+"queries": [
+"St. Mary's Montessori School, Rancho Cucamonga, California",
+"Saint Mary's Montessori School, Rancho Cucamonga",
+"Victoria Windrows Loop, Rancho Cucamonga, California"
+]
+},
+{
+"k": "AFP-10186#2",
+"name": "St. Mary's Montessori School North Fontana",
+"city": "Fontana",
+"state": "CA",
+"queries": [
+"St. Mary's Montessori School, Fontana, California"
+]
+}
+]
