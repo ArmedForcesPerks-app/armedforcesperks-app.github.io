@@ -16826,6 +16826,18 @@
       "label": "900 East Main Street, East Dundee, IL"
     },
     {
+      "id": "addr:telle-tire-edwardsville",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.81107,
+      "lon": -89.95695,
+      "label": "104 W Vandalia St, Edwardsville, IL"
+    },
+    {
       "id": "addr:cottage-hill-diamonds-elmhurst",
       "name": "Cottage Hill Diamonds",
       "category": "Jewelry and Watches",
@@ -22754,6 +22766,18 @@
       "label": "783 Radio Dr, Woodbury, MN"
     },
     {
+      "id": "addr:telle-tire-affton",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.55552,
+      "lon": -90.31263,
+      "label": "9000 Gravois Rd, Affton, MO"
+    },
+    {
       "osm": "n12230365462",
       "name": "Southwestern Hearing Centers",
       "category": "Health",
@@ -22776,6 +22800,18 @@
       "lat": 38.77143,
       "lon": -92.26223,
       "label": "405 South Main Street, Ashland, MO"
+    },
+    {
+      "id": "addr:telle-tire-ballwin",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.59304,
+      "lon": -90.54429,
+      "label": "14943 Manchester Rd, Ballwin, MO"
     },
     {
       "id": "addr:tucker-chiropractic-blue-springs",
@@ -22850,6 +22886,30 @@
       "label": "423 Fairy Cave Lane, Branson West, MO"
     },
     {
+      "id": "addr:telle-tire-bridgeton",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.74282,
+      "lon": -90.40973,
+      "label": "11570 St Charles Rock Rd, Bridgeton, MO"
+    },
+    {
+      "id": "addr:telle-tire-chesterfield",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.66842,
+      "lon": -90.6067,
+      "label": "17401 Chesterfield Airport Road, Chesterfield, MO"
+    },
+    {
       "id": "addr:the-melting-pot-chesterfield-294",
       "name": "The Melting Pot",
       "category": "Food and Restaurants",
@@ -22862,6 +22922,30 @@
       "label": "294 Lamp and Lantern Village, Chesterfield, MO"
     },
     {
+      "id": "addr:telle-tire-cottleville",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.75397,
+      "lon": -90.65321,
+      "label": "5585 Highway N, Cottleville, MO"
+    },
+    {
+      "id": "addr:telle-tire-creve-coeur",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.68124,
+      "lon": -90.47729,
+      "label": "12906 Olive Blvd, Creve Coeur, MO"
+    },
+    {
       "osm": "w1571872032",
       "name": "Timberwinds Nursery",
       "category": "Home",
@@ -22872,6 +22956,30 @@
       "lat": 38.59512,
       "lon": -90.58654,
       "label": "54 Clarkson Road, Ellisville, MO"
+    },
+    {
+      "id": "addr:telle-tire-eureka",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.50719,
+      "lon": -90.62811,
+      "label": "19 W 5th St, Eureka, MO"
+    },
+    {
+      "id": "addr:telle-tire-fenton",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.48119,
+      "lon": -90.44066,
+      "label": "1643 S Old Hwy 141, Fenton, MO"
     },
     {
       "id": "addr:americas-national-churchill-museum-fulton",
@@ -22970,6 +23078,18 @@
       "label": "500 W US Hwy 24, Independence, MO"
     },
     {
+      "id": "addr:telle-tire-independence",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 39.07916,
+      "lon": -94.41382,
+      "label": "200 E 23rd St S, Independence, MO"
+    },
+    {
       "id": "addr:firley-ymca-jefferson-city-area-ymca-jefferson-city",
       "name": "Firley YMCA (Jefferson City Area YMCA)",
       "category": "Outdoors and Fitness",
@@ -22992,6 +23112,18 @@
       "lat": 38.56121,
       "lon": -92.18214,
       "label": "424 Stadium Boulevard, Jefferson City, MO"
+    },
+    {
+      "id": "addr:telle-tire-jefferson-city",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.59063,
+      "lon": -92.25296,
+      "label": "3636 W Truman Blvd, Jefferson City, MO"
     },
     {
       "id": "addr:ace-barbershop-kansas-city",
@@ -23114,6 +23246,42 @@
       "label": "1520 NW Vivion Rd, Kansas City, MO"
     },
     {
+      "id": "addr:telle-tire-kansas-city",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 39.06161,
+      "lon": -94.58573,
+      "label": "3619 Main St, Kansas City, MO"
+    },
+    {
+      "id": "addr:telle-tire-kansas-city-9581",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 39.26696,
+      "lon": -94.57698,
+      "label": "9581 N McGee St, Kansas City, MO"
+    },
+    {
+      "id": "addr:telle-tire-kansas-city-6130",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 39.0161,
+      "lon": -94.57449,
+      "label": "6130 Troost Ave, Kansas City, MO"
+    },
+    {
       "id": "addr:the-coterie-theatre-kansas-city",
       "name": "The Coterie Theatre",
       "category": "Sports and Event Tickets",
@@ -23124,6 +23292,18 @@
       "lat": 39.08329,
       "lon": -94.58185,
       "label": "2450 Grand Blvd, Kansas City, MO"
+    },
+    {
+      "id": "addr:telle-tire-kirkwood",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.59893,
+      "lon": -90.41503,
+      "label": "11149 Manchester Road, Kirkwood, MO"
     },
     {
       "id": "addr:benjamin-franklin-plumbing-lees-summit",
@@ -23162,6 +23342,54 @@
       "label": "712 SW Blue Parkway, Lee's Summit, MO"
     },
     {
+      "id": "addr:telle-tire-lees-summit",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.9018,
+      "lon": -94.355,
+      "label": "957 SE Oldham Pkwy, Lee's Summit, MO"
+    },
+    {
+      "id": "addr:telle-tire-lees-summit-190",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.9176,
+      "lon": -94.40132,
+      "label": "190 NW Oldham Pkwy, Lee's Summit, MO"
+    },
+    {
+      "id": "addr:telle-tire-liberty",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 39.24583,
+      "lon": -94.44434,
+      "label": "203 N Rte 291, Liberty, MO"
+    },
+    {
+      "id": "addr:telle-tire-maryland-heights",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.7014,
+      "lon": -90.4318,
+      "label": "11738 Administration Dr, Maryland Heights, MO"
+    },
+    {
       "osm": "n5628755369",
       "name": "Southwestern Hearing Center",
       "category": "Health",
@@ -23172,6 +23400,66 @@
       "lat": 38.79397,
       "lon": -90.69796,
       "label": "1316 Highway K, O'Fallon, MO"
+    },
+    {
+      "id": "addr:telle-tire-ofallon",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.82048,
+      "lon": -90.69976,
+      "label": "909 N Main St, O'Fallon, MO"
+    },
+    {
+      "id": "addr:telle-tire-oakville",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.46704,
+      "lon": -90.35613,
+      "label": "6078 Lemay Ferry Rd, Oakville, MO"
+    },
+    {
+      "id": "addr:telle-tire-overland",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.69911,
+      "lon": -90.34862,
+      "label": "8701 Lackland Rd, Overland, MO"
+    },
+    {
+      "id": "addr:telle-tire-raytown",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.98959,
+      "lon": -94.46644,
+      "label": "9955 E State Rte 350, Raytown, MO"
+    },
+    {
+      "id": "addr:telle-tire-richmond-heights",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.62817,
+      "lon": -90.31994,
+      "label": "1323 Big Bend Blvd, Richmond Heights, MO"
     },
     {
       "osm": "w547988354",
@@ -23208,6 +23496,18 @@
       "lat": 38.79607,
       "lon": -90.61486,
       "label": "1600 Mid Rivers Mall, Saint Peters, MO"
+    },
+    {
+      "id": "addr:telle-tire-sappington",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.51153,
+      "lon": -90.37261,
+      "label": "12370 Old Tesson Rd, Sappington, MO"
     },
     {
       "id": "addr:bodyworks-day-spa-and-boutique-sedalia",
@@ -23270,6 +23570,30 @@
       "label": "420 W College Street, Springfield, MO"
     },
     {
+      "id": "addr:telle-tire-springfield",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 37.1383,
+      "lon": -93.28223,
+      "label": "1019 E Republic Rd, Springfield, MO"
+    },
+    {
+      "id": "addr:telle-tire-springfield-1710",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 37.24082,
+      "lon": -93.31258,
+      "label": "1710 W Kearney St, Springfield, MO"
+    },
+    {
       "id": "addr:wonders-of-wildlife-springfield",
       "name": "Wonders of Wildlife",
       "category": "Theme Parks and Attractions",
@@ -23292,6 +23616,18 @@
       "lat": 38.77098,
       "lon": -90.49282,
       "label": "1362 S 5th St, St Charles, MO"
+    },
+    {
+      "id": "addr:telle-tire-st-charles",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.78411,
+      "lon": -90.51323,
+      "label": "2539 W Clay St, St. Charles, MO"
     },
     {
       "id": "addr:busch-stadium-classic-tour-st-louis",
@@ -23388,6 +23724,30 @@
       "lat": 38.64029,
       "lon": -90.23053,
       "label": "718 N Grand Blvd, St. Louis, MO"
+    },
+    {
+      "id": "addr:telle-tire-st-louis",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.64001,
+      "lon": -90.2458,
+      "label": "4101 Lindell Blvd, St. Louis, MO"
+    },
+    {
+      "id": "addr:telle-tire-st-louis-3819",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.54872,
+      "lon": -90.40571,
+      "label": "3819 S Lindbergh Blvd, St. Louis, MO"
     },
     {
       "id": "addr:the-black-rep-st-louis",
@@ -23520,6 +23880,18 @@
       "lat": 38.77303,
       "lon": -93.73262,
       "label": "405 E Russell Ave, Warrensburg, MO"
+    },
+    {
+      "id": "addr:telle-tire-webster-groves",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 38.59321,
+      "lon": -90.33612,
+      "label": "7982 Big Bend Blvd, Webster Groves, MO"
     },
     {
       "id": "addr:the-repertory-theatre-of-st-louis-webster-groves-130",
@@ -34286,6 +34658,42 @@
       "label": "506 Clinch Avenue, Clinton, TN"
     },
     {
+      "id": "addr:telle-tire-covington",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 35.5312,
+      "lon": -89.6802,
+      "label": "2054 TN-3, Covington, TN"
+    },
+    {
+      "id": "addr:telle-tire-dyersburg",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 36.0568,
+      "lon": -89.3812,
+      "label": "450 US-51 Bypass E, Dyersburg, TN"
+    },
+    {
+      "id": "addr:telle-tire-dyersburg-270",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 36.0331,
+      "lon": -89.4126,
+      "label": "270 US-51, Dyersburg, TN"
+    },
+    {
       "id": "addr:elizabethton-escape-elizabethton",
       "name": "Elizabethton Escape",
       "category": "Theme Parks and Attractions",
@@ -34922,6 +35330,18 @@
       "label": "5829 Main Street, Ooltewah, TN"
     },
     {
+      "id": "addr:telle-tire-paris",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 36.32471,
+      "lon": -88.27055,
+      "label": "2845 East Wood St, Paris, TN"
+    },
+    {
       "id": "addr:alcatraz-east-crime-museum-pigeon-forge",
       "name": "Alcatraz East Crime Museum",
       "category": "Theme Parks and Attractions",
@@ -35016,6 +35436,18 @@
       "lat": 35.08347,
       "lon": -85.31729,
       "label": "1748 Dayton Blvd, Red Bank, TN"
+    },
+    {
+      "id": "addr:telle-tire-ripley",
+      "name": "Telle Tire",
+      "category": "Auto",
+      "offer": "10% off services (not tires), up to $50, for active duty, veterans, reservists, and National Guard; show military ID, veteran ID, or other proof at the time of service",
+      "source": "https://www.telletire.com/promotions/military-first-responder-discounts/",
+      "quote": "Show your military or first responder ID at the time of service, and we’ll take 10% off qualifying services at checkout. This discount is not applicable on tires and is capped at a maximum of $50.",
+      "checked": "2026-12-27",
+      "lat": 35.7761,
+      "lon": -89.5274,
+      "label": "901 US-51, Ripley, TN"
     },
     {
       "id": "addr:rainforest-adventures-discovery-zoo-sevierville",
