@@ -134,6 +134,18 @@
       "label": "94-1040 Waipio Uka St, Waipahu, HI"
     },
     {
+      "id": "addr:leeward-ymca-waipahu",
+      "name": "Leeward YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "First month free and $99 off for new members (no Y membership in 12 months): active duty and retired military, veterans, and dependents; show a military ID",
+      "source": "https://www.ymcahonolulu.org/membership/membership-types-fees",
+      "quote": "active duty and retired military, your dependents, and veterans are eligible to get your first month free, plus, save $99. Use coupon codes “Military” and “MilitaryJF.” You will need to present a military ID. Offer valid for new members who have not had a YMCA membership within the last 12 months.",
+      "checked": "2026-12-27",
+      "lat": 21.38781,
+      "lon": -158.0064,
+      "label": "94-440 Mokuola Street, Waipahu, HI"
+    },
+    {
       "osm": "w1090372588",
       "name": "Big City Diner",
       "category": "Food and Restaurants",
@@ -192,6 +204,18 @@
       "lat": 20.88455,
       "lon": -156.30551,
       "label": "2065 Kauhikoa Road, Haiku, HI"
+    },
+    {
+      "id": "addr:mililani-ymca-mililani",
+      "name": "Mililani YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "First month free and $99 off for new members (no Y membership in 12 months): active duty and retired military, veterans, and dependents; show a military ID",
+      "source": "https://www.ymcahonolulu.org/membership/membership-types-fees",
+      "quote": "active duty and retired military, your dependents, and veterans are eligible to get your first month free, plus, save $99. Use coupon codes “Military” and “MilitaryJF.” You will need to present a military ID. Offer valid for new members who have not had a YMCA membership within the last 12 months.",
+      "checked": "2026-12-27",
+      "lat": 21.45041,
+      "lon": -158.0091,
+      "label": "95-1190 Hikikaulia Street, Mililani, HI"
     },
     {
       "id": "addr:boxfit808-boxing-gym-pearl-city",
@@ -384,6 +408,18 @@
       "lat": 21.39647,
       "lon": -157.74341,
       "label": "407 Uluniu Street, Kailua, HI"
+    },
+    {
+      "id": "addr:windward-ymca-kailua",
+      "name": "Windward YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "First month free and $99 off for new members (no Y membership in 12 months): active duty and retired military, veterans, and dependents; show a military ID",
+      "source": "https://www.ymcahonolulu.org/membership/membership-types-fees",
+      "quote": "active duty and retired military, your dependents, and veterans are eligible to get your first month free, plus, save $99. Use coupon codes “Military” and “MilitaryJF.” You will need to present a military ID. Offer valid for new members who have not had a YMCA membership within the last 12 months.",
+      "checked": "2026-12-27",
+      "lat": 21.38493,
+      "lon": -157.75315,
+      "label": "1200 Kailua Road, Kailua, HI"
     },
     {
       "osm": "n4234911889",
@@ -686,6 +722,54 @@
       "label": "151 Kapahulu Avenue, Honolulu, HI"
     },
     {
+      "id": "addr:anytime-fitness-honolulu-honolulu",
+      "name": "Anytime Fitness Honolulu",
+      "category": "Outdoors and Fitness",
+      "offer": "The club's lowest rate for active duty military, EMS, firefighters, and police (ask for the amount)",
+      "source": "https://www.anytimefitness.com/locations/honolulu-hawaii-4945",
+      "quote": "Active Duty Military, EMS, Firefighters and Police We proudly support our Troops, and First Responders. Our club will provide you our lowest rate.- Thank you for your service!",
+      "checked": "2026-12-27",
+      "lat": 21.30002,
+      "lon": -157.85642,
+      "label": "747 Queen St, Honolulu, HI"
+    },
+    {
+      "id": "addr:nuuanu-ymca-honolulu",
+      "name": "Nu'uanu YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "First month free and $99 off for new members (no Y membership in 12 months): active duty and retired military, veterans, and dependents; show a military ID",
+      "source": "https://www.ymcahonolulu.org/membership/membership-types-fees",
+      "quote": "active duty and retired military, your dependents, and veterans are eligible to get your first month free, plus, save $99. Use coupon codes “Military” and “MilitaryJF.” You will need to present a military ID. Offer valid for new members who have not had a YMCA membership within the last 12 months.",
+      "checked": "2026-12-27",
+      "lat": 21.3134,
+      "lon": -157.85562,
+      "label": "1441 Pali Highway, Honolulu, HI"
+    },
+    {
+      "id": "addr:kalihi-ymca-honolulu",
+      "name": "Kalihi YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "First month free and $99 off for new members (no Y membership in 12 months): active duty and retired military, veterans, and dependents; show a military ID",
+      "source": "https://www.ymcahonolulu.org/membership/membership-types-fees",
+      "quote": "active duty and retired military, your dependents, and veterans are eligible to get your first month free, plus, save $99. Use coupon codes “Military” and “MilitaryJF.” You will need to present a military ID. Offer valid for new members who have not had a YMCA membership within the last 12 months.",
+      "checked": "2026-12-27",
+      "lat": 21.33413,
+      "lon": -157.87208,
+      "label": "1335 Kalihi Street, Honolulu, HI"
+    },
+    {
+      "id": "addr:kaimuki-waialae-y-honolulu",
+      "name": "Kaimuki-Wai'alae Y",
+      "category": "Outdoors and Fitness",
+      "offer": "First month free and $99 off for new members (no Y membership in 12 months): active duty and retired military, veterans, and dependents; show a military ID",
+      "source": "https://www.ymcahonolulu.org/membership/membership-types-fees",
+      "quote": "active duty and retired military, your dependents, and veterans are eligible to get your first month free, plus, save $99. Use coupon codes “Military” and “MilitaryJF.” You will need to present a military ID. Offer valid for new members who have not had a YMCA membership within the last 12 months.",
+      "checked": "2026-12-27",
+      "lat": 21.27919,
+      "lon": -157.78439,
+      "label": "4835 Kilauea Avenue, Honolulu, HI"
+    },
+    {
       "osm": "n14054821827",
       "name": "CJJF Central",
       "category": "Outdoors and Fitness",
@@ -708,6 +792,18 @@
       "lat": 21.37929,
       "lon": -157.93026,
       "label": "99-128 Aiea Heights Drive, Aiea, HI"
+    },
+    {
+      "id": "addr:anytime-fitness-aiea-aiea",
+      "name": "Anytime Fitness Aiea",
+      "category": "Outdoors and Fitness",
+      "offer": "The club's lowest rate for active duty military, EMS, firefighters, and police (ask for the amount)",
+      "source": "https://www.anytimefitness.com/locations/aiea-hawaii-4664",
+      "quote": "Active Duty Military, EMS, Firefighters and Police We proudly support our Troops, and First Responders. Our club will provide you our lowest rate.- Thank you for your service!",
+      "checked": "2026-12-27",
+      "lat": 21.37921,
+      "lon": -157.93149,
+      "label": "99-084 Kauhale St, Aiea, HI"
     },
     {
       "id": "addr:ak-auto-care-anchorage",
@@ -8690,6 +8786,30 @@
       "label": "6220 Tutt Blvd, Colorado Springs, CO"
     },
     {
+      "id": "addr:gunther-toodys-colorado-springs",
+      "name": "Gunther Toody's",
+      "category": "Food and Restaurants",
+      "offer": "10% off dine-in for military (active, reservist, veteran, retired, and same-household spouses and dependents of active personnel); ID required",
+      "source": "https://www.gunthertoodys.com/community-discounts/",
+      "quote": "IN YOUR HONOR, WE OFFER A 10% DISCOUNT TO MILITARY, FIRST RESPONDERS, HEALTHCARE WORKERS, ‘N TEACHERS.",
+      "checked": "2026-12-27",
+      "lat": 38.9403,
+      "lon": -104.72683,
+      "label": "5490 E Woodmen Rd, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:gunther-toodys-colorado-springs-5794",
+      "name": "Gunther Toody's",
+      "category": "Food and Restaurants",
+      "offer": "10% off dine-in for military (active, reservist, veteran, retired, and same-household spouses and dependents of active personnel); ID required",
+      "source": "https://www.gunthertoodys.com/community-discounts/",
+      "quote": "IN YOUR HONOR, WE OFFER A 10% DISCOUNT TO MILITARY, FIRST RESPONDERS, HEALTHCARE WORKERS, ‘N TEACHERS.",
+      "checked": "2026-12-27",
+      "lat": 38.85716,
+      "lon": -104.72172,
+      "label": "5794 Palmer Park Blvd, Colorado Springs, CO"
+    },
+    {
       "id": "addr:helping-hands-moving-colorado-springs",
       "name": "Helping Hands Moving",
       "category": "Moving and Storage",
@@ -9554,6 +9674,18 @@
       "label": "7120 West 16th Avenue, Lakewood, CO"
     },
     {
+      "id": "addr:gunther-toodys-littleton",
+      "name": "Gunther Toody's",
+      "category": "Food and Restaurants",
+      "offer": "10% off dine-in for military (active, reservist, veteran, retired, and same-household spouses and dependents of active personnel); ID required",
+      "source": "https://www.gunthertoodys.com/community-discounts/",
+      "quote": "IN YOUR HONOR, WE OFFER A 10% DISCOUNT TO MILITARY, FIRST RESPONDERS, HEALTHCARE WORKERS, ‘N TEACHERS.",
+      "checked": "2026-12-27",
+      "lat": 39.60964,
+      "lon": -105.09073,
+      "label": "8266 W Bowles Ave, Littleton, CO"
+    },
+    {
       "id": "addr:littleton-massage-and-sports-recovery-littleton",
       "name": "Littleton Massage & Sports Recovery",
       "category": "Personal Care",
@@ -9686,6 +9818,18 @@
       "label": "279 Pagosa St, Pagosa Springs, CO"
     },
     {
+      "id": "addr:gunther-toodys-parker",
+      "name": "Gunther Toody's",
+      "category": "Food and Restaurants",
+      "offer": "10% off dine-in for military (active, reservist, veteran, retired, and same-household spouses and dependents of active personnel); ID required",
+      "source": "https://www.gunthertoodys.com/community-discounts/",
+      "quote": "IN YOUR HONOR, WE OFFER A 10% DISCOUNT TO MILITARY, FIRST RESPONDERS, HEALTHCARE WORKERS, ‘N TEACHERS.",
+      "checked": "2026-12-27",
+      "lat": 39.5086,
+      "lon": -104.76324,
+      "label": "19502 E Parker Square Dr, Parker, CO"
+    },
+    {
       "osm": "w229122489",
       "name": "Parker Recreation Center",
       "category": "Outdoors and Fitness",
@@ -9780,6 +9924,18 @@
       "lat": 39.53217,
       "lon": -107.78462,
       "label": "317 West Avenue, Rifle, CO"
+    },
+    {
+      "id": "addr:gunther-toodys-thornton",
+      "name": "Gunther Toody's",
+      "category": "Food and Restaurants",
+      "offer": "10% off dine-in for military (active, reservist, veteran, retired, and same-household spouses and dependents of active personnel); ID required",
+      "source": "https://www.gunthertoodys.com/community-discounts/",
+      "quote": "IN YOUR HONOR, WE OFFER A 10% DISCOUNT TO MILITARY, FIRST RESPONDERS, HEALTHCARE WORKERS, ‘N TEACHERS.",
+      "checked": "2026-12-27",
+      "lat": 39.99921,
+      "lon": -104.97616,
+      "label": "16755 N Washington St, Thornton, CO"
     },
     {
       "id": "addr:thornton-carpenter-recreation-center-thornton-11151",
@@ -11448,6 +11604,18 @@
       "lat": 28.76905,
       "lon": -82.5545,
       "label": "6410 S Suncoast Blvd, Homosassa, FL"
+    },
+    {
+      "id": "addr:louis-dreyfus-citrus-branch-ymca-of-the-treasure-coast",
+      "name": "Louis Dreyfus Citrus Branch (YMCA of the Treasure Coast)",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and veteran monthly rates: adult $47 (regular $57), couple $76 ($86), family $89 ($99), single-parent $70 ($80); show a military ID, retired ID, DD214, or VA ID",
+      "source": "https://ymcatreasurecoast.org/military-discount/",
+      "quote": "The Y offers a membership discount to all active duty military and veterans including their families.",
+      "checked": "2026-12-27",
+      "lat": 27.02071,
+      "lon": -80.47878,
+      "label": "16451 SW Farm Road, Indiantown, FL"
     },
     {
       "osm": "w301762362",
@@ -13764,6 +13932,18 @@
       "lat": 27.18058,
       "lon": -80.23963,
       "label": "1982 SE Federal Hwy, Stuart, FL"
+    },
+    {
+      "id": "addr:richard-c-geisinger-sr-branch-ymca-of-the-treasure-coas",
+      "name": "Richard C. Geisinger Sr. Branch (YMCA of the Treasure Coast)",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and veteran monthly rates: adult $47 (regular $57), couple $76 ($86), family $89 ($99), single-parent $70 ($80); show a military ID, retired ID, DD214, or VA ID",
+      "source": "https://ymcatreasurecoast.org/military-discount/",
+      "quote": "The Y offers a membership discount to all active duty military and veterans including their families.",
+      "checked": "2026-12-27",
+      "lat": 27.18554,
+      "lon": -80.22954,
+      "label": "1700 SE Monterey Road, Stuart, FL"
     },
     {
       "id": "addr:tallahassee-community-acupuncture-tallahassee",
@@ -17028,6 +17208,18 @@
       "lat": 42.03538,
       "lon": -87.68,
       "label": "936 Chicago Avenue, Evanston, IL"
+    },
+    {
+      "id": "addr:northlight-theatre-evanston",
+      "name": "Northlight Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "50% off tickets for active-duty military, veterans, spouses, and children of active-duty military; ask the Box Office for the Blue Star discount; limit 4 per family",
+      "source": "https://northlight.org/bluestar/",
+      "quote": "Northlight offers 50% off tickets to active-duty military personnel, veterans, children of active-duty military, and military spouses.",
+      "checked": "2026-12-27",
+      "lat": 42.04845,
+      "lon": -87.68616,
+      "label": "1012 Church St, Evanston, IL"
     },
     {
       "id": "addr:the-rec-fairview-heights",
@@ -20450,6 +20642,18 @@
       "label": "3491 Merchant Boulevard, Abingdon, MD"
     },
     {
+      "id": "addr:arundel-olympic-swim-center-annapolis",
+      "name": "Arundel Olympic Swim Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Active and retired military pay $6 for general swim (adults pay $8 for county residents, $12 for others); show a valid government-issued ID at the facility before entry",
+      "source": "https://www.aacounty.org/recreation-parks/aquatic-centers/admission-fees",
+      "quote": "Adult (Ages 18-59) General Swim $8.00 $12.00 Senior (Ages 60+) $6.00 $6.00 Military (Active & Retired) $6.00 $6.00",
+      "checked": "2026-12-27",
+      "lat": 38.97351,
+      "lon": -76.56178,
+      "label": "2690 Riva Rd, Annapolis, MD"
+    },
+    {
       "osm": "n13369869028",
       "name": "Ballet Theatre of Maryland",
       "category": "Entertainment",
@@ -21012,6 +21216,18 @@
       "lat": 39.03415,
       "lon": -76.68233,
       "label": "2391 Brandermill Blvd, Gambrills, MD"
+    },
+    {
+      "id": "addr:north-arundel-aquatic-center-glen-burnie",
+      "name": "North Arundel Aquatic Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Active and retired military pay $6 for general swim (adults pay $8 for county residents, $12 for others); show a valid government-issued ID at the facility before entry",
+      "source": "https://www.aacounty.org/recreation-parks/aquatic-centers/admission-fees",
+      "quote": "Adult (Ages 18-59) General Swim $8.00 $12.00 Senior (Ages 60+) $6.00 $6.00 Military (Active & Retired) $6.00 $6.00",
+      "checked": "2026-12-27",
+      "lat": 39.13574,
+      "lon": -76.6344,
+      "label": "7888 Crain Highway South, Glen Burnie, MD"
     },
     {
       "osm": "n13300394498",
@@ -27986,6 +28202,54 @@
       "label": "163 North Nellis Boulevard, Las Vegas, NV"
     },
     {
+      "id": "addr:half-price-furniture-las-vegas",
+      "name": "Half Price Furniture",
+      "category": "Home",
+      "offer": "5% off any item for military, teachers, and first responders; show a valid ID in the store; not valid with other coupons or offers",
+      "source": "https://www.halfpricefurniturestore.com/pages/hero-discount",
+      "quote": "Save 5% on Any Item For military, teachers and first responders at all 5 Half Price Furniture showrooms in Las Vegas.",
+      "checked": "2026-12-27",
+      "lat": 36.21741,
+      "lon": -115.24222,
+      "label": "3130 N Rainbow Blvd, Las Vegas, NV"
+    },
+    {
+      "id": "addr:half-price-furniture-las-vegas-4449",
+      "name": "Half Price Furniture",
+      "category": "Home",
+      "offer": "5% off any item for military, teachers, and first responders; show a valid ID in the store; not valid with other coupons or offers",
+      "source": "https://www.halfpricefurniturestore.com/pages/hero-discount",
+      "quote": "Save 5% on Any Item For military, teachers and first responders at all 5 Half Price Furniture showrooms in Las Vegas.",
+      "checked": "2026-12-27",
+      "lat": 36.15892,
+      "lon": -115.20052,
+      "label": "4449 W Charleston Blvd, Las Vegas, NV"
+    },
+    {
+      "id": "addr:half-price-furniture-las-vegas-3625",
+      "name": "Half Price Furniture",
+      "category": "Home",
+      "offer": "5% off any item for military, teachers, and first responders; show a valid ID in the store; not valid with other coupons or offers",
+      "source": "https://www.halfpricefurniturestore.com/pages/hero-discount",
+      "quote": "Save 5% on Any Item For military, teachers and first responders at all 5 Half Price Furniture showrooms in Las Vegas.",
+      "checked": "2026-12-27",
+      "lat": 36.12301,
+      "lon": -115.24311,
+      "label": "3625 S Rainbow Blvd, #100, Las Vegas, NV"
+    },
+    {
+      "id": "addr:half-price-furniture-las-vegas-2488",
+      "name": "Half Price Furniture",
+      "category": "Home",
+      "offer": "5% off any item for military, teachers, and first responders; show a valid ID in the store; not valid with other coupons or offers",
+      "source": "https://www.halfpricefurniturestore.com/pages/hero-discount",
+      "quote": "Save 5% on Any Item For military, teachers and first responders at all 5 Half Price Furniture showrooms in Las Vegas.",
+      "checked": "2026-12-27",
+      "lat": 36.12986,
+      "lon": -115.11645,
+      "label": "2488 E Desert Inn Rd, Las Vegas, NV"
+    },
+    {
       "id": "addr:hard-rock-cafe-las-vegas",
       "name": "Hard Rock Cafe",
       "category": "Food and Restaurants",
@@ -29052,6 +29316,30 @@
       "lat": 40.76761,
       "lon": -73.97188,
       "label": "Central Park Zoo, New York, NY"
+    },
+    {
+      "id": "addr:circle-line-sightseeing-cruises-new-york",
+      "name": "Circle Line Sightseeing Cruises",
+      "category": "Theme Parks and Attractions",
+      "offer": "50% off up to 4 tickets for active duty, veterans, and first responders; the page does not say which cruises qualify",
+      "source": "https://www.circleline.com/circle-line-discounts",
+      "quote": "Military & first responders Active duty, veterans, law enforcement, firefighters, EMS, EMTs and 911 dispatchers save 50% on up to 4 tickets.",
+      "checked": "2026-12-27",
+      "lat": 40.70587,
+      "lon": -74.00386,
+      "label": "89 South St, New York, NY"
+    },
+    {
+      "id": "addr:circle-line-sightseeing-cruises-new-york-83",
+      "name": "Circle Line Sightseeing Cruises",
+      "category": "Theme Parks and Attractions",
+      "offer": "50% off up to 4 tickets for active duty, veterans, and first responders; the page does not say which cruises qualify",
+      "source": "https://www.circleline.com/circle-line-discounts",
+      "quote": "Military & first responders Active duty, veterans, law enforcement, firefighters, EMS, EMTs and 911 dispatchers save 50% on up to 4 tickets.",
+      "checked": "2026-12-27",
+      "lat": 40.76276,
+      "lon": -74.00151,
+      "label": "83 North River Piers, New York, NY"
     },
     {
       "id": "addr:edge-nyc-new-york",
@@ -31320,6 +31608,18 @@
       "lat": 35.59213,
       "lon": -97.56596,
       "label": "12042 North May Avenue, Oklahoma City, OK"
+    },
+    {
+      "id": "addr:bc-clark-jewelers-oklahoma-city",
+      "name": "BC Clark Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "20% off engagement rings and wedding bands, plus special pricing on jewelry and watches, for active military; valid military ID required; redeem at an Oklahoma City store",
+      "source": "https://bcclark.com/pages/active-military-discount",
+      "quote": "BC Clark honors active military with 20% off engagement rings & wedding bands plus special pricing on jewelry & watches. Valid military ID required. Visit our OKC locations to redeem your discount.",
+      "checked": "2026-12-27",
+      "lat": 35.53153,
+      "lon": -97.53024,
+      "label": "5801 NW Grand Blvd, Oklahoma City, OK"
     },
     {
       "id": "addr:best-thrift-oklahoma-city",
@@ -37418,6 +37718,18 @@
       "label": "14547 Lake Business Dr, Conroe, TX"
     },
     {
+      "id": "addr:coppell-family-ymca-coppell",
+      "name": "Coppell Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.97259,
+      "lon": -96.99165,
+      "label": "146 Veterans Way, Coppell, TX"
+    },
+    {
       "id": "addr:riverchase-rehab-and-wellness-coppell",
       "name": "Riverchase Rehab and Wellness",
       "category": "Health",
@@ -37586,6 +37898,18 @@
       "label": "5521 Greenville Ave, Dallas, TX"
     },
     {
+      "id": "addr:lake-highlands-family-ymca-dallas",
+      "name": "Lake Highlands Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.90478,
+      "lon": -96.74989,
+      "label": "8920 Stults Rd, Dallas, TX"
+    },
+    {
       "id": "addr:legends-fit-dallas",
       "name": "Legend's Fit",
       "category": "Outdoors and Fitness",
@@ -37596,6 +37920,18 @@
       "lat": 32.82868,
       "lon": -96.84345,
       "label": "2600 W Mockingbird Ln, Dallas, TX"
+    },
+    {
+      "id": "addr:moody-family-ymca-dallas",
+      "name": "Moody Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.83961,
+      "lon": -96.80425,
+      "label": "6000 Preston Rd, Dallas, TX"
     },
     {
       "id": "addr:north-dallas-crossfit-dallas",
@@ -37610,6 +37946,18 @@
       "label": "17800 Dickerson St, Dallas, TX"
     },
     {
+      "id": "addr:park-south-family-ymca-dallas",
+      "name": "Park South Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.75988,
+      "lon": -96.7638,
+      "label": "2500 Romine Ave, Dallas, TX"
+    },
+    {
       "id": "addr:perot-museum-of-nature-and-science-dallas",
       "name": "Perot Museum of Nature and Science",
       "category": "Theme Parks and Attractions",
@@ -37620,6 +37968,30 @@
       "lat": 32.78825,
       "lon": -96.80656,
       "label": "2201 N Field Street, Dallas, TX"
+    },
+    {
+      "id": "addr:semones-family-ymca-town-north-dallas",
+      "name": "Semones Family YMCA (Town North)",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.90216,
+      "lon": -96.83577,
+      "label": "4332 Northaven Rd, Dallas, TX"
+    },
+    {
+      "id": "addr:t-boone-pickens-ymca-dallas",
+      "name": "T. Boone Pickens YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.78474,
+      "lon": -96.80082,
+      "label": "601 N Akard St, Dallas, TX"
     },
     {
       "id": "addr:texas-tows-inc-dallas",
@@ -37644,6 +38016,18 @@
       "lat": 32.98973,
       "lon": -96.80175,
       "label": "17390 Preston Road, Dallas, TX"
+    },
+    {
+      "id": "addr:white-rock-ymca-dallas",
+      "name": "White Rock YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.8141,
+      "lon": -96.73464,
+      "label": "7112 Gaston Avenue, Dallas, TX"
     },
     {
       "id": "addr:desoto-recreation-center-desoto",
@@ -37958,6 +38342,18 @@
       "label": "1144 US Highway 181 North, Floresville, TX"
     },
     {
+      "id": "addr:cross-timbers-family-ymca-flower-mound",
+      "name": "Cross Timbers Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 33.03421,
+      "lon": -97.05914,
+      "label": "2021 Cross Timbers Rd, Flower Mound, TX"
+    },
+    {
       "id": "addr:absolute-recomp-fort-worth",
       "name": "Absolute Recomp",
       "category": "Outdoors and Fitness",
@@ -38246,6 +38642,18 @@
       "label": "5828 Nancy Jane Lane, Frisco, TX"
     },
     {
+      "id": "addr:frisco-family-ymca-frisco",
+      "name": "Frisco Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 33.1514,
+      "lon": -96.86021,
+      "label": "3415 W Main St, Frisco, TX"
+    },
+    {
       "id": "addr:north-frisco-athletics-frisco",
       "name": "North Frisco Athletics",
       "category": "Outdoors and Fitness",
@@ -38400,6 +38808,18 @@
       "lat": 32.68284,
       "lon": -97.02172,
       "label": "3750 South State Highway 161, Grand Prairie, TX"
+    },
+    {
+      "id": "addr:grand-prairie-family-ymca-grand-prairie",
+      "name": "Grand Prairie Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.66179,
+      "lon": -97.00267,
+      "label": "4556 S Carrier Pkwy, Grand Prairie, TX"
     },
     {
       "id": "addr:louis-tussauds-waxworks-grand-prairie-grand-prairie",
@@ -39362,6 +39782,18 @@
       "label": "6510 Virginia Parkway, McKinney, TX"
     },
     {
+      "id": "addr:mckinney-family-ymca-mckinney",
+      "name": "McKinney Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 33.19607,
+      "lon": -96.70217,
+      "label": "300 Ridge Rd, McKinney, TX"
+    },
+    {
       "id": "addr:cjjf-texas-jiu-jitsu-melissa",
       "name": "CJJF Texas Jiu-Jitsu",
       "category": "Outdoors and Fitness",
@@ -39578,6 +40010,18 @@
       "label": "3033 W Parker Rd, Plano, TX"
     },
     {
+      "id": "addr:plano-family-ymca-plano",
+      "name": "Plano Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 33.10086,
+      "lon": -96.75591,
+      "label": "3300 McDermott Rd, Plano, TX"
+    },
+    {
       "id": "addr:penn-coastal-fishing-guide-services-port-aransas",
       "name": "Penn Coastal Fishing Guide Services",
       "category": "Outdoors and Fitness",
@@ -39650,6 +40094,18 @@
       "label": "109 N Main Street, Red Oak, TX"
     },
     {
+      "id": "addr:richardson-family-ymca-richardson",
+      "name": "Richardson Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.95884,
+      "lon": -96.73525,
+      "label": "821 Custer Rd, Richardson, TX"
+    },
+    {
       "id": "addr:bella-yoga-richmond",
       "name": "Bella Yoga",
       "category": "Outdoors and Fitness",
@@ -39684,6 +40140,18 @@
       "lat": 32.91184,
       "lon": -96.445,
       "label": "1290 East Interstate 30, Rockwall, TX"
+    },
+    {
+      "id": "addr:j-e-r-chilton-ymca-at-rockwall-rockwall",
+      "name": "J.E.R. Chilton YMCA at Rockwall",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.94392,
+      "lon": -96.46062,
+      "label": "1210 N Goliad St, Rockwall, TX"
     },
     {
       "id": "addr:legends-fit-rockwall",
@@ -40728,6 +41196,18 @@
       "lat": 32.41762,
       "lon": -96.85659,
       "label": "1001 Legacy Ranch Rd, Waxahachie, TX"
+    },
+    {
+      "id": "addr:waxahachie-family-ymca-waxahachie",
+      "name": "Waxahachie Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a membership plus a waived joiner's fee for active duty and veterans (Reserve members: waived joiner's fee only); bring military ID, DD214, or Common Access Card",
+      "source": "https://ymcadallas.org/military_outreach",
+      "quote": "Beginning September 1, 2020, eligible military personnel will receive 20% off a membership type of their choice and a waived joiner's fee at all YMCA of Metropolitan Dallas locations.",
+      "checked": "2026-12-27",
+      "lat": 32.42825,
+      "lon": -96.8403,
+      "label": "100 YMCA Drive, Waxahachie, TX"
     },
     {
       "id": "addr:mcafee-chiropractic-weatherford",
@@ -44366,6 +44846,18 @@
       "label": "228 W 5th Ave, Colville, WA"
     },
     {
+      "id": "addr:anytime-fitness-dupont-dupont",
+      "name": "Anytime Fitness DuPont",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for military, first responders, healthcare professionals, and teachers; available in the club",
+      "source": "https://www.anytimefitness.com/locations/dupont-washington-118",
+      "quote": "We offer 10% off memberships for military, first responders, healthcare professionals, and teachers. Available in-club.",
+      "checked": "2026-12-27",
+      "lat": 47.10734,
+      "lon": -122.62341,
+      "label": "2620 Williamson Pl NW, DuPont, WA"
+    },
+    {
       "id": "addr:south-sound-crossfit-eatonville",
       "name": "South Sound CrossFit",
       "category": "Outdoors and Fitness",
@@ -44424,6 +44916,18 @@
       "lat": 47.97777,
       "lon": -122.20988,
       "label": "1502 Wall Street, Everett, WA"
+    },
+    {
+      "id": "addr:village-theatre-at-everett-performing-arts-center-evere",
+      "name": "Village Theatre at Everett Performing Arts Center",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off in-advance Mainstage and KIDSTAGE single tickets and season subscriptions for active duty, DOD civilians, retirees, and reservists; one ticket per military ID",
+      "source": "https://villagetheatre.org/mainstage/see-a-show/discount-tickets/",
+      "quote": "Military In-Advance Single Tickets: 10% discount on all Mainstage and KIDSTAGE single tickets.",
+      "checked": "2026-12-27",
+      "lat": 47.98178,
+      "lon": -122.20723,
+      "label": "2710 Wetmore Avenue, Everett, WA"
     },
     {
       "osm": "n6084951987",
@@ -44616,6 +45120,18 @@
       "lat": 48.00462,
       "lon": -122.10831,
       "label": "901 Frontier Cir E, Lake Stevens, WA"
+    },
+    {
+      "id": "addr:anytime-fitness-lakewood-lakewood",
+      "name": "Anytime Fitness Lakewood",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for military, first responders, healthcare workers, and teachers; valid in the club only",
+      "source": "https://www.anytimefitness.com/locations/lakewood-washington-2121",
+      "quote": "As a thank you for serving our community, military, first responders, healthcare workers, and teachers receive 10% off memberships. Valid in-club only.",
+      "checked": "2026-12-27",
+      "lat": 47.17955,
+      "lon": -122.5506,
+      "label": "8520 Steilacoom Blvd SW, Lakewood, WA"
     },
     {
       "id": "addr:awns-tailoring-and-cleaning-lakewood",
@@ -44846,6 +45362,18 @@
       "label": "7710 SE 34th Street, Mercer Island, WA"
     },
     {
+      "id": "addr:anytime-fitness-milton-milton",
+      "name": "Anytime Fitness Milton",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for military, first responders, healthcare workers, and teachers; valid in the club only",
+      "source": "https://www.anytimefitness.com/locations/milton-washington-3986",
+      "quote": "As a thank you for serving our community, military, first responders, healthcare workers, and teachers receive 10% off memberships. Valid in-club only.",
+      "checked": "2026-12-27",
+      "lat": 47.24851,
+      "lon": -122.29395,
+      "label": "900 Meridian Ave E, Ste 30, Milton, WA"
+    },
+    {
       "id": "addr:cascade-animal-clinic-monroe",
       "name": "Cascade Animal Clinic",
       "category": "Pets",
@@ -45000,6 +45528,18 @@
       "lat": 47.73486,
       "lon": -122.6464,
       "label": "18946 Front Street Northeast, Poulsbo, WA"
+    },
+    {
+      "id": "addr:anytime-fitness-puyallup-puyallup",
+      "name": "Anytime Fitness Puyallup",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for military, first responders, healthcare workers, and teachers; valid in the club only",
+      "source": "https://www.anytimefitness.com/locations/puyallup-washington-5121",
+      "quote": "As a thank you for serving our community, military, first responders, healthcare workers, and teachers receive 10% off memberships. Valid in-club only.",
+      "checked": "2026-12-27",
+      "lat": 47.09639,
+      "lon": -122.31544,
+      "label": "17615 85th Ave Ct E, Puyallup, WA"
     },
     {
       "id": "addr:massage-time-spa-puyallup",
@@ -45348,6 +45888,18 @@
       "lat": 47.08519,
       "lon": -122.29463,
       "label": "18810 Meridian East, South Hill, WA"
+    },
+    {
+      "id": "addr:anytime-fitness-spanaway-spanaway",
+      "name": "Anytime Fitness Spanaway",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for military, first responders, healthcare workers, and teachers; valid in the club only",
+      "source": "https://www.anytimefitness.com/locations/spanaway-washington-3429",
+      "quote": "As a thank you for serving our community, military, first responders, healthcare workers, and teachers receive 10% off memberships. Valid in-club only.",
+      "checked": "2026-12-27",
+      "lat": 47.05452,
+      "lon": -122.39907,
+      "label": "22307 Mountain Hwy E, Spanaway, WA"
     },
     {
       "id": "addr:rugged-combat-sports-spanaway",
@@ -45780,6 +46332,18 @@
       "lat": 46.5933,
       "lon": -120.50171,
       "label": "713 S 1st Street, Yakima, WA"
+    },
+    {
+      "id": "addr:anytime-fitness-yelm-yelm",
+      "name": "Anytime Fitness Yelm",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off memberships for military, first responders, healthcare workers, and teachers; valid in the club only",
+      "source": "https://www.anytimefitness.com/locations/yelm-washington-1009",
+      "quote": "As a thank you for serving our community, military, first responders, healthcare workers, and teachers receive 10% off memberships. Valid in-club only.",
+      "checked": "2026-12-27",
+      "lat": 46.93449,
+      "lon": -122.59071,
+      "label": "1304 Yelm Ave E, Yelm, WA"
     },
     {
       "osm": "w494189166",
