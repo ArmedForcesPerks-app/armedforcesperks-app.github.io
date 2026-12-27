@@ -12,6 +12,13 @@
   <meta property="og:description" content="Browse military discounts and benefits for active duty, guard and reserve, veterans, retirees, and spouses and families. Free, no account, no ads.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://armedforcesperks.com/deals.html">
+  <meta property="og:site_name" content="Armed Forces Perks">
+  <meta property="og:image" content="https://armedforcesperks.com/assets/share-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Armed Forces Perks app icon next to the name Armed Forces Perks and the line Military discounts, perks, and benefits.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
@@ -107,10 +114,13 @@
         <fieldset class="group" id="sort-box" hidden>
           <legend class="visually-hidden">Sort deals</legend>
           <div class="wrap-chips" id="sort">
-            <label class="tag-radio"><input type="radio" name="sort" value="standard" checked><span class="tag"><span data-icon="check" class="ic-on"></span><span id="sort-standard">A to Z</span></span></label>
+            <label class="tag-radio"><input type="radio" name="sort" value="standard" id="sort-standard-input" aria-describedby="sort-standard-hint" checked><span class="tag"><span data-icon="check" class="ic-on"></span><span id="sort-standard">Nationwide first</span></span></label>
+            <label class="tag-radio" id="sort-az"><input type="radio" name="sort" value="az" aria-describedby="sort-az-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span>A to Z</span></span></label>
             <label class="tag-radio"><input type="radio" name="sort" value="percent" aria-describedby="sort-percent-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span aria-hidden="true">Most % off</span><span class="visually-hidden">Most percent off</span></span></label>
             <label class="tag-radio"><input type="radio" name="sort" value="dollars" aria-describedby="sort-dollars-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span aria-hidden="true">Most $ off</span><span class="visually-hidden">Most dollars off</span></span></label>
           </div>
+          <p class="visually-hidden" id="sort-standard-hint">Nationwide deals first, then regional, then local, A to Z in each.</p>
+          <p class="visually-hidden" id="sort-az-hint">Every deal in alphabetical order.</p>
           <p class="visually-hidden" id="sort-percent-hint">Percent off first, from most to least, then everything else.</p>
           <p class="visually-hidden" id="sort-dollars-hint">Dollars off first, from most to least, then grants, aid, and payments, then everything else.</p>
         </fieldset>

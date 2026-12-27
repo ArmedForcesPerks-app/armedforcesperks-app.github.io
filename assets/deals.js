@@ -14,6 +14,7 @@
 
 import {
   audiencesOf,
+  byReach,
   categoriesOf,
   CATEGORY_GROUPS,
   EMPTY_FILTERS,
@@ -29,7 +30,7 @@ import {
   todayIso,
   whoFilters,
 } from './deals-lib.js';
-import { carryWho, loadDeals, pageLink, pager, readWho, statusBlock, writeWho } from './browse.js';
+import { carryWho, loadDeals, pageLink, pager, reachTitles, readWho, statusBlock, writeWho } from './browse.js';
 import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, SUGGESTIONS_EMAIL, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { categoryIcon, icon } from './icons.js';
@@ -62,10 +63,11 @@ const STATUS_WORDS = {
   efmp: 'EFMP families',
 };
 const AUDIENCE_WORDS = { Deployed: 'deployed', Kids: 'kids', Spouse: 'spouses', Family: 'families' };
-// Sort by: "standard" is A to Z, or best match first while searching. "percent" and "dollars" are
-// Most % off and Most $ off (rankDeals in deals-lib.js). They go only by the size of the
-// discount, never by paid links.
-const SORTS = ['standard', 'percent', 'dollars'];
+// Sort by: "standard" is Nationwide first (Nationwide deals, then Regional, then Local, A to Z in each group;
+// byReach in deals-lib.js), or best match first while searching. "az" is plain A to Z and is not offered while
+// searching. "percent" and "dollars" are Most % off and Most $ off (rankDeals in deals-lib.js). They go only by the
+// size of the discount and, between equal ones, by the standard order. None of the orders looks at paid links.
+const SORTS = ['standard', 'az', 'percent', 'dollars'];
 // Shown above the first deal of each group in the Most % off and Most $ off orders (the app's words).
 const GROUP_TITLES = {
   percent: 'Percent off',
@@ -100,6 +102,8 @@ const els = {
   ending: $('ending'),
   sortBox: $('sort-box'),
   sortStandard: $('sort-standard'),
+  sortStandardInput: $('sort-standard-input'),
+  sortAz: $('sort-az'),
   clear: $('clear'),
   count: $('count'),
   updated: $('updated'),
@@ -184,15 +188,22 @@ function compute(search) {
   }
   if (view.kind === 'ending') return { list: endingSoonFor(deals, filters, today), search: null, starts: null };
   const filtered = filterDeals(deals, filters, today);
-  let list = null;
-  if (!search) list = sortDeals(filtered, today);
+  // Like the app: browsing starts from A to Z, and "Nationwide first" is that list with the groups moved together (one
+  // pass). Searching keeps best match first (the search itself puts a deal anyone can use ahead of a local one when two
+  // match equally well), and A to Z is not offered there.
+  let az = null;
+  let standard = null;
+  if (!search) az = sortDeals(filtered, today);
   else {
     // Search order is best match first; filters still apply.
     const ok = new Map(filtered.map((d) => [d.id, d]));
-    list = search.ids.map((id) => ok.get(id)).filter(Boolean);
+    standard = search.ids.map((id) => ok.get(id)).filter(Boolean);
   }
-  if (sort === 'standard') return { list, search, starts: null };
-  const ranked = rankDeals(list, sort, today);
+  if (sort === 'az' && az) return { list: az, search, starts: null };
+  if (az) standard = byReach(az, today);
+  // A small title above the first deal of each group, when there is more than one group to tell apart.
+  if (sort === 'standard' || sort === 'az') return { list: standard, search, starts: az ? reachTitles(standard) : null };
+  const ranked = rankDeals(standard, sort, today);
   // The first deal of each group gets the group's title above it.
   const starts = new Map();
   ranked.forEach((r, i) => {
@@ -315,7 +326,14 @@ function updateCount() {
   if (filters.category) parts.push(`in ${filters.category}`);
   if (filters.audiences.length) parts.push(`tagged ${orList(filters.audiences.map((a) => AUDIENCE_WORDS[a]))}`);
   if (filters.query.trim()) parts.push(`matching "${filters.query.trim()}"`);
-  const order = sort === 'percent' ? ', most percent off first' : sort === 'dollars' ? ', most dollars off first' : '';
+  const order =
+    sort === 'percent'
+      ? ', most percent off first'
+      : sort === 'dollars'
+        ? ', most dollars off first'
+        : sort === 'az' && !filters.query.trim()
+          ? ', A to Z'
+          : '';
   setCount(seen, `${plural(total, 'deal', 'deals')}${parts.length ? ' ' + parts.join(' ') : ''}${order}`);
 }
 
@@ -460,8 +478,13 @@ function syncControls() {
         ]
       : []),
   );
-  for (const r of els.sortBox.querySelectorAll('input')) r.checked = r.value === sort;
-  els.sortStandard.textContent = filters.query.trim() ? 'Best match' : 'A to Z';
+  // While searching the first choice is "Best match" and there is no A to Z (a search is ordered by how well a deal matches).
+  const searching = filters.query.trim() !== '';
+  for (const r of els.sortBox.querySelectorAll('input')) r.checked = r.value === (searching && sort === 'az' ? 'standard' : sort);
+  els.sortStandard.textContent = searching ? 'Best match' : 'Nationwide first';
+  if (searching) els.sortStandardInput.removeAttribute('aria-describedby');
+  else els.sortStandardInput.setAttribute('aria-describedby', 'sort-standard-hint');
+  els.sortAz.hidden = searching;
   status.update(who());
   carryWho(who());
   els.back.setAttribute('href', pageLink('/deals.html', who()));

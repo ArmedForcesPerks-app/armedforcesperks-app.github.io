@@ -7,6 +7,7 @@ Polite: honors robots.txt, reads each page once, one request at a time per websi
 Writes data/local-shops-status.json:
   {"checked": "YYYY-MM-DD", "shops": {"<key>": {"seen": "YYYY-MM-DD" or null, "misses": N}}}
 where <key> is the shop's OpenStreetMap ID ("osm"), or its own "id" (addr:...) if it isn't on OpenStreetMap.
+Shops listed in removed.json (taken off the map on purpose) are skipped: not read, not recorded.
 "misses" counts monthly checks in a row that didn't find the sentence (or couldn't read the page);
 the store-list build leaves a shop off the map at 2.
 
@@ -22,6 +23,7 @@ from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOPS = os.path.join(HERE, 'shops.json')
+REMOVED = os.path.join(HERE, 'removed.json')
 STATUS = os.path.join(HERE, '..', '..', 'data', 'local-shops-status.json')
 UA = 'ArmedForcesPerks-discount-check/1.0 (+https://armedforcesperks.com/contact.html)'
 TIMEOUT = 20
@@ -117,8 +119,21 @@ def shop_key(s):
     return s.get('osm') or s['id']
 
 
+def removed_keys():
+    """Keys of the shops taken off the map on purpose (removed.json). They are never read or recorded here, so a good offer page can't put one back."""
+    try:
+        return {shop_key(r) for r in json.load(open(REMOVED, encoding='utf-8'))['shops']}
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
+def live_shops(shops, removed):
+    """The shops still on the list, without the ones taken off the map on purpose."""
+    return [s for s in shops if shop_key(s) not in removed]
+
+
 def main():
-    shops = json.load(open(SHOPS, encoding='utf-8'))['shops']
+    shops = live_shops(json.load(open(SHOPS, encoding='utf-8'))['shops'], removed_keys())
     try:
         saved = json.load(open(STATUS, encoding='utf-8'))
     except (OSError, ValueError):

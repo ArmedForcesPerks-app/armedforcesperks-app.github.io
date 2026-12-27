@@ -327,6 +327,8 @@ section>.wrap>h2{font-family:var(--display);font-weight:400;text-transform:upper
 /* Buttons, like the app's: square-ish corners, bold words, at least 48px tall. */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.55rem 1.2rem;border:1px solid transparent;border-radius:var(--r-md);font:inherit;font-size:1rem;font-weight:800;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer}
 .btn .ic{width:20px;height:20px}
+/* Big text: a button is never wider than its box, and a word too long for it breaks. */
+.btn{max-width:100%;overflow-wrap:anywhere}
 .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
 .btn-primary:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff}
 .btn-secondary{background:var(--surface);border-color:var(--border-strong);color:var(--text)}
@@ -342,14 +344,14 @@ section>.wrap>h2{font-family:var(--display);font-weight:400;text-transform:upper
 .btn-secondary:disabled:hover{background:var(--surface)}
 
 /* Tags: the app's filter buttons. Picked ones are blue with a check mark, never color alone. */
-.tag{display:inline-flex;align-items:center;gap:.3rem;min-height:40px;min-width:48px;padding:.35rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:inherit;font-size:.94rem;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none;cursor:pointer}
+.tag{display:inline-flex;align-items:center;gap:.3rem;min-height:40px;min-width:48px;padding:.35rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:inherit;font-size:.94rem;font-weight:600;line-height:1.3;max-width:100%;overflow-wrap:anywhere;text-decoration:none;cursor:pointer}
 .tag:hover{background:var(--surface-strong);color:var(--text)}
 .tag .ic{width:18px;height:18px}
 .tag .ic-on{display:none}
 .tag[aria-pressed="true"],.tag-radio input:checked+.tag{background:var(--selected);border-color:var(--selected);color:var(--on-selected)}
 .tag[aria-pressed="true"] .ic-on,.tag-radio input:checked+.tag .ic-on{display:block}
 .tag[aria-pressed="true"] .ic-off{display:none}
-.tag-radio{position:relative;display:inline-flex}
+.tag-radio{position:relative;display:inline-flex;max-width:100%}
 .tag-radio input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .tag-radio input:focus-visible+.tag{outline:3px solid var(--link);outline-offset:2px}
 
@@ -372,6 +374,10 @@ table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem;backgro
 th,td{border:1px solid var(--border);padding:.6rem .7rem;text-align:left;vertical-align:top}
 th{background:var(--surface-strong)}
 .table-scroll{overflow-x:auto}
+/* Big text: a word too long for its line (an email address at 150% text, "Organizations" at 300%) breaks
+   instead of pushing the page wider than the screen. Only in running text: buttons, tiles and tables keep their words. */
+.doc,.card,.hero-card,.about,.fold-title,.fold-body,.row-title,.row-detail,.box,.site-footer,.sheet{overflow-wrap:anywhere}
+table{overflow-wrap:normal}
 ol.steps{padding-left:1.3rem}
 ol.steps li{margin:.6rem 0}
 .sources-list{padding-left:1.2rem}
@@ -429,9 +435,11 @@ ol.steps li{margin:.6rem 0}
 
 /* Appearance: the button in the footer and the box it opens. */
 .look-row{margin:0 0 1rem}
-.look-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:.4rem 1rem;border:1px solid var(--on-header-2);border-radius:999px;background:transparent;color:var(--on-header);font:inherit;font-size:.9rem;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.look-btn{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:44px;padding:.4rem 1rem;border:1px solid var(--on-header-2);border-radius:999px;background:transparent;color:var(--on-header);font:inherit;font-size:.9rem;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
 .look-btn:hover{background:rgba(255,255,255,.12)}
-.look-btn .ic{width:20px;height:20px}
+.look-btn .ic{flex:none;width:20px;height:20px}
+/* The button's words are one piece of text, so a big text size wraps them instead of making the button wider than the screen. */
+.look-text{min-width:0;overflow-wrap:anywhere}
 .look-sheet .sheet-body{gap:10px}
 .look-group{min-width:0;margin:0;padding:0;border:0}
 .look-group>legend{float:left;width:100%;padding:0;margin:4px 0 8px}
@@ -598,7 +606,8 @@ fieldset.group>legend+*{clear:both}
 .search-note strong{color:var(--text)}
 
 /* Deal cards: raised, with the discount on the blue block, like the app's. */
-.deal-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+/* One column exactly as wide as the screen: a card with something wide in it can't stretch every card (big text on a small phone). */
+.deal-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .group-title{font-size:15px;letter-spacing:1.4px;line-height:1.4;color:var(--text-2);margin:0 0 8px}
 .deal-item:not(:first-child) .group-title{margin-top:12px}
 .deal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:1rem}
@@ -640,6 +649,10 @@ fieldset.group>legend+*{clear:both}
 .deal-more[open]>summary .ic{transform:rotate(180deg)}
 .deal-detail{display:flex;flex-direction:column;gap:12px;padding:4px 14px 16px}
 .deal-detail p{margin:0}
+/* A web address or a slash-joined list with no spaces in it (in "How to get it", say) wraps inside its card.
+   Without this, one long address stretches the whole list wider than a phone and the page scrolls sideways.
+   "anywhere", not "break-word", is what lets the card shrink to fit. */
+.deal-sum,.deal-detail p,.deal-detail li{overflow-wrap:anywhere}
 .deal-detail .deal-text{font-size:1.06rem;line-height:1.5}
 .sec-label{font-size:15px;letter-spacing:1.4px;line-height:1.4;color:var(--text-2);margin:8px 0 -4px}
 .trust{display:flex;gap:12px;padding:12px;border:1px solid var(--verified);border-left-width:4px;border-radius:var(--r-md)}
@@ -693,7 +706,7 @@ table.elig td .ic{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 [data-save] .ic-on,[data-save][aria-pressed="true"] .ic-off{display:none}
 [data-save][aria-pressed="true"] .ic-on{display:block}
 /* Save and "I used this" under a deal's button, like the app's deal page. */
-.deal-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.deal-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:8px;margin-top:6px}
 .deal-pair .btn{min-height:48px;padding:.45rem .6rem}
 .save-pair[aria-pressed="true"] .ic{color:var(--gold)}
 .added{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:.88rem;text-align:center}
@@ -747,7 +760,8 @@ html:has(.sheet[open]){overflow:hidden}
 
 /* ----- Saved page: the app's Saved tab ----- */
 .screen-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.8px;font-size:1.65rem;line-height:1.2;margin:4px 0 12px}
-.view-tabs{display:flex;gap:8px;margin:0 0 4px}
+/* The two tabs sit side by side, or stack when big text won't let them. */
+.view-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
 .view-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border:2px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text-2);font-size:.94rem;font-weight:800;line-height:1.25;text-align:center;text-decoration:none}
 .view-tab:hover{color:var(--text);background:var(--surface-strong)}
 .view-tab .ic{width:20px;height:20px}
@@ -842,6 +856,8 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .near-status{display:flex;align-items:center;gap:8px;margin:0;color:var(--text-2)}
 .near-hint{margin:0;color:var(--text-2);font-size:.94rem;line-height:1.45}
 .list-cap{margin-top:10px}
+/* After a search that found no place, what sits under the map for the place before it is hidden (assets/near.js, noMatch). */
+.near-app[data-nomatch] .places-slot{display:none}
 .list-title{margin:0;color:var(--text-2);font-size:.94rem;font-weight:700}
 .list-title:focus,#list-empty:focus{outline:none}
 .list-title:focus-visible,#list-empty:focus-visible{outline:3px solid var(--link);outline-offset:2px}
@@ -974,8 +990,8 @@ a.tile:hover{color:var(--text)}
 .row-text{flex:1;min-width:0;display:flex;flex-direction:column}
 .row-title{font-size:1.06rem;font-weight:800;line-height:1.3}
 .row-detail{color:var(--text-2);font-size:.94rem;line-height:1.4}
-.nowrap{white-space:nowrap}
-@media (max-width:300px){.nowrap{white-space:normal}}
+/* A phrase that stays whole while it fits and wraps inside only when it can't (big text on a small phone). */
+.nowrap{display:inline-block;max-width:100%}
 .row-go{width:22px;height:22px;color:var(--text-2)}
 
 @media (min-width:720px){
@@ -1033,6 +1049,12 @@ a.tile:hover{color:var(--text)}
   html{scroll-padding-top:0}
   .near-map-col{top:12px}
 }
+/* Big text on a small screen: the menu words wrap onto several rows, and a bar that follows would cover too much of the window.
+   assets/site.js adds this class to the page once the part of the bar that stays on screen is more than a quarter of the window's
+   height; the bar then scrolls away with the page, as it does in a short window. Normal text never gets there (about a tenth). */
+html.bar-tall .site-header{position:static}
+html.bar-tall{scroll-padding-top:0}
+html.bar-tall .near-map-col{top:12px}
 @media (prefers-reduced-motion:reduce){
   .deal-more>summary .ic,.fold-chev,.switch,.switch::before{transition:none}
   .spinner{animation-duration:3s}

@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-import { CATEGORY_GROUPS, checkDealsFile } from '../../assets/deals-lib.js';
+import { byReach, CATEGORY_GROUPS, checkDealsFile, EMPTY_FILTERS, filterDeals, parseDeal, publicNotes, rankDeals, reachOf, reachStarts, REACH_TITLES, sortByReach, sortDeals } from '../../assets/deals-lib.js';
 import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
@@ -223,6 +223,35 @@ test('big bases are found by name, ahead of a town that shares it', async () => 
   assert.equal((await find('Oceana')).picks[0].label, 'Oceana, VA', 'the base, not the West Virginia town');
 });
 
+test('a territory or a place overseas gets its own answer, and a real town with that name is still found', async () => {
+  const overseas = [
+    'Guam', 'guam', 'GUAM', 'Hagatna, Guam', 'Saipan', 'Tinian', 'American Samoa', 'Pago Pago, American Samoa', 'Northern Mariana Islands',
+    'Virgin Islands', 'US Virgin Islands', 'St. Thomas, USVI', 'Okinawa', 'Kadena, Okinawa, Japan', 'Japan', 'Seoul, Korea', 'South Korea',
+    'Ramstein, Germany', 'Naples, Italy', 'Rota, Spain', 'Lakenheath, England', 'London, United Kingdom', 'Manama, Bahrain', 'Djibouti',
+    'overseas', 'Overseas bases',
+  ];
+  for (const typed of overseas) assert.equal((await find(typed)).status, 'overseas', typed);
+  // A real town with one of those names wins, with or without its state.
+  for (const [typed, first] of [['Samoa, CA', 'Samoa, CA'], ['Samoa', 'Samoa, CA'], ['Germany, PA', 'Germany, PA'], ['Germany', 'Germany, PA'], ['Italy, TX', 'Italy, TX'], ['Italy', 'Italy, TX'], ['England, AR', 'England, AR'], ['England', 'England, AR']]) {
+    const r = await find(typed);
+    assert.equal(r.status, 'found', typed);
+    assert.equal(r.picks[0].label, first, typed);
+  }
+  // Puerto Rico is on the map (the page's line says so), and other misses still say "check the spelling".
+  assert.equal((await find('San Juan, PR')).status, 'found');
+  assert.equal((await find('Puerto Rico')).status, 'found');
+  for (const typed of ['qwzxv', 'Narnia', 'Paris, France', 'Springfield, Mars']) assert.equal((await find(typed)).status, 'none', typed);
+  // A ZIP code, a state that has no such place, and a half-typed search are never "overseas". (Guam's ZIP codes are on the map.)
+  assert.equal((await find('96910')).status, 'found');
+  assert.equal((await find('00000')).status, 'none');
+  assert.equal((await find('Kittery, VA')).status, 'other-state');
+  assert.equal((await find('1234')).status, 'badzip');
+  // Whole words only. (isOverseas is imported here, not in the list at the top, which other pull requests add to.)
+  const { isOverseas } = await import('../../assets/place-search.js');
+  for (const typed of ['Koreatown', 'Samoans', 'Guama', 'Italyville', 'overseer']) assert.equal(isOverseas(typed), false, typed);
+  for (const typed of ['okinawa japan', 'NAPLES, ITALY', 'a  guam   b', 'U.S. Virgin Islands']) assert.equal(isOverseas(typed), true, typed);
+});
+
 test('a name that is not found, or found only in other states, says so', async () => {
   assert.equal((await find('qwzxv')).status, 'none');
   assert.equal((await find('Route 66 and 1234')).status, 'none');
@@ -373,7 +402,7 @@ test('whatever is typed, only a zip/NN.json or name/xx.json file is ever asked f
   ];
   for (const typed of nasty) {
     const r = await find(typed);
-    assert.ok(['found', 'other-state', 'none', 'military-zip', 'short', 'empty', 'badzip'].includes(r.status), typed);
+    assert.ok(['found', 'other-state', 'none', 'overseas', 'military-zip', 'short', 'empty', 'badzip'].includes(r.status), typed);
     for (const p of r.picks ?? []) assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lon) && typeof p.label === 'string' && p.label.length <= 80, typed);
   }
   assert.ok(asked.length > 0);
@@ -480,6 +509,30 @@ test('the search code stores and sends nothing about what was typed', () => {
   assert.match(near, /const DEALS_URL = '\/data\/deals\.json'/);
   assert.match(near, /findPlace\(text, loadPlaceFile\)/);
   assert.equal([...near.matchAll(/loadPlaceFile/g)].length, 2, 'loadPlaceFile is defined once and handed to findPlace once');
+});
+
+test('a search that finds no place hides the stores of the place before it, and a place found brings them back', () => {
+  const near = read('assets/near.js');
+  const css = read('assets/style.css');
+  // The three answers that are a miss end in placeMiss; a half-typed or empty search is not a miss and leaves the list alone.
+  assert.match(near, /case 'other-state':[\s\S]*?return placeMiss\(`We couldn’t find that place in/);
+  assert.match(near, /case 'military-zip':\s*return placeMiss\(PLACE_TEXT\.military\);/);
+  assert.match(near, /case 'none':\s*return placeMiss\(/);
+  assert.match(near, /case 'overseas':\s*return placeMiss\(PLACE_TEXT\.overseas\);/);
+  assert.match(near, /overseas:\s*'Near Me finds places by name in the 50 states, Washington, DC, and Puerto Rico\. It can’t look up Guam, other U\.S\. territories, or bases overseas by name\. For a territory, try a ZIP code\.'/);
+  assert.match(near, /default:[\s\S]*?return placeProblem\(PLACE_TEXT\[result\.status\]/);
+  // A miss hides the list (and the picked store, and the Military places box through the style sheet); the map stays.
+  assert.match(near, /const showList = ready && !!listCenter && !noMatch;/);
+  assert.match(near, /els\.app\.toggleAttribute\('data-nomatch', noMatch\)/);
+  assert.match(css, /\.near-app\[data-nomatch\] \.places-slot\{display:none\}/);
+  // It only starts while the map is open, and it ends when a place is found, the location works, the box is emptied, or the map is used.
+  assert.match(near, /function placeMiss\(text\) \{\s*if \(phase === 'map'\) \{\s*noMatch = true;\s*selectedId = null;/);
+  assert.match(near, /function showPlace\(i\) \{[\s\S]*?noMatch = false;[\s\S]*?\n\}/);
+  assert.match(near, /function clearPlace\(\) \{[\s\S]*?noMatch = false;[\s\S]*?\n\}/);
+  assert.match(near, /if \(noMatch && e\?\.originalEvent\) \{\s*stopNoMatch\(\);/);
+  assert.match(near, /els\.placeInput\.addEventListener\('input'/);
+  for (const button of ['zoomIn', 'zoomOut', 'recenter']) assert.match(near, new RegExp(`els\\.${button}\\.addEventListener\\('click', \\(\\) => \\{\\s*stopNoMatch\\(\\);`), button);
+  assert.match(near, /const f = featureAt\(e\.point\);\s*if \(!f\) return;\s*stopNoMatch\(\);/);
 });
 
 // ===========================================================================================
@@ -694,6 +747,266 @@ test('the deals the app added words for are in the moments they were meant for',
   const family = by('family');
   for (const id of ['AFP-1858', 'AFP-7958']) if (deals.some((d) => d.id === id)) assert.ok(marriage.has(id), `${id} is a wedding deal`);
   for (const id of ['AFP-0448', 'AFP-0712']) if (deals.some((d) => d.id === id)) assert.ok(family.has(id), `${id} helps a new family`);
+});
+
+// ===========================================================================================
+// "Good to know": our own research remarks are never shown
+// ===========================================================================================
+
+test('"Good to know" hides our own research remarks and keeps what people need (the same rules as the app)', () => {
+  // The notes column of the master sheet also holds our own research remarks ("Read live Dec 18, 2026 in the built-in browser",
+  // "so active duty is Yes and the rest Unknown", "its own row"). publicNotes (assets/deals-lib.js, the app's code) hides them and
+  // keeps terms, who qualifies, legal notes, and dates. Chris (Dec 26): the website must match the app.
+  const hidden = [
+    ['Read live Dec 18, 2026 in the built-in browser (no saved-copy marker).', null],
+    ['Read twice live Dec 19 with the page reader. The page footer reads 2026. Online only, so no map pin.', null],
+    ['Valid through March (last updated Nov 6, 2026).', 'Valid through March.'],
+    ["Active duty and veterans are named, so those are Yes; Guard and reserve aren't named, so they're Unknown.", null],
+    ['Same discount as the sister company (AFP-0199). Offer ends Jan 31.', 'Same discount as the sister company. Offer ends Jan 31.'],
+    ['Judgment call for Chris: keep the row or drop it?', null],
+    ['Useful fact; FLAG FOR CHRIS: merge? Another fact.', 'Useful fact. Another fact.'],
+    ['Valid for active duty only; Read live Dec 18, 2026 in the built-in browser.', 'Valid for active duty only.'],
+    ['Open to U.S. citizens only. Read live Dec 18, 2026 in the built-in browser.', 'Open to U.S. citizens only.'],
+    ['Recheck in January 2027. Look again after the Jan 8 retreat.', null],
+    ['Upgraded from Needs review.', null],
+    ['EFMP', null],
+    // The scout's and the reader's own steps (the app's check version 3; Dec 26: AFP-4052, 4115, 4116, 4703, 5663, 5528, 6259, 6256, 3096).
+    ["The scout's first lead was a 2019 news article. Only the speedway is covered here, not the other tracks.", 'Only the speedway is covered here, not the other tracks.'],
+    ["The scout first saw only the home page's teaser with no amount. The page names military and veterans.", 'The page names military and veterans.'],
+    ["This is not the scout's Uniqueness Bella Stone Surfaces (a different company in Virginia). The street address is printed on the page.", 'The street address is printed on the page.'],
+    ['The offer sits in a collapsed panel on the FAQs page; I opened the panel in the browser to read it. A valid military ID is named.', 'The offer sits in a collapsed panel on the FAQs page. A valid military ID is named.'],
+    ['The page has no text of its own: its only content is the banner image, which I read from a screenshot, and the home page repeats the offer.', null],
+    ['The pages name only active duty; drop it if bars with kitchens are out.', 'The pages name only active duty.'],
+    ['Free rides on Veterans Day are seasonal and left out (see the seasonal rechecks).', 'Free rides on Veterans Day are seasonal and left out.'],
+  ];
+  for (const [sheet, shown] of hidden) assert.equal(publicNotes(sheet).kept, shown, sheet);
+  // A remark that has a percent in it goes only when the deal says that percent itself; otherwise the figure stays (see the next test).
+  const scoutNote = 'The scout first found a 2021 Keeper blog post that said 30%; the current ID.me page says 40%, so this row uses the current page.';
+  assert.equal(publicNotes(scoutNote, 'Military discount of 30% or 40%').kept, null);
+  assert.equal(publicNotes(scoutNote).kept, 'The current ID.me page says 40%.', 'a figure the deal does not say is not lost');
+  const kept = [
+    "Check the provider's license with your state board.",
+    'Offer valid Dec 1, 2026 to Jan 15, 2027. Cannot be combined with other offers.',
+    'Excludes sale items; limit one per customer.',
+    'Front row seats are excluded. Tickets sell out two days in a row.',
+    'U.S. military ID required. Dec. 5 is the last day.',
+    'Military legal offices warn that copying a military ID card is against federal law (18 U.S.C. 701).',
+    'Appointments after 6:30 PM cost more ($55).',
+    'The page says "Military discount. Show ID." at checkout.',
+    // Words that look like the scout's or the reader's steps but are about the deal.
+    'Boy Scout and Girl Scout troops get the same rate.',
+    'Eagle Scout families can use the discount too.',
+    'The Scout Mountain ski area is nearby.',
+    'Take I-95 to exit 12; the shop is on the left.',
+  ];
+  for (const text of kept) assert.equal(publicNotes(text).kept, text, text);
+  // Hiding is done once: a cleaned note comes out the same.
+  for (const [sheet] of hidden) {
+    const once = publicNotes(sheet).kept;
+    if (once) assert.equal(publicNotes(once).kept, once, sheet);
+  }
+});
+
+test('a price or percent the deal does not say anywhere else is never hidden with a remark', () => {
+  const list = 'Its Booksy page lists Military at $30 next to Haircut at $35.';
+  assert.equal(publicNotes(list, 'Military haircut $30').kept, list, 'the regular price is not in the deal, so the note stays');
+  assert.equal(publicNotes(list, 'Military haircut $30, regular $35').kept, null, 'the deal says both prices, so the note adds nothing');
+  assert.equal(publicNotes('Read live Dec 18, 2026 in the built-in browser. Regular price is $45.', 'Military price $30').kept, 'Regular price is $45.');
+  // A price that belongs to something else (a public sale banner) stays hidden with its remark.
+  assert.equal(publicNotes('Read live Dec 18. The page banner shows a public 20% off site-wide offer, which is not part of this row.', '10% off for military').kept, null);
+});
+
+test('every page reads deals through parseDeal, so research remarks never reach a "Good to know" box', () => {
+  const raw = JSON.parse(read('data/deals.json')).deals[0];
+  assert.equal(parseDeal({ ...raw, notes: 'Read live Dec 18, 2026 in the built-in browser.' }).notes, null, 'nothing left, so no box');
+  assert.equal(parseDeal({ ...raw, notes: 'Valid for active duty only; Read live Dec 18, 2026 in the built-in browser.' }).notes, 'Valid for active duty only.');
+  assert.equal(parseDeal({ ...raw, notes: 'Cannot be combined with other offers.' }).notes, 'Cannot be combined with other offers.');
+  // The one place a note is drawn.
+  assert.ok(read('assets/deal-card.js').includes("if (deal.notes) box.append(heading('Good to know')"), 'the box is drawn only when a note is left');
+});
+
+test('no research remark is left in the notes of the real deal list as the site shows it', () => {
+  const telltale = [/built-in browser/i, /\bRead live\b/, /for Chris/, /FLAG FOR/, /AFP-\d{4}/, /page reader|page fetch tool|deal scout/i, /saved[- ]cop(?:y|ies)/i, /master sheet/i, /\bthe scout\b/, /\bI opened the\b/, /read from a screenshot/i, /seasonal rechecks/i];
+  let withNotes = 0;
+  for (const d of deals) {
+    if (!d.notes) continue;
+    withNotes++;
+    for (const re of telltale) assert.equal(re.test(d.notes), false, `${d.id} still shows a research remark (${re}): ${d.notes.slice(0, 120)}`);
+  }
+  assert.ok(withNotes > 3000, `only ${withNotes} deals have a note left; the filter may be hiding too much`);
+});
+
+// ===========================================================================================
+// "Nationwide first": the order the Deals and Free lists open in (the app's byReach)
+// ===========================================================================================
+
+const reachToday = '2026-12-26';
+const reachIds = (list) => list.map((d) => d.id);
+const reachNames = (list) => list.map((d) => d.name);
+const madeDeal = (id, name, scope, extra = {}) => ({ ...deals[0], id, name, scope, expires: null, status: 'live', ...extra });
+// Scrambled on purpose: names in no order, scopes mixed, two deals that have ended, one with no scope.
+const MIXED = [
+  madeDeal('T-01', 'Zulu Grill', 'Local'),
+  madeDeal('T-02', 'Alpha Boots', 'Local'),
+  madeDeal('T-03', 'Mike Motors', 'Nationwide'),
+  madeDeal('T-04', 'Bravo Burgers', 'Regional'),
+  madeDeal('T-05', 'Echo Electronics', 'Nationwide'),
+  madeDeal('T-06', 'Texas: free license', 'Regional'),
+  madeDeal('T-07', 'Delta Dental', null),
+  madeDeal('T-08', 'Charlie Coffee', 'Nationwide'),
+  madeDeal('T-09', 'Old Nationwide', 'Nationwide', { expires: '2020-01-01' }),
+  madeDeal('T-10', 'Old Local', 'Local', { expires: '2020-01-01' }),
+  madeDeal('T-11', 'Ski Pass (bought online)', 'Local', { where: 'Online' }),
+  madeDeal('T-12', 'Online Shop', 'Nationwide', { where: 'Online' }),
+];
+
+test('reach comes from the scope column: Nationwide, Regional, Local, and a blank counts as Regional', () => {
+  assert.equal(reachOf({ scope: 'Nationwide' }), 'nationwide');
+  assert.equal(reachOf({ scope: 'Regional' }), 'regional');
+  assert.equal(reachOf({ scope: 'Local' }), 'local');
+  assert.equal(reachOf({ scope: null }), 'regional');
+  assert.deepEqual(REACH_TITLES, { nationwide: 'NATIONWIDE', regional: 'REGIONAL', local: 'LOCAL' });
+  // A Local deal that is bought online (a ski pass, theme park tickets) is still tied to one place: it stays Local.
+  assert.equal(reachOf(madeDeal('T-X', 'Ski Pass', 'Local', { where: 'Online' })), 'local');
+  assert.equal(reachOf(madeDeal('T-Y', 'Chain', 'Nationwide', { where: 'In store' })), 'nationwide');
+  // The real list has all three, and nothing else.
+  assert.deepEqual([...new Set(deals.map((d) => d.scope))].sort(), ['Local', 'Nationwide', 'Regional']);
+});
+
+test('Nationwide first: Nationwide, then Regional, then Local, A to Z inside each, ended deals last', () => {
+  const sorted = sortByReach(MIXED, reachToday);
+  assert.deepEqual(reachNames(sorted), [
+    'Charlie Coffee', 'Echo Electronics', 'Mike Motors', 'Online Shop', // Nationwide
+    'Bravo Burgers', 'Delta Dental', 'Texas: free license', // Regional, with the one that has no scope
+    'Alpha Boots', 'Ski Pass (bought online)', 'Zulu Grill', // Local
+    'Old Nationwide', 'Old Local', // ended: last, still in reach order
+  ]);
+  // Nothing is lost or doubled, and the list that was passed in is not changed.
+  assert.deepEqual(new Set(reachIds(sorted)), new Set(reachIds(MIXED)));
+  assert.equal(sorted.length, MIXED.length);
+  assert.equal(MIXED[0].id, 'T-01');
+});
+
+test('byReach only moves deals between groups: each group keeps the A to Z order, and the whole list agrees', () => {
+  const az = sortDeals(MIXED, reachToday);
+  const moved = byReach(az, reachToday);
+  assert.deepEqual(reachIds(moved), reachIds(sortByReach(MIXED, reachToday)));
+  for (const group of ['nationwide', 'regional', 'local']) {
+    const inAz = az.filter((d) => reachOf(d) === group && d.expires === null);
+    const inMoved = moved.filter((d) => reachOf(d) === group && d.expires === null);
+    assert.deepEqual(reachIds(inMoved), reachIds(inAz), group);
+  }
+  // On the whole real list too: one pass over the A to Z list gives the same as taking the groups one by one.
+  const all = sortDeals(filterDeals(deals, EMPTY_FILTERS, reachToday), reachToday);
+  const expected = ['Nationwide', 'Regional', 'Local'].flatMap((scope) => all.filter((d) => d.scope === scope));
+  assert.equal(expected.length, all.length, 'every deal has a scope');
+  assert.deepEqual(reachIds(byReach(all, reachToday)), reachIds(expected));
+});
+
+test('the first screen holds deals anyone can use', () => {
+  const shown = sortByReach(filterDeals(deals, EMPTY_FILTERS, reachToday), reachToday);
+  const nationwide = shown.filter((d) => d.scope === 'Nationwide').length;
+  assert.ok(nationwide > 100, 'the list has plenty of nationwide deals');
+  assert.ok(shown.slice(0, nationwide).every((d) => d.scope === 'Nationwide'));
+  assert.ok(shown.slice(nationwide).every((d) => d.scope !== 'Nationwide'));
+  assert.ok(shown.slice(0, 60).every((d) => d.scope === 'Nationwide'));
+  // It is the same deals as plain A to Z, in another order.
+  const az = sortDeals(filterDeals(deals, EMPTY_FILTERS, reachToday), reachToday);
+  assert.deepEqual(new Set(reachIds(shown)), new Set(reachIds(az)));
+  assert.notDeepEqual(reachIds(shown), reachIds(az));
+});
+
+test('titles: one above the first deal of each group, none for a list that is one group', () => {
+  const sorted = sortByReach(MIXED.filter((d) => d.expires === null), reachToday);
+  const starts = reachStarts(sorted);
+  // The first deal of each group, in order.
+  const firsts = ['nationwide', 'regional', 'local'].map((g) => sorted.find((d) => reachOf(d) === g).id);
+  assert.deepEqual([...starts.keys()], firsts);
+  assert.deepEqual([...starts.values()], ['nationwide', 'regional', 'local']);
+  // Only two groups present: two titles. Only one: none, there is nothing to tell apart.
+  const twoGroups = sortByReach(MIXED.filter((d) => d.expires === null && d.scope !== 'Regional' && d.scope !== null), reachToday);
+  assert.deepEqual([...reachStarts(twoGroups).values()], ['nationwide', 'local']);
+  assert.equal(reachStarts(sorted.filter((d) => d.scope === 'Local')), null);
+  assert.equal(reachStarts([]), null);
+});
+
+test('paid links never change the order, and the code that orders deals reads only the scope, the end date and the name', () => {
+  const before = reachIds(sortByReach(MIXED, reachToday));
+  const flipped = MIXED.map((d, i) => ({ ...d, affiliateUrl: i % 2 ? null : `https://aff.example.com/${d.id}` }));
+  assert.deepEqual(reachIds(sortByReach(flipped, reachToday)), before);
+  const all = reachIds(sortByReach(deals, reachToday));
+  const paid = deals.map((d, i) => ({ ...d, affiliateUrl: i % 3 ? d.affiliateUrl : `https://aff.example.com/${d.id}` }));
+  assert.deepEqual(reachIds(sortByReach(paid, reachToday)), all);
+  // The ordering code: from the group titles to the next function. Comments are left out of what is checked.
+  const lib = read('assets/deals-lib.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const block = lib.slice(lib.indexOf('export const REACH_TITLES'), lib.indexOf('export function categoriesOf'));
+  assert.ok(block.includes('export function reachStarts') && block.includes('export function byReach'), 'found the block');
+  assert.doesNotMatch(block, /affiliate|\.where\b|\.category\b|\.summary\b|\.details\b|discountOf|isFree|\.keywords\b/);
+});
+
+test('Most % off and Most $ off break a tie by the standard order, so a deal anyone can use comes first', () => {
+  const list = [
+    madeDeal('T-21', 'Aaa Local Shoes', 'Local', { summary: '20% off shoes' }),
+    madeDeal('T-22', 'Zzz Big Shoes', 'Nationwide', { summary: '20% off shoes' }),
+    madeDeal('T-23', 'Mmm Regional Shoes', 'Regional', { summary: '20% off shoes' }),
+    madeDeal('T-24', 'Bbb Local Museum', 'Local', { summary: 'Free admission' }),
+    madeDeal('T-25', 'Yyy Big Museum', 'Nationwide', { summary: 'Free admission' }),
+    madeDeal('T-26', 'Aaa Local Car', 'Local', { summary: '$500 off a car' }),
+    madeDeal('T-27', 'Zzz Big Car', 'Nationwide', { summary: '$500 off a car' }),
+  ];
+  const standard = sortByReach(list, reachToday);
+  const pct = rankDeals(standard, 'percent', reachToday);
+  assert.deepEqual(reachNames(pct.map((r) => r.deal)), [
+    'Zzz Big Shoes', 'Mmm Regional Shoes', 'Aaa Local Shoes', // 20% off: the same number, so the standard order
+    'Yyy Big Museum', 'Zzz Big Car', 'Aaa Local Car', 'Bbb Local Museum', // everything else, in the standard order
+  ]);
+  const usd = rankDeals(standard, 'dollars', reachToday);
+  assert.deepEqual(reachNames(usd.map((r) => r.deal)).slice(0, 2), ['Zzz Big Car', 'Aaa Local Car']);
+});
+
+test('Deals: Nationwide first is the default, A to Z is its own choice, a search keeps best match', () => {
+  const src = read('assets/deals.js');
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(code, /const SORTS = \['standard', 'az', 'percent', 'dollars'\];/);
+  assert.match(code, /let sort = 'standard';/);
+  // Browsing starts from A to Z; the groups are moved together in one pass; the discount sorts start from that same order.
+  assert.match(code, /if \(!search\) az = sortDeals\(filtered, today\);/);
+  assert.match(code, /if \(sort === 'az' && az\) return \{ list: az, search, starts: null \};/);
+  assert.match(code, /if \(az\) standard = byReach\(az, today\);/);
+  assert.match(code, /starts: az \? reachTitles\(standard\) : null/);
+  assert.match(code, /rankDeals\(standard, sort, today\)/);
+  // The first choice reads "Best match" while searching and "Nationwide first" otherwise; A to Z is not offered while searching.
+  assert.match(code, /searching \? 'Best match' : 'Nationwide first'/);
+  assert.match(code, /els\.sortAz\.hidden = searching;/);
+  assert.match(code, /r\.value === \(searching && sort === 'az' \? 'standard' : sort\)/);
+  // A life moment and Ending soon stay as they were: A to Z, no reach titles.
+  const compute = code.slice(code.indexOf('function compute(search)'), code.indexOf('const filtered = filterDeals(deals, filters, today);'));
+  assert.ok(compute.includes('sortDeals(') && compute.includes("view.kind === 'ending'"), 'found the moment and ending branches');
+  assert.doesNotMatch(compute, /byReach|sortByReach|reachTitles/);
+  // The page: the four choices in this order, with the words and the hints of the app.
+  const html = read('deals.html');
+  const values = [...html.matchAll(/<input type="radio" name="sort" value="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(values, ['standard', 'az', 'percent', 'dollars']);
+  assert.match(html, /<span id="sort-standard">Nationwide first<\/span>/);
+  assert.match(html, /<span>A to Z<\/span>/);
+  assert.match(html, /id="sort-standard-hint">Nationwide deals first, then regional, then local, A to Z in each\.<\/p>/);
+  assert.match(html, /id="sort-az-hint">Every deal in alphabetical order\.<\/p>/);
+});
+
+test('Free uses the same order and titles; Saved stays A to Z; the group words match the app', () => {
+  const free = read('assets/free.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(free, /sortByReach\(filterDeals\(/);
+  assert.match(free, /groupStarts = reachTitles\(list\);/);
+  assert.match(free, /level: groupStarts \? 4 : 3,/);
+  const saved = read('assets/saved.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(saved, /sortDeals\(/);
+  assert.doesNotMatch(saved, /byReach|sortByReach|reachTitles/);
+  // The page's group titles are plain words (the style sheet draws them in capitals); they are the app's words.
+  const browse = read('assets/browse.js');
+  const words = Object.fromEntries([...browse.slice(browse.indexOf('export const REACH_WORDS')).split('};')[0].matchAll(/(\w+): '([^']+)'/g)].map((m) => [m[1], m[2]]));
+  assert.deepEqual(Object.keys(words).sort(), Object.keys(REACH_TITLES).sort());
+  for (const [group, title] of Object.entries(REACH_TITLES)) assert.equal(words[group].toUpperCase(), title);
+  assert.match(read('assets/style.css'), /\.group-title[^{}]*\{[^}]*text-transform:uppercase/);
 });
 
 test('the life moment buttons on the home page say what the rules file says', () => {
@@ -1005,6 +1318,50 @@ test('every page that has a way to email us shows the "before you email us" noti
   assert.ok(statSync(join(root, 'assets/site.js')).size > 0);
 });
 
+test('the About section on Home is laid out like the app: Contact first, four plain sections, and only two dropdowns', () => {
+  // Chris, Dec 26: the app's About has two dropdowns, "Not a government app" and "VA claims and ratings"; the rest is plain text.
+  // The website's Home has the same, in the same order. The app's own tests pin its side; change both or neither.
+  const html = read('index.html');
+  const start = html.indexOf('<div class="about" id="about">');
+  const end = html.indexOf('<div class="box tip-card" id="tip">');
+  assert.ok(start > 0 && end > start, 'found the About section');
+  const about = html.slice(start, end);
+  const folds = about.indexOf('<div class="folds">');
+  assert.ok(folds > 0, 'found the dropdowns');
+  // Exactly two dropdowns, closed to start with, and they are the two the app has.
+  assert.deepEqual([...about.matchAll(/<details class="fold" id="([a-z-]+)">/g)].map((m) => m[1]), ['not-government', 'va-claims']);
+  assert.equal(about.includes('<details open'), false);
+  assert.deepEqual([...about.matchAll(/<span class="fold-title"[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]), ['Not a government app', 'VA claims and ratings']);
+  // Top to bottom: Contact (the email button, then the Suggestion Box), the four plain sections, then the two dropdowns.
+  const order = ['id="contact-title"', 'class="email-card"', 'href="/contact.html#suggestion-box"', 'id="who-runs-it"', 'id="about-the-deals"', 'id="ads-and-paid-links"', 'id="your-privacy"', 'id="not-government"', 'id="va-claims"'];
+  let at = -1;
+  for (const marker of order) {
+    const i = about.indexOf(marker);
+    assert.ok(i > at, `${marker} is missing or out of order`);
+    at = i;
+  }
+  for (const id of ['who-runs-it', 'about-the-deals', 'ads-and-paid-links', 'your-privacy']) {
+    assert.ok(about.indexOf(`<h3 class="sec-title" id="${id}">`) > 0 && about.indexOf(`<h3 class="sec-title" id="${id}">`) < folds, `${id} is a plain section above the dropdowns`);
+  }
+  assert.equal(html.split('href="/contact.html#suggestion-box"').length - 1, 1, 'the Suggestion Box row is on the page once, under Contact');
+  // The words. The privacy paragraph and the "who runs it" sentence match the app; the government clause lives in its dropdown.
+  assert.ok(about.includes('It&rsquo;s free to use, and it isn&rsquo;t run by any business listed in it.'));
+  assert.ok(about.includes('This website has no ads, no cookies, and no analytics. We don&rsquo;t sell your data. We will never ask for your DoD ID, Social Security number, military ID, or service records.'));
+  const notGov = about.slice(about.indexOf('id="not-government"'), about.indexOf('id="va-claims"'));
+  assert.ok(notGov.includes('No government endorsement is stated or implied. Armed Forces Perks is not a government app and does not represent any government agency.</p>'));
+  assert.ok(notGov.includes('<p>It isn&rsquo;t run by the government.</p>'));
+  assert.ok(notGov.includes('<p>Branch names are used only to describe who a deal is for. We don&rsquo;t use official seals, emblems, or logos.</p>'));
+  // Chris, Dec 25: nothing about being a government app shows while that dropdown is closed. The plain part says nothing of the kind.
+  let plain = '';
+  let inTag = false;
+  for (const ch of about.slice(0, folds)) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>') { inTag = false; plain += ' '; }
+    else if (!inTag) plain += ch;
+  }
+  assert.equal(/government/i.test(plain), false, 'the plain part of About does not mention the government');
+});
+
 test('the Deals page folds its two legal notes into one closed row, word for word, and every footer still carries them', () => {
   // Chris (Dec 26): fold both notes into one row people tap to open, and shorten the headline, so the search box and the first
   // deals are not two screens down on a phone. The wording inside the row did not change; the footer of every page has the notices too.
@@ -1063,7 +1420,7 @@ test('the "free to use" and "no ads" lines say what is true now, with no "today"
   assert.ok(read('index.html').includes('Armed Forces Perks is free to use and has no banner or video ads. Some deal links, in the app and on this website, may be affiliate or ambassador links'));
   assert.ok(read('disclosures.html').includes('The app and this website are free to use and have no banner or video ads. Some deal links'));
   assert.ok(read('index.html').includes('Armed Forces Perks is free to use. Tips help cover'));
-  assert.ok(read('index.html').includes('It&rsquo;s free to use, and it isn&rsquo;t run by the government'));
+  assert.ok(read('index.html').includes('It&rsquo;s free to use, and it isn&rsquo;t run by any business listed in it.'));
   // Every sentence that says the app is free, has no ads, no subscription, or no account: the words on each page, and the
   // descriptions in its head (what a search result or a shared link shows).
   const about = /free to use|banner or video ads|no ads|no subscription|no account|ad-free/i;
@@ -1081,4 +1438,48 @@ test('the "free to use" and "no ads" lines say what is true now, with no "today"
     }
   }
   assert.ok(seen >= 6, `expected the free and no-ads sentences to be found (found ${seen})`);
+});
+
+test('every page carries the share preview tags, and they point at a real 1200 by 630 picture', () => {
+  // Chris (Dec 26): when a link to the site is sent in a text or posted, the preview shows the app icon on navy, the name, and
+  // "Military discounts, perks, and benefits": one picture for every page. Link apps remember a picture by its address, so if it
+  // is ever redrawn, keep it 1200 x 630 and small, and give the file a new name in every page at the same time.
+  const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
+  assert.equal(pages.length, 12);
+  const png = readFileSync(join(root, 'assets/share-preview.png'));
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'assets/share-preview.png is a PNG file');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], 'the size link previews expect');
+  assert.ok(png.length <= 200 * 1024, `the picture is ${png.length} bytes; some apps skip a preview picture over 300 KB`);
+  const metaOf = (html, attr, key) => {
+    const open = `<meta ${attr}="${key}" content="`;
+    const at = html.indexOf(open);
+    if (at === -1) return undefined;
+    assert.equal(html.indexOf(open, at + 1), -1, `${key} is written once`);
+    const from = at + open.length;
+    return html.slice(from, html.indexOf('"', from));
+  };
+  const titleOf = (html) => {
+    const from = html.indexOf('<title>') + '<title>'.length;
+    return html.slice(from, html.indexOf('</title>', from));
+  };
+  for (const page of pages) {
+    const html = read(page);
+    assert.equal(metaOf(html, 'property', 'og:image'), 'https://armedforcesperks.com/assets/share-preview.png', `${page}: og:image`);
+    assert.equal(metaOf(html, 'property', 'og:image:type'), 'image/png', `${page}: og:image:type`);
+    assert.equal(metaOf(html, 'property', 'og:image:width'), '1200', `${page}: og:image:width`);
+    assert.equal(metaOf(html, 'property', 'og:image:height'), '630', `${page}: og:image:height`);
+    const alt = metaOf(html, 'property', 'og:image:alt') ?? '';
+    assert.ok(alt.includes('Armed Forces Perks') && alt.includes('Military discounts, perks, and benefits'), `${page}: the picture's description`);
+    assert.equal(metaOf(html, 'property', 'og:site_name'), 'Armed Forces Perks', `${page}: og:site_name`);
+    assert.equal(metaOf(html, 'name', 'twitter:card'), 'summary_large_image', `${page}: twitter:card`);
+    assert.equal(metaOf(html, 'property', 'og:type'), 'website', `${page}: og:type`);
+    assert.equal(metaOf(html, 'property', 'og:title'), titleOf(html), `${page}: the preview title is the page title`);
+    assert.ok((metaOf(html, 'property', 'og:description') ?? '').length > 0, `${page}: og:description`);
+    // The pages that can be searched for say where they live; the two kept out of search (Saved, Page not found) do not.
+    const kept = page === 'saved.html' || page === '404.html';
+    assert.equal(html.includes('<meta name="robots" content="noindex">'), kept, `${page}: noindex only on Saved and Page not found`);
+    const address = metaOf(html, 'property', 'og:url');
+    if (kept) assert.equal(address, undefined, `${page}: no web address of its own`);
+    else assert.equal(html.includes(`<link rel="canonical" href="${address}">`), true, `${page}: og:url is the canonical address`);
+  }
 });

@@ -1,0 +1,58 @@
+# Big text check. Free (GitHub Actions minutes are free for public repositories).
+#
+# Plenty of people turn the text size up in their phone's or browser's settings (150% and 200% are
+# common), and a page that then scrolls sideways is hard to read. This opens every page of the
+# website in Chrome on GitHub's computers, on a small phone screen (320 and 360 pixels wide) with the
+# text made 150% and 200% bigger, and checks that:
+#   1. no page scrolls sideways, and nothing (a button, a web address, a phone number) sticks out
+#      past the edge of the screen, also with every "details" box open;
+#   2. the Near me page still fits after a search, and the boxes the site opens on top of a page
+#      (Appearance, "Before you email us", "I used this", "Show at the register") fit the screen too.
+# It never reaches another website: it serves this copy of the site itself and blocks the rest.
+#
+# It runs on pull requests that change a page, the style sheet, a script, the deal list or this
+# check, and when started by hand (Actions > Big text check > Run workflow). What it does, step by
+# step: tools/big-text-check/check.mjs.
+name: Big text check
+
+on:
+  pull_request:
+    paths:
+      - '*.html'
+      - 'assets/**'
+      - 'data/deals.json'
+      - 'tools/big-text-check/**'
+      - '.github/workflows/big-text-check.yml'
+  workflow_dispatch:
+
+# Nothing by default; the job below can only read this repo.
+permissions: {}
+
+# A newer push to the same pull request replaces a check that's still running.
+concurrency:
+  group: big-text-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Every page with big text
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      # The exact version in package-lock.json, checked against its hash. The browser itself is the
+      # Google Chrome that GitHub's computers already have.
+      - name: Install the browser remote control (playwright-core)
+        working-directory: tools/big-text-check
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Open every page with bigger text
+        run: node tools/big-text-check/check.mjs

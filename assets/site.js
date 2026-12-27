@@ -4,6 +4,8 @@
 //      assets/look.js has already applied a saved choice before the page was drawn.
 //   2. The "Before you email us" box: shown before any email link opens the visitor's own email app,
 //      so nobody sends a Social Security number or an ID by mistake.
+//   3. The menu bar at big text: it follows the visitor down the page, but once it would cover more than a
+//      quarter of the window (big text on a small phone) it scrolls away with the page instead.
 // Nothing here talks to a server. Keep SCHEMES in step with look.js and the looks in style.css.
 (function () {
   'use strict';
@@ -185,7 +187,8 @@
     // In the footer of every page.
     var links = document.querySelector('.site-footer .links');
     if (links) {
-      var button = h('button', { type: 'button', class: 'look-btn', 'aria-haspopup': 'dialog' }, lookIcon(), h('span', { text: 'Appearance: ' }), h('span', { 'data-look-now': '', text: describe(look) }));
+      // One line of text (not two side-by-side pieces), so a big text size wraps it instead of pushing the page wider.
+      var button = h('button', { type: 'button', class: 'look-btn', 'aria-haspopup': 'dialog' }, lookIcon(), h('span', { class: 'look-text' }, 'Appearance: ', h('span', { 'data-look-now': '', text: describe(look) })));
       links.parentNode.insertBefore(h('p', { class: 'look-row' }, button), links.nextSibling);
       button.addEventListener('click', function () { openLook(button); });
     }
@@ -286,9 +289,38 @@
   }
 
   // ---------------------------------------------------------------------------
+  // The menu bar at big text
+  // ---------------------------------------------------------------------------
+
+  // The menu bar follows the visitor down the page, which helps while it leaves most of the window to read in. With
+  // big text its menu words wrap onto more rows, and on a small phone it could cover a third of the window or more.
+  // Past this share of the window's height it scrolls away with the page instead (style.css, html.bar-tall). At normal
+  // text size it is about a tenth of a phone's window, so nothing changes there. tools/big-text-check checks both.
+  var BAR_MAX_SHARE = 0.25;
+
+  function fitMenuBar() {
+    var bar = document.querySelector('.site-header');
+    if (!bar) return;
+    // What stays on screen once the page has scrolled: on a phone the logo slides away first (the bar's top is negative).
+    var staysOnScreen = bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0);
+    var windowHeight = root.clientHeight || window.innerHeight;
+    root.classList.toggle('bar-tall', windowHeight > 0 && staysOnScreen > windowHeight * BAR_MAX_SHARE);
+  }
+
+  function watchMenuBar() {
+    fitMenuBar();
+    // A turned phone, a resized window or a changed zoom. The bar itself changing size (text made bigger, a wrapped
+    // row, the Appearance button's words) is seen by the observer.
+    window.addEventListener('resize', fitMenuBar);
+    var bar = document.querySelector('.site-header');
+    if (bar && window.ResizeObserver) new ResizeObserver(fitMenuBar).observe(bar);
+  }
+
+  // ---------------------------------------------------------------------------
 
   function start() {
     addAppearance();
+    watchMenuBar();
     wireMail();
     syncThemeColor();
     // A device that flips between light and dark (at sunset, say) changes the bar's color too.
