@@ -3002,30 +3002,6 @@
       "label": "110 N Magnolia Ave, El Cajon, CA"
     },
     {
-      "id": "addr:womanhaven-thrift-store-el-centro",
-      "name": "WomanHaven Thrift Store",
-      "category": "Retail",
-      "offer": "20% off every Friday (Military Discount day)",
-      "source": "https://womanhaven.org/thrift-store/",
-      "quote": "Senior Discount Fridays 20% Military Discount Saturdays 20% Student Discount",
-      "checked": "2026-12-26",
-      "lat": 32.79291,
-      "lon": -115.53029,
-      "label": "742 East Main Street, El Centro, CA"
-    },
-    {
-      "id": "addr:womanhaven-thrift-store-el-centro-1225",
-      "name": "WomanHaven Thrift Store",
-      "category": "Retail",
-      "offer": "20% off every Friday (Military Discount day)",
-      "source": "https://womanhaven.org/thrift-store/",
-      "quote": "Fridays 20% Military Discount",
-      "checked": "2026-12-26",
-      "lat": 32.79278,
-      "lon": -115.56654,
-      "label": "1225 W Main St, El Centro, CA"
-    },
-    {
       "id": "addr:blessed-acupuncture-and-wellness-elk-grove",
       "name": "Blessed Acupuncture and Wellness",
       "category": "Health",
@@ -5757,9 +5733,9 @@
       "source": "https://www.brightonco.gov/723/Admission-Fees",
       "quote": "Active duty, retired military and first responders (police, fire, EMT) receive a 10-percent discount on annual Recreation Center memberships and a 10-percent discount on an Oasis season membership.",
       "checked": "2026-12-26",
-      "lat": 39.97892,
-      "lon": -104.81803,
-      "label": "500 S 4th Avenue, Brighton, CO"
+      "lat": 39.9967,
+      "lon": -104.80903,
+      "label": "555 N 11th Avenue, Brighton, CO"
     },
     {
       "id": "addr:orlando-chiropractic-broomfield",
@@ -7022,18 +6998,6 @@
       "label": "100 Audubon Street, New Haven, CT"
     },
     {
-      "id": "addr:new-haven-symphony-orchestra-new-haven",
-      "name": "New Haven Symphony Orchestra",
-      "category": "Sports and Event Tickets",
-      "offer": "Free tickets to all performances for active duty military personnel and the guests attending with them",
-      "source": "https://newhavensymphony.org/attend/tickets-box-office/",
-      "quote": "offers free tickets for all performances to active duty military personnel and their guests attending with them.",
-      "checked": "2026-12-26",
-      "lat": 41.33051,
-      "lon": -72.94459,
-      "label": "501 Crescent Street, New Haven, CT"
-    },
-    {
       "id": "addr:barrys-cleaners-and-launderers-new-london",
       "name": "Barry's Cleaners & Launderers",
       "category": "Clothing and Shoes",
@@ -7247,7 +7211,7 @@
       "checked": "2026-12-26",
       "lat": 41.86566,
       "lon": -72.45037,
-      "label": "40 West Main Street, Vernon Rockville, CT"
+      "label": "40 West Main Street, Rockville, CT"
     },
     {
       "osm": "n8762471020",
@@ -8978,18 +8942,6 @@
       "label": "5700 Fun Spot Way, Orlando, FL"
     },
     {
-      "id": "addr:goodwill-industries-of-central-florida-orlando",
-      "name": "Goodwill Industries of Central Florida",
-      "category": "Retail",
-      "offer": "Wednesday military discount (ask for the amount)",
-      "source": "https://www.goodwillcfl.org/faqs/",
-      "quote": "for individuals 55 and older on Mondays Active duty or retired military discount on Wednesdays What is",
-      "checked": "2026-12-26",
-      "lat": 28.45696,
-      "lon": -81.39885,
-      "label": "7527 S Orange Blossom Trail, Orlando, FL"
-    },
-    {
       "id": "addr:harry-p-leu-gardens-orlando",
       "name": "Harry P. Leu Gardens",
       "category": "Theme Parks and Attractions",
@@ -9900,18 +9852,6 @@
       "lat": 27.94225,
       "lon": -82.44991,
       "label": "801 Water Street, Tampa, FL"
-    },
-    {
-      "id": "addr:tampa-ymca-tampa",
-      "name": "Tampa YMCA",
-      "category": "Outdoors and Fitness",
-      "offer": "Active duty and retired military: 10% off membership and a $0 join fee",
-      "source": "https://www.tampaymca.org/membership/benefits",
-      "quote": "military discount as well as $0 join fee for all active and retired",
-      "checked": "2026-12-26",
-      "lat": 27.96143,
-      "lon": -82.46005,
-      "label": "110 East Oak Avenue, Tampa, FL"
     },
     {
       "id": "addr:the-beauty-lounge-salon-blow-dry-bar-tampa",
@@ -11412,18 +11352,6 @@
       "lat": 30.91473,
       "lon": -83.35544,
       "label": "4553 Greenway Dr., Valdosta, GA"
-    },
-    {
-      "id": "addr:heart-of-georgia-hospice-thrift-store-warner-robins",
-      "name": "Heart of Georgia Hospice Thrift Store",
-      "category": "Retail",
-      "offer": "10% off every Wednesday for military members",
-      "source": "https://heartofgahospice.org/thrift-store/",
-      "quote": "Seniors and military members get 10% off every Wednesday.",
-      "checked": "2026-12-26",
-      "lat": 32.61815,
-      "lon": -83.63382,
-      "label": "1725 Watson Blvd, Warner Robins, GA"
     },
     {
       "id": "addr:phillips-furniture-warner-robins",
@@ -13322,18 +13250,6 @@
       "label": "1098 E 236th St, Sheridan, IN"
     },
     {
-      "id": "addr:hacienda-mexican-restaurants-south-bend",
-      "name": "Hacienda Mexican Restaurants",
-      "category": "Food and Restaurants",
-      "offer": "10% off all year for U.S. veterans and active duty military",
-      "source": "https://www.haciendafiesta.com/promos-and-events/",
-      "quote": "ALL YEAR: 10% MILITARY DISCOUNT. All year long all U.S. Veterans and Active Duty Military persons may receive a 10%",
-      "checked": "2026-12-26",
-      "lat": 41.69604,
-      "lon": -86.21655,
-      "label": "1501 N Ironwood Dr, South Bend, IN"
-    },
-    {
       "id": "addr:mind-body-wellness-spa-valparaiso",
       "name": "MIND BODY wellness spa",
       "category": "Personal Care",
@@ -13955,7 +13871,7 @@
       "checked": "2026-12-26",
       "lat": 30.45835,
       "lon": -91.00845,
-      "label": "736 O'Neal Lane, Millerville, LA"
+      "label": "736 O'Neal Lane, Baton Rouge, LA"
     },
     {
       "osm": "n3342572991",
@@ -15563,7 +15479,7 @@
       "checked": "2026-12-26",
       "lat": 42.46058,
       "lon": -83.18209,
-      "label": "23119 Coolidge Hwy, Detroit, MI"
+      "label": "23119 Coolidge Hwy, Oak Park, MI"
     },
     {
       "id": "addr:st-vincent-de-paul-detroit-thrift-stores-detroit",
@@ -18638,18 +18554,6 @@
       "label": "410 24th Street SW, Jamestown, ND"
     },
     {
-      "id": "addr:ask-fitness-minot",
-      "name": "ASK Fitness",
-      "category": "Outdoors and Fitness",
-      "offer": "10% off month-to-month and 12-month membership packages for military and veterans (not the Ultimate paid-in-full plans)",
-      "source": "https://justaskfitness.com/gym-membership-options/",
-      "quote": "equivalent) Military, Veterans, Civil Service and Some Corporate – 10% Off Membership Packages (discount only",
-      "checked": "2026-12-26",
-      "lat": 48.27455,
-      "lon": -101.2955,
-      "label": "3516 N Broadway, Minot, ND"
-    },
-    {
       "id": "addr:macs-hardware-minot",
       "name": "MAC'S Hardware",
       "category": "Home",
@@ -19451,7 +19355,7 @@
       "checked": "2026-12-26",
       "lat": 40.36442,
       "lon": -74.16695,
-      "label": "101 Crawfords Corner Road, Holmdel Township, NJ"
+      "label": "101 Crawfords Corner Road, Holmdel, NJ"
     },
     {
       "id": "addr:liberty-science-center-jersey-city",
@@ -19703,7 +19607,7 @@
       "checked": "2026-12-26",
       "lat": 40.87454,
       "lon": -74.53255,
-      "label": "274 S Salem St, Randolph Township, NJ"
+      "label": "274 S Salem St, Randolph, NJ"
     },
     {
       "id": "addr:the-melting-pot-red-bank",
@@ -20687,7 +20591,7 @@
       "checked": "2026-12-26",
       "lat": 40.73744,
       "lon": -73.41343,
-      "label": "1230 New Hwy, East Farmingdale, NY"
+      "label": "1230 New Hwy, Farmingdale, NY"
     },
     {
       "id": "addr:the-melting-pot-east-farmingdale",
@@ -20699,7 +20603,7 @@
       "checked": "2026-12-26",
       "lat": 40.75552,
       "lon": -73.42134,
-      "label": "2377 Broadhollow Rd, East Farmingdale, NY"
+      "label": "2377 Broadhollow Rd, Farmingdale, NY"
     },
     {
       "id": "addr:patchogue-jewelers-and-service-center-east-patchogue",
@@ -21338,16 +21242,16 @@
       "label": "820 East Genesee Street, Syracuse, NY"
     },
     {
-      "id": "addr:thrifty-shopper-and-3fifteen-thrift-stores-syracuse",
+      "id": "addr:thrifty-shopper-and-3fifteen-thrift-stores-auburn",
       "name": "Thrifty Shopper and 3fifteen Thrift Stores",
       "category": "Retail",
       "offer": "25% off your purchase every Tuesday for military members, active and non-active duty (seniors 55+ get the same)",
       "source": "https://www.ishopthrifty.org/faq/discounts/",
       "quote": "Receive 25% off your purchase at Thrifty Shopper or 3fifteen every Tuesday as a senior (55+) or military member (active and non-active duty).",
       "checked": "2026-12-26",
-      "lat": 43.03184,
-      "lon": -76.17433,
-      "label": "217 Grant Avenue, Syracuse, NY"
+      "lat": 42.95064,
+      "lon": -76.5486,
+      "label": "217 Grant Avenue, Auburn, NY"
     },
     {
       "osm": "w157284288",
@@ -22103,7 +22007,7 @@
       "checked": "2026-12-26",
       "lat": 39.35969,
       "lon": -84.36465,
-      "label": "7795 Discovery Drive, West Chester Township, OH"
+      "label": "7795 Discovery Drive, West Chester, OH"
     },
     {
       "id": "addr:first-mobile-services-locksmith-westerville",
@@ -22368,18 +22272,6 @@
       "lat": 35.46544,
       "lon": -97.50594,
       "label": "409 E California Ave, Oklahoma City, OK"
-    },
-    {
-      "id": "addr:community-thrift-oklahoma-city",
-      "name": "Community Thrift",
-      "category": "Retail",
-      "offer": "25% off your entire purchase every Tuesday (Military Day)",
-      "source": "https://www.superthriftco.com/community-thrift-penn",
-      "quote": "25% OFF their entire purchase when presenting a valid military ID.",
-      "checked": "2026-12-26",
-      "lat": 35.42045,
-      "lon": -97.54801,
-      "label": "4525 S Pennsylvania Ave, Oklahoma City, OK"
     },
     {
       "id": "addr:community-thrift-on-reno-oklahoma-city",
@@ -24179,7 +24071,7 @@
       "checked": "2026-12-26",
       "lat": 40.17055,
       "lon": -75.07333,
-      "label": "2170 E County Line Rd, Upper Moreland Township, PA"
+      "label": "2170 E County Line Rd, Huntingdon Valley, PA"
     },
     {
       "id": "addr:habitat-for-humanity-of-bucks-county-restore-warminster",
@@ -25766,18 +25658,6 @@
       "label": "119 3rd Ave S, Nashville, TN"
     },
     {
-      "id": "addr:nashville-ballet-nashville",
-      "name": "Nashville Ballet",
-      "category": "Sports and Event Tickets",
-      "offer": "15% off tickets to Nashville Ballet performances at TPAC for active duty military, bought in person at TPAC's downtown box office with a valid military ID",
-      "source": "https://www.nashvilleballet.com/ticket-information",
-      "quote": "15% off tickets to Nashville Ballet performances at TPAC. Military discounts",
-      "checked": "2026-12-26",
-      "lat": 36.14505,
-      "lon": -86.82771,
-      "label": "3630 Redmon Street, Nashville, TN"
-    },
-    {
       "osm": "n5066745290",
       "name": "Nashville Repertory Theatre",
       "category": "Entertainment",
@@ -26052,18 +25932,6 @@
       "lat": 32.44952,
       "lon": -99.72844,
       "label": "625 North 1st Street, Abilene, TX"
-    },
-    {
-      "id": "addr:goodwill-west-texas-abilene",
-      "name": "Goodwill West Texas",
-      "category": "Retail",
-      "offer": "Military Day every Wednesday (ask for the amount)",
-      "source": "https://www.goodwillwesttexas.org/discounts",
-      "quote": "DAY TUESDAY TEACHER/STUDENT DISCOUNT DAY* WEDNESDAY MILITARY DAY* GET THE GOOD NEWS Sign up to receive news on sales",
-      "checked": "2026-12-26",
-      "lat": 32.45041,
-      "lon": -99.74927,
-      "label": "2200 North 1st St, Abilene, TX"
     },
     {
       "id": "addr:seeds-13-jiu-jitsu-abilene",
@@ -27578,18 +27446,6 @@
       "label": "6840 E Sam Houston Pkwy N, Houston, TX"
     },
     {
-      "id": "addr:pineforest-jewelry-houston-1141",
-      "name": "Pineforest Jewelry",
-      "category": "Jewelry and Watches",
-      "offer": "10% off online and in-store purchases for active duty, reserve, veteran, and retired US military and first responders",
-      "source": "https://www.pineforestjewelry.com/pages/first-responders-military-discount",
-      "quote": "10% off your online and in-store purchases... available to all active duty, reserve, veteran, and retired US military personnel and",
-      "checked": "2026-12-26",
-      "lat": 29.77367,
-      "lon": -95.18648,
-      "label": "1141 Uvalde Rd, Houston, TX"
-    },
-    {
       "id": "addr:stages-houston",
       "name": "Stages",
       "category": "Sports and Event Tickets",
@@ -28425,9 +28281,9 @@
       "source": "https://www.sanangelo.gov/284",
       "quote": "Fees Adult: $5 Military: $3 Senior (60 and above): $3 Students (7 to 17): $2",
       "checked": "2026-12-26",
-      "lat": 31.46445,
-      "lon": -100.43966,
-      "label": "72 West College Avenue, San Angelo, TX"
+      "lat": 31.4542,
+      "lon": -100.42912,
+      "label": "630 S Oakes Street, San Angelo, TX"
     },
     {
       "id": "addr:on-point-haircuts-san-angelo",
@@ -29690,18 +29546,6 @@
       "label": "3145 Mount Vernon Avenue, Alexandria, VA"
     },
     {
-      "id": "addr:symphony-orchestra-of-northern-virginia-alexandria",
-      "name": "Symphony Orchestra of Northern Virginia",
-      "category": "Sports and Event Tickets",
-      "offer": "Active military personnel and everyone in their party attend any SONOVA concert for $10 each, bought at the SONOVA box office or with the request button on the page",
-      "source": "https://sonovamusic.org/military-discount/",
-      "quote": "SONOVA concert for just $10 each. This special military discount is available at the SONOVA box",
-      "checked": "2026-12-26",
-      "lat": 38.8079,
-      "lon": -77.0962,
-      "label": "3811 Woodlawn Court, Alexandria, VA"
-    },
-    {
       "id": "addr:the-fountains-day-spa-alexandria",
       "name": "The Fountains Day Spa",
       "category": "Personal Care",
@@ -29796,18 +29640,6 @@
       "lat": 38.8871,
       "lon": -77.16327,
       "label": "6879 Langston Blvd, Arlington, VA"
-    },
-    {
-      "id": "addr:synetic-theater-arlington",
-      "name": "Synetic Theater",
-      "category": "Sports and Event Tickets",
-      "offer": "An extra $10 off tickets for veterans, first responders, active duty military, and their immediate families",
-      "source": "https://synetictheater.org/discounts/",
-      "quote": "at checkout for an extra $10 off. Must present a valid military ID to pick up tickets at Will Call. Group",
-      "checked": "2026-12-26",
-      "lat": 38.84547,
-      "lon": -77.07712,
-      "label": "2400 26th Rd S, Arlington, VA"
     },
     {
       "osm": "n13368617254",
@@ -32114,18 +31946,6 @@
       "label": "228 W 5th Ave, Colville, WA"
     },
     {
-      "id": "addr:more-pennies-from-heaven-thrift-store-plateau-outreach",
-      "name": "More Pennies from Heaven Thrift Store, Plateau Outreach Ministries",
-      "category": "Retail",
-      "offer": "20% off the whole store every Tuesday for veterans",
-      "source": "https://www.plateauoutreach.org/thrift-store",
-      "quote": "TO 4 PM Every Tuesday is 20% off the whole store* for Veterans, Educators, and Seniors Every 2nd Saturday",
-      "checked": "2026-12-26",
-      "lat": 47.20508,
-      "lon": -121.98826,
-      "label": "1806 Cole Street, Enumclaw, WA"
-    },
-    {
       "id": "addr:marson-and-marson-lumber-ephrata",
       "name": "Marson & Marson Lumber",
       "category": "Home",
@@ -32567,7 +32387,7 @@
       "checked": "2026-12-26",
       "lat": 47.05413,
       "lon": -122.77259,
-      "label": "7839 Martin Way East, Olympia, WA"
+      "label": "7839 Martin Way East, Lacey, WA"
     },
     {
       "osm": "n9015680160",
@@ -33299,7 +33119,7 @@
       "checked": "2026-12-26",
       "lat": 43.03666,
       "lon": -88.15931,
-      "label": "19850 W Bluemound Rd, Goerke's Corners, WI"
+      "label": "19850 W Bluemound Rd, Brookfield, WI"
     },
     {
       "id": "addr:kohler-waters-spa-at-lodge-kohler-green-bay",
