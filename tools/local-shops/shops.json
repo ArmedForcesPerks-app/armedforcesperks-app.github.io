@@ -1310,6 +1310,18 @@
       "label": "5401 Schillinger Rd S, Mobile, AL"
     },
     {
+      "id": "addr:numa-wellness-collective-mobile",
+      "name": "Numa Wellness Collective",
+      "category": "Personal Care",
+      "offer": "15% off memberships for veterans, active duty military, police officers, firefighters, EMTs, teachers, ministry leaders, and healthcare workers (contact the studio)",
+      "source": "https://www.numawellness.org/faqs",
+      "quote": "That’s why Numa offers 15% off memberships for our veterans, active duty military, police officers, firefighters, EMTs, teachers, ministry leaders, and healthcare workers.",
+      "checked": "2026-12-27",
+      "lat": 30.68671,
+      "lon": -88.07919,
+      "label": "1719 Dauphin Street, Mobile, AL"
+    },
+    {
       "id": "addr:uss-alabama-battleship-memorial-park-mobile",
       "name": "USS Alabama Battleship Memorial Park",
       "category": "Theme Parks and Attractions",
@@ -12026,6 +12038,18 @@
       "label": "3251 South Miami Ave, Miami, FL"
     },
     {
+      "id": "addr:zoo-miami-miami",
+      "name": "Zoo Miami",
+      "category": "Theme Parks and Attractions",
+      "offer": "50% off regular adult admission for active or former U.S. military, plus 25% off for up to six additional guests (military photo ID; buy onsite at the ticketing building)",
+      "source": "https://www.zoomiami.org/pricing",
+      "quote": "Military Discounts 50% off regular adult admission for active or former U.S. military personnel plus 25% off regular admission for up to six additional guests. Military photo identification is required at time of purchase. These tickets must be purchased onsite at our ticketing building.",
+      "checked": "2026-12-27",
+      "lat": 25.61143,
+      "lon": -80.39812,
+      "label": "12400 SW 152nd Street, Miami, FL"
+    },
+    {
       "id": "addr:freedom-fitness-middleburg-middleburg",
       "name": "Freedom Fitness Middleburg",
       "category": "Outdoors and Fitness",
@@ -12936,6 +12960,18 @@
       "lat": 27.26834,
       "lon": -82.4605,
       "label": "5507 Palmer Crossing Circle, Sarasota, FL"
+    },
+    {
+      "id": "addr:mote-science-education-aquarium-sarasota",
+      "name": "Mote Science Education Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for the active duty service member with a current active duty U.S. military ID (on site and in person only; not extended to the whole party)",
+      "source": "https://mote.org/aquarium/sea-visitor-information/pricing-faq/",
+      "quote": "Active Duty U.S. Military – Mote offers free admission for the active duty service member with a current active duty U.S. military ID (discount is not extended to the entire party.) *Discount only valid when purchased on-site and in-person.",
+      "checked": "2026-12-27",
+      "lat": 27.38021,
+      "lon": -82.45207,
+      "label": "225 University Town Center Drive, Sarasota, FL"
     },
     {
       "osm": "n10145185552",
@@ -19130,6 +19166,18 @@
       "label": "46 Central Street, Foxborough, MA"
     },
     {
+      "id": "addr:metrowest-ymca-framingham-branch-framingham",
+      "name": "MetroWest YMCA Framingham Branch",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off current membership rates for active duty military personnel, veterans, and their families (show your military ID or DD214 at the Framingham Branch)",
+      "source": "https://www.metrowestymca.org/membership",
+      "quote": "The MetroWest YMCA is pleased to offer 10% off current membership rates for Active Duty Military Personnel, Veterans, and their families. Visit our Framingham Branch and show your military ID or DD214 form to receive this rate.",
+      "checked": "2026-12-27",
+      "lat": 42.30751,
+      "lon": -71.40112,
+      "label": "280 Old Connecticut Path, Framingham, MA"
+    },
+    {
       "id": "addr:cape-ann-museum-gloucester",
       "name": "Cape Ann Museum",
       "category": "Theme Parks and Attractions",
@@ -23424,6 +23472,18 @@
       "lat": 36.3902995,
       "lon": -76.013042,
       "label": "130 Community Way, Barco, NC"
+    },
+    {
+      "id": "addr:beech-mountain-resort-beech-mountain",
+      "name": "Beech Mountain Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Junior and senior slope ticket prices for active duty military and their immediate family members any day of the week (military ID required)",
+      "source": "https://www.beechmountainresort.com/specials/",
+      "quote": "MILITARY DISCOUNTS Active duty U.S. military personnel and their immediate family members can enjoy Jr./Sr. slope ticket prices as a discount. This offer is valid any day of the week and can be redeemed at any ticketing window. Military ID is required.",
+      "checked": "2026-12-27",
+      "lat": 36.16812,
+      "lon": -81.87312,
+      "label": "1007 Beech Mountain Pkwy, Beech Mountain, NC"
     },
     {
       "id": "addr:the-gardens-at-stowe-belmont",
@@ -28788,6 +28848,18 @@
       "lat": 41.14031,
       "lon": -81.88388,
       "label": "865 West Liberty Street, Medina, OH"
+    },
+    {
+      "id": "addr:middleburg-heights-community-center-middleburg-heights",
+      "name": "Middleburg Heights Community Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Free membership for residents currently serving on active duty (show your active military ID and sign in)",
+      "source": "https://middleburgheights.com/rec-community-center/memberships/",
+      "quote": "Military Memberships The Middleburg Heights Community Center is proud to offer complimentary membership to any resident currently serving on active duty in our armed forces.",
+      "checked": "2026-12-27",
+      "lat": 41.37127,
+      "lon": -81.80853,
+      "label": "15700 Bagley Road, Middleburg Heights, OH"
     },
     {
       "id": "addr:new-wave-limousine-mineral-ridge",
@@ -36410,6 +36482,18 @@
       "label": "1017 Ranch Rd 620 S, Lakeway, TX"
     },
     {
+      "id": "addr:hometown-heroes-park-league-city-recreation-center-leag",
+      "name": "Hometown Heroes Park (League City Recreation Center)",
+      "category": "Outdoors and Fitness",
+      "offer": "25% off annual memberships for active military, veterans, and their immediate family members (open gym and non-contract aerobic classes included)",
+      "source": "https://www.leaguecitytx.gov/4258/Memberships",
+      "quote": "League City offers a 25% discount on annual memberships to active military and veterans and their immediate family members.",
+      "checked": "2026-12-27",
+      "lat": 29.49158,
+      "lon": -95.07059,
+      "label": "Hometown Heroes Park, League City, TX"
+    },
+    {
       "id": "addr:dm-pest-control-leander",
       "name": "DM Pest Control",
       "category": "Home",
@@ -36456,6 +36540,18 @@
       "lat": 30.59926,
       "lon": -97.85783,
       "label": "10861 183A Toll Road, Leander, TX"
+    },
+    {
+      "id": "addr:british-swim-school-of-north-san-antonio-la-fitness-leo",
+      "name": "British Swim School of North San Antonio (LA Fitness, Leon Valley)",
+      "category": "Outdoors and Fitness",
+      "offer": "Special discounts for military, first responders, and teachers on swim lessons (ask for the amount)",
+      "source": "https://britishswimschool.com/north-san-antonio/",
+      "quote": "We proudly offer special discounts for Military, First Responders (Police, EMT, Fire Fighters), and Teachers.",
+      "checked": "2026-12-27",
+      "lat": 29.48285,
+      "lon": -98.59457,
+      "label": "5601 Bandera Road, Leon Valley, TX"
     },
     {
       "id": "addr:absolute-recomp-lewisville",
@@ -42888,6 +42984,18 @@
       "lat": 47.45327,
       "lon": -120.3347,
       "label": "2001 N Wenatchee Avenue, Wenatchee, WA"
+    },
+    {
+      "id": "addr:mission-ridge-wenatchee",
+      "name": "Mission Ridge",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted lift tickets for active duty, reserve, and retired military (ask for the amount; show your military ID at the ticket window)",
+      "source": "https://www.missionridge.com/tickets/",
+      "quote": "Military Active duty, reserve, and retired military personnel enjoy discounted tickets.",
+      "checked": "2026-12-27",
+      "lat": 47.29449,
+      "lon": -120.39786,
+      "label": "7500 Mission Ridge Rd, Wenatchee, WA"
     },
     {
       "id": "addr:mutineer-charters-westport",
