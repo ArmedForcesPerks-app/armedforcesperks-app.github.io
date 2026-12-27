@@ -1286,6 +1286,18 @@
       "label": "1013 N Cardinal Dr, Mountain Home, AR"
     },
     {
+      "id": "addr:golden-paws-pet-resort-mountain-home",
+      "name": "Golden Paws Pet Resort",
+      "category": "Pets",
+      "offer": "10% off boarding, daycare, and grooming for military members",
+      "source": "https://goldenpawsresort.com/",
+      "quote": "That’s why we’re excited to offer:  10% OFF for all military members!",
+      "checked": "2026-12-26",
+      "lat": 36.37018,
+      "lon": -92.31313,
+      "label": "294 Co Rd 289, Mountain Home, AR"
+    },
+    {
       "id": "addr:carevet-by-interstate-north-little-rock",
       "name": "CareVet by Interstate",
       "category": "Pets",
@@ -1368,6 +1380,18 @@
       "lat": 35.24655,
       "lon": -90.77515,
       "label": "1901 N Killough Rd, Wynne, AR"
+    },
+    {
+      "id": "addr:wild-bills-outfitter-canoe-kayak-and-raft-rentals-yellv",
+      "name": "Wild Bill's Outfitter canoe, kayak and raft rentals",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off canoe, kayak, and raft rentals for military veterans with ID (Scouts too), in the rates that start Jan. 1, 2027",
+      "source": "https://www.wildbillsoutfitter.com/boat-rentals",
+      "quote": "(For Most Day Trips) (10% Discount offered to Scouts and Military-Veteran with ID) Starting Jan. 1, 2027 Canoe",
+      "checked": "2026-12-26",
+      "lat": 36.07423,
+      "lon": -92.60242,
+      "label": "23 Hwy 268 E, Yellville, AR"
     },
     {
       "osm": "n3661315344",
@@ -1584,6 +1608,18 @@
       "lat": 33.32214,
       "lon": -111.68774,
       "label": "4770 East Ray Road, Gilbert, AZ"
+    },
+    {
+      "id": "addr:chompies-glendale",
+      "name": "Chompie's",
+      "category": "Food and Restaurants",
+      "offer": "20% off dine-in for active duty, retired, and veteran U.S. military",
+      "source": "https://chompies.com/chompies-promotions/",
+      "quote": "20% off dine-in for active duty, retired, and veteran U.S. Military personnel. Thank you for your service to our country.",
+      "checked": "2026-12-26",
+      "lat": 33.64414,
+      "lon": -112.22551,
+      "label": "7700 W Arrowhead Towne Center, Glendale, AZ"
     },
     {
       "id": "addr:the-melting-pot-glendale",
@@ -2460,6 +2496,18 @@
       "lat": 32.67284,
       "lon": -114.60511,
       "label": "3131 S Winsor Avenue, Yuma, AZ"
+    },
+    {
+      "id": "addr:shaggy-to-chic-pet-grooming-yuma",
+      "name": "Shaggy to Chic pet grooming",
+      "category": "Pets",
+      "offer": "5% off all services and purchases with a military discount",
+      "source": "https://shaggytochicyuma0.godaddysites.com/about",
+      "quote": "community, we offer a 5% military discount on all services & purchases. We are",
+      "checked": "2026-12-26",
+      "lat": 32.65297,
+      "lon": -114.58114,
+      "label": "3939 S Ave 3 E, Yuma, AZ"
     },
     {
       "id": "addr:tucker-tire-aliso-viejo",
@@ -5762,6 +5810,18 @@
       "label": "3170 E Main St, Canon City, CO"
     },
     {
+      "id": "addr:restoration-chiropractic-castle-rock",
+      "name": "Restoration Chiropractic",
+      "category": "Health",
+      "offer": "25% off every future visit for veterans, first responders, and their spouses (show your service card or badge)",
+      "source": "https://www.restorationchiropractic.us/veterans",
+      "quote": "We offer veterans a 25% discount.",
+      "checked": "2026-12-26",
+      "lat": 39.40671,
+      "lon": -104.85976,
+      "label": "4625 Trail Boss Drive, Castle Rock, CO"
+    },
+    {
       "osm": "n11346988362",
       "name": "Bricks & Minifigs Centennial",
       "category": "Retail",
@@ -6012,6 +6072,18 @@
       "lat": 38.78813,
       "lon": -104.76134,
       "label": "3110 Boychuk Ave, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:k-o-chicken-colorado-springs",
+      "name": "K.O. Chicken",
+      "category": "Food and Restaurants",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.kochicken719.com/",
+      "quote": "Offers: Military Discount",
+      "checked": "2026-12-26",
+      "lat": 38.94286,
+      "lon": -104.67851,
+      "label": "8041 Woodmen Center, Colorado Springs, CO"
     },
     {
       "id": "addr:kapow-comics-and-coffee-colorado-springs",
@@ -9204,6 +9276,18 @@
       "lat": 26.00849,
       "lon": -80.27579,
       "label": "9841 Pines Blvd, Pembroke Pines, FL"
+    },
+    {
+      "id": "addr:florida-dive-pros-pensacola",
+      "name": "Florida Dive Pros",
+      "category": "Outdoors and Fitness",
+      "offer": "$30 off the PADI Open Water Diver certification ($359 instead of $389) for active duty and veterans (dependents do not qualify)",
+      "source": "https://www.florida-divepros.com/learn-to-dive/open-water-scuba/",
+      "quote": "Certification $389 ($359 w/ Military Discount*) *Discount for Active",
+      "checked": "2026-12-26",
+      "lat": 30.39793,
+      "lon": -87.30599,
+      "label": "7203 W Hwy 98, Pensacola, FL"
     },
     {
       "id": "addr:frets-barbershop-and-salon-pensacola",
@@ -14246,6 +14330,18 @@
       "label": "444 Dwight Street, Holyoke, MA"
     },
     {
+      "id": "addr:american-heritage-museum-hudson",
+      "name": "American Heritage Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active duty military (with ID) and veterans pay $20 instead of the $23 adult admission",
+      "source": "https://americanheritagemuseum.org/visit-the-museum/",
+      "quote": "Military (with ID) & Veterans $20 Seniors (62+) $20 Children 3 & Under FREE",
+      "checked": "2026-12-26",
+      "lat": 42.401,
+      "lon": -71.50764,
+      "label": "568 Main Street, Hudson, MA"
+    },
+    {
       "id": "addr:cape-cod-central-railroad-hyannis",
       "name": "Cape Cod Central Railroad",
       "category": "Theme Parks and Attractions",
@@ -14304,6 +14400,18 @@
       "lat": 42.70296,
       "lon": -71.21194,
       "label": "1111 Riverside Dr, Methuen, MA"
+    },
+    {
+      "id": "addr:down-to-earth-muscular-therapy-natick",
+      "name": "Down To Earth Muscular Therapy",
+      "category": "Health",
+      "offer": "$30 off any service for military (also police, firefighters, and rescue workers)",
+      "source": "https://www.dtemusculartherapy.net/services",
+      "quote": "$30 discount, on any service, to service personal. To qualify for this discount Service personal will have to provide the following; *If Military, a military ID or if retired either a",
+      "checked": "2026-12-26",
+      "lat": 42.28456,
+      "lon": -71.34754,
+      "label": "2 Summer St, Natick, MA"
     },
     {
       "id": "addr:born-to-move-movers-newton",
@@ -17462,6 +17570,18 @@
       "label": "2109 Yale Ave, Butte, MT"
     },
     {
+      "id": "addr:lisacs-tire-butte-3600",
+      "name": "Lisac's Tire",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees, and veterans (not extended to spouses or family)",
+      "source": "https://www.lisactire.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at Lisac's Tire.",
+      "checked": "2026-12-26",
+      "lat": 45.97341,
+      "lon": -112.50786,
+      "label": "3600 Harrison Ave, Butte, MT"
+    },
+    {
       "id": "addr:c-m-russell-museum-great-falls",
       "name": "C.M. Russell Museum",
       "category": "Theme Parks and Attractions",
@@ -19994,6 +20114,18 @@
       "label": "181 N Gibson Rd, Henderson, NV"
     },
     {
+      "id": "addr:nuspine-chiropractic-henderson",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/green-valley",
+      "quote": "proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 36.00534,
+      "lon": -115.08326,
+      "label": "615 S Green Valley Pkwy, Henderson, NV"
+    },
+    {
       "id": "addr:paws-n-claws-pet-resort-henderson",
       "name": "Paws 'N Claws Pet Resort",
       "category": "Pets",
@@ -20378,6 +20510,18 @@
       "label": "217 Grant Avenue, Auburn, NY"
     },
     {
+      "id": "addr:thrifty-shopper-and-3fifteen-thrift-stores-baldwinsvill",
+      "name": "Thrifty Shopper and 3fifteen Thrift Stores",
+      "category": "Retail",
+      "offer": "25% off your purchase every Tuesday for military members, active and non-active duty (seniors 55+ get the same)",
+      "source": "https://www.ishopthrifty.org/faq/discounts/",
+      "quote": "Receive 25% off your purchase at Thrifty Shopper or 3fifteen every Tuesday as a senior (55+) or military member (active and non-active duty).",
+      "checked": "2026-12-26",
+      "lat": 43.15157,
+      "lon": -76.35118,
+      "label": "2265 Downer Street Rd, Baldwinsville, NY"
+    },
+    {
       "id": "addr:mantra-wellness-therapeutic-massage-ballston-lake",
       "name": "Mantra Wellness Therapeutic Massage",
       "category": "Personal Care",
@@ -20556,6 +20700,18 @@
       "lat": 41.31865,
       "lon": -74.28674,
       "label": "1368 Kings Highway, Chester, NY"
+    },
+    {
+      "id": "addr:thrifty-shopper-and-3fifteen-thrift-stores-cicero",
+      "name": "Thrifty Shopper and 3fifteen Thrift Stores",
+      "category": "Retail",
+      "offer": "25% off your purchase every Tuesday for military members, active and non-active duty (seniors 55+ get the same)",
+      "source": "https://www.ishopthrifty.org/faq/discounts/",
+      "quote": "Receive 25% off your purchase at Thrifty Shopper or 3fifteen every Tuesday as a senior (55+) or military member (active and non-active duty).",
+      "checked": "2026-12-26",
+      "lat": 43.17675,
+      "lon": -76.09138,
+      "label": "6195 State Rte 31, Cicero, NY"
     },
     {
       "id": "addr:halfmoon-massage-clifton-park",
@@ -21300,6 +21456,18 @@
       "lat": 43.98474,
       "lon": -75.94463,
       "label": "1291 Faichney Drive, Watertown, NY"
+    },
+    {
+      "id": "addr:gnh-lumber-and-home-windham",
+      "name": "GNH Lumber & Home",
+      "category": "Home",
+      "offer": "10% off for active military and veterans with military credentials or ID",
+      "source": "https://gnhlumber.com/services/military-veterans-discount/",
+      "quote": "Which is why we have ALWAYS given a military and veterans discount* of 10%.",
+      "checked": "2026-12-26",
+      "lat": 42.30794,
+      "lon": -74.2589,
+      "label": "5477 State Rte 23, Windham, NY"
     },
     {
       "id": "addr:habitat-for-humanity-of-summit-county-restore-akron",
@@ -24086,6 +24254,18 @@
       "label": "539 Jacksonville Rd, Warminster, PA"
     },
     {
+      "id": "addr:redeemer-health-thrift-store-warminster",
+      "name": "Redeemer Health Thrift Store",
+      "category": "Retail",
+      "offer": "15% off every day for military personnel with ID (not combinable with other offers)",
+      "source": "https://www.redeemerhealth.org/locations/redeemer-health-thrift-store",
+      "quote": ". Daily Discounts Military personnel with I.D. receive 15% off every day.* Mondays and Thursdays are",
+      "checked": "2026-12-26",
+      "lat": 40.16566,
+      "lon": -75.06154,
+      "label": "473 East County Line Road, Warminster, PA"
+    },
+    {
       "id": "addr:sheller-propane-west-chester",
       "name": "Sheller Propane",
       "category": "Home",
@@ -24410,6 +24590,18 @@
       "label": "4 Hampton Hall Blvd, Bluffton, SC"
     },
     {
+      "id": "addr:american-veteran-air-and-heat-campobello",
+      "name": "American Veteran Air & Heat",
+      "category": "Home",
+      "offer": "10% off labor rates on heating and air conditioning service or repair for active military and veterans (and police and firefighters)",
+      "source": "https://americanveteranac.com/specials/",
+      "quote": "10% Military, Police, Fire Fighter Discount on your heating and air conditioning service or repair (Includes all active military personnel and veterans) Receive 10% off labor rates.",
+      "checked": "2026-12-26",
+      "lat": 35.14899,
+      "lon": -82.04236,
+      "label": "245 New Bedford Rd, Campobello, SC"
+    },
+    {
       "id": "addr:big-work-fitness-club-charleston",
       "name": "Big Work Fitness Club",
       "category": "Outdoors and Fitness",
@@ -24542,6 +24734,18 @@
       "label": "124 N Brickyard Rd, Columbia, SC"
     },
     {
+      "id": "addr:columbia-family-chiropractic-columbia-1709",
+      "name": "Columbia Family Chiropractic",
+      "category": "Health",
+      "offer": "50% off the first visit for military members and their spouses, every day of the year",
+      "source": "https://www.cfcforhealth.com/post/honoring-our-veterans-thank-you-for-your-service",
+      "quote": "receive 50% off their first visit with us, not just on Veterans Day but",
+      "checked": "2026-12-26",
+      "lat": 34.01662,
+      "lon": -81.0017,
+      "label": "1709 St Julian Pl, Columbia, SC"
+    },
+    {
       "id": "addr:creature-comforts-veterinary-hospital-columbia",
       "name": "Creature Comforts Veterinary Hospital",
       "category": "Pets",
@@ -24636,6 +24840,18 @@
       "lat": 32.65595,
       "lon": -79.94028,
       "label": "106 East Ashley Avenue, Folly Beach, SC"
+    },
+    {
+      "id": "addr:bos-barber-shop-goose-creek",
+      "name": "Bo's Barber Shop",
+      "category": "Personal Care",
+      "offer": "Active duty and retired military and first responders: 10% off all services every Tuesday and Wednesday",
+      "source": "https://bosbarbershop.com/",
+      "quote": "10% off all services to active duty and retired military, as well as first responders. Check",
+      "checked": "2026-12-26",
+      "lat": 33.00255,
+      "lon": -80.04212,
+      "label": "142 St James Ave, Goose Creek, SC"
     },
     {
       "id": "addr:mister-sparky-greenville",
@@ -25128,6 +25344,18 @@
       "lat": 43.55101,
       "lon": -96.72277,
       "label": "350 North Reid Place, Sioux Falls, SD"
+    },
+    {
+      "id": "addr:tru-massage-therapy-sioux-falls",
+      "name": "Tru Massage Therapy",
+      "category": "Personal Care",
+      "offer": "15% off each appointment for military service men and women who show a military ID at checkout (active police get the same with a badge)",
+      "source": "https://www.trumassage.com/pricing",
+      "quote": "By showing your military ID during checkout, you are eligible to redeem 15% off each appointment. Active Police: By",
+      "checked": "2026-12-26",
+      "lat": 43.51004,
+      "lon": -96.7512,
+      "label": "3801 S Western Ave, Sioux Falls, SD"
     },
     {
       "id": "addr:washington-pavilion-sioux-falls",
@@ -28634,6 +28862,18 @@
       "label": "1515 Aquarena Springs Dr, San Marcos, TX"
     },
     {
+      "id": "addr:coastal-performance-chiropractic-seabrook",
+      "name": "Coastal Performance Chiropractic",
+      "category": "Health",
+      "offer": "Additional discounts for active teachers, first responders, and military (ask for the amount)",
+      "source": "https://coastalperformancechiro.com/",
+      "quote": "discounts to active teachers, first responders, and military (both active duty and retired) for",
+      "checked": "2026-12-26",
+      "lat": 29.5754,
+      "lon": -95.05808,
+      "label": "601 Kirby Rd, Seabrook, TX"
+    },
+    {
       "id": "addr:vogue-shoes-seguin",
       "name": "Vogue Shoes",
       "category": "Clothing and Shoes",
@@ -28694,6 +28934,18 @@
       "label": "417 Gentry St, Spring, TX"
     },
     {
+      "id": "addr:first-tire-and-automotive-spring",
+      "name": "First Tire & Automotive",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees, and veterans (not extended to spouses or family)",
+      "source": "https://www.firsttireandauto.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at First Tire & Automotive.",
+      "checked": "2026-12-26",
+      "lat": 30.01134,
+      "lon": -95.54167,
+      "label": "8680 Louetta Rd, Spring, TX"
+    },
+    {
       "id": "addr:mma-the-woodlands-spring",
       "name": "MMA The Woodlands",
       "category": "Outdoors and Fitness",
@@ -28716,6 +28968,30 @@
       "lat": 30.12469,
       "lon": -95.41517,
       "label": "2021 Rayford Rd, Spring, TX"
+    },
+    {
+      "id": "addr:first-tire-and-automotive-sugar-land",
+      "name": "First Tire & Automotive",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees, and veterans (not extended to spouses or family)",
+      "source": "https://www.firsttireandauto.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at First Tire & Automotive.",
+      "checked": "2026-12-26",
+      "lat": 29.63439,
+      "lon": -95.61867,
+      "label": "960 Eldridge Rd, Sugar Land, TX"
+    },
+    {
+      "id": "addr:first-tire-and-automotive-sugar-land-2303",
+      "name": "First Tire & Automotive",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees, and veterans (not extended to spouses or family)",
+      "source": "https://www.firsttireandauto.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at First Tire & Automotive.",
+      "checked": "2026-12-26",
+      "lat": 29.59354,
+      "lon": -95.60406,
+      "label": "2303 Williams Trace Blvd, Sugar Land, TX"
     },
     {
       "id": "addr:one-hour-heating-and-air-conditioning-taylor",
@@ -29028,6 +29304,18 @@
       "lat": 41.32227,
       "lon": -111.86402,
       "label": "3567 Nordic Valley Way, Eden, UT"
+    },
+    {
+      "id": "addr:heber-valley-thrift-christian-center-of-park-city-heber",
+      "name": "Heber Valley Thrift, Christian Center of Park City",
+      "category": "Retail",
+      "offer": "10% off for all military, clergy, first responders, law enforcement, and teachers",
+      "source": "https://ccofpc.org/heber-campus/",
+      "quote": "every month! We offer a 10% discount to all military, clergy, first responders, law enforcement",
+      "checked": "2026-12-26",
+      "lat": 40.50769,
+      "lon": -111.4125,
+      "label": "55 East Center Street, Heber City, UT"
     },
     {
       "osm": "n14077320339",
@@ -32916,6 +33204,18 @@
       "lat": 47.24021,
       "lon": -122.5269,
       "label": "2122 Mildred Street West, University Place, WA"
+    },
+    {
+      "id": "addr:retails-thrift-store-humane-society-for-southwest-washi",
+      "name": "ReTails Thrift Store, Humane Society for Southwest Washington",
+      "category": "Retail",
+      "offer": "10% off purchases for all veterans and active-duty persons",
+      "source": "https://southwesthumane.org/retails-thrift-store/shop",
+      "quote": "Military Discount In recognition of their service, all veterans and active-duty persons receive 10% off their purchases.",
+      "checked": "2026-12-26",
+      "lat": 45.64103,
+      "lon": -122.61763,
+      "label": "5000 E Fourth Plain Blvd, Vancouver, WA"
     },
     {
       "osm": "w364588192",
