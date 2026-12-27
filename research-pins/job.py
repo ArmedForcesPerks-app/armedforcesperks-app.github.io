@@ -17,7 +17,7 @@ UA = R.UA
 # --- A gentle pace for sites that rate-limit us (booksy.com): one request every SLOW_PAUSE seconds in all, and
 # the whole site is skipped for the rest of the run (and for later input files in the same run) after its first
 # 403 or 429. A refusal is never retried and never routed around.
-SLOW_PAUSE = {'booksy.com': float(os.environ.get('BOOKSY_PAUSE', '6'))}
+SLOW_PAUSE = {'booksy.com': float(os.environ.get('BOOKSY_PAUSE', '8'))}
 TRIPPED = {}
 
 

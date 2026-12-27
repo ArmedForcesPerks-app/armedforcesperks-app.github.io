@@ -1,0 +1,1567 @@
+[
+ {
+  "k": "B120:AFP-3228#1",
+  "src": "https://booksy.com/en-us/820965_the-barber-of-seville_barber-shop_38163_fairfax",
+  "quotes": [
+   "Hero Haircut-Active Military-Police Officers"
+  ],
+  "summary": "Active military and police officers: $5 off haircuts ($40 instead of $45 and up) at The Barber of Seville in Fairfax, Virginia",
+  "street": "11844 Fair Oaks Mall",
+  "city": "Fairfax",
+  "name": "The Barber of Seville",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3229#1",
+  "src": "https://booksy.com/en-us/1232920_anthonyfnb-barber_barber-shop_38185_springfield",
+  "quotes": [
+   "Military & Veterans",
+   "Professional haircut with attention to detail. Thank you for your service.",
+   "Professional haircut with attention to detail. Thank you for your service."
+  ],
+  "summary": "Military and veterans: $10 off haircuts ($40 and up instead of $50 and up) at Anthonyfnb_Barber in Springfield, Virginia",
+  "street": "6803 Backlick Rd",
+  "city": "Springfield",
+  "name": "Anthonyfnb_Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3230#1",
+  "src": "https://booksy.com/en-us/1762153_anderson-barber_barber-shop_38185_springfield",
+  "quotes": [
+   "Military/First Responders Haircut",
+   "Military/first responders haircut and beard"
+  ],
+  "summary": "Military and first responders: $10 off haircuts ($40 instead of $50) and haircut-and-beard ($50 instead of $60) at Anderson barber in Springfield, Virginia",
+  "street": "6803 Backlick Rd",
+  "city": "Springfield",
+  "name": "Anderson barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3232#1",
+  "src": "https://booksy.com/en-us/1888761_dillingham-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active duty Haircut"
+  ],
+  "summary": "Active duty: $2 off haircuts ($22 instead of $24) at Dillingham Barber in Lake Ridge, Virginia",
+  "street": "12361 Dillingham Square",
+  "city": "Lake Ridge",
+  "name": "Dillingham Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3233#1",
+  "src": "https://booksy.com/en-us/458919_israelthebarber_hair-salon_38579_woodbridge",
+  "quotes": [
+   "Military Haircuts ( MUST BE ACTIVE DUTY)",
+   "Any active military service member!! Fades only",
+   "Any active military service member!! Fades only"
+  ],
+  "summary": "Active duty: $15 off adult haircuts (fades only, $45 and up instead of $60 and up) at Israelthebarber in Woodbridge, Virginia",
+  "street": "14510 Smoketown Rd",
+  "city": "Woodbridge",
+  "name": "Israelthebarber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3234#1",
+  "src": "https://booksy.com/en-us/588055_andy-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active Military Haircut"
+  ],
+  "summary": "Active military: $5 off haircuts ($40 instead of $45) at Andy.barber in Woodbridge, Virginia",
+  "street": "14510 Smoketown Rd",
+  "city": "Woodbridge",
+  "name": "Andy.barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3235#1",
+  "src": "https://booksy.com/en-us/1247624_garrettthebarber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Military,EMS,Police,Firefighters,Etc",
+   "Military,EMS,Police,Firefighters,Etc"
+  ],
+  "summary": "Military and first responders: $10 off haircuts ($35 instead of $45) at Garrettthebarber_ in Woodbridge, Virginia",
+  "street": "14510 Smoketown Rd",
+  "city": "Woodbridge",
+  "name": "Garrettthebarber_",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3236#1",
+  "src": "https://booksy.com/en-us/1549837_the-rosegold-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active military haircut",
+   "Active Military Only!",
+   "Active Military Only!"
+  ],
+  "summary": "Active military only: $15 off adult haircuts ($35 instead of $50) at The Rosegold barber in Woodbridge, Virginia",
+  "street": "14510 Smoketown Rd",
+  "city": "Woodbridge",
+  "name": "The Rosegold barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3237#1",
+  "src": "https://booksy.com/en-us/735082_laura-garcia_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active Military haircut",
+   "Active military haircut + beard",
+   "This service is reserved for active-duty military members.",
+   "reserved for active-duty military members"
+  ],
+  "summary": "Active duty military: $10 off haircuts ($40 instead of $50) and haircut-and-beard ($50 instead of $60) at Laura Garcia in Woodbridge, Virginia",
+  "street": "1549 Old Bridge Rd",
+  "city": "Woodbridge",
+  "name": "Laura Garcia",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3238#1",
+  "src": "https://booksy.com/en-us/999788_milton-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active Military(Sunday/Monday&Tuesdays)"
+  ],
+  "summary": "Active military on Sundays, Mondays, and Tuesdays: $10 off haircuts ($30 instead of $40) at Milton Barber in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "Milton Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3239#1",
+  "src": "https://booksy.com/en-us/1398064_marlon23-mvp-504_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active Military(Sunday/Monday&Tuesdays.)",
+   "Sundays Mondays and Tuesdays for Active Military",
+   "Sundays Mondays and Tuesdays for Active Military"
+  ],
+  "summary": "Active military on Sundays, Mondays, and Tuesdays: $5 off haircuts ($35 instead of $40 and up) at Marlon23 Mvp 504 in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "Marlon23 Mvp 504",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3240#1",
+  "src": "https://booksy.com/en-us/1495384_eduardog-mvp-barber-504_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active Military (Sunday/Monday & Tuesdays)",
+   "This service is available for active military personnel who visit us on Sundays, Mondays, and Tuesdays.",
+   "This service is available for active military personnel who visit us on Sundays, Mondays, and Tuesdays."
+  ],
+  "summary": "Active military on Sundays, Mondays, and Tuesdays: $5 off haircuts ($30 instead of $35) at EduardoG Mvp Barber 504 in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "EduardoG Mvp Barber 504",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3241#1",
+  "src": "https://booksy.com/en-us/1577759_cesar-busiifade_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active military Sunday&monday&tuesday"
+  ],
+  "summary": "Active military on Sundays, Mondays, and Tuesdays: $5 off haircuts ($30 instead of $35) at Cesar Busiifade in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "Cesar Busiifade",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3242#1",
+  "src": "https://booksy.com/en-us/1596310_el-beto-barber-mvp-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active Military Only (Sunday/Monday & Tuesdays)",
+   "For active Military Only",
+   "For active Military Only"
+  ],
+  "summary": "Active military on Sundays, Mondays, and Tuesdays: $10 off haircuts ($30 instead of $40) at El Beto Barber Mvp Barber in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "El Beto Barber Mvp Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3243#1",
+  "src": "https://booksy.com/en-us/1709089_manuel-the-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active military(Sunday/Monday&Tuesdays)"
+  ],
+  "summary": "Active military on Sundays, Mondays, and Tuesdays: $5 off haircuts ($30 instead of $35) at Manuel the barber in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "Manuel the barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3244#1",
+  "src": "https://booksy.com/en-us/1771384_ever-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active military only (Sunday/Monday & Tuesdays)",
+   "This is for Active Military Only.",
+   "This is for Active Military Only."
+  ],
+  "summary": "Active military on Sundays, Mondays, and Tuesdays: $5 off haircuts ($30 instead of $35) at Ever barber in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "Ever barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3245#1",
+  "src": "https://booksy.com/en-us/1840951_katy-barber_barber-shop_38579_woodbridge",
+  "quotes": [
+   "Active Military"
+  ],
+  "summary": "Active military: $5 off haircuts ($30 instead of $35) at Katy Barber in Woodbridge, Virginia",
+  "street": "14459 Potomac Mills Rd",
+  "city": "Woodbridge",
+  "name": "Katy Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3246#1",
+  "src": "https://booksy.com/en-us/909630_angel-barber_barber-shop_105804_stafford",
+  "quotes": [
+   "Active duty Military Haircut"
+  ],
+  "summary": "Active duty military: $5 off haircuts ($35 instead of $40) at Angel Barber in Stafford, Virginia",
+  "street": "11 Hope Rd",
+  "city": "Stafford",
+  "name": "Angel Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3247#1",
+  "src": "https://booksy.com/en-us/1729020_josue-barber_barber-shop_105804_stafford",
+  "quotes": [
+   "Active Military, law enforcement & first responder",
+   "Id will be request at the time of checkout if this service was chosen by mistake, we will charge the correct service"
+  ],
+  "summary": "Active military, law enforcement, and first responders: $15 off haircuts ($25 and up instead of $40 and up) at Josue Barber in Stafford, Virginia",
+  "street": "11 Hope Rd",
+  "city": "Stafford",
+  "name": "Josue Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3248#1",
+  "src": "https://booksy.com/en-us/424649_fxbg-barber-shop_hair-salon_134578_fredericksburg",
+  "quotes": [
+   "Active military with ID"
+  ],
+  "summary": "Active military with ID: $5 off haircuts ($25 instead of $30) at FXBG Barber Shop in Fredericksburg, Virginia",
+  "street": "3451 Fall Hill Ave",
+  "city": "Fredericksburg",
+  "name": "FXBG Barber Shop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3249#1",
+  "src": "https://booksy.com/en-us/1324945_the-stache-barber-shop-ricco_barber-shop_134578_fredericksburg",
+  "quotes": [
+   "Active military discount"
+  ],
+  "summary": "Active military: $5 off haircuts ($29.99 instead of $34.99) at The Stache Barber Shop - Ricco in Fredericksburg, Virginia",
+  "street": "4500 Plank Rd",
+  "city": "Fredericksburg",
+  "name": "The Stache Barber Shop - Ricco",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3250#1",
+  "src": "https://booksy.com/en-us/1846443_cj-at-the-stache-barber-shop_barber-shop_134578_fredericksburg",
+  "quotes": [
+   "Haircut For Seniors, Military and 1st Responders"
+  ],
+  "summary": "Seniors, military, and first responders: $5 off haircuts ($30 instead of $35) at CJ at The Stache Barber Shop in Fredericksburg, Virginia",
+  "street": "4500 Plank Rd",
+  "city": "Fredericksburg",
+  "name": "CJ at The Stache Barber Shop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3251#1",
+  "src": "https://booksy.com/en-us/1270118_manny-lugo_barber-shop_38579_woodbridge",
+  "quotes": [
+   "MILITARY PERSONNEL",
+   "Any style requested, extra $5 with beard",
+   "Any style requested, extra $5 with beard"
+  ],
+  "summary": "Military personnel: $5 off men's haircuts ($35 instead of $40 and up) at Manny Lugo in Woodbridge, Virginia",
+  "street": "13323 Woodbridge St",
+  "city": "Woodbridge",
+  "name": "Manny Lugo",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3263#1",
+  "src": "https://booksy.com/en-us/623389_3-kings-barber-co_barber-shop_16623_augusta",
+  "quotes": [
+   "military"
+  ],
+  "summary": "Active duty military: $5 off haircuts ($30 instead of $35) at 3 Kings Barber Co. in Augusta, Georgia",
+  "street": "3435 Wrightsboro Rd",
+  "city": "Augusta",
+  "name": "3 Kings Barber Co.",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3264#1",
+  "src": "https://booksy.com/en-us/545959_jewel-s-cut-color-bar_hair-salon_16623_augusta",
+  "quotes": [
+   "Military Haircut25 w/ID",
+   "Active duty/ retired/ veteran ONLY N/A for dependants or contractors",
+   "Emerald Military ID"
+  ],
+  "summary": "Active duty, veterans, and retirees with military ID: $13 off men's haircuts ($27 and up instead of $40 and up) at Jewel's Cut&Color Bar in Augusta, Georgia",
+  "street": "199 Hightower Dr",
+  "city": "Augusta",
+  "name": "Jewel's Cut&Color Bar",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3265#1",
+  "src": "https://booksy.com/en-us/656294_rich-blendz-barber-studio_barber-shop_16623_augusta",
+  "quotes": [
+   "Active Military Tuesday Cut",
+   "Must show active military ID Tuesday Only!!!"
+  ],
+  "summary": "Active military on Tuesdays: haircuts from $35 (the Gold Package haircut is $40) at RICH BLENDZ BARBER STUDIO in Augusta, Georgia",
+  "street": "106 Pleasant Home Rd",
+  "city": "Augusta",
+  "name": "RICH BLENDZ BARBER STUDIO",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3267#1",
+  "src": "https://booksy.com/en-us/687462_caps-off-barber-shop_barber-shop_16272_grovetown",
+  "quotes": [
+   "Haircut (Active Military) Tue / Wed"
+  ],
+  "summary": "Active military on Tuesdays and Wednesdays: $10 off haircuts ($25 instead of $35) at Caps Off Barber Shop in Grovetown, Georgia",
+  "street": "315 E Robinson Ave",
+  "city": "Grovetown",
+  "name": "Caps Off Barber Shop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3269#1",
+  "src": "https://booksy.com/en-us/1177666_kilofaded_barber-shop_32141_lawton",
+  "quotes": [
+   "Military Wednesdays",
+   "My Thank You to All military Members Wednesdays Come see Me For a discounted Appreciation Cut !"
+  ],
+  "summary": "Military members on Wednesdays: $10 off haircuts ($30 instead of $40 and up) at KiloFaded in Lawton, Oklahoma",
+  "street": "2104 W Gore Blvd",
+  "city": "Lawton",
+  "name": "KiloFaded",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3270#1",
+  "src": "https://booksy.com/en-us/1694728_patfadez_barber-shop_32141_lawton",
+  "quotes": [
+   "Military (active duty) / Student discount",
+   "Military (active duty) / Student discount"
+  ],
+  "summary": "Active duty military and students: $5 off haircuts ($30 instead of $35) at Patfadez in Lawton, Oklahoma",
+  "street": "2104 W Gore Blvd",
+  "city": "Lawton",
+  "name": "Patfadez",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3273#1",
+  "src": "https://booksy.com/en-us/140514_cut-by-smiley-fade-masters_barber-shop_15918_mary-esther",
+  "quotes": [
+   "$5 off Military.",
+   "$5 off Military"
+  ],
+  "summary": "Military: $5 off at CUT BY SMILEY (Fade Masters) in Mary Esther, Florida (the barber's page says \"$5 off Military\"; haircuts start at $40)",
+  "street": "503 Mary Esther Blvd",
+  "city": "Mary Esther",
+  "name": "CUT BY SMILEY (Fade Masters)",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3275#1",
+  "src": "https://booksy.com/en-us/698332_jl-clips_barber-shop_13188_anchorage",
+  "quotes": [
+   "CUT (military ID discount)",
+   "Must have military ID"
+  ],
+  "summary": "Military ID discount: $15 off a cut ($35 instead of $50) at JL Clips in Anchorage, Alaska",
+  "street": "1008 W Northern Lights Blvd",
+  "city": "Anchorage",
+  "name": "JL Clips",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3276#1",
+  "src": "https://booksy.com/en-us/724300_bones-the-barber_barber-shop_134601_columbia",
+  "quotes": [
+   "MILITARY CUT",
+   "Reserved for retired and active duty military"
+  ],
+  "summary": "Active duty and retired military: Military Cut from $27 (the Short Haircut starts at $32) at Bones the Barber in Columbia, South Carolina",
+  "street": "2321 Devine St",
+  "city": "Columbia",
+  "name": "Bones the Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3277#1",
+  "src": "https://booksy.com/en-us/730980_devine-street-barbers_barber-shop_134601_columbia",
+  "quotes": [
+   "Military ID Required",
+   "Military ID Required"
+  ],
+  "summary": "Military: Military Cut for $25 (20 minutes, military ID required; the same barber's Classic Cut is $30) at Devine Street Barbers in Columbia, South Carolina",
+  "street": "2321 Devine St",
+  "city": "Columbia",
+  "name": "Devine Street Barbers",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3288#1",
+  "src": "https://booksy.com/en-us/741839_kingdom-cuts-barbershop-reggie_barber-shop_20993_elizabethtown",
+  "quotes": [
+   "Any law enforcement, EMS, military, or firefighter actively serving or retired (must have proof)",
+   "actively serving or retired"
+  ],
+  "summary": "Active or retired military and first responders: $5 off haircuts ($25 instead of $30) and haircut and beard ($35 instead of $40), proof required, at Kingdom Cuts Barbershop in Elizabethtown, Kentucky",
+  "street": "950 N Mulberry St",
+  "city": "Elizabethtown",
+  "name": "Kingdom Cuts Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3289#1",
+  "src": "https://booksy.com/en-us/1592123_barber-cosmetologist-rick-fade-kings_barber-shop_20993_elizabethtown",
+  "quotes": [
+   "First responders/ Military Haircut"
+  ],
+  "summary": "Military and first responders: $10 off haircuts ($25 instead of $35) at Fade Kings Barbershop in Elizabethtown, Kentucky",
+  "street": "1111 N Dixie Hwy",
+  "city": "Elizabethtown",
+  "name": "Fade Kings Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3439#1",
+  "src": "https://booksy.com/en-us/779061_faded-by-faith_barber-shop_15705_pensacola",
+  "quotes": [
+   "Active Military/1st Responder -No Beard",
+   "Military Veteran/ No Beard",
+   "Military Veteran W/ Beard",
+   "= Adult Haircut (13& Up) at $40.00 for 30 minutes, The",
+   "= Adult Haircut W/Beard at $45.00 for 45 minutes, The"
+  ],
+  "summary": "Active military, first responders, and veterans: $10 off a haircut ($30 instead of $40), and $10 off a haircut with beard for veterans ($35 instead of $45), at Faded By Faith in Pensacola, Florida",
+  "street": "312 E 9 Mile Rd",
+  "city": "Pensacola",
+  "name": "Faded By Faith",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3440#1",
+  "src": "https://booksy.com/en-us/1428320_lennox-p-cutz_barber-shop_15705_pensacola",
+  "quotes": [
+   "Military/ Veterans Haircut"
+  ],
+  "summary": "Military and veterans: $10 off a haircut ($30 instead of $40) at Lennox P. Cutz in Pensacola, Florida",
+  "street": "2216 E Olive Rd",
+  "city": "Pensacola",
+  "name": "Lennox P. Cutz",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3441#1",
+  "src": "https://booksy.com/en-us/1597391_formyboyzcutz_barber-shop_15705_pensacola",
+  "quotes": [
+   "Military cut",
+   "25% off active duty members",
+   "Veterans Cut"
+  ],
+  "summary": "Active duty and veterans: Military cut or Veterans Cut from $25 (Regular Haircut from $30), 25% off for active duty members per the page, at ForMyBoyzCutz in Pensacola, Florida",
+  "street": "812 E. Blount Street",
+  "city": "Pensacola",
+  "name": "ForMyBoyzCutz",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3442#1",
+  "src": "https://booksy.com/en-us/445914_krisp-cutz-by-lamar_barber-shop_15705_pensacola",
+  "quotes": [
+   "Military/First Responders",
+   "Special discounted rate to honor service and dedication. Includes a standard Krisp cut and razor finish."
+  ],
+  "summary": "Military and first responders: special discounted haircut for $35 (the adult Krisp Kondition haircut is $50 or more) at Krisp Cutz By Lamar in Pensacola, Florida",
+  "street": "7999 Pensacola Blvd",
+  "city": "Pensacola",
+  "name": "Krisp Cutz By Lamar",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3443#1",
+  "src": "https://booksy.com/en-us/473252_money-cuts_barber-shop_15705_pensacola",
+  "quotes": [
+   "Active duty Haircut",
+   "For Anyone in the military who is active duty I would like to show my appreciation for your service through this discount price."
+  ],
+  "summary": "Active duty: discount haircut for $34.99 (the Men's Designer Fade is $40 or more; an Express haircut is $30) at Money Cuts in Pensacola, Florida",
+  "street": "720 N Navy Blvd",
+  "city": "Pensacola",
+  "name": "Money Cuts",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3445#1",
+  "src": "https://booksy.com/en-us/1220751_a-renaissance-creation_hair-salon_15705_pensacola",
+  "quotes": [
+   "Military Full Loc Service",
+   "Military discounted loc service. Includes: Wash, Retwist, and basic style (2-6 barrels)",
+   "Military Loc Interlocking"
+  ],
+  "summary": "Military: $25 off loc services (Military Full Loc Service from $100 instead of $125; Military Loc Interlocking from $150 instead of $175) at A Renaissance Creation in Pensacola, Florida",
+  "street": "3660 Barrancas Avenue",
+  "city": "Pensacola",
+  "name": "A Renaissance Creation",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3446#1",
+  "src": "https://booksy.com/en-us/535329_new-location-private-suite-barbershop-status-symbol_barber-shop_15705_pensacola",
+  "quotes": [
+   "Military Special Haircut"
+  ],
+  "summary": "Military: Military Special Haircut from $30 (the Adult Haircut is from $35) at New Location Private Suite Barbershop Status Symbol in Pensacola, Florida",
+  "street": "5998 Mobile Hwy",
+  "city": "Pensacola",
+  "name": "New Location Private Suite Barbershop Status Symbol",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3447#1",
+  "src": "https://booksy.com/en-us/1635554_joseph-smith_barber-shop_15705_pensacola",
+  "quotes": [
+   "Military/first responders"
+  ],
+  "summary": "Military and first responders: $2 off a haircut ($33 instead of $35, valid proof or ID required) at Joseph Smith (Tailor Made Barbershop) in Pensacola, Florida",
+  "street": "596 E Nine Mile Rd",
+  "city": "Pensacola",
+  "name": "Joseph Smith (Tailor Made Barbershop)",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3448#1",
+  "src": "https://booksy.com/en-us/1804465_maj-jones-stlth-cutz_barber-shop_15705_pensacola",
+  "quotes": [
+   "Military & First Responders"
+  ],
+  "summary": "Military and first responders: haircut for $35 (the regular Haircut is $40) at STLTH CUTZ in Pensacola, Florida",
+  "street": "596 E Nine Mile Rd",
+  "city": "Pensacola",
+  "name": "STLTH CUTZ",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3449#1",
+  "src": "https://booksy.com/en-us/531323_shanda-man-cave-barber_barber-shop_16045_milton",
+  "quotes": [
+   "Military, Police, First Responder",
+   "Save up to 10%"
+  ],
+  "summary": "Military, police, and first responders: $5 off a haircut ($25 instead of $30) at Shanda Man Cave Barber in Milton, Florida",
+  "street": "5438 Dogwood Dr",
+  "city": "Milton",
+  "name": "Shanda Man Cave Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-3450#1",
+  "src": "https://booksy.com/en-us/1093778_get-faded-by-jordan_barber-shop_16045_milton",
+  "quotes": [
+   "Detailed Military Haircut",
+   "Are you currently in the military and need to stay in regs? This is the option for you. (You are also eligible for the military discount if you are retired military)"
+  ],
+  "summary": "Active duty and retired military: $7 off a haircut ($28 instead of $35) at Get Faded By Jordan in Milton, Florida",
+  "street": "5438 Dogwood Drive",
+  "city": "Milton",
+  "name": "Get Faded By Jordan",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-4896#1",
+  "src": "https://booksy.com/en-us/1234951_kee_barber-shop_134778_charleston",
+  "quotes": [
+   "Military/First Responder Haircut Only",
+   "MUST Show ID. Only available for the service member.",
+   "MUST Show ID. Only available for the service member."
+  ],
+  "summary": "Military and first responders: $5 off a haircut ($35 instead of $40) at KEE in North Charleston, South Carolina",
+  "street": "5900 Rivers Ave",
+  "city": "North Charleston",
+  "name": "KEE",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-4897#1",
+  "src": "https://booksy.com/en-us/619855_uflx-barber-co_barber-shop_34961_north-charleston",
+  "quotes": [
+   "Military/first responders"
+  ],
+  "summary": "Military and first responders: $10 off a haircut ($50 instead of $60) at UFLX BARBER Co. in North Charleston, South Carolina",
+  "street": "7355 Cross County Rd",
+  "city": "North Charleston",
+  "name": "UFLX BARBER Co.",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5150#1",
+  "src": "https://booksy.com/en-us/1254866_barber-jake_barber-shop_29248_henderson",
+  "quotes": [
+   "Law Enforcement/Military/First Responders",
+   "Price Valid for Law Enforcement, First Responders, and Military",
+   "at $35 for 40 minutes (described",
+   "), so the law enforcement, military, and first responder service is $10 lower and 10 minutes shorter. The page doesn't say what proof is needed or whether Guard, reserve, veteran, or retired members qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $25 for 30 minutes (described"
+  ],
+  "summary": "Military, law enforcement, and first responders: $10 off a haircut ($25 instead of $35) at Barber Jake in Henderson, Nevada",
+  "street": "2230 W Horizon Ridge",
+  "city": "Henderson",
+  "name": "Barber Jake",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5151#1",
+  "src": "https://booksy.com/en-us/1434204_greg-the-barber_barber-shop_29248_henderson",
+  "quotes": [
+   "$30 Military/Law Enforcement/First Responders",
+   "$30 cuts, $40 hair and beard. Any day or time for all military/law enforcement/first responders",
+   "$30 Military/Law Enforcement/First Responders",
+   "$30 Military/Law Enforcement/First Responders",
+   "$30 cuts, $40 hair and beard. Any day or time for all military/law enforcement/first responders",
+   "$30 Senior Cut (65 Plus)"
+  ],
+  "summary": "Military, law enforcement, and first responders: $10 off a haircut ($30 instead of $40) and $20 off a haircut and beard at Greg The Barber in Henderson, Nevada",
+  "street": "2230 W Horizon Ridge",
+  "city": "Henderson",
+  "name": "Greg The Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5152#1",
+  "src": "https://booksy.com/en-us/1313593_jjcuts_barber-shop_29248_henderson",
+  "quotes": [
+   "Active Service/Senior Haircut 60+",
+   "Free Eyebrow Trim and Ear Hair Trim Service Members are Valid",
+   "at $40 for 1 hour (described",
+   "), so the active service and senior service is $10 lower and 15 minutes shorter. The page doesn't say what proof is needed or whether Guard, reserve, veteran, or retired members qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $30 for 45 minutes (described"
+  ],
+  "summary": "Active service members and seniors 60+: $10 off a haircut ($30 instead of $40) at JJCuts in Henderson, Nevada",
+  "street": "2230 W Horizon Ridge",
+  "city": "Henderson",
+  "name": "JJCuts",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5153#1",
+  "src": "https://booksy.com/en-us/198169_juan-lopez-the-barber_barber-shop_29248_henderson",
+  "quotes": [
+   "Veterans/Police/FireFighters/ Haircut",
+   "from $50 for 1 hour, so the veterans, police and firefighters service is $7 lower for the same hour. The page doesn't say what proof is needed or whether active-duty, Guard, reserve, or retired members qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "from $43 for 1 hour (no description) next to"
+  ],
+  "summary": "Veterans, police, and firefighters: $7 off a haircut ($43 instead of $50, starting prices) at Juan Lopez the Barber in Henderson, Nevada",
+  "street": "693 N Valle Verde Dr",
+  "city": "Henderson",
+  "name": "Juan Lopez the Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5154#1",
+  "src": "https://booksy.com/en-us/20944_rcthebarber702_barber-shop_29248_henderson",
+  "quotes": [
+   "Veterans, Active Military, Police & Fire",
+   "Beard is not covered in the $50 it will be an additional $15",
+   "at $55 for 40 minutes, so the veterans and military service is $5 lower for the same 40 minutes. The page doesn't say what proof is needed or whether Guard, reserve, or retired members qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $50 for 40 minutes (described"
+  ],
+  "summary": "Veterans, active military, police, and fire: $5 off a haircut ($50 instead of $55) at Rcthebarber702 in Henderson, Nevada",
+  "street": "1540 W Sunset Rd",
+  "city": "Henderson",
+  "name": "Rcthebarber702",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5157#1",
+  "src": "https://booksy.com/en-us/1635390_barber-ron-o_barber-shop_29251_las-vegas",
+  "quotes": [
+   "Veterans & Señiors (65yo)",
+   "Veterans & Señiors (65yo)",
+   "Veterans & Señiors (65yo)"
+  ],
+  "summary": "Veterans and seniors (65 and up): $5 off a haircut ($35 instead of $40) at Barber Ron O. in Las Vegas, Nevada",
+  "street": "6910 S Rainbow Blvd",
+  "city": "Las Vegas",
+  "name": "Barber Ron O.",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5159#1",
+  "src": "https://booksy.com/en-us/1700200_centennial-hills-barbershop_barber-shop_29251_las-vegas",
+  "quotes": [
+   "Military Appreciation – $35 Haircut",
+   "Active and retired military personnel",
+   "Military Appreciation – $35 Haircut",
+   "Military Appreciation – $35 Haircut",
+   "Thank you for your service! Active and retired military personnel get a fresh haircur for just $35. Enjoy a crisp, professional cut as our way of saying thanks. Book your appointment today!"
+  ],
+  "summary": "Active and retired military: a haircut for $35 instead of the $45 skin or taper fade at Centennial Hills Barbershop in Las Vegas, Nevada",
+  "street": "6420 Sky Pointe Dr",
+  "city": "Las Vegas",
+  "name": "Centennial Hills Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5160#1",
+  "src": "https://booksy.com/en-us/630885_cuts-by-soc_barber-shop_29251_las-vegas",
+  "quotes": [
+   "First responders / military / veteran’s cut",
+   "Thank you for your service. Includes any type of haircut, and shampoo.",
+   "First responders / military / veteran’s cut",
+   "First responders / military / veteran’s cut",
+   "Thank you for your service. Includes any type of haircut, and shampoo."
+  ],
+  "summary": "Military, veterans, and first responders: $10 off a haircut ($40 instead of $50, starting prices) at Cuts By Soc in Las Vegas, Nevada",
+  "street": "9711 S Eastern Ave",
+  "city": "Las Vegas",
+  "name": "Cuts By Soc",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5161#1",
+  "src": "https://booksy.com/en-us/12520_heat-city-fades_barber-shop_29251_las-vegas",
+  "quotes": [
+   "at $35 for 45 minutes (described",
+   "service on the shop's Booksy page and bring proof of your service, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $35 for 45 minutes (described"
+  ],
+  "summary": "Veterans: $10 off a basic haircut ($35 instead of $45 and up) at Heat City Fades in Las Vegas, Nevada",
+  "street": "270 S Decatur Blvd",
+  "city": "Las Vegas",
+  "name": "Heat City Fades",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5162#1",
+  "src": "https://booksy.com/en-us/538378_leo-theebarber_barber-shop_29251_las-vegas",
+  "quotes": [
+   "Veterans & Police",
+   "at $45 for 50 minutes (described",
+   "), so the veterans and police service is $5 lower for the same 50 minutes. The page doesn't say what proof is needed or whether active-duty, Guard, reserve, or retired members qualify. Book the",
+   "service on the barber's Booksy page and bring proof of your service, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $40 for 50 minutes (described"
+  ],
+  "summary": "Veterans and police: $5 off a haircut ($40 instead of $45) at Leo_TheeBarber in Las Vegas, Nevada",
+  "street": "3345 E Patrick Ln",
+  "city": "Las Vegas",
+  "name": "Leo_TheeBarber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5163#1",
+  "src": "https://booksy.com/en-us/860835_major-fadez-crowd-pleezers-barbershop_barber-shop_29251_las-vegas",
+  "quotes": [
+   "Military Special (Active Duty)",
+   "Military discount’s applies for Active military members only and all other family members or friends choose from other services please.",
+   "Military Special (Active Duty)",
+   "Military Special (Active Duty)",
+   "Military discount’s applies for Active military members only and all other family members or friends choose from other services please."
+  ],
+  "summary": "Active-duty military: $5 off a haircut and lineup ($30 instead of $35) at Major Fadez (Crowd Pleezers Barbershop) in Las Vegas, Nevada",
+  "street": "4960 W Charleston Blvd",
+  "city": "Las Vegas",
+  "name": "Major Fadez (Crowd Pleezers Barbershop)",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5164#1",
+  "src": "https://booksy.com/en-us/572439_mir-the-barber-crowd-pleezers-barbershop_barber-shop_29251_las-vegas",
+  "quotes": [
+   "Military & First Responder 10am-4pm",
+   "Military & First Responder 10am-4pm",
+   "Military & First Responder 10am-4pm"
+  ],
+  "summary": "Military and first responders: $5 off a haircut ($35 instead of $40, 10am to 4pm) at Mir The Barber | Crowd Pleezers Barbershop in Las Vegas, Nevada",
+  "street": "4960 W Charleston Blvd",
+  "city": "Las Vegas",
+  "name": "Mir The Barber | Crowd Pleezers Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5165#1",
+  "src": "https://booksy.com/en-us/1809485_sj-legends-barber-studio-skye-canyon_barber-shop_29251_las-vegas",
+  "quotes": [
+   "proof of I.D. prior to service"
+  ],
+  "summary": "Active military, veterans, law enforcement, and first responders: $5 off a haircut ($45 instead of $50) at SJ @ Legends Barber Studio Skye Canyon in Las Vegas, Nevada",
+  "street": "9800 W Skye Canyon Park Dr",
+  "city": "Las Vegas",
+  "name": "SJ @ Legends Barber Studio Skye Canyon",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5168#1",
+  "src": "https://booksy.com/en-us/175751_windy-city-barber-shop_barber-shop_29251_las-vegas",
+  "quotes": [
+   "Haircut Men/Boys (Active Military $5 off)",
+   "Bald Fades Men/Boys(Active Military $5 off)",
+   "Active Military $5 off",
+   "Haircut Men/Boys (Active Military $5 off)",
+   "Bald Fades Men/Boys(Active Military $5 off)"
+  ],
+  "summary": "Active military: $5 off a men's or boys' haircut or bald fade at Windy City Barber Shop in Las Vegas, Nevada",
+  "street": "7703 N. El Capitan Way",
+  "city": "Las Vegas",
+  "name": "Windy City Barber Shop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5169#1",
+  "src": "https://booksy.com/en-us/538270_zaywavyy-thebarber_barber-shop_29251_las-vegas",
+  "quotes": [
+   "Military Discount -$5",
+   "Same haircut 10% discount for your service Must be able to prove you are active military or have actually served",
+   "Military Discount -$5",
+   "Must be able to prove you are active military or have actually served",
+   "Military Discount -$5",
+   "Same haircut 10% discount for your service Must be able to prove you are active military or have actually served",
+   "your service"
+  ],
+  "summary": "Active military and veterans: $5 off a haircut ($35 instead of $40) at ZayWavyy TheBarber in Las Vegas, Nevada",
+  "street": "8550 W Charleston Blvd",
+  "city": "Las Vegas",
+  "name": "ZayWavyy TheBarber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5170#1",
+  "src": "https://booksy.com/en-us/8790_shy-the-barber-nex-level-7-barbershop_barber-shop_29251_las-vegas",
+  "quotes": [
+   "at $30 for 45 minutes (the service has no description) next to",
+   "from $35 for 45 minutes (described",
+   "), so the military service is $5 lower for the same 45 minutes. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $30 for 45 minutes (no description) next to"
+  ],
+  "summary": "Military: $5 off a men's haircut ($30 instead of $35 and up) at “Shy” The Barber @NEX LEVEL 7 Barbershop in Las Vegas, Nevada",
+  "street": "7240 W Azure Dr",
+  "city": "Las Vegas",
+  "name": "“Shy” The Barber @NEX LEVEL 7 Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5248#1",
+  "src": "https://booksy.com/en-us/1703454_belmontes-barber-studio-ender_barber-shop_34920_beaufort",
+  "quotes": [
+   "military haircut",
+   "at $30 for 30 minutes, so the military haircut is $5 lower and 5 minutes shorter. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $25 for 25 minutes (no description) next to"
+  ],
+  "summary": "Military: $5 off a haircut ($25 instead of $30) at Belmontes barber studio Ender in Beaufort, South Carolina",
+  "street": "2747 Boundary St",
+  "city": "Beaufort",
+  "name": "Belmontes barber studio Ender",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5251#1",
+  "src": "https://booksy.com/en-us/1771931_jordin_barber-shop_34920_beaufort",
+  "quotes": [
+   "Military haircuts",
+   "Military haircuts",
+   "Military haircuts"
+  ],
+  "summary": "Military: $5 off a haircut ($25 instead of $30) at Jordin in Beaufort, South Carolina",
+  "street": "2747 Boundary St",
+  "city": "Beaufort",
+  "name": "Jordin",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5252#1",
+  "src": "https://booksy.com/en-us/1487246_lampi-belmonte-s-barber-studio_barber-shop_34920_beaufort",
+  "quotes": [
+   "Military Haircut",
+   "Military Haircut",
+   "Military Haircut"
+  ],
+  "summary": "Military: a haircut for $25 instead of $30 for a fade at LAMPI Belmonte’s Barber Studio in Beaufort, South Carolina",
+  "street": "2747 Boundary St",
+  "city": "Beaufort",
+  "name": "LAMPI Belmonte’s Barber Studio",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5253#1",
+  "src": "https://booksy.com/en-us/1450319_paul-the-barber-crunch-time-barbers_barber-shop_34920_beaufort",
+  "quotes": [
+   "Military Fades (for active duty only)",
+   "Haircut only. Razor line included. & or enhancements optional. Active duty only. Show I.D for First timers",
+   "at $40 for 30 minutes (described",
+   "), so the military fade is $5 lower for the same 30 minutes. The page doesn't say whether Guard or reserve members qualify (the service says active duty only). Book the",
+   "service on the barber's Booksy page and show your active-duty military ID; the description says active duty only and to show ID for first-timers. Its Booksy page lists",
+   "at $35 for 30 minutes (described",
+   "at $40 for 30 minutes, plus “Fresh One"
+  ],
+  "summary": "Active-duty military: $5 off a haircut ($35 instead of $40) at Paul The Barber (Crunch Time Barbers) in Beaufort, South Carolina",
+  "street": "2 Broad River Blvd",
+  "city": "D",
+  "name": "Paul The Barber (Crunch Time Barbers)",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5262#1",
+  "src": "https://booksy.com/en-us/1701215_belmontes-barber-studios-jose-g_barber-shop_34920_beaufort",
+  "quotes": [
+   "at $30 for 30 minutes, so the military haircut is $5 lower for the same 30 minutes. The service name uses the Spanish word",
+   "(military). The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $25 for 30 minutes (no description) next to"
+  ],
+  "summary": "Military: $5 off a haircut ($25 instead of $30) at Belmonte’s Barber Studios (jose G) in Beaufort, South Carolina",
+  "street": "2747 Boundary St",
+  "city": "Beaufort",
+  "name": "Belmonte’s Barber Studios (jose G)",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5307#1",
+  "src": "https://booksy.com/en-us/1923508_alberto-barber_barber-shop_14977_colorado-springs",
+  "quotes": [
+   "Military Discount (Just Hair)",
+   "Military Discount (Just Hair)",
+   "Military Discount (Just Hair)"
+  ],
+  "summary": "Military: $5 off a haircut ($35 instead of $40) at Alberto barber in Colorado Springs, Colorado",
+  "street": "1710 Briargate Boulevard",
+  "city": "Colorado Springs",
+  "name": "Alberto barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5308#1",
+  "src": "https://booksy.com/en-us/1922496_fadesbyferg_barber-shop_26601_fayetteville",
+  "quotes": [
+   "Military Hair Cut",
+   "at $30 for 35 minutes, so the military hair cut is $5 lower for the same 35 minutes. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $25 for 35 minutes (no description) next to"
+  ],
+  "summary": "Military: $5 off a haircut ($25 instead of $30) at FadesbyFerg in Fayetteville, North Carolina",
+  "street": "6441 Yadkin Rd",
+  "city": "Fayetteville",
+  "name": "FadesbyFerg",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5309#1",
+  "src": "https://booksy.com/en-us/1740284_barberchris53_barber-shop_102460_temecula",
+  "quotes": [
+   "at $30 for 30 minutes (the service has no description) next to",
+   "at $40 for 30 minutes, so the military service is $10 lower for the same 30 minutes. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $30 for 30 minutes (no description) next to"
+  ],
+  "summary": "Military: $10 off a haircut ($30 instead of $40) at Barberchris53 in Temecula, California",
+  "street": "28061 Jefferson Ave",
+  "city": "Temecula",
+  "name": "Barberchris53",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5310#1",
+  "src": "https://booksy.com/en-us/1930429_1of1blendzz_barber-shop_102466_wildomar",
+  "quotes": [
+   "MILITARY HAIRCUT",
+   "at $40 for 45 minutes, so the military haircut is $10 lower and 15 minutes shorter. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $30 for 30 minutes (no description) next to"
+  ],
+  "summary": "Military: $10 off a haircut ($30 instead of $40) at 1of1Blendzz in Wildomar, California",
+  "street": "32395 Clinton Keith Rd",
+  "city": "Wildomar",
+  "name": "1of1Blendzz",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5312#1",
+  "src": "https://booksy.com/en-us/1530653_ivanaiblendz_barber-shop_102246_twentynine-palms",
+  "quotes": [
+   "Military cutz",
+   "Military full service",
+   "Military cutz",
+   "Military cutz",
+   "Military full service",
+   "Full service includes haircut, face shave, hot towels, eyebrows."
+  ],
+  "summary": "Military: $5 off a haircut ($30 instead of $35, lineup and enhancements included) at IvanAiBlendz in Twentynine Palms, California",
+  "street": "5777 Adobe Rd",
+  "city": "Twentynine Palms",
+  "name": "IvanAiBlendz",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5313#1",
+  "src": "https://booksy.com/en-us/739969_nancy-west-coast-master-cut-studio_barber-shop_102246_twentynine-palms",
+  "quotes": [
+   "Active Duty Weekly (Not For First Time Clients)",
+   "from $30 for 40 minutes, and also",
+   "Active Duty Weekly (Not For First Time Clients)",
+   "Active Duty Only MCCES Students (Enlisted)",
+   "Active Duty Weekly (Not For First Time Clients)",
+   "Active Duty Only MCCES Students (Enlisted)"
+  ],
+  "summary": "Active duty only: haircuts from $15 when booked within 7 days of your last one (the Clipper Cut is from $30) at Nancy - West Coast Master Cut Studio in Twentynine Palms, California",
+  "street": "6264 Adobe Rd",
+  "city": "Twentynine Palms",
+  "name": "Nancy - West Coast Master Cut Studio",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5314#1",
+  "src": "https://booksy.com/en-us/1928969_jayy-thabarber_barber-shop_102256_yucca-valley",
+  "quotes": [
+   "Military Haircut",
+   "at $40 for 30 minutes, so the military haircut is $5 lower for the same 30 minutes. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $35 for 30 minutes (no description) next to"
+  ],
+  "summary": "Military: $5 off a haircut ($35 instead of $40) at Jayy_thabarber in Yucca Valley, California",
+  "street": "56095 29 Palms Hwy",
+  "city": "Yucca Valley",
+  "name": "Jayy_thabarber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5600#1",
+  "src": "https://booksy.com/en-us/210376_g-the-barber-18-years-old-and-up-only_barber-shop_15755_riverview",
+  "quotes": [
+   "Military/VETS ONLY reg haircut only no facial",
+   "MILITARY/VET ONLY Haircut and beard/facial",
+   "Military/VETS ONLY reg haircut only no facial",
+   "Military/VETS ONLY reg haircut only no facial",
+   "MILITARY/VET ONLY Haircut and beard/facial"
+  ],
+  "summary": "Military and veterans: $3 off a haircut ($32 instead of $35) at G The Barber! 18 Years Old And Up ONLY in Riverview, Florida",
+  "street": "6520 US Highway",
+  "city": "Riverview",
+  "name": "G The Barber! 18 Years Old And Up ONLY",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5601#1",
+  "src": "https://booksy.com/en-us/1483371_yasmina_barber-shop_15755_riverview",
+  "quotes": [
+   "Military haircuts",
+   "Military haircuts",
+   "Military haircuts"
+  ],
+  "summary": "Military: haircut from $30 (the regular haircut is from $35) at Yasmina in Riverview, Florida",
+  "street": "13442 Boyette Rd",
+  "city": "Riverview",
+  "name": "Yasmina",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5602#1",
+  "src": "https://booksy.com/en-us/627831_alfredo-westside_barber-shop_15761_tampa",
+  "quotes": [
+   "at $30 for 30 minutes (described",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $30 for 30 minutes (described"
+  ],
+  "summary": "Military: $5 off a haircut ($30 instead of $35) at Alfredo @ Westside in Tampa, Florida",
+  "street": "2800 N Mac Dill Ave",
+  "city": "Tampa",
+  "name": "Alfredo @ Westside",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5603#1",
+  "src": "https://booksy.com/en-us/154618_bombshop-barbershop_barber-shop_15761_tampa",
+  "quotes": [
+   "Servicemen 25%",
+   "Police, Fire, Military servicemen discount",
+   "Servicemen 25%",
+   "Servicemen 25%",
+   "Police, Fire, Military servicemen discount"
+  ],
+  "summary": "Military, police, and fire: 25% off at BOMBSHOP Barbershop in Tampa, Florida (listed as a Servicemen 25% service)",
+  "street": "13539 N Florida Ave",
+  "city": "Tampa",
+  "name": "BOMBSHOP Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5604#1",
+  "src": "https://booksy.com/en-us/1853868_casey-blendz_barber-shop_15761_tampa",
+  "quotes": [
+   "Veteran & Active Duty Haircut",
+   "A discounted haircut for active-duty military members, veterans, and those who have served. A small thank-you for your service. Must show ID.",
+   "at $40 for 1 hour 10 minutes, so the military and veterans service is $5 lower (1 hour against 1 hour 10 minutes). The page doesn't say whether Guard or reserve members or retirees qualify beyond the words",
+   "Veteran & Active Duty Haircut",
+   "Veteran & Active Duty Haircut",
+   "A discounted haircut for active-duty military members, veterans, and those who have served. A small thank-you for your service. Must show ID."
+  ],
+  "summary": "Active duty and veterans: $5 off a haircut ($35 instead of $40) at Casey Blendz in Tampa, Florida",
+  "street": "6105 Memorial Hwy",
+  "city": "Tampa",
+  "name": "Casey Blendz",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5605#1",
+  "src": "https://booksy.com/en-us/465607_cass-cuts_barber-shop_15761_tampa",
+  "quotes": [
+   "Military haircut",
+   "Active/veterans Men& Women",
+   "Military haircut w/ beard",
+   "Military haircut",
+   "Military haircut",
+   "Active/veterans Men& Women",
+   "Military haircut w/ beard",
+   "Active/veterans Haircut and facial hair -eye brow shaping/clean up included"
+  ],
+  "summary": "Active duty and veterans: $10 off a haircut ($35 instead of $45) at Cass Cuts in Tampa, Florida",
+  "street": "5601 Interbay Blvd",
+  "city": "Tampa",
+  "name": "Cass Cuts",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5606#1",
+  "src": "https://booksy.com/en-us/976416_dayna-westside-barbershop_barber-shop_15761_tampa",
+  "quotes": [
+   "Military cut",
+   "at $50 for 30 minutes, so the military service is $5 lower for the same 30 minutes. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $45 for 30 minutes (no description) next to"
+  ],
+  "summary": "Military: $5 off a haircut ($45 instead of $50) at Dayna @ Westside Barbershop in Tampa, Florida",
+  "street": "2800 N Macdill Ave",
+  "city": "Tampa",
+  "name": "Dayna @ Westside Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5606#2",
+  "src": "https://booksy.com/en-us/976416_dayna-westside-barbershop_barber-shop_15761_tampa",
+  "quotes": [
+   "Military cut",
+   "at $50 for 30 minutes, so the military service is $5 lower for the same 30 minutes. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $45 for 30 minutes (no description) next to"
+  ],
+  "summary": "Military: $5 off a haircut ($45 instead of $50) at Dayna @ Westside Barbershop in Tampa, Florida",
+  "street": "2800 N Mac Dill Ave",
+  "city": "Tampa",
+  "name": "Dayna @ Westside Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5607#1",
+  "src": "https://booksy.com/en-us/424526_gentlemens-barbershop_barber-shop_15761_tampa",
+  "quotes": [
+   "Active duty Militares",
+   "at $35 for 30 minutes, so the active-duty service is $5 lower for the same 30 minutes. The page doesn't say what proof of active duty is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your active-duty military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $30 for 30 minutes (no description) next to"
+  ],
+  "summary": "Active duty: $5 off a haircut ($30 instead of $35) at Gentlemen's Barbershop in Tampa, Florida",
+  "street": "3401 S MacDill Ave",
+  "city": "Tampa",
+  "name": "Gentlemen's Barbershop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5608#1",
+  "src": "https://booksy.com/en-us/26813_gus-the-barber-at-the-barbershop_barber-shop_15761_tampa",
+  "quotes": [
+   "Senior Citizen / Veterans",
+   "Senior Citizen / Veterans",
+   "Senior Citizen / Veterans"
+  ],
+  "summary": "Veterans and seniors: $10 off a haircut ($25 instead of $35) at Gus the Barber at The BarberShop in Tampa, Florida",
+  "street": "8629 West Hillsborough Ave",
+  "city": "Tampa",
+  "name": "Gus the Barber at The BarberShop",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5609#1",
+  "src": "https://booksy.com/en-us/210647_joffre-the-industry_barber-shop_15761_tampa",
+  "quotes": [
+   "Senior citizen or active duty",
+   "Senior citizen or active duty",
+   "Senior citizen or active duty"
+  ],
+  "summary": "Active duty and seniors: $5 off a haircut ($30 instead of $35) at Joffre @ The Industry in Tampa, Florida",
+  "street": "3889 Northdale Blvd",
+  "city": "Tampa",
+  "name": "Joffre @ The Industry",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5610#1",
+  "src": "https://booksy.com/en-us/1512083_luiz-antonio_barber-shop_15761_tampa",
+  "quotes": [
+   "Military cut",
+   "at $35 for 40 minutes, and also",
+   "at $43, so the military service is $2 lower for the same 40 minutes. The page doesn't say what proof is needed or whether Guard or reserve members, veterans, or retirees qualify. Book the",
+   "service on the barber's Booksy page and bring your military ID, since the page doesn't say what proof is needed. Its Booksy page lists",
+   "at $33 for 40 minutes (no description);",
+   "at $43 for 1 hour (no description) next to",
+   "at $35 for 40 minutes,"
+  ],
+  "summary": "Military: $2 off a haircut ($33 instead of $35) at Luiz Antonio in Tampa, Florida",
+  "street": "5004 S MacDill Ave",
+  "city": "Tampa",
+  "name": "Luiz Antonio",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5611#1",
+  "src": "https://booksy.com/en-us/813308_maestro-joe_barber-shop_15761_tampa",
+  "quotes": [
+   "First Response / Military",
+   "Haircut Service",
+   "First Response / Military",
+   "First Response / Military",
+   "Haircut Service"
+  ],
+  "summary": "Military and first responders: $5 off a haircut ($35 instead of $40) at Maestro Joe in Tampa, Florida",
+  "street": "9520 Dr",
+  "city": "Tampa",
+  "name": "Maestro Joe",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5612#1",
+  "src": "https://booksy.com/en-us/6759_matt-the-barber-midtown-barbershop_barber-shop_15761_tampa",
+  "quotes": [
+   "Seniors,Veterans haircut only no beard",
+   "This service does not include the beard! HAIRCUT ONLY!",
+   "Seniors,Veterans haircut only no beard",
+   "Seniors,Veterans haircut only no beard",
+   "This service does not include the beard! HAIRCUT ONLY!"
+  ],
+  "summary": "Veterans and seniors: $15 off a haircut ($35 instead of $50) at Matt the Barber (midtown Barbershop) in Tampa, Florida",
+  "street": "2917 W Cypress St",
+  "city": "Tampa",
+  "name": "Matt the Barber (midtown Barbershop)",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ },
+ {
+  "k": "B120:AFP-5613#1",
+  "src": "https://booksy.com/en-us/1893922_mike-king-tampa-barber_barber-shop_15761_tampa",
+  "quotes": [
+   "Military & First Responder Haircut",
+   "Exclusive pricing for active-duty military, veterans, law enforcement, firefighters, and EMS personnel. Valid proof of service required. Cannot be combined with other promotions.",
+   "at $40 for 1 hour, so the military and veterans service is $5 lower for the same 1 hour. The page doesn't say whether Guard or reserve members or retirees qualify beyond the words",
+   "Military & First Responder Haircut",
+   "Military & First Responder Haircut",
+   "Exclusive pricing for active-duty military, veterans, law enforcement, firefighters, and EMS personnel. Valid proof of service required. Cannot be combined with other promotions."
+  ],
+  "summary": "Active duty, veterans, and first responders: $5 off a haircut ($35 instead of $40) at MIKE KING | Tampa Barber in Tampa, Florida",
+  "street": "6105 Memorial Hwy",
+  "city": "Tampa",
+  "name": "MIKE KING | Tampa Barber",
+  "dump": true,
+  "ld": true,
+  "dump_rx": "hair ?cuts?[^$]{0,140}\\$\\s?\\d",
+  "dump_n": 8
+ }
+]
