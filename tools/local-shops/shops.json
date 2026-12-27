@@ -11762,6 +11762,18 @@
       "label": "2960 Simms Street, Hollywood, FL"
     },
     {
+      "id": "addr:aqua-bliss-massage-homestead",
+      "name": "Aqua Bliss Massage",
+      "category": "Personal Care",
+      "offer": "VETS massage for active duty military and veterans (photo ID required): 60 minutes $80 instead of $105, 90 minutes $110 instead of $145",
+      "source": "https://square.site/book/H81HYSZWVQR8P/aqua-bliss-massage-homestead-fl",
+      "quote": "VETS (60 minutes) All Active Duty Military or Veterans. MUST PRESENT PHOTO ID $80 · 1 hour Book now VETS (90 minutes) All Active Duty Military or Veterans. MUST PRESENT PHOTO ID $110 · 1 hour 30 minutes",
+      "checked": "2026-12-27",
+      "lat": 25.48453,
+      "lon": -80.47506,
+      "label": "97 NE 15th St, Homestead, FL"
+    },
+    {
       "osm": "n5992569676",
       "name": "Carol's Interiors & Floors",
       "category": "Home",
