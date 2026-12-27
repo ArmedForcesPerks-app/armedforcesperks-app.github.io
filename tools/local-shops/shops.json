@@ -770,6 +770,18 @@
       "label": "6030 Barber Motorsports Parkway, Birmingham, AL"
     },
     {
+      "id": "addr:mosquito-squad-of-greater-birmingham-birmingham",
+      "name": "Mosquito Squad of Greater Birmingham",
+      "category": "Home",
+      "offer": "10% off services for veterans and first responders (one coupon per property, not valid with other offers)",
+      "source": "https://www.mosquitosquad.com/greater-birmingham/special-offers/",
+      "quote": "10% Off Services For Our Veterans & First Responders Limit one coupon per property.",
+      "checked": "2026-12-26",
+      "lat": 33.50518,
+      "lon": -86.82826,
+      "label": "421 2nd Avenue, Birmingham, AL"
+    },
+    {
       "id": "addr:mac-animal-hospital-calera",
       "name": "MAC Animal Hospital",
       "category": "Pets",
