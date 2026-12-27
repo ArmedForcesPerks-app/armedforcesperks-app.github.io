@@ -4082,6 +4082,18 @@
       "label": "1685 Metro Avenue, Chula Vista, CA"
     },
     {
+      "id": "addr:just-4-kids-preschool-corona",
+      "name": "Just 4 Kids Preschool",
+      "category": "Child Care and Family",
+      "offer": "5% discount per family for military and law enforcement; veterans who are not on active duty also get a discount (ask for the amount)",
+      "source": "https://just4kidspreschool.com/tuition-support/",
+      "quote": "Yes, we do! We offer a 5% discount per family for all military and law enforcement. We also offer a discount for all non-active duty veterans.",
+      "checked": "2026-12-27",
+      "lat": 33.84228,
+      "lon": -117.53239,
+      "label": "1585 E Ontario Ave, Corona, CA"
+    },
+    {
       "id": "addr:blong-pilates-coronado",
       "name": "b.long Pilates Coronado",
       "category": "Outdoors and Fitness",
@@ -4200,6 +4212,18 @@
       "lat": 34.09145,
       "lon": -117.90624,
       "label": "818 W Front St, Covina, CA"
+    },
+    {
+      "id": "addr:veda-yoga-center-culver-city",
+      "name": "Veda Yoga Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Free lifetime membership for active-duty military, veterans, and first responders, good at both Veda Yoga Center studios; bring a valid ID to the front desk",
+      "source": "https://vedayogacenter.com/veda-serves",
+      "quote": "Active-duty military, veterans, and first responders receive a free lifetime membership to Veda Yoga Center, good at both locations. Bring a valid ID to the front desk to claim yours.",
+      "checked": "2026-12-27",
+      "lat": 34.02591,
+      "lon": -118.39475,
+      "label": "9349 Venice Blvd, Culver City, CA"
     },
     {
       "id": "addr:sweet-and-smile-massage-daly-city",
@@ -4656,6 +4680,30 @@
       "lat": 39.21416,
       "lon": -121.06182,
       "label": "262 South Auburn Street, Grass Valley, CA"
+    },
+    {
+      "id": "addr:just-4-kids-preschool-hesperia",
+      "name": "Just 4 Kids Preschool",
+      "category": "Child Care and Family",
+      "offer": "5% discount per family for military and law enforcement; veterans who are not on active duty also get a discount (ask for the amount)",
+      "source": "https://just4kidspreschool.com/tuition-support/",
+      "quote": "Yes, we do! We offer a 5% discount per family for all military and law enforcement. We also offer a discount for all non-active duty veterans.",
+      "checked": "2026-12-27",
+      "lat": 34.38338,
+      "lon": -117.32613,
+      "label": "15420 Ranchero Rd, Hesperia, CA"
+    },
+    {
+      "id": "addr:just-4-kids-preschool-hesperia-15400",
+      "name": "Just 4 Kids Preschool",
+      "category": "Child Care and Family",
+      "offer": "5% discount per family for military and law enforcement; veterans who are not on active duty also get a discount (ask for the amount)",
+      "source": "https://just4kidspreschool.com/tuition-support/",
+      "quote": "Yes, we do! We offer a 5% discount per family for all military and law enforcement. We also offer a discount for all non-active duty veterans.",
+      "checked": "2026-12-27",
+      "lat": 34.38338,
+      "lon": -117.32656,
+      "label": "15400 Ranchero Rd, Hesperia, CA"
     },
     {
       "id": "addr:ripleys-believe-it-or-not-hollywood-hollywood",
@@ -5222,6 +5270,18 @@
       "label": "1375 E 6th Street, Los Angeles, CA"
     },
     {
+      "id": "addr:veda-yoga-center-los-angeles",
+      "name": "Veda Yoga Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Free lifetime membership for active-duty military, veterans, and first responders, good at both Veda Yoga Center studios; bring a valid ID to the front desk",
+      "source": "https://vedayogacenter.com/veda-serves",
+      "quote": "Active-duty military, veterans, and first responders receive a free lifetime membership to Veda Yoga Center, good at both locations. Bring a valid ID to the front desk to claim yours.",
+      "checked": "2026-12-27",
+      "lat": 34.0438,
+      "lon": -118.37677,
+      "label": "1835 S La Cienega Blvd, Los Angeles, CA"
+    },
+    {
       "id": "addr:aerospace-museum-of-california-mcclellan",
       "name": "Aerospace Museum of California",
       "category": "Theme Parks and Attractions",
@@ -5376,6 +5436,18 @@
       "lat": 33.55228,
       "lon": -117.13811,
       "label": "29910 Murrieta Hot Springs Rd, Murrieta, CA"
+    },
+    {
+      "id": "addr:just-4-kids-preschool-murrieta",
+      "name": "Just 4 Kids Preschool",
+      "category": "Child Care and Family",
+      "offer": "5% discount per family for military and law enforcement; veterans who are not on active duty also get a discount (ask for the amount)",
+      "source": "https://just4kidspreschool.com/tuition-support/",
+      "quote": "Yes, we do! We offer a 5% discount per family for all military and law enforcement. We also offer a discount for all non-active duty veterans.",
+      "checked": "2026-12-27",
+      "lat": 33.5646,
+      "lon": -117.18769,
+      "label": "25145 Vista Murrieta, Murrieta, CA"
     },
     {
       "id": "addr:uptown-jungle-fun-park-murrieta",
@@ -7848,6 +7920,18 @@
       "lat": 35.12206,
       "lon": -118.4927,
       "label": "20825 South Street, Tehachapi, CA"
+    },
+    {
+      "id": "addr:just-4-kids-preschool-temecula",
+      "name": "Just 4 Kids Preschool",
+      "category": "Child Care and Family",
+      "offer": "5% discount per family for military and law enforcement; veterans who are not on active duty also get a discount (ask for the amount)",
+      "source": "https://just4kidspreschool.com/tuition-support/",
+      "quote": "Yes, we do! We offer a 5% discount per family for all military and law enforcement. We also offer a discount for all non-active duty veterans.",
+      "checked": "2026-12-27",
+      "lat": 33.53371,
+      "lon": -117.14811,
+      "label": "40295 Winchester Rd, Temecula, CA"
     },
     {
       "id": "addr:mosquito-squad-of-temecula-and-murrieta-temecula",
@@ -13452,6 +13536,18 @@
       "lat": 27.7972825,
       "lon": -82.6804201,
       "label": "2808 34th Street North, St. Petersburg, FL"
+    },
+    {
+      "id": "addr:total-air-st-petersburg",
+      "name": "Total Air",
+      "category": "Home",
+      "offer": "10% Hero Discount on HVAC and plumbing (eligible services) for active military, veterans, and first responders; valid ID required before or at the time of service",
+      "source": "https://www.totalairinc.net/hero-discount",
+      "quote": "We are proud to offer a 10% Hero Discount for Active Military, Veterans, and First Responders. 10% OFF Eligible HVAC Services *Must provide a valid ID prior to or at the time of service. May email or text copy of ID.",
+      "checked": "2026-12-27",
+      "lat": 27.80735,
+      "lon": -82.67551,
+      "label": "3100 39th Ave N, St. Petersburg, FL"
     },
     {
       "id": "addr:twin-brooks-golf-course-st-petersburg",
@@ -35054,6 +35150,18 @@
       "label": "102 Cypress St, Abilene, TX"
     },
     {
+      "id": "addr:veterans-moving-america-addison",
+      "name": "Veterans Moving America",
+      "category": "Moving and Storage",
+      "offer": "5% off hourly moving rates for active-duty military, veterans, their families, and first responders in Dallas and Fort Worth; just tell them you qualify",
+      "source": "https://veteransmovingamerica.com/veteran-military-discount",
+      "quote": "Active-duty military, veterans, their families & first responders save 5% on moving rates in Dallas & Fort Worth with Veterans Moving America.",
+      "checked": "2026-12-27",
+      "lat": 32.95862,
+      "lon": -96.84017,
+      "label": "4185 Billy Mitchell Dr, Addison, TX"
+    },
+    {
       "id": "addr:water-tower-theatre-addison",
       "name": "Water Tower Theatre",
       "category": "Sports and Event Tickets",
@@ -36360,6 +36468,18 @@
       "lat": 32.66697,
       "lon": -97.32832,
       "label": "5501 Thelin Street, Fort Worth, TX"
+    },
+    {
+      "id": "addr:veterans-moving-america-fort-worth",
+      "name": "Veterans Moving America",
+      "category": "Moving and Storage",
+      "offer": "5% off hourly moving rates for active-duty military, veterans, their families, and first responders in Dallas and Fort Worth; just tell them you qualify",
+      "source": "https://veteransmovingamerica.com/veteran-military-discount",
+      "quote": "Active-duty military, veterans, their families & first responders save 5% on moving rates in Dallas & Fort Worth with Veterans Moving America.",
+      "checked": "2026-12-27",
+      "lat": 32.76288,
+      "lon": -97.35639,
+      "label": "2800 Shamrock Ave, Fort Worth, TX"
     },
     {
       "id": "addr:vo-vets-animal-hospital-fort-worth",
@@ -41748,6 +41868,18 @@
       "lat": 36.8537733,
       "lon": -76.0160656,
       "label": "1536 Laskin Road, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:hookz-sportfishing-virginia-beach",
+      "name": "Hookz Sportfishing",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off fishing charters for active military and first responders; tell them when you book and show ID at the dock",
+      "source": "https://hookzsportfishing.com/rates/",
+      "quote": "Do you offer discounts? Yes — 10% off for active military and first responders. Show ID at the dock.",
+      "checked": "2026-12-27",
+      "lat": 36.87014,
+      "lon": -76.10004,
+      "label": "1016 Michaelwood Dr, Virginia Beach, VA"
     },
     {
       "id": "addr:ifly-virginia-beach-virginia-beach",
