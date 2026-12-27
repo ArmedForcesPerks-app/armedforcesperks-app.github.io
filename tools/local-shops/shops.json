@@ -770,6 +770,18 @@
       "label": "6030 Barber Motorsports Parkway, Birmingham, AL"
     },
     {
+      "id": "addr:cahaba-valley-animal-clinic-birmingham",
+      "name": "Cahaba Valley Animal Clinic",
+      "category": "Pets",
+      "offer": "10% off in-hospital veterinary services for active-duty military, veterans, and retired service members (military ID or DD-214; not on medications or retail items)",
+      "source": "https://cahabavalleyvet.com/promotions/",
+      "quote": "Active-duty military members, veterans, and retired service personnel receive 10% off veterinary services as a thank-you for your service.",
+      "checked": "2026-12-26",
+      "lat": 33.41674,
+      "lon": -86.67269,
+      "label": "2209 Cahaba Valley Dr, Birmingham, AL"
+    },
+    {
       "id": "addr:mosquito-squad-of-greater-birmingham-birmingham",
       "name": "Mosquito Squad of Greater Birmingham",
       "category": "Home",
@@ -3614,6 +3626,54 @@
       "label": "6570 Donlon Way, Dublin, CA"
     },
     {
+      "id": "addr:childrens-choice-preschool-el-cajon",
+      "name": "Children's Choice Preschool",
+      "category": "Child Care and Family",
+      "offer": "10% in-house military discount for military families (ask the school if you qualify)",
+      "source": "https://childrenschoicepreschool.com/tuition-support/",
+      "quote": "Ask us if you qualify for our in-house 10% Military Discount.",
+      "checked": "2026-12-26",
+      "lat": 32.80012,
+      "lon": -116.92817,
+      "label": "1465 E Madison Ave, El Cajon, CA"
+    },
+    {
+      "id": "addr:childrens-choice-preschool-el-cajon-350",
+      "name": "Children's Choice Preschool",
+      "category": "Child Care and Family",
+      "offer": "10% in-house military discount for military families (ask the school if you qualify)",
+      "source": "https://childrenschoicepreschool.com/tuition-support/",
+      "quote": "Ask us if you qualify for our in-house 10% Military Discount.",
+      "checked": "2026-12-26",
+      "lat": 32.79138,
+      "lon": -116.96007,
+      "label": "350 Prescott Ave, El Cajon, CA"
+    },
+    {
+      "id": "addr:childrens-choice-preschool-el-cajon-1268",
+      "name": "Children's Choice Preschool",
+      "category": "Child Care and Family",
+      "offer": "10% in-house military discount for military families (ask the school if you qualify)",
+      "source": "https://childrenschoicepreschool.com/tuition-support/",
+      "quote": "Ask us if you qualify for our in-house 10% Military Discount.",
+      "checked": "2026-12-26",
+      "lat": 32.81278,
+      "lon": -116.93579,
+      "label": "1268 N Second St, El Cajon, CA"
+    },
+    {
+      "id": "addr:childrens-choice-preschool-el-cajon-1150",
+      "name": "Children's Choice Preschool",
+      "category": "Child Care and Family",
+      "offer": "10% in-house military discount for military families (ask the school if you qualify)",
+      "source": "https://childrenschoicepreschool.com/tuition-support/",
+      "quote": "Ask us if you qualify for our in-house 10% Military Discount.",
+      "checked": "2026-12-26",
+      "lat": 32.81342,
+      "lon": -116.94234,
+      "label": "1150 Greenfield Dr, El Cajon, CA"
+    },
+    {
       "id": "addr:rancho-san-diego-eyestyles-el-cajon",
       "name": "Rancho San Diego EyeStyles",
       "category": "Health",
@@ -4598,6 +4658,18 @@
       "label": "3126 San Luis Rey Rd, Oceanside, CA"
     },
     {
+      "id": "addr:mid-valley-veterinary-hospital-orland",
+      "name": "Mid-Valley Veterinary Hospital",
+      "category": "Pets",
+      "offer": "10% off services for active duty military personnel and veterans (not on inventory or laboratory items)",
+      "source": "https://www.mid-valleyvet.com/specials-discounts/",
+      "quote": "Now Offering 10% OFF for Active Duty Military Personnel and Veterans 10% Student Discount 10% Senior Discount 10% 4-H and FFA Discount All Discounts Are 10% Off Services The discounts will not apply to inventory or laboratory items.",
+      "checked": "2026-12-26",
+      "lat": 39.74828,
+      "lon": -122.15963,
+      "label": "4422 County Rd N, Orland, CA"
+    },
+    {
       "id": "addr:anacapa-chiropractic-oxnard",
       "name": "Anacapa Chiropractic",
       "category": "Health",
@@ -4764,6 +4836,18 @@
       "lat": 32.95101,
       "lon": -117.06602,
       "label": "12243 Poway Road, Poway, CA"
+    },
+    {
+      "id": "addr:st-marys-montessori-school-rancho-cucamonga",
+      "name": "St. Mary's Montessori School",
+      "category": "Child Care and Family",
+      "offer": "5% off monthly tuition for active duty military families",
+      "source": "https://www.stmarysmontessorischool.com/admissions",
+      "quote": "We offer a military discount of 5% off monthly tuition to active duty military families as a token of our appreciation for their service and sacrifice.",
+      "checked": "2026-12-26",
+      "lat": 34.1288,
+      "lon": -117.52894,
+      "label": "6880 N Victoria Windrows Loop, Rancho Cucamonga, CA"
     },
     {
       "osm": "w443717000",
@@ -5978,6 +6062,18 @@
       "label": "201 S Market St, San Jose, CA"
     },
     {
+      "id": "addr:a-frame-of-art-san-marcos",
+      "name": "A Frame of Art",
+      "category": "Retail",
+      "offer": "10% military discount upon request on custom framing for active service members, veterans, and qualifying family projects (mention it at your consultation)",
+      "source": "https://aframeofart.com/military-memorabilia-framing-san-marcos",
+      "quote": "We offer a 10% military discount upon request. This applies to active service members, veterans, and qualifying family projects.",
+      "checked": "2026-12-26",
+      "lat": 33.13736,
+      "lon": -117.18938,
+      "label": "310 Via Vera Cruz, San Marcos, CA"
+    },
+    {
       "id": "addr:catch-a-fade-barber-shop-san-marcos",
       "name": "Catch A Fade Barber Shop",
       "category": "Personal Care",
@@ -6096,6 +6192,18 @@
       "lat": 32.85058,
       "lon": -116.97763,
       "label": "10123 Riverwalk Drive, Santee, CA"
+    },
+    {
+      "id": "addr:childrens-choice-preschool-santee",
+      "name": "Children's Choice Preschool",
+      "category": "Child Care and Family",
+      "offer": "10% in-house military discount for military families (ask the school if you qualify)",
+      "source": "https://childrenschoicepreschool.com/tuition-support/",
+      "quote": "Ask us if you qualify for our in-house 10% Military Discount.",
+      "checked": "2026-12-26",
+      "lat": 32.83645,
+      "lon": -116.97371,
+      "label": "8824 Cottonwood Ave, Santee, CA"
     },
     {
       "id": "addr:kalani-day-spa-scotts-valley",
@@ -7478,6 +7586,18 @@
       "label": "9 Capitol Hill Ave, Manitou Springs, CO"
     },
     {
+      "id": "addr:carevet-of-palmer-lake-monument",
+      "name": "CareVet of Palmer Lake",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/palmer-lake/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and paramedics, healthcare workers, and veterinary professionals.",
+      "checked": "2026-12-26",
+      "lat": 39.09276,
+      "lon": -104.81815,
+      "label": "550 CO-105, Monument, CO"
+    },
+    {
       "id": "addr:ouray-hot-springs-pool-ouray",
       "name": "Ouray Hot Springs Pool",
       "category": "Health",
@@ -8484,6 +8604,18 @@
       "lat": 28.55279,
       "lon": -82.38145,
       "label": "838 E Jefferson St, Brooksville, FL"
+    },
+    {
+      "id": "addr:paw-paws-country-pet-resort-bushnell",
+      "name": "Paw Paws Country Pet Resort",
+      "category": "Pets",
+      "offer": "10% off for active duty and veterans (cannot be combined with other discounts)",
+      "source": "https://www.pawpawsresort.com/dogboarding",
+      "quote": "Military Discount 10% Paw Paws Country Pet Resort supports our brave military service members. We offer 10% off for active duty and veterans.",
+      "checked": "2026-12-26",
+      "lat": 28.6543,
+      "lon": -82.25805,
+      "label": "9350 CR 649, Bushnell, FL"
     },
     {
       "osm": "w1384262351",
@@ -13610,6 +13742,18 @@
       "label": "216 S First Ave, Morton, IL"
     },
     {
+      "id": "addr:wright-way-rescue-veterinary-clinic-morton-grove",
+      "name": "Wright-Way Rescue Veterinary Clinic",
+      "category": "Pets",
+      "offer": "20% off all veterinary services and vet retail for active and retired military, law enforcement, firefighters, and first responders (valid ID required)",
+      "source": "https://www.wrightwayvet.org/discounts",
+      "quote": "Wright-Way Rescue Vet Clinic is proud to offer 20% off all veterinary services and vet retail for all active and retired military, law enforcement, firefighters, and first responders.",
+      "checked": "2026-12-26",
+      "lat": 42.03538,
+      "lon": -87.77522,
+      "label": "5915 Lincoln Ave, Morton Grove, IL"
+    },
+    {
       "osm": "w1028767898",
       "name": "Keller's Farmstand",
       "category": "Food and Restaurants",
@@ -15086,6 +15230,18 @@
       "label": "2608 Fort Campbell Blvd, Hopkinsville, KY"
     },
     {
+      "id": "addr:aic-roofing-and-construction-lexington",
+      "name": "AIC Roofing and Construction",
+      "category": "Home",
+      "offer": "$250 off a roof or siding replacement for veterans, active duty military, and first responders",
+      "source": "https://aicroofing.com/discounts-special-offers/",
+      "quote": "AIC’s Salute to Service $250 off a roof or siding replacement For Veterans, Active Duty Military, & First Responders",
+      "checked": "2026-12-26",
+      "lat": 38.0466,
+      "lon": -84.50519,
+      "label": "412 Spring St, Lexington, KY"
+    },
+    {
       "id": "addr:carevet-at-sheabel-lexington",
       "name": "CareVet at Sheabel",
       "category": "Pets",
@@ -16116,6 +16272,18 @@
       "lat": 42.46035,
       "lon": -71.16491,
       "label": "356 Cambridge Rd, Woburn, MA"
+    },
+    {
+      "id": "addr:pakachoag-music-school-worcester",
+      "name": "Pakachoag Music School",
+      "category": "Entertainment",
+      "offer": "Up to 10% off all tuition for veterans and active duty military, with military ID or a copy of current orders (not for financial aid recipients)",
+      "source": "https://www.pakmusic.org/private-lessons-info",
+      "quote": "Veteran/Active Duty: Receive up to 10% off all tuition. Military ID or copy of current orders required for verification.",
+      "checked": "2026-12-26",
+      "lat": 42.2632,
+      "lon": -71.80621,
+      "label": "10 Irving St, Worcester, MA"
     },
     {
       "id": "addr:worcester-jcc-worcester",
@@ -22958,6 +23126,18 @@
       "label": "1158 Broadway, New York, NY"
     },
     {
+      "id": "addr:west-village-veterinary-hospital-new-york",
+      "name": "West Village Veterinary Hospital",
+      "category": "Pets",
+      "offer": "10% off medical services for pets for active-duty military, veterans, police officers, firefighters, paramedics, and EMTs (bring a valid ID)",
+      "source": "https://www.westvillagevets.com/specials-and-promos",
+      "quote": "US active-duty military, veteran, police officer, a firefighter, a paramedic or an EMT? If yes, we want to support you by offering a 10% discount on medical services for your pets.",
+      "checked": "2026-12-26",
+      "lat": 40.73956,
+      "lon": -74.00275,
+      "label": "75 8th Ave, New York, NY"
+    },
+    {
       "id": "addr:whitney-museum-of-american-art-new-york",
       "name": "Whitney Museum of American Art",
       "category": "Theme Parks and Attractions",
@@ -25476,6 +25656,18 @@
       "lat": 40.73974,
       "lon": -75.23808,
       "label": "3521 Sullivan Trail, Easton, PA"
+    },
+    {
+      "id": "addr:camboro-veterinary-hospital-edinboro",
+      "name": "Camboro Veterinary Hospital",
+      "category": "Pets",
+      "offer": "10% off exams for active military, veterans, and active first responders",
+      "source": "https://www.camboro.com/specials-and-promos",
+      "quote": "Military & First Responder Discount 10% off Exam Our veterinary practice would like to thank active military, veterans, and active first responders for their service by offering a 10% discount on exams.",
+      "checked": "2026-12-26",
+      "lat": 41.87929,
+      "lon": -80.17349,
+      "label": "5989 Route 6 N, Edinboro, PA"
     },
     {
       "osm": "w200502111",
@@ -30422,6 +30614,18 @@
       "label": "303 Main St, Little Elm, TX"
     },
     {
+      "id": "addr:key-animal-clinic-lubbock",
+      "name": "Key Animal Clinic",
+      "category": "Pets",
+      "offer": "10% off for military personnel (active duty and veterans)",
+      "source": "https://www.keyanimalclinic.net/",
+      "quote": "Key Animal Clinic proudly offers a 10% discount to our military personnel (active duty and veterans), senior citizens, and students.",
+      "checked": "2026-12-26",
+      "lat": 33.59115,
+      "lon": -101.95765,
+      "label": "412 Milwaukee Ave, Lubbock, TX"
+    },
+    {
       "id": "addr:nuspine-chiropractic-lubbock",
       "name": "NuSpine Chiropractic",
       "category": "Health",
@@ -30950,6 +31154,18 @@
       "label": "105 Westland Ave, San Angelo, TX"
     },
     {
+      "id": "addr:air-and-drain-works-san-antonio",
+      "name": "Air & Drain Works",
+      "category": "Home",
+      "offer": "10% off purchases for active duty military, retired military, and first responders (restrictions apply, call for details)",
+      "source": "https://drainworkstx.com/specials/",
+      "quote": "Active duty military, retired military and first responders receive 10% off purchases.",
+      "checked": "2026-12-26",
+      "lat": 29.44633,
+      "lon": -98.40082,
+      "label": "8106 NE Interstate 410 Loop, San Antonio, TX"
+    },
+    {
       "id": "addr:alo-nail-bar-at-the-rim-san-antonio",
       "name": "Alo Nail Bar at the Rim",
       "category": "Personal Care",
@@ -31068,6 +31284,18 @@
       "lat": 29.51221,
       "lon": -98.55161,
       "label": "8045 Callaghan Rd, San Antonio, TX"
+    },
+    {
+      "id": "addr:ipaw-pet-salon-san-antonio",
+      "name": "iPaw Pet Salon",
+      "category": "Pets",
+      "offer": "10% off full grooming packages for former and current military members (one discount per visit, not combined with other offers)",
+      "source": "https://ipawpetcorporation.com/pet-salons-san-antonio-specials/",
+      "quote": "Military Discount Former and current members of the military get 10% OFF on Full Grooming packages every time you visit our store!",
+      "checked": "2026-12-26",
+      "lat": 29.63614,
+      "lon": -98.45673,
+      "label": "20770 US Highway 281 N, San Antonio, TX"
     },
     {
       "id": "addr:lions-path-preschool-san-antonio",
