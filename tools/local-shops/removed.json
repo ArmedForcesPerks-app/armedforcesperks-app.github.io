@@ -168,6 +168,86 @@
       "source": "https://labellewinery.com/labelle-winery-amherst/the-bistro/",
       "why": "Borderline under the no-alcohol rule: the restaurant is part of a winery that makes and sells wine. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
       "removed": "2026-12-27"
+    },
+    {
+      "osm": "n10762156286",
+      "name": "COVA Brewing Company",
+      "label": "9529 Shore Drive, Norfolk, VA",
+      "source": "https://covabrewco.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n2613796985",
+      "name": "Cosmetic Surgery Center: Rhys L. Branman, MD",
+      "label": "10809 Executive Center Drive, Little Rock, AR",
+      "source": "https://www.littlerockcosmeticsurgery.com/cosmetic-surgery-specials/",
+      "why": "Medical treatment (cosmetic surgery). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n10113857462",
+      "name": "Restore SD Plastic Surgery",
+      "label": "8899 University Center Lane, San Diego, CA",
+      "source": "https://restoresdplasticsurgery.com/about-the-practice/",
+      "why": "Medical treatment (plastic surgery). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n11998478835",
+      "name": "Affinity Med Spa",
+      "label": "779 N Alafaya Trail, Orlando, FL",
+      "source": "https://myaffinitymedspa.com/",
+      "why": "Medical treatment (a medical spa: its treatments are medical procedures). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w86971605",
+      "name": "Great Escape",
+      "label": "1172 U.S. Route 9, Queensbury, NY",
+      "source": "https://greatescapeparks.enchantedparks.com/passes-and-tickets/park-admission/military-and-first-responder-tickets/",
+      "why": "Theme park closed for the season: its page shows the park and the waterpark closed. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w332713807",
+      "name": "Summer Waves Waterpark",
+      "label": "210 South Riverview Drive, Jekyll Island, GA",
+      "source": "https://www.jekyllisland.com/activities/summer-waves-water-park/",
+      "why": "Waterpark closed for the season: its page says closed until May 2027. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w35061614",
+      "name": "Roaring Springs Waterpark",
+      "label": "400 West Overland Road, Meridian, ID",
+      "source": "https://www.roaringsprings.com/plan/general-info/faq/",
+      "why": "Waterpark closed for the season: its page shows today's hours as closed. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w1028767898",
+      "name": "Keller's Farmstand",
+      "label": "516 Knoch Knolls Road, Naperville, IL",
+      "source": "https://kellersfarmstand.com/faqcontact/",
+      "why": "Farm stand closed for the season: its page says the 2026 season has ended and the Naperville stand is closed for the season. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w558667784",
+      "name": "Parrot Island Waterpark",
+      "label": "7300 Zero Street, Fort Smith, AR",
+      "source": "https://parrotislandwaterpark.com/faq/",
+      "why": "Outdoor summer waterpark: its pages show a season calendar and no winter opening. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w439092788",
+      "name": "Cape Cod Inflatable Park",
+      "label": "518 Main Street, West Yarmouth, MA",
+      "source": "https://www.wickedwavescapecod.com/military-discount",
+      "why": "Outdoor summer waterpark (Wicked Waves): its pages show no winter opening. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
     }
   ]
 }
