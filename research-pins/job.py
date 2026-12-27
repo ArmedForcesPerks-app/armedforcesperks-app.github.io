@@ -128,6 +128,37 @@ def ld_addresses(html):
     return res[:10]
 
 
+LINKS = {}
+
+
+def links_of(html, base):
+    """Same-site links that look like contact, location, visit, hours or directions pages (max 8), for a second read of those pages."""
+    from urllib.parse import urljoin, urlparse
+    host = urlparse(base).netloc.lower()
+    host = host[4:] if host.startswith('www.') else host
+    out, seen = [], set()
+    for m in re.finditer(r'<a\b[^>]*?href=["\']([^"\'#>]+)["\'][^>]*>(.*?)</a>', html, re.S | re.I):
+        href = m.group(1).strip()
+        txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(2))).strip()[:60]
+        if href.lower().startswith(('mailto:', 'tel:', 'javascript:')):
+            continue
+        u = urljoin(base, href)
+        pu = urlparse(u)
+        h = pu.netloc.lower()
+        h = h[4:] if h.startswith('www.') else h
+        if pu.scheme not in ('http', 'https') or h != host:
+            continue
+        key = (pu.path.rstrip('/') or '/').lower()
+        if key in seen or key == '/':
+            continue
+        if re.search(r'contact|location|visit|hours|direction|find-?us|where-|map|plan-your|about', key + ' ' + txt.lower()):
+            seen.add(key)
+            out.append([u.split('#')[0][:200], txt])
+        if len(out) >= 8:
+            break
+    return out
+
+
 def raw_text(url):
     """(raw visible text, error). Same reader as recheck.py; only a timeout, a 429 or a dropped connection is tried again (never a 403 or a robots refusal)."""
     err = None
@@ -140,6 +171,10 @@ def raw_text(url):
                 LD[url] = ld_addresses(html)
             except Exception:  # noqa: BLE001
                 LD[url] = []
+            try:
+                LINKS[url] = links_of(html, url)
+            except Exception:  # noqa: BLE001
+                LINKS[url] = []
             p = R.Text()
             p.feed(html)
             return re.sub(r'\s+', ' ', ' '.join(p.out)).strip(), None
@@ -490,6 +525,8 @@ def main():
                              'city_on_page': R.norm(it['city']) in nt}
                 if it.get('ld'):
                     r['page']['ld'] = LD.get(it.get('src'), [])
+                if it.get('links'):
+                    r['page']['links'] = LINKS.get(it.get('src'), [])
                 if it.get('dump'):
                     mw, last = [], -10**6
                     for m in MIL.finditer(raw):
