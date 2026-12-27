@@ -11090,6 +11090,18 @@
       "label": "2110 Sadler Square, Fernandina Beach, FL"
     },
     {
+      "id": "addr:mcarthur-family-ymca-fernandina-beach",
+      "name": "McArthur Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.64391,
+      "lon": -81.44832,
+      "label": "1915 Citrona Dr, Fernandina Beach, FL"
+    },
+    {
       "id": "addr:kids-hideout-fort-lauderdale",
       "name": "Kids Hideout",
       "category": "Entertainment",
@@ -11510,6 +11522,18 @@
       "label": "14985 Old St, Jacksonville, FL"
     },
     {
+      "id": "addr:brooks-family-ymca-jacksonville",
+      "name": "Brooks Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.24744,
+      "lon": -81.54477,
+      "label": "10423 Centurion Parkway North, Jacksonville, FL"
+    },
+    {
       "id": "addr:community-first-igloo-public-skating-jacksonville",
       "name": "Community First Igloo public skating",
       "category": "Theme Parks and Attractions",
@@ -11568,6 +11592,18 @@
       "lat": 30.40228,
       "lon": -81.64326,
       "label": "370 Zoo Parkway, Jacksonville, FL"
+    },
+    {
+      "id": "addr:johnson-family-ymca-jacksonville",
+      "name": "Johnson Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.37214,
+      "lon": -81.71206,
+      "label": "5700 Cleveland Rd, Jacksonville, FL"
     },
     {
       "id": "addr:juggernaut-brazilian-jiu-jitsu-jacksonville",
@@ -11760,6 +11796,30 @@
       "lat": 30.22201,
       "lon": -81.59282,
       "label": "8727 Old Kings Rd S, Jacksonville, FL"
+    },
+    {
+      "id": "addr:williams-family-ymca-jacksonville",
+      "name": "Williams Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.18967,
+      "lon": -81.62711,
+      "label": "10415 San Jose Blvd, Jacksonville, FL"
+    },
+    {
+      "id": "addr:winston-family-ymca-jacksonville",
+      "name": "Winston Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.32722,
+      "lon": -81.65685,
+      "label": "221 Riverside Ave, Jacksonville, FL"
     },
     {
       "id": "addr:xequemate-jiu-jitsu-jacksonville",
@@ -12120,6 +12180,18 @@
       "lat": 28.17259,
       "lon": -82.47356,
       "label": "1408 Dale Mabry Hwy, Lutz, FL"
+    },
+    {
+      "id": "addr:baker-county-ymca-macclenny",
+      "name": "Baker County YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.27247,
+      "lon": -82.12575,
+      "label": "136 West Lowder Street, Macclenny, FL"
     },
     {
       "id": "addr:furever-family-animal-hospital-maitland",
@@ -12528,6 +12600,18 @@
       "lat": 30.13469,
       "lon": -81.77937,
       "label": "1033 Blanding Blvd, Orange Park, FL"
+    },
+    {
+      "id": "addr:dye-clay-family-ymca-orange-park",
+      "name": "Dye Clay Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.13777,
+      "lon": -81.76165,
+      "label": "3322 Moody Ave, Orange Park, FL"
     },
     {
       "id": "addr:quality-bedding-and-furniture-orange-park",
@@ -13142,6 +13226,30 @@
       "label": "40 Tavernier Drive, Ponte Vedra, FL"
     },
     {
+      "id": "addr:ymca-at-nocatee-ponte-vedra",
+      "name": "YMCA at Nocatee",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.11099,
+      "lon": -81.43054,
+      "label": "400 Colonnade Drive, Ponte Vedra, FL"
+    },
+    {
+      "id": "addr:brown-family-ymca-ponte-vedra-beach",
+      "name": "Brown Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.16451,
+      "lon": -81.38718,
+      "label": "170 Landrum Lane, Ponte Vedra Beach, FL"
+    },
+    {
       "id": "addr:lika-hair-ponte-vedra-beach",
       "name": "Lika Hair",
       "category": "Personal Care",
@@ -13526,6 +13634,18 @@
       "label": "999 Anastasia Blvd, St. Augustine, FL"
     },
     {
+      "id": "addr:st-augustine-ymca-st-augustine",
+      "name": "St. Augustine YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 29.8611,
+      "lon": -81.2712,
+      "label": "500 Pope Rd, St. Augustine, FL"
+    },
+    {
       "id": "addr:villa-zorayda-museum-st-augustine",
       "name": "Villa Zorayda Museum",
       "category": "Theme Parks and Attractions",
@@ -13548,6 +13668,18 @@
       "lat": 29.89108,
       "lon": -81.31155,
       "label": "20 Aviles Street, St. Augustine, FL"
+    },
+    {
+      "id": "addr:ymca-at-west-augustine-st-augustine",
+      "name": "YMCA at West Augustine",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 29.89,
+      "lon": -81.34614,
+      "label": "938 West King Street, Suite 102, St. Augustine, FL"
     },
     {
       "id": "addr:cypress-links-golf-course-st-petersburg",
@@ -14100,6 +14232,18 @@
       "lat": 26.07719,
       "lon": -80.36824,
       "label": "3305 Corporate Ave, Weston, FL"
+    },
+    {
+      "id": "addr:ymca-at-wildlight-yulee",
+      "name": "YMCA at Wildlight",
+      "category": "Outdoors and Fitness",
+      "offer": "Up to $57 off monthly membership and no joining fee (up to $100) for active duty, guard, reserve, veterans, and families; the rate depends on rank",
+      "source": "https://fcymca.org/military-outreach/",
+      "quote": "exclusive membership rates for active duty members of the armed forces (including National Guard and Reservists), veterans and their families. You’ll save up to up to $57/month on membership fees, plus we’ll waive your joining fee (up to $100 savings).",
+      "checked": "2026-12-27",
+      "lat": 30.62797,
+      "lon": -81.64474,
+      "label": "251 Breezeway Street, Suite 120, Yulee, FL"
     },
     {
       "id": "addr:campeao-united-jiu-jitsu-acworth",
@@ -14666,6 +14810,18 @@
       "label": "701 Front Ave, Columbus, GA"
     },
     {
+      "id": "addr:d-a-turner-ymca-columbus",
+      "name": "D.A. Turner YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Monthly membership discount for active duty and retired military; show a military ID when you sign up (ask for the amount)",
+      "source": "https://www.ymcacolumbusga.com/military-programs",
+      "quote": "All active duty and retired military personnel are entitled to a monthly membership discount at the Y. Simply show proof of your military service (such as a military ID) to have your discount applied when you sign up.",
+      "checked": "2026-12-27",
+      "lat": 32.51939,
+      "lon": -84.91886,
+      "label": "4384 Warm Springs Rd, Columbus, GA"
+    },
+    {
       "id": "addr:darbys-patrol-base-columbus",
       "name": "Darby's Patrol Base",
       "category": "Food and Restaurants",
@@ -14688,6 +14844,18 @@
       "lat": 32.50774,
       "lon": -84.93195,
       "label": "3716 Gentian Boulevard, Columbus, GA"
+    },
+    {
+      "id": "addr:john-p-thayer-ymca-columbus",
+      "name": "John P. Thayer YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Monthly membership discount for active duty and retired military; show a military ID when you sign up (ask for the amount)",
+      "source": "https://www.ymcacolumbusga.com/military-programs",
+      "quote": "All active duty and retired military personnel are entitled to a monthly membership discount at the Y. Simply show proof of your military service (such as a military ID) to have your discount applied when you sign up.",
+      "checked": "2026-12-27",
+      "lat": 32.47164,
+      "lon": -84.99252,
+      "label": "24 14th St, Columbus, GA"
     },
     {
       "id": "addr:massage-direct-columbus",
@@ -17630,6 +17798,18 @@
       "label": "1581 Sycamore Road, Yorkville, IL"
     },
     {
+      "id": "addr:hendricks-regional-health-ymca-avon",
+      "name": "Hendricks Regional Health YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.76642,
+      "lon": -86.36838,
+      "label": "301 Satori Pkwy, Avon, IN"
+    },
+    {
       "id": "addr:bloomington-massage-and-bodyworks-bloomington",
       "name": "Bloomington Massage & Bodyworks",
       "category": "Personal Care",
@@ -17810,6 +17990,18 @@
       "label": "5440 Pearl Dr, Evansville, IN"
     },
     {
+      "id": "addr:fishers-ymca-fishers",
+      "name": "Fishers YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.97159,
+      "lon": -86.00932,
+      "label": "9012 E 126th St, Fishers, IN"
+    },
+    {
       "id": "addr:fort-wayne-museum-of-art-military-free-admission-fort-w",
       "name": "Fort Wayne Museum of Art Military Free Admission",
       "category": "Theme Parks and Attractions",
@@ -17966,6 +18158,42 @@
       "label": "8243 Kennedy Avenue, Highland, IN"
     },
     {
+      "id": "addr:avondale-meadows-ymca-indianapolis",
+      "name": "Avondale Meadows YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.82698,
+      "lon": -86.1148,
+      "label": "3908 Meadows Drive, Indianapolis, IN"
+    },
+    {
+      "id": "addr:baxter-ymca-indianapolis",
+      "name": "Baxter YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.65236,
+      "lon": -86.13948,
+      "label": "7900 Shelby St, Indianapolis, IN"
+    },
+    {
+      "id": "addr:benjamin-harrison-ymca-indianapolis",
+      "name": "Benjamin Harrison YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.85912,
+      "lon": -86.00096,
+      "label": "5736 Lee Rd, Indianapolis, IN"
+    },
+    {
       "id": "addr:eiteljorg-museum-of-american-indians-and-western-art-in",
       "name": "Eiteljorg Museum of American Indians and Western Art",
       "category": "Theme Parks and Attractions",
@@ -18050,6 +18278,30 @@
       "label": "320 N Meridian St, Indianapolis, IN"
     },
     {
+      "id": "addr:irsay-family-ymca-at-cityway-indianapolis",
+      "name": "Irsay Family YMCA at CityWay",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.76091,
+      "lon": -86.15296,
+      "label": "430 S Alabama St, Indianapolis, IN"
+    },
+    {
+      "id": "addr:jordan-ymca-indianapolis",
+      "name": "Jordan YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.90866,
+      "lon": -86.13585,
+      "label": "8400 Westfield Blvd, Indianapolis, IN"
+    },
+    {
       "id": "addr:mikes-traditional-barbershop-indianapolis",
       "name": "Mike's Traditional Barbershop",
       "category": "Personal Care",
@@ -18084,6 +18336,18 @@
       "lat": 39.82922,
       "lon": -86.18302,
       "label": "4000 Michigan Road, Indianapolis, IN"
+    },
+    {
+      "id": "addr:orthoindy-foundation-ymca-indianapolis",
+      "name": "OrthoIndy Foundation YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 39.84793,
+      "lon": -86.25828,
+      "label": "5315 Lafayette Rd, Indianapolis, IN"
     },
     {
       "id": "addr:smiley-adventure-park-indianapolis",
@@ -18144,6 +18408,18 @@
       "lat": 40.48802,
       "lon": -86.16492,
       "label": "116 N Dixon Rd, Kokomo, IN"
+    },
+    {
+      "id": "addr:witham-family-ymca-lebanon",
+      "name": "Witham Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 40.07943,
+      "lon": -86.47035,
+      "label": "2791 N Lebanon St, Lebanon, IN"
     },
     {
       "id": "addr:balanced-chiropractic-logansport",
@@ -18348,6 +18624,18 @@
       "lat": 41.2287783,
       "lon": -85.796383,
       "label": "3805 Lake City Hwy, Warsaw, IN"
+    },
+    {
+      "id": "addr:ascension-st-vincent-ymca-in-westfield-westfield",
+      "name": "Ascension St. Vincent YMCA in Westfield",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off regular membership rates for veterans, military service members, and their families; proof of service required, so join in person (not online)",
+      "source": "https://indymca.org/join/military-memberships/",
+      "quote": "All YMCA of Greater Indianapolis locations offer a 20% subsidy off regular Association-wide membership rates. This subsidy is for veterans, military service members and their families.",
+      "checked": "2026-12-27",
+      "lat": 40.04774,
+      "lon": -86.14313,
+      "label": "874 Virginia Rose Ave, Westfield, IN"
     },
     {
       "id": "addr:bed-and-biscuit-pet-resort-westville",
@@ -21182,6 +21470,18 @@
       "label": "25A Forest Ave, Portland, ME"
     },
     {
+      "id": "addr:frank-and-shirley-dick-ymca-of-greater-toledo-adrian",
+      "name": "Frank & Shirley Dick (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.96549,
+      "lon": -84.00451,
+      "label": "5660 North Adrian Hwy, Adrian, MI"
+    },
+    {
       "id": "addr:creekside-hearth-and-patio-almont",
       "name": "Creekside Hearth & Patio",
       "category": "Home",
@@ -21278,6 +21578,18 @@
       "label": "47884 D. Street, Belleville, MI"
     },
     {
+      "id": "addr:wolverine-worldwide-family-ymca-belmont",
+      "name": "Wolverine Worldwide Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced membership price and no joining fee for active-duty military, veterans, and their families; bring a military ID or other proof (ask for the amount)",
+      "source": "https://www.grymca.org/join-today/",
+      "quote": "Military and Veterans Active-duty military, veterans and their families get reduced membership pricing and pay no joining fee. Bring your military ID or other verification to any branch Welcome Desk.",
+      "checked": "2026-12-27",
+      "lat": 43.07957,
+      "lon": -85.61246,
+      "label": "6555 Jupiter Ave NE, Belmont, MI"
+    },
+    {
       "id": "addr:caberfae-peaks-ski-and-golf-cadillac",
       "name": "Caberfae Peaks Ski & Golf",
       "category": "Outdoors and Fitness",
@@ -21288,6 +21600,18 @@
       "lat": 44.24621,
       "lon": -85.71989,
       "label": "1 Caberfae Lane, Cadillac, MI"
+    },
+    {
+      "id": "addr:cal-community-center-ymca-of-greater-grand-rapids-caled",
+      "name": "Cal Community Center (YMCA of Greater Grand Rapids)",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced membership price and no joining fee for active-duty military, veterans, and their families; bring a military ID or other proof (ask for the amount)",
+      "source": "https://www.grymca.org/join-today/",
+      "quote": "Military and Veterans Active-duty military, veterans and their families get reduced membership pricing and pay no joining fee. Bring your military ID or other verification to any branch Welcome Desk.",
+      "checked": "2026-12-27",
+      "lat": 42.78684,
+      "lon": -85.52678,
+      "label": "9757 Kraft Ave SE, Caledonia, MI"
     },
     {
       "id": "addr:jacob-matthew-jewelers-canton",
@@ -21470,6 +21794,18 @@
       "label": "4410 Plainfield Ave NE, Grand Rapids, MI"
     },
     {
+      "id": "addr:david-d-hunting-ymca-grand-rapids",
+      "name": "David D. Hunting YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced membership price and no joining fee for active-duty military, veterans, and their families; bring a military ID or other proof (ask for the amount)",
+      "source": "https://www.grymca.org/join-today/",
+      "quote": "Military and Veterans Active-duty military, veterans and their families get reduced membership pricing and pay no joining fee. Bring your military ID or other verification to any branch Welcome Desk.",
+      "checked": "2026-12-27",
+      "lat": 42.96664,
+      "lon": -85.6808,
+      "label": "475 Lake Michigan Drive NW, Grand Rapids, MI"
+    },
+    {
       "id": "addr:habitat-for-humanity-of-kent-county-restore-grand-rapid",
       "name": "Habitat for Humanity of Kent County ReStore",
       "category": "Home",
@@ -21480,6 +21816,18 @@
       "lat": 42.99431,
       "lon": -85.68224,
       "label": "1739 Elizabeth Ave NW, Grand Rapids, MI"
+    },
+    {
+      "id": "addr:mary-free-bed-ymca-grand-rapids",
+      "name": "Mary Free Bed YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced membership price and no joining fee for active-duty military, veterans, and their families; bring a military ID or other proof (ask for the amount)",
+      "source": "https://www.grymca.org/join-today/",
+      "quote": "Military and Veterans Active-duty military, veterans and their families get reduced membership pricing and pay no joining fee. Bring your military ID or other verification to any branch Welcome Desk.",
+      "checked": "2026-12-27",
+      "lat": 42.9205,
+      "lon": -85.53341,
+      "label": "5500 Burton St SE, Grand Rapids, MI"
     },
     {
       "id": "addr:outer-image-salon-and-spa-grand-rapids",
@@ -21516,6 +21864,30 @@
       "lat": 42.9067,
       "lon": -85.77147,
       "label": "4390 Chicago Dr SW, Grandville, MI"
+    },
+    {
+      "id": "addr:visser-family-ymca-grandville",
+      "name": "Visser Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced membership price and no joining fee for active-duty military, veterans, and their families; bring a military ID or other proof (ask for the amount)",
+      "source": "https://www.grymca.org/join-today/",
+      "quote": "Military and Veterans Active-duty military, veterans and their families get reduced membership pricing and pay no joining fee. Bring your military ID or other verification to any branch Welcome Desk.",
+      "checked": "2026-12-27",
+      "lat": 42.90053,
+      "lon": -85.77577,
+      "label": "3540 Fairlanes Ave SW, Grandville, MI"
+    },
+    {
+      "id": "addr:greenville-regional-ymca-greenville",
+      "name": "Greenville Regional YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced membership price and no joining fee for active-duty military, veterans, and their families; bring a military ID or other proof (ask for the amount)",
+      "source": "https://www.grymca.org/join-today/",
+      "quote": "Military and Veterans Active-duty military, veterans and their families get reduced membership pricing and pay no joining fee. Bring your military ID or other verification to any branch Welcome Desk.",
+      "checked": "2026-12-27",
+      "lat": 43.17543,
+      "lon": -85.27252,
+      "label": "1401 W Oak Street, Greenville, MI"
     },
     {
       "id": "addr:gilmore-car-museum-hickory-corners",
@@ -21624,6 +21996,18 @@
       "lat": 42.3691,
       "lon": -83.3521,
       "label": "31390 Plymouth Road, Livonia, MI"
+    },
+    {
+      "id": "addr:litehouse-family-ymca-lowell",
+      "name": "Litehouse Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced membership price and no joining fee for active-duty military, veterans, and their families; bring a military ID or other proof (ask for the amount)",
+      "source": "https://www.grymca.org/join-today/",
+      "quote": "Military and Veterans Active-duty military, veterans and their families get reduced membership pricing and pay no joining fee. Bring your military ID or other verification to any branch Welcome Desk.",
+      "checked": "2026-12-27",
+      "lat": 42.94356,
+      "lon": -85.34543,
+      "label": "1070 N Hudson St SE, Lowell, MI"
     },
     {
       "id": "addr:the-kave-barbershop-macomb",
@@ -21864,6 +22248,18 @@
       "lat": 42.55733,
       "lon": -83.05085,
       "label": "35977 Mound Road, Sterling Heights, MI"
+    },
+    {
+      "id": "addr:francis-ymca-of-greater-toledo-temperance",
+      "name": "Francis (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.76439,
+      "lon": -83.5935,
+      "label": "2000 W Dean Rd, Temperance, MI"
     },
     {
       "id": "addr:goodwill-northern-michigan-traverse-city",
@@ -24650,6 +25046,18 @@
       "label": "402 W Trade St, Charlotte, NC"
     },
     {
+      "id": "addr:j-fred-corriher-jr-ymca-china-grove",
+      "name": "J. Fred Corriher Jr. YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Join fee waived and 15% off monthly dues for active duty, retired, and veterans who are not disabled (disabled veterans may get a reduced rate with a VA benefits letter)",
+      "source": "https://rocabymca.org/military-memberships",
+      "quote": "MILITARY MEMBERSHIP PROGRAM For those who are active duty, retired, or served and are not disabled, we will waive the join fee and provide 15% off your monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 35.56616,
+      "lon": -80.60237,
+      "label": "950 Kimball Rd, China Grove, NC"
+    },
+    {
       "id": "addr:fit4life-clayton-cleveland-road",
       "name": "Fit4Life Clayton Cleveland Road",
       "category": "Outdoors and Fitness",
@@ -24672,6 +25080,18 @@
       "lat": 35.6556691,
       "lon": -78.474502,
       "label": "11694 Clayton Boulevard, Clayton, NC"
+    },
+    {
+      "id": "addr:cannon-ymca-west-cabarrus-concord",
+      "name": "Cannon YMCA - West Cabarrus",
+      "category": "Outdoors and Fitness",
+      "offer": "Join fee waived and 15% off monthly dues for active duty, retired, and veterans who are not disabled (disabled veterans may get a reduced rate with a VA benefits letter)",
+      "source": "https://rocabymca.org/military-memberships",
+      "quote": "MILITARY MEMBERSHIP PROGRAM For those who are active duty, retired, or served and are not disabled, we will waive the join fee and provide 15% off your monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 35.41608,
+      "lon": -80.6706,
+      "label": "5325 Langford Ave, Concord, NC"
     },
     {
       "osm": "n5928836578",
@@ -24914,6 +25334,18 @@
       "label": "515 Village Court, Garner, NC"
     },
     {
+      "id": "addr:cannon-ymca-harrisburg-harrisburg",
+      "name": "Cannon YMCA - Harrisburg",
+      "category": "Outdoors and Fitness",
+      "offer": "Join fee waived and 15% off monthly dues for active duty, retired, and veterans who are not disabled (disabled veterans may get a reduced rate with a VA benefits letter)",
+      "source": "https://rocabymca.org/military-memberships",
+      "quote": "MILITARY MEMBERSHIP PROGRAM For those who are active duty, retired, or served and are not disabled, we will waive the join fee and provide 15% off your monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 35.31639,
+      "lon": -80.66322,
+      "label": "5055 Z-Max Blvd, Harrisburg, NC"
+    },
+    {
       "id": "addr:heads-up-salon-and-barber-havelock",
       "name": "Heads Up Salon & Barber",
       "category": "Personal Care",
@@ -24984,6 +25416,18 @@
       "lat": 34.78116,
       "lon": -77.39634,
       "label": "1132 Western Boulevard, Jacksonville, NC"
+    },
+    {
+      "id": "addr:cannon-ymca-kannapolis-kannapolis",
+      "name": "Cannon YMCA - Kannapolis",
+      "category": "Outdoors and Fitness",
+      "offer": "Join fee waived and 15% off monthly dues for active duty, retired, and veterans who are not disabled (disabled veterans may get a reduced rate with a VA benefits letter)",
+      "source": "https://rocabymca.org/military-memberships",
+      "quote": "MILITARY MEMBERSHIP PROGRAM For those who are active duty, retired, or served and are not disabled, we will waive the join fee and provide 15% off your monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 35.50358,
+      "lon": -80.63517,
+      "label": "101 YMCA Dr, Kannapolis, NC"
     },
     {
       "id": "addr:blue-ridge-energy-lenoir",
@@ -25226,6 +25670,18 @@
       "label": "9009 Richlands Highway, Richlands, NC"
     },
     {
+      "id": "addr:saleeby-fisher-ymca-rockwell",
+      "name": "Saleeby-Fisher YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Join fee waived and 15% off monthly dues for active duty, retired, and veterans who are not disabled (disabled veterans may get a reduced rate with a VA benefits letter)",
+      "source": "https://rocabymca.org/military-memberships",
+      "quote": "MILITARY MEMBERSHIP PROGRAM For those who are active duty, retired, or served and are not disabled, we will waive the join fee and provide 15% off your monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 35.57074,
+      "lon": -80.42657,
+      "label": "790 Crescent Rd, Rockwell, NC"
+    },
+    {
       "id": "addr:kitty-hawk-kites-kiteboarding-school-rodanthe",
       "name": "Kitty Hawk Kites Kiteboarding School",
       "category": "Theme Parks and Attractions",
@@ -25236,6 +25692,18 @@
       "lat": 35.58335,
       "lon": -75.46721,
       "label": "24502 State Hwy 12, Rodanthe, NC"
+    },
+    {
+      "id": "addr:j-f-hurley-family-ymca-salisbury",
+      "name": "J.F. Hurley Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Join fee waived and 15% off monthly dues for active duty, retired, and veterans who are not disabled (disabled veterans may get a reduced rate with a VA benefits letter)",
+      "source": "https://rocabymca.org/military-memberships",
+      "quote": "MILITARY MEMBERSHIP PROGRAM For those who are active duty, retired, or served and are not disabled, we will waive the join fee and provide 15% off your monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 35.66808,
+      "lon": -80.49931,
+      "label": "828 Jake Alexander Blvd W, Salisbury, NC"
     },
     {
       "id": "addr:willowrun-veterinary-hospital-smithfield",
@@ -26858,6 +27326,18 @@
       "label": "274 S Salem St, Randolph, NJ"
     },
     {
+      "id": "addr:west-morris-area-ymca-randolph",
+      "name": "West Morris Area YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off a monthly or annual membership for active-duty military and veterans (must be on the membership; show military/veteran ID or discharge papers; no stacking)",
+      "source": "https://www.wmaymca.org/membership/membership-discounts",
+      "quote": "all Active-Duty Military and Veterans can receive a 20% discount on a monthly or annual membership. *To receive the discount, the veteran or active-duty military member must be included on the membership and must present a valid Military/Veteran ID card or discharge papers.",
+      "checked": "2026-12-27",
+      "lat": 40.86623,
+      "lon": -74.58624,
+      "label": "14 Dover Chester Road, Randolph, NJ"
+    },
+    {
       "id": "addr:the-melting-pot-red-bank",
       "name": "The Melting Pot",
       "category": "Food and Restaurants",
@@ -27422,6 +27902,30 @@
       "label": "7145 S Buffalo Dr, Las Vegas, NV"
     },
     {
+      "id": "addr:bill-and-lillie-heinrich-ymca-las-vegas",
+      "name": "Bill & Lillie Heinrich YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and veteran membership rate: $31 for an individual or $55 for a family (immediate family); the page does not say whether that is per month",
+      "source": "https://lasvegasymca.org/membership-rates/",
+      "quote": "The Y is committed to those who serve our country and we are honored to offer this special membership rate for any military members and veterans. $ 55 Family (Immediate family) $ 31 Individual",
+      "checked": "2026-12-27",
+      "lat": 36.1701,
+      "lon": -115.19718,
+      "label": "4141 Meadows Ln, Las Vegas, NV"
+    },
+    {
+      "id": "addr:centennial-hills-ymca-las-vegas",
+      "name": "Centennial Hills YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and veteran membership rate: $31 for an individual or $55 for a family (immediate family); the page does not say whether that is per month",
+      "source": "https://lasvegasymca.org/membership-rates/",
+      "quote": "The Y is committed to those who serve our country and we are honored to offer this special membership rate for any military members and veterans. $ 55 Family (Immediate family) $ 31 Individual",
+      "checked": "2026-12-27",
+      "lat": 36.28108,
+      "lon": -115.26414,
+      "label": "6601 N Buffalo Dr, Las Vegas, NV"
+    },
+    {
       "id": "addr:discovery-childrens-museum-las-vegas",
       "name": "DISCOVERY Children's Museum",
       "category": "Theme Parks and Attractions",
@@ -27432,6 +27936,18 @@
       "lat": 36.16897,
       "lon": -115.15279,
       "label": "360 Promenade Place, Las Vegas, NV"
+    },
+    {
+      "id": "addr:durango-hills-ymca-las-vegas",
+      "name": "Durango Hills YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and veteran membership rate: $31 for an individual or $55 for a family (immediate family); the page does not say whether that is per month",
+      "source": "https://lasvegasymca.org/membership-rates/",
+      "quote": "The Y is committed to those who serve our country and we are honored to offer this special membership rate for any military members and veterans. $ 55 Family (Immediate family) $ 31 Individual",
+      "checked": "2026-12-27",
+      "lat": 36.22523,
+      "lon": -115.27901,
+      "label": "3521 N Durango Dr, Las Vegas, NV"
     },
     {
       "id": "addr:exotics-racing-las-vegas",
@@ -27806,6 +28322,18 @@
       "label": "21 Aviation Road, Albany, NY"
     },
     {
+      "id": "addr:independent-health-ymca-amherst",
+      "name": "Independent Health YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee on a new membership for active military and retired veterans with a valid military ID",
+      "source": "https://www.ymcabn.org/military-membership",
+      "quote": "Active military and retired veterans will pay no join fee on a new YMCA membership with a valid military ID.",
+      "checked": "2026-12-27",
+      "lat": 42.95891,
+      "lon": -78.71885,
+      "label": "150 Tech Drive, Amherst, NY"
+    },
+    {
       "id": "addr:museum-of-the-moving-image-astoria",
       "name": "Museum of the Moving Image",
       "category": "Theme Parks and Attractions",
@@ -28044,6 +28572,18 @@
       "lat": 43.03371,
       "lon": -78.80176,
       "label": "25 Pineview Dr, Buffalo, NY"
+    },
+    {
+      "id": "addr:william-emslie-ymca-buffalo",
+      "name": "William-Emslie YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee on a new membership for active military and retired veterans with a valid military ID",
+      "source": "https://www.ymcabn.org/military-membership",
+      "quote": "Active military and retired veterans will pay no join fee on a new YMCA membership with a valid military ID.",
+      "checked": "2026-12-27",
+      "lat": 42.88507,
+      "lon": -78.84984,
+      "label": "585 William Street, Buffalo, NY"
     },
     {
       "id": "addr:suffolk-county-vanderbilt-museum-centerport",
@@ -28322,6 +28862,18 @@
       "label": "484 Fairmount Ave, Jamestown, NY"
     },
     {
+      "id": "addr:ken-ton-ymca-kenmore",
+      "name": "Ken-Ton YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee on a new membership for active military and retired veterans with a valid military ID",
+      "source": "https://www.ymcabn.org/military-membership",
+      "quote": "Active military and retired veterans will pay no join fee on a new YMCA membership with a valid military ID.",
+      "checked": "2026-12-27",
+      "lat": 42.98417,
+      "lon": -78.85279,
+      "label": "535 Belmont Avenue, Kenmore, NY"
+    },
+    {
       "osm": "n763666876",
       "name": "GNH Design Showroom",
       "category": "Home",
@@ -28380,6 +28932,18 @@
       "lat": 43.14673,
       "lon": -78.69698,
       "label": "5748 South Transit Road, Lockport, NY"
+    },
+    {
+      "id": "addr:lockport-ymca-lockport",
+      "name": "Lockport YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee on a new membership for active military and retired veterans with a valid military ID",
+      "source": "https://www.ymcabn.org/military-membership",
+      "quote": "Active military and retired veterans will pay no join fee on a new YMCA membership with a valid military ID.",
+      "checked": "2026-12-27",
+      "lat": 43.14394,
+      "lon": -78.69234,
+      "label": "5833 Snyder Drive, Lockport, NY"
     },
     {
       "id": "addr:titus-mountain-malone",
@@ -29138,6 +29702,18 @@
       "label": "1291 Faichney Drive, Watertown, NY"
     },
     {
+      "id": "addr:southtowns-ymca-west-seneca",
+      "name": "Southtowns YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No join fee on a new membership for active military and retired veterans with a valid military ID",
+      "source": "https://www.ymcabn.org/military-membership",
+      "quote": "Active military and retired veterans will pay no join fee on a new YMCA membership with a valid military ID.",
+      "checked": "2026-12-27",
+      "lat": 42.81127,
+      "lon": -78.70417,
+      "label": "1620 Southwestern Blvd, West Seneca, NY"
+    },
+    {
       "id": "addr:gnh-lumber-and-home-windham",
       "name": "GNH Lumber & Home",
       "category": "Home",
@@ -29172,6 +29748,18 @@
       "lat": 41.0524,
       "lon": -81.58056,
       "label": "2301 Romig Rd, Akron, OH"
+    },
+    {
+      "id": "addr:alliance-family-ymca-alliance",
+      "name": "Alliance Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.92028,
+      "lon": -81.10592,
+      "label": "205 S Union Ave, Alliance, OH"
     },
     {
       "id": "addr:daley-chiropractic-healthcare-clinic-barberton",
@@ -29232,6 +29820,42 @@
       "lat": 41.23456,
       "lon": -81.84146,
       "label": "1480 Pearl Road, Brunswick, OH"
+    },
+    {
+      "id": "addr:schalmo-family-ymca-canal-fulton",
+      "name": "Schalmo Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.88453,
+      "lon": -81.59014,
+      "label": "976 Canal St, Canal Fulton, OH"
+    },
+    {
+      "id": "addr:eric-snow-family-ymca-canton",
+      "name": "Eric Snow Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.80039,
+      "lon": -81.37718,
+      "label": "420 3rd St NW, Canton, OH"
+    },
+    {
+      "id": "addr:meyers-lake-ymca-canton",
+      "name": "Meyers Lake YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.8126,
+      "lon": -81.41263,
+      "label": "1333 North Park Ave NW, Canton, OH"
     },
     {
       "id": "addr:pro-football-hall-of-fame-canton",
@@ -29846,6 +30470,18 @@
       "label": "1699 Deerfield Road, Lebanon, OH"
     },
     {
+      "id": "addr:louisville-area-ymca-louisville",
+      "name": "Louisville Area YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.82679,
+      "lon": -81.25154,
+      "label": "1421 South Nickelplate, Louisville, OH"
+    },
+    {
       "id": "addr:honestly-maid-cleaning-co-loveland",
       "name": "Honestly Maid Cleaning Co",
       "category": "Home",
@@ -29882,6 +30518,18 @@
       "label": "120 Grandin Rd, Maineville, OH"
     },
     {
+      "id": "addr:paul-and-carol-david-ymca-massillon",
+      "name": "Paul & Carol David YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.85717,
+      "lon": -81.48725,
+      "label": "7389 Caritas Circle NW, Massillon, OH"
+    },
+    {
       "id": "addr:maumee-valley-habitat-for-humanity-restore-maumee",
       "name": "Maumee Valley Habitat for Humanity ReStore",
       "category": "Home",
@@ -29892,6 +30540,18 @@
       "lat": 41.57508,
       "lon": -83.66045,
       "label": "1310 Conant Street, Maumee, OH"
+    },
+    {
+      "id": "addr:wolf-creek-ymca-of-greater-toledo-maumee",
+      "name": "Wolf Creek (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.60094,
+      "lon": -83.68908,
+      "label": "2100 S Holland-Sylvania Rd, Maumee, OH"
     },
     {
       "id": "addr:boyerts-greenhouse-and-farm-medina",
@@ -29942,6 +30602,18 @@
       "label": "3500 Union Street, Mineral Ridge, OH"
     },
     {
+      "id": "addr:minerva-area-ymca-minerva",
+      "name": "Minerva Area YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.73187,
+      "lon": -81.09592,
+      "label": "687 Lynnwood Dr, Minerva, OH"
+    },
+    {
       "id": "addr:signature-thai-massage-and-wellness-new-albany",
       "name": "Signature Thai Massage & Wellness",
       "category": "Personal Care",
@@ -29990,6 +30662,18 @@
       "label": "2260 International Pkwy, North Canton, OH"
     },
     {
+      "id": "addr:north-canton-community-building-ymca-north-canton",
+      "name": "North Canton Community Building YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.87463,
+      "lon": -81.4016,
+      "label": "200 S Main St, North Canton, OH"
+    },
+    {
       "id": "addr:stark-state-college-massage-therapy-clinic-north-canton",
       "name": "Stark State College Massage Therapy Clinic",
       "category": "Health",
@@ -30026,6 +30710,18 @@
       "label": "13803 Ridge Road, North Royalton, OH"
     },
     {
+      "id": "addr:eastern-community-ymca-of-greater-toledo-oregon",
+      "name": "Eastern Community (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.62626,
+      "lon": -83.47586,
+      "label": "2960 Pickle Road, Oregon, OH"
+    },
+    {
       "id": "addr:168-optical-parma-heights",
       "name": "168 Optical",
       "category": "Health",
@@ -30036,6 +30732,18 @@
       "lat": 41.382,
       "lon": -81.78099,
       "label": "6656 Pearl Rd, Parma Heights, OH"
+    },
+    {
+      "id": "addr:fort-meigs-ymca-of-greater-toledo-perrysburg",
+      "name": "Fort Meigs (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.53674,
+      "lon": -83.6524,
+      "label": "13415 Eckel Junction Road, Perrysburg, OH"
     },
     {
       "id": "addr:the-salt-cave-of-perrysburg-perrysburg",
@@ -30134,6 +30842,18 @@
       "label": "5525 Harroun Rd, Sylvania, OH"
     },
     {
+      "id": "addr:sylvania-ymca-jcc-sylvania",
+      "name": "Sylvania YMCA/JCC",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.69027,
+      "lon": -83.69857,
+      "label": "6465 Sylvania Ave, Sylvania, OH"
+    },
+    {
       "osm": "n13112926801",
       "name": "Petitti Garden Centers",
       "category": "Retail",
@@ -30158,6 +30878,18 @@
       "label": "2900 North Reynolds Road, Toledo, OH"
     },
     {
+      "id": "addr:fischer-family-ymca-toledo",
+      "name": "Fischer Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.67426,
+      "lon": -83.68397,
+      "label": "2859 N Holland Sylvania Road, Toledo, OH"
+    },
+    {
       "osm": "n2941095666",
       "name": "Paddy Jack's",
       "category": "Food and Restaurants",
@@ -30180,6 +30912,42 @@
       "lat": 41.61795,
       "lon": -83.58029,
       "label": "2 Hippo Way, Toledo, OH"
+    },
+    {
+      "id": "addr:wayman-d-palmer-ymca-of-greater-toledo-toledo",
+      "name": "Wayman D. Palmer (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.66415,
+      "lon": -83.54172,
+      "label": "200 E Bancroft St, Toledo, OH"
+    },
+    {
+      "id": "addr:west-toledo-ymca-of-greater-toledo-toledo",
+      "name": "West Toledo (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.69981,
+      "lon": -83.59593,
+      "label": "2110 Tremainsville Rd, Toledo, OH"
+    },
+    {
+      "id": "addr:lake-community-ymca-uniontown",
+      "name": "Lake Community YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off a membership and no join fee for active-duty military and veterans; show a military or dependent ID, DD214, veteran state ID, or VA ID",
+      "source": "https://www.ymcastark.org/military",
+      "quote": "Hero Discount We support military families, past and present, by offering reduced pricing for memberships. All active-duty military and veterans are eligible to receive a 10% discount and $0 join fee when they purchase a membership.",
+      "checked": "2026-12-27",
+      "lat": 40.96111,
+      "lon": -81.36046,
+      "label": "428 King Church Ave SW, Uniontown, OH"
     },
     {
       "id": "addr:park-n-go-dayton-airport-parking-vandalia",
@@ -30228,6 +30996,18 @@
       "lat": 41.23785,
       "lon": -80.73011,
       "label": "8872 E Market St, Warren, OH"
+    },
+    {
+      "id": "addr:anthony-wayne-ymca-of-greater-toledo-waterville",
+      "name": "Anthony Wayne (YMCA of Greater Toledo)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off published membership rates for active duty, veterans, and first responders; show proof of service, and proof of household income is due within 7 days",
+      "source": "https://www.ymcatoledo.org/ymca-military-outreach-2/",
+      "quote": "Hero Discount Membership All active duty military, veterans and first responders are eligible to receive a 15% discount off of the current published membership rates.",
+      "checked": "2026-12-27",
+      "lat": 41.50354,
+      "lon": -83.7364,
+      "label": "1330 Michigan Avenue, Waterville, OH"
     },
     {
       "id": "addr:hollywood-barbers-west-chester",
@@ -33290,6 +34070,18 @@
       "label": "2433 Boundary St, Beaufort, SC"
     },
     {
+      "id": "addr:bishopville-ymca-bishopville",
+      "name": "Bishopville YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "30% off any adult-level membership for full-time active duty military; show your military ID when you enroll",
+      "source": "https://www.ymcaupd.org/membership/our-rates",
+      "quote": "Active Duty Military Discount Full-time active duty military personnel are eligible to receive a 30% discount off Y memberships. The discount applies to any adult-level membership: Single Adult, Married Couple, Single Parent Family, and Family.",
+      "checked": "2026-12-27",
+      "lat": 34.21924,
+      "lon": -80.24697,
+      "label": "238 N Main Street, Bishopville, SC"
+    },
+    {
       "id": "addr:crossfit843-bluffton",
       "name": "CrossFit843",
       "category": "Outdoors and Fitness",
@@ -33482,6 +34274,42 @@
       "label": "217 Huger Street, Charleston, SC"
     },
     {
+      "id": "addr:chesterfield-family-ymca-chesterfield",
+      "name": "Chesterfield Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "30% off any adult-level membership for full-time active duty military; show your military ID when you enroll",
+      "source": "https://www.ymcaupd.org/membership/our-rates",
+      "quote": "Active Duty Military Discount Full-time active duty military personnel are eligible to receive a 30% discount off Y memberships. The discount applies to any adult-level membership: Single Adult, Married Couple, Single Parent Family, and Family.",
+      "checked": "2026-12-27",
+      "lat": 34.73264,
+      "lon": -80.07963,
+      "label": "344 East Boulevard, Chesterfield, SC"
+    },
+    {
+      "id": "addr:clover-ymca-clover",
+      "name": "Clover YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 35.11052,
+      "lon": -81.22667,
+      "label": "107 South Main Street, Clover, SC"
+    },
+    {
+      "id": "addr:csd-community-ymca-clover",
+      "name": "CSD Community YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 35.10698,
+      "lon": -81.09043,
+      "label": "5485 Charlotte Hwy, Clover, SC"
+    },
+    {
       "id": "addr:columbia-family-chiropractic-columbia",
       "name": "Columbia Family Chiropractic",
       "category": "Health",
@@ -33638,6 +34466,30 @@
       "label": "106 East Ashley Avenue, Folly Beach, SC"
     },
     {
+      "id": "addr:baxter-close-ymca-fort-mill",
+      "name": "Baxter Close YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 35.02605,
+      "lon": -80.96905,
+      "label": "857 Promenade Walk, Fort Mill, SC"
+    },
+    {
+      "id": "addr:fort-mill-ymca-at-the-complex-fort-mill",
+      "name": "Fort Mill YMCA at the Complex",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 35.00781,
+      "lon": -80.92238,
+      "label": "971 Tom Hall Street, Fort Mill, SC"
+    },
+    {
       "id": "addr:bos-barber-shop-goose-creek",
       "name": "Bo's Barber Shop",
       "category": "Personal Care",
@@ -33698,6 +34550,30 @@
       "label": "475 Haywood Rd, Greenville, SC"
     },
     {
+      "id": "addr:hartsville-family-ymca-hartsville",
+      "name": "Hartsville Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "30% off any adult-level membership for full-time active duty military; show your military ID when you enroll",
+      "source": "https://www.ymcaupd.org/membership/our-rates",
+      "quote": "Active Duty Military Discount Full-time active duty military personnel are eligible to receive a 30% discount off Y memberships. The discount applies to any adult-level membership: Single Adult, Married Couple, Single Parent Family, and Family.",
+      "checked": "2026-12-27",
+      "lat": 34.37427,
+      "lon": -80.0732,
+      "label": "111 East Carolina Avenue, Hartsville, SC"
+    },
+    {
+      "id": "addr:indian-land-ymca-indian-land",
+      "name": "Indian Land YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 34.96237,
+      "lon": -80.84862,
+      "label": "2816 WorldReach Drive, Indian Land, SC"
+    },
+    {
       "id": "addr:a-z-massage-johns-island",
       "name": "A-Z Massage",
       "category": "Personal Care",
@@ -33710,6 +34586,18 @@
       "label": "3690 Bohicket Road, Johns Island, SC"
     },
     {
+      "id": "addr:marion-boan-ymca-kershaw",
+      "name": "Marion Boan YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 34.5543,
+      "lon": -80.57878,
+      "label": "200 Close Circle, Kershaw, SC"
+    },
+    {
       "id": "addr:ladson-veterinary-hospital-ladson",
       "name": "Ladson Veterinary Hospital",
       "category": "Pets",
@@ -33720,6 +34608,18 @@
       "lat": 32.981,
       "lon": -80.12771,
       "label": "3679 Ladson Road, Ladson, SC"
+    },
+    {
+      "id": "addr:gregory-family-ymca-lancaster",
+      "name": "Gregory Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 34.73846,
+      "lon": -80.78396,
+      "label": "512 Hubbard Drive, Lancaster, SC"
     },
     {
       "id": "addr:gracie-jiu-jitsu-lexington-lexington",
@@ -33974,6 +34874,42 @@
       "label": "1810 Ribaut Rd, Port Royal, SC"
     },
     {
+      "id": "addr:charlotte-avenue-ymca-rock-hill",
+      "name": "Charlotte Avenue YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 34.93553,
+      "lon": -81.02328,
+      "label": "402 Charlotte Avenue, Rock Hill, SC"
+    },
+    {
+      "id": "addr:riverwalk-ymca-rock-hill",
+      "name": "Riverwalk YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 34.97716,
+      "lon": -80.97739,
+      "label": "998 Riverwalk Parkway, Rock Hill, SC"
+    },
+    {
+      "id": "addr:wedgewood-ymca-rock-hill",
+      "name": "Wedgewood YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 34.95063,
+      "lon": -81.06379,
+      "label": "1735 Heckle Blvd, Rock Hill, SC"
+    },
+    {
       "id": "addr:beyond-chiropractic-seneca",
       "name": "Beyond Chiropractic",
       "category": "Health",
@@ -34140,6 +35076,18 @@
       "lat": 33.98481,
       "lon": -81.10662,
       "label": "560 Chris Dr, West Columbia, SC"
+    },
+    {
+      "id": "addr:york-ymca-york",
+      "name": "York YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: joining fee waived plus 10% off the monthly rate; veterans: joining fee waived",
+      "source": "https://ymcaup.org/membership/",
+      "quote": "Active Military As our appreciation for active military members, the joining fee is waived in addition to a 10% discount on the monthly rate.",
+      "checked": "2026-12-27",
+      "lat": 34.99553,
+      "lon": -81.23797,
+      "label": "103 East Madison Street, York, SC"
     },
     {
       "id": "addr:macs-hardware-aberdeen",
@@ -34454,6 +35402,18 @@
       "label": "321 Chestnut St, Chattanooga, TN"
     },
     {
+      "id": "addr:downtown-family-ymca-chattanooga",
+      "name": "Downtown Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee and 10% off monthly dues for active duty, reserve, guard, veterans, and retired military (also firefighters, police, and EMS); show proof of service",
+      "source": "https://www.ymcachattanooga.org/join-today",
+      "quote": "All Active Duty, Reserve, National Guard, Veterans and Retired Military, Active Firefighters, Police Officers, & Emergency Medical Service (EMS) pay NO JOINING FEE and receive 10% OFF MONTHLY DUES when joining the Y.",
+      "checked": "2026-12-27",
+      "lat": 35.04965,
+      "lon": -85.31276,
+      "label": "301 W 6th Street, Chattanooga, TN"
+    },
+    {
       "osm": "w689051400",
       "name": "Fink's Jewelers",
       "category": "Jewelry and Watches",
@@ -34464,6 +35424,30 @@
       "lat": 35.02979,
       "lon": -85.15511,
       "label": "1950 Gunbarrel Road, Chattanooga, TN"
+    },
+    {
+      "id": "addr:hamilton-family-ymca-chattanooga",
+      "name": "Hamilton Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee and 10% off monthly dues for active duty, reserve, guard, veterans, and retired military (also firefighters, police, and EMS); show proof of service",
+      "source": "https://www.ymcachattanooga.org/join-today",
+      "quote": "All Active Duty, Reserve, National Guard, Veterans and Retired Military, Active Firefighters, Police Officers, & Emergency Medical Service (EMS) pay NO JOINING FEE and receive 10% OFF MONTHLY DUES when joining the Y.",
+      "checked": "2026-12-27",
+      "lat": 35.03919,
+      "lon": -85.14707,
+      "label": "7430 Shallowford Rd, Chattanooga, TN"
+    },
+    {
+      "id": "addr:north-river-family-ymca-chattanooga",
+      "name": "North River Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee and 10% off monthly dues for active duty, reserve, guard, veterans, and retired military (also firefighters, police, and EMS); show proof of service",
+      "source": "https://www.ymcachattanooga.org/join-today",
+      "quote": "All Active Duty, Reserve, National Guard, Veterans and Retired Military, Active Firefighters, Police Officers, & Emergency Medical Service (EMS) pay NO JOINING FEE and receive 10% OFF MONTHLY DUES when joining the Y.",
+      "checked": "2026-12-27",
+      "lat": 35.11478,
+      "lon": -85.25326,
+      "label": "4138 Hixson Pike, Chattanooga, TN"
     },
     {
       "id": "addr:tennessee-aquarium-chattanooga",
@@ -34644,6 +35628,18 @@
       "lat": 36.50423,
       "lon": -87.2548,
       "label": "2670 Madison Street, Clarksville, TN"
+    },
+    {
+      "id": "addr:ocoee-foundation-ymca-at-cleveland-cleveland",
+      "name": "Ocoee Foundation YMCA at Cleveland",
+      "category": "Outdoors and Fitness",
+      "offer": "No joining fee and 10% off monthly dues for active duty, reserve, guard, veterans, and retired military (also firefighters, police, and EMS); show proof of service",
+      "source": "https://www.ymcachattanooga.org/join-today",
+      "quote": "All Active Duty, Reserve, National Guard, Veterans and Retired Military, Active Firefighters, Police Officers, & Emergency Medical Service (EMS) pay NO JOINING FEE and receive 10% OFF MONTHLY DUES when joining the Y.",
+      "checked": "2026-12-27",
+      "lat": 35.18801,
+      "lon": -84.82666,
+      "label": "220 Urbane Rd, Cleveland, TN"
     },
     {
       "osm": "n14205577061",
@@ -34934,6 +35930,18 @@
       "label": "524 W Center St, Kingsport, TN"
     },
     {
+      "id": "addr:cansler-family-ymca-knoxville",
+      "name": "Cansler Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced monthly membership rates with no join fee for active duty military and veterans, with access to all branches (ask for the amount)",
+      "source": "https://ymcaetn.org/membership/specialty",
+      "quote": "We’re proud to support our active-duty military, veterans, and their families through discounted membership rates and access to all YMCA of East Tennessee branches. Program Highlights: Reduced monthly membership rates for active duty military and veterans with no join fee",
+      "checked": "2026-12-27",
+      "lat": 35.97856,
+      "lon": -83.9128,
+      "label": "616 Jessamine Street, Knoxville, TN"
+    },
+    {
       "osm": "n13574818926",
       "name": "Core Change Knoxville",
       "category": "Outdoors and Fitness",
@@ -34944,6 +35952,42 @@
       "lat": 35.94054,
       "lon": -83.98117,
       "label": "4614 Kingston Pike, Knoxville, TN"
+    },
+    {
+      "id": "addr:davis-family-ymca-knoxville",
+      "name": "Davis Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced monthly membership rates with no join fee for active duty military and veterans, with access to all branches (ask for the amount)",
+      "source": "https://ymcaetn.org/membership/specialty",
+      "quote": "We’re proud to support our active-duty military, veterans, and their families through discounted membership rates and access to all YMCA of East Tennessee branches. Program Highlights: Reduced monthly membership rates for active duty military and veterans with no join fee",
+      "checked": "2026-12-27",
+      "lat": 35.84553,
+      "lon": -84.16047,
+      "label": "12133 South Northshore Drive, Knoxville, TN"
+    },
+    {
+      "id": "addr:lindsay-young-downtown-ymca-knoxville",
+      "name": "Lindsay Young Downtown YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced monthly membership rates with no join fee for active duty military and veterans, with access to all branches (ask for the amount)",
+      "source": "https://ymcaetn.org/membership/specialty",
+      "quote": "We’re proud to support our active-duty military, veterans, and their families through discounted membership rates and access to all YMCA of East Tennessee branches. Program Highlights: Reduced monthly membership rates for active duty military and veterans with no join fee",
+      "checked": "2026-12-27",
+      "lat": 35.96304,
+      "lon": -83.92104,
+      "label": "605 Clinch Avenue, Knoxville, TN"
+    },
+    {
+      "id": "addr:pilot-family-ymca-knoxville",
+      "name": "Pilot Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced monthly membership rates with no join fee for active duty military and veterans, with access to all branches (ask for the amount)",
+      "source": "https://ymcaetn.org/membership/specialty",
+      "quote": "We’re proud to support our active-duty military, veterans, and their families through discounted membership rates and access to all YMCA of East Tennessee branches. Program Highlights: Reduced monthly membership rates for active duty military and veterans with no join fee",
+      "checked": "2026-12-27",
+      "lat": 35.92819,
+      "lon": -84.04568,
+      "label": "400 North Winston Road, Knoxville, TN"
     },
     {
       "id": "addr:sandra-gs-alterations-knoxville",
@@ -35426,6 +36470,18 @@
       "label": "2775 Parkway, Pigeon Forge, TN"
     },
     {
+      "id": "addr:tennova-family-ymca-powell",
+      "name": "Tennova Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "Reduced monthly membership rates with no join fee for active duty military and veterans, with access to all branches (ask for the amount)",
+      "source": "https://ymcaetn.org/membership/specialty",
+      "quote": "We’re proud to support our active-duty military, veterans, and their families through discounted membership rates and access to all YMCA of East Tennessee branches. Program Highlights: Reduced monthly membership rates for active duty military and veterans with no join fee",
+      "checked": "2026-12-27",
+      "lat": 36.052,
+      "lon": -83.99513,
+      "label": "7540 Dannaher Drive, Powell, TN"
+    },
+    {
       "id": "addr:performance-chiropractic-and-acupuncture-red-bank",
       "name": "Performance Chiropractic & Acupuncture",
       "category": "Health",
@@ -35894,6 +36950,18 @@
       "label": "7000 North Mopac Expressway, Austin, TX"
     },
     {
+      "id": "addr:east-communities-ymca-austin",
+      "name": "East Communities YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.29292,
+      "lon": -97.66327,
+      "label": "5315 Ed Bluestein Blvd, Austin, TX"
+    },
+    {
       "id": "addr:forever-forward-physical-therapy-austin",
       "name": "Forever Forward Physical Therapy",
       "category": "Health",
@@ -35954,6 +37022,30 @@
       "label": "8700 Menchaca Road, Austin, TX"
     },
     {
+      "id": "addr:north-austin-ymca-austin",
+      "name": "North Austin YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.36461,
+      "lon": -97.69986,
+      "label": "1000 W Rundberg Ln, Austin, TX"
+    },
+    {
+      "id": "addr:northwest-family-ymca-austin",
+      "name": "Northwest Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.44603,
+      "lon": -97.73354,
+      "label": "5807 McNeil Dr, Austin, TX"
+    },
+    {
       "id": "addr:parker-animal-care-austin",
       "name": "Parker Animal Care",
       "category": "Pets",
@@ -35990,6 +37082,18 @@
       "label": "2418 Stratford Drive, Austin, TX"
     },
     {
+      "id": "addr:schmetterling-ymca-austin",
+      "name": "Schmetterling YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.42007,
+      "lon": -97.84892,
+      "label": "8300 N FM 620, Austin, TX"
+    },
+    {
       "id": "addr:second-home-boarding-austin",
       "name": "Second Home Boarding",
       "category": "Pets",
@@ -36000,6 +37104,18 @@
       "lat": 30.43362,
       "lon": -97.76357,
       "label": "12138 Pecan Street, Austin, TX"
+    },
+    {
+      "id": "addr:southwest-family-ymca-austin",
+      "name": "Southwest Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.237,
+      "lon": -97.85393,
+      "label": "6219 Oakclaire Dr, Austin, TX"
     },
     {
       "id": "addr:spoleti-salon-austin",
@@ -36036,6 +37152,18 @@
       "lat": 30.44629,
       "lon": -97.78635,
       "label": "13343 Research Blvd, Austin, TX"
+    },
+    {
+      "id": "addr:townlake-ymca-austin",
+      "name": "TownLake YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.26705,
+      "lon": -97.7571,
+      "label": "1100 W Cesar Chavez St, Austin, TX"
     },
     {
       "id": "addr:vortex-repertory-theatre-austin",
@@ -36168,6 +37296,18 @@
       "lat": 32.67854,
       "lon": -97.46302,
       "label": "406 Mercedes Street, Benbrook, TX"
+    },
+    {
+      "id": "addr:hays-communities-ymca-buda",
+      "name": "Hays Communities YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.10093,
+      "lon": -97.88004,
+      "label": "465 Buda Sportsplex Dr, Buda, TX"
     },
     {
       "id": "addr:buffalo-gap-historic-village-buffalo-gap",
@@ -36552,6 +37692,18 @@
       "lat": 33.18801,
       "lon": -97.105,
       "label": "2215 South Loop 288, Denton, TX"
+    },
+    {
+      "id": "addr:springs-family-ymca-dripping-springs",
+      "name": "Springs Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership and no join fee for active duty and veterans (Reserve members get the waived join fee only); bring a military ID, DD214, or Common Access Card",
+      "source": "https://www.austinymca.org/membership/military-discounts/",
+      "quote": "Eligible military personnel will receive a Greater Austin YMCA Military Scholarship to apply 15% support toward a membership type of their choice and pay no fee to join at all Greater Austin YMCA locations.",
+      "checked": "2026-12-27",
+      "lat": 30.18643,
+      "lon": -98.08484,
+      "label": "27216 Ranch Road 12, Dripping Springs, TX"
     },
     {
       "id": "addr:angry-owl-southwest-grill-and-cantina-el-paso",
@@ -45098,6 +46250,18 @@
       "label": "3000 Poberezny Road, Oshkosh, WI"
     },
     {
+      "id": "addr:feith-family-ymca-port-washington",
+      "name": "Feith Family YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership for veterans (the veteran must be on the membership); show a DD214 with honorable service or a Wisconsin driver’s license marked Veteran",
+      "source": "https://www.kmymca.org/military-veterans/",
+      "quote": "Veterans Membership All Veterans will receive a 15% discount on their membership at the Kettle Moraine YMCA. Veteran must be included in the membership to receive the discount.",
+      "checked": "2026-12-27",
+      "lat": 43.38793,
+      "lon": -87.92252,
+      "label": "465 Northwoods Road, Port Washington, WI"
+    },
+    {
       "id": "addr:racine-zoo-racine",
       "name": "Racine Zoo",
       "category": "Theme Parks and Attractions",
@@ -45204,6 +46368,30 @@
       "lat": 45.8724,
       "lon": -92.36464,
       "label": "26356 Lakeland Ave S, Webster, WI"
+    },
+    {
+      "id": "addr:river-shores-ymca-west-bend",
+      "name": "River Shores YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership for veterans (the veteran must be on the membership); show a DD214 with honorable service or a Wisconsin driver’s license marked Veteran",
+      "source": "https://www.kmymca.org/military-veterans/",
+      "quote": "Veterans Membership All Veterans will receive a 15% discount on their membership at the Kettle Moraine YMCA. Veteran must be included in the membership to receive the discount.",
+      "checked": "2026-12-27",
+      "lat": 43.43084,
+      "lon": -88.18387,
+      "label": "705 Village Green Way, Suite 201, West Bend, WI"
+    },
+    {
+      "id": "addr:west-washington-ymca-west-bend",
+      "name": "West Washington YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a membership for veterans (the veteran must be on the membership); show a DD214 with honorable service or a Wisconsin driver’s license marked Veteran",
+      "source": "https://www.kmymca.org/military-veterans/",
+      "quote": "Veterans Membership All Veterans will receive a 15% discount on their membership at the Kettle Moraine YMCA. Veteran must be included in the membership to receive the discount.",
+      "checked": "2026-12-27",
+      "lat": 43.42686,
+      "lon": -88.1914,
+      "label": "1111 West Washington Street, West Bend, WI"
     },
     {
       "id": "addr:elements-massage-whitefish-bay-whitefish-bay",
