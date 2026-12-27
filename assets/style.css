@@ -856,6 +856,8 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .near-status{display:flex;align-items:center;gap:8px;margin:0;color:var(--text-2)}
 .near-hint{margin:0;color:var(--text-2);font-size:.94rem;line-height:1.45}
 .list-cap{margin-top:10px}
+/* After a search that found no place, what sits under the map for the place before it is hidden (assets/near.js, noMatch). */
+.near-app[data-nomatch] .places-slot{display:none}
 .list-title{margin:0;color:var(--text-2);font-size:.94rem;font-weight:700}
 .list-title:focus,#list-empty:focus{outline:none}
 .list-title:focus-visible,#list-empty:focus-visible{outline:3px solid var(--link);outline-offset:2px}

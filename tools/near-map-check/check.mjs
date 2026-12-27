@@ -5,6 +5,8 @@
 //    font) and the "you are here" dot on top, and the store list fills in;
 //  - the page's security policy blocks nothing the map needs, the map program's files arrive as
 //    JavaScript, and the page reaches no website but this one and OpenFreeMap;
+//  - a place that isn't found takes the old place's stores off the screen (the map stays), and a place
+//    that is found brings them back;
 //  - typing a city instead of sharing a location moves the map there: no place file downloads before
 //    the search and only one small one after it, and the category tiles narrow the list;
 //  - nothing about the map loads before you choose, and the page has no script errors.
@@ -393,6 +395,40 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
         ok(now.rows === 0, `${label}: no store list until you zoom in`, `${now.rows} stores`);
         ok(await page.isVisible('#zoom-hint'), `${label}: the note about zooming in shows`);
         await picture(page, outDir, 'phone-light-7-state-search');
+      }
+      await common(page, log, label, { dark: false });
+      await ctx.close();
+    }
+
+    // 3c. Phone, light, no location: search a place, then one that isn't found. The stores of the first place go away (a list
+    // under "We couldn’t find that place" would read as the answer for what was just typed) while the map stays where it was;
+    // searching a real place brings them back.
+    {
+      const label = 'Phone, light, a place that is not found';
+      const { ctx, log } = await screen(browser, base, prepare, { phone: true, dark: false, allowed: false });
+      const page = await open(ctx, log, `${base}/near.html`);
+      await page.waitForSelector('#intro:not([hidden])');
+      await page.fill('#place-input', 'Norfolk, VA');
+      await page.click('#place-go');
+      await page.waitForFunction(() => !!window.__near?.searched, null, { timeout: 20_000 });
+      if (await mapDrawn(page, log, label)) {
+        const first = await look(page);
+        ok(first.rows > 0, `${label}: the store list shows stores near Norfolk first`, `${first.rows} stores`);
+        // Guam: a real place that isn't on the list (its place file exists, so the browser logs no "not found" for it).
+        await page.fill('#place-input', 'Guam');
+        await page.click('#place-go');
+        await page.waitForSelector('#place-status[data-tone="problem"]');
+        const miss = await look(page);
+        ok(miss.rows === 0 && (await page.isHidden('#list-title')), `${label}: no store list under the message`, `${miss.rows} stores`);
+        ok(await page.locator('#near-app[data-nomatch]').count() === 1, `${label}: the page is marked as having no match`);
+        ok((await page.textContent('#selected')).trim() === '', `${label}: no store card under the message`);
+        drawn(log, miss.clusters + miss.pins > 0, `${label}: the map keeps its pins`);
+        await picture(page, outDir, 'phone-light-8-place-not-found');
+        await page.fill('#place-input', 'Norfolk, VA');
+        await page.click('#place-go');
+        await page.waitForSelector('#place-status:not([data-tone])');
+        const again = await look(page);
+        ok(again.rows > 0 && (await page.locator('#near-app[data-nomatch]').count()) === 0, `${label}: a place found brings the stores back`, `${again.rows} stores`);
       }
       await common(page, log, label, { dark: false });
       await ctx.close();

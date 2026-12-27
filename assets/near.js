@@ -182,6 +182,12 @@ const picked = new Set();
 /** Every store that matches the picked categories (the map groups them into numbered circles). */
 let mapStores = [];
 let selectedId = null;
+/**
+ * True after a search that found no place. The map stays where it was, but what sits under it (the store list, the picked
+ * store's card, the Military places box) is hidden: next to "We couldn’t find that place" it would read as the answer for
+ * the place just typed. It ends when a place is found, "Use my location" works, the box is emptied, or the map is used.
+ */
+let noMatch = false;
 /** The MapLibre map once it's up, and the library itself. */
 let map = null;
 let mapLib = null;
@@ -486,9 +492,21 @@ function updateView() {
 }
 
 /** The list follows the map: it shows the stores near the middle of what you're looking at. */
-function onMove() {
+function onMove(e) {
   updateView();
+  // The visitor moved the map (a drag, a pinch, the wheel, the arrow keys), not this page: the list comes back for where they look.
+  if (noMatch && e?.originalEvent) {
+    stopNoMatch();
+    return;
+  }
   renderList();
+}
+
+/** The map is being used again (moved, zoomed, a pin tapped): the stores under it come back. */
+function stopNoMatch() {
+  if (!noMatch) return;
+  noMatch = false;
+  render();
 }
 
 /** The pin or numbered circle nearest to where you tapped or clicked, if one is close enough. */
@@ -514,6 +532,7 @@ function featureAt(pt) {
 async function onMapClick(e) {
   const f = featureAt(e.point);
   if (!f) return;
+  stopNoMatch();
   const props = f.properties ?? {};
   if (props.cluster) {
     // A numbered circle: zoom in until it splits apart.
@@ -576,6 +595,7 @@ function openMap() {
 
 function render() {
   if (phase !== 'map') return;
+  els.app.toggleAttribute('data-nomatch', noMatch);
   els.locating.hidden = !locating;
   els.recenter.hidden = !anchor() || !map;
   els.recenter.setAttribute('aria-label', searched && !searched.area ? `Center the map on ${searched.label}` : 'Center the map on my area');
@@ -714,7 +734,7 @@ function renderList() {
   if (ready && !listCenter) {
     els.zoomHint.textContent = `${plural(mapStores.length, 'store', 'stores')} on the map. Tap or click a numbered circle, or zoom in to your area, to see a list of stores near you.`;
   }
-  const showList = ready && !!listCenter;
+  const showList = ready && !!listCenter && !noMatch;
   els.listTitle.hidden = !(showList && list.length);
   els.listCap.hidden = !(showList && list.length >= LIST_LIMIT);
   els.listEmpty.hidden = !(showList && !list.length);
@@ -802,6 +822,19 @@ function placeProblem(text) {
   announce(text);
 }
 
+/**
+ * A search that found no place: says so, and stops showing what was under the map for the place before it. (While the map isn't
+ * open there is nothing under it to hide, and it must not start out hidden.)
+ */
+function placeMiss(text) {
+  if (phase === 'map') {
+    noMatch = true;
+    selectedId = null;
+    render();
+  }
+  placeProblem(text);
+}
+
 /** Forgets the last search: what was typed, what it said, and the other places it could mean. */
 function clearPlace() {
   els.placeInput.value = '';
@@ -809,6 +842,7 @@ function clearPlace() {
   els.placeAlts.hidden = true;
   els.placeAltsList.replaceChildren();
   found = { picks: [], at: -1 };
+  noMatch = false;
 }
 
 /** The buttons for the other places a search could mean (every place except the one showing). */
@@ -821,6 +855,9 @@ function renderAlts(title) {
   );
 }
 
+/** What the page says while it shows the place searched for. */
+const shownText = () => (searched.area ? `Showing the map of ${searched.label}.` : `Showing stores near ${searched.label}.`);
+
 /** Shows the stores near one of the places the search found. */
 function showPlace(i) {
   const pick = found.picks[i];
@@ -832,9 +869,10 @@ function showPlace(i) {
   const d = pick.area ? 127 / 2 ** searched.zoom : 0.25;
   view = { center: { lat: pick.lat, lon: pick.lon }, bounds: [pick.lon - d, pick.lat - d, pick.lon + d, pick.lat + d], zoom: searched.zoom };
   selectedId = null;
+  noMatch = false;
   openMap();
   flyTo(searched, searched.zoom);
-  const text = searched.area ? `Showing the map of ${searched.label}.` : `Showing stores near ${searched.label}.`;
+  const text = shownText();
   setPlaceStatus(text);
   renderAlts('Not the one you meant?');
   render();
@@ -864,11 +902,11 @@ async function searchPlace(text) {
     case 'other-state':
       found = { picks: result.picks, at: -1 };
       renderAlts('Places with that name in other states:');
-      return placeProblem(`We couldn’t find that place in ${STATES[result.state] ?? 'that state'}.`);
+      return placeMiss(`We couldn’t find that place in ${STATES[result.state] ?? 'that state'}.`);
     case 'military-zip':
-      return placeProblem(PLACE_TEXT.military);
+      return placeMiss(PLACE_TEXT.military);
     case 'none':
-      return placeProblem(kind === 'zip' ? PLACE_TEXT.noneZip : PLACE_TEXT.nonePlace);
+      return placeMiss(kind === 'zip' ? PLACE_TEXT.noneZip : PLACE_TEXT.nonePlace);
     default:
       // Nothing typed, a single letter, or digits that aren't a ZIP code: back to the box.
       els.placeInput.focus();
@@ -919,9 +957,16 @@ function wire() {
     if (map) applyStyle();
     else void createMap();
   });
-  els.zoomIn.addEventListener('click', () => map?.zoomIn());
-  els.zoomOut.addEventListener('click', () => map?.zoomOut());
+  els.zoomIn.addEventListener('click', () => {
+    stopNoMatch();
+    map?.zoomIn();
+  });
+  els.zoomOut.addEventListener('click', () => {
+    stopNoMatch();
+    map?.zoomOut();
+  });
   els.recenter.addEventListener('click', () => {
+    stopNoMatch();
     const at = anchor();
     if (at) flyTo(at, NEAR_ZOOM);
   });
@@ -948,6 +993,15 @@ function wire() {
   els.form.addEventListener('submit', (e) => {
     e.preventDefault();
     void searchPlace(els.placeInput.value);
+  });
+  // Emptying the box lets go of a search that found nothing: the stores come back, and the page says again what it was showing.
+  els.placeInput.addEventListener('input', () => {
+    if (!noMatch || els.placeInput.value.trim()) return;
+    noMatch = false;
+    setPlaceStatus(searched ? shownText() : '');
+    if (found.at >= 0) renderAlts('Not the one you meant?');
+    else els.placeAlts.hidden = true;
+    render();
   });
   els.placeAltsList.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-pick]');

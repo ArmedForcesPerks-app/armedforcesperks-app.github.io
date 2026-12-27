@@ -482,6 +482,28 @@ test('the search code stores and sends nothing about what was typed', () => {
   assert.equal([...near.matchAll(/loadPlaceFile/g)].length, 2, 'loadPlaceFile is defined once and handed to findPlace once');
 });
 
+test('a search that finds no place hides the stores of the place before it, and a place found brings them back', () => {
+  const near = read('assets/near.js');
+  const css = read('assets/style.css');
+  // The three answers that are a miss end in placeMiss; a half-typed or empty search is not a miss and leaves the list alone.
+  assert.match(near, /case 'other-state':[\s\S]*?return placeMiss\(`We couldn’t find that place in/);
+  assert.match(near, /case 'military-zip':\s*return placeMiss\(PLACE_TEXT\.military\);/);
+  assert.match(near, /case 'none':\s*return placeMiss\(/);
+  assert.match(near, /default:[\s\S]*?return placeProblem\(PLACE_TEXT\[result\.status\]/);
+  // A miss hides the list (and the picked store, and the Military places box through the style sheet); the map stays.
+  assert.match(near, /const showList = ready && !!listCenter && !noMatch;/);
+  assert.match(near, /els\.app\.toggleAttribute\('data-nomatch', noMatch\)/);
+  assert.match(css, /\.near-app\[data-nomatch\] \.places-slot\{display:none\}/);
+  // It only starts while the map is open, and it ends when a place is found, the location works, the box is emptied, or the map is used.
+  assert.match(near, /function placeMiss\(text\) \{\s*if \(phase === 'map'\) \{\s*noMatch = true;\s*selectedId = null;/);
+  assert.match(near, /function showPlace\(i\) \{[\s\S]*?noMatch = false;[\s\S]*?\n\}/);
+  assert.match(near, /function clearPlace\(\) \{[\s\S]*?noMatch = false;[\s\S]*?\n\}/);
+  assert.match(near, /if \(noMatch && e\?\.originalEvent\) \{\s*stopNoMatch\(\);/);
+  assert.match(near, /els\.placeInput\.addEventListener\('input'/);
+  for (const button of ['zoomIn', 'zoomOut', 'recenter']) assert.match(near, new RegExp(`els\\.${button}\\.addEventListener\\('click', \\(\\) => \\{\\s*stopNoMatch\\(\\);`), button);
+  assert.match(near, /const f = featureAt\(e\.point\);\s*if \(!f\) return;\s*stopNoMatch\(\);/);
+});
+
 // ===========================================================================================
 // The contact form's email
 // ===========================================================================================
