@@ -321,6 +321,7 @@ RISK = {
     'tobacco': re.compile(r"\b(tobacco|cigars?|vape|vaping|e-?cig\w*|smoke ?shops?|cannabis|marijuana|dispensary|cbd|thc|kratom|hookah|delta-?8)\b", re.I),
     'alcohol': re.compile(r"\b(winery|wineries|brewery|breweries|distillery|distilleries|liquor (?:store|shop)|tasting room|taproom|homebrew\w*|wine club|beer club)\b", re.I),
     'hunting': re.compile(r"\b(hunting|bow ?hunting|archery|guns?|gunsmith\w*|sporting goods|gun ?racks?)\b", re.I),
+    'season': re.compile(r"(?:closed|closing)\s+(?:for|until|till|through|during)\s+(?:the\s+)?(?:season|winter|off-?season|holidays?)|closed\s+(?:until|till)\s+(?:the\s+)?(?:spring|summer|may|april|march|june|2027)|(?:re-?open(?:s|ing)?|returns?)\s+(?:on\s+|in\s+|for\s+)?(?:the\s+)?(?:spring|summer|may|april|march|june|2027|next season)|open\s+seasonally|seasonal\s+(?:hours|schedule|operation|attraction|park)|off-?season|season has ended|winter break|(?:may|april|memorial day)[^.|]{0,30}(?:through|to|-|\u2013)[^.|]{0,30}(?:october|september|labor day|november)", re.I),
 }
 
 
