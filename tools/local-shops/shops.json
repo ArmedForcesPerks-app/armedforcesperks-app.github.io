@@ -15098,6 +15098,18 @@
       "label": "2800 Bullittsburg Church Rd, Petersburg, KY"
     },
     {
+      "id": "addr:affordable-storage-guys-rineyville",
+      "name": "Affordable Storage Guys",
+      "category": "Moving and Storage",
+      "offer": "10% off the move-in special for active military, veterans, and first responders (only one move-in special can be claimed at a time)",
+      "source": "https://affordablestorageguys.com/facility/self-storage-units-in-rineyville-ky/",
+      "quote": "10% Off for Active Military, Veterans, and First Responders",
+      "checked": "2026-12-26",
+      "lat": 37.75818,
+      "lon": -85.98411,
+      "label": "53 Sage Court, Rineyville, KY"
+    },
+    {
       "id": "addr:lsu-rural-life-museum-baton-rouge",
       "name": "LSU Rural Life Museum",
       "category": "Theme Parks and Attractions",
