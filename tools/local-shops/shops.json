@@ -20738,18 +20738,6 @@
       "label": "356 Cambridge Rd, Woburn, MA"
     },
     {
-      "id": "addr:pakachoag-music-school-worcester",
-      "name": "Pakachoag Music School",
-      "category": "Entertainment",
-      "offer": "Up to 10% off all tuition for veterans and active duty military, with military ID or a copy of current orders (not for financial aid recipients)",
-      "source": "https://www.pakmusic.org/private-lessons-info",
-      "quote": "Veteran/Active Duty: Receive up to 10% off all tuition. Military ID or copy of current orders required for verification.",
-      "checked": "2026-12-26",
-      "lat": 42.2632,
-      "lon": -71.80621,
-      "label": "10 Irving St, Worcester, MA"
-    },
-    {
       "id": "addr:worcester-jcc-worcester",
       "name": "Worcester JCC",
       "category": "Outdoors and Fitness",
