@@ -4910,6 +4910,18 @@
       "label": "9150 Chesapeake Drive, San Diego, CA"
     },
     {
+      "id": "addr:pacific-college-massage-and-acupuncture-clinic-san-dieg",
+      "name": "Pacific College Massage and Acupuncture Clinic",
+      "category": "Personal Care",
+      "offer": "Active, retired, and dependent military pay $35 (instead of $42) for an intern acupuncture or herbal visit and $45 (instead of $55) for a massage on return visits",
+      "source": "https://www.pacificcollege.edu/patients/san-diego",
+      "quote": "Discounted rates for return visits are available for the following with appropriate proof: Seniors (over 60) Military (active, retired, or dependent) College Students",
+      "checked": "2026-12-26",
+      "lat": 32.77838,
+      "lon": -117.16106,
+      "label": "7445 Mission Valley Road, San Diego, CA"
+    },
+    {
       "id": "addr:pacific-wellness-san-diego",
       "name": "Pacific Wellness",
       "category": "Health",
@@ -16910,6 +16922,18 @@
       "label": "1500 Lake St S, Forest Lake, MN"
     },
     {
+      "id": "addr:forest-history-center-grand-rapids",
+      "name": "Forest History Center",
+      "category": "Theme Parks and Attractions",
+      "offer": "Veterans and active military pay $12 instead of the $15 adult price (open Saturdays 10 am to 3 pm from January 1 to June 8, 2027)",
+      "source": "https://www.mnhs.org/foresthistory/visit/hours",
+      "quote": "Admission Cost Adult $15 Seniors ages 65+, Veterans, Active military, College students $12",
+      "checked": "2026-12-26",
+      "lat": 47.2298691,
+      "lon": -93.56522,
+      "label": "2609 County Road 76, Grand Rapids, MN"
+    },
+    {
       "id": "addr:fagen-fighters-wwii-museum-granite-falls",
       "name": "Fagen Fighters WWII Museum",
       "category": "Theme Parks and Attractions",
@@ -20318,6 +20342,18 @@
       "label": "205 Harmony Road, Middletown, NJ"
     },
     {
+      "id": "addr:charleston-springs-golf-course-millstone",
+      "name": "Charleston Springs Golf Course",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted greens fees Monday through Thursday for active and retired military and veterans with a government-issued ID, no golf pass needed (ask for the amount)",
+      "source": "https://www.monmouthcountyparks.com/page.aspx?Id=2580",
+      "quote": "Active/Retired military service members and veterans are eligible to receive discounted greens fees at Charleston Springs Golf Course Monday through Thursday.",
+      "checked": "2026-12-26",
+      "lat": 40.22573,
+      "lon": -74.36267,
+      "label": "101 Woodville Road, Millstone, NJ"
+    },
+    {
       "osm": "w1132581855",
       "name": "The Levoy Theatre",
       "category": "Entertainment",
@@ -22236,6 +22272,18 @@
       "lat": 41.0524,
       "lon": -81.58056,
       "label": "2301 Romig Rd, Akron, OH"
+    },
+    {
+      "id": "addr:daley-chiropractic-healthcare-clinic-barberton",
+      "name": "Daley Chiropractic Healthcare Clinic",
+      "category": "Health",
+      "offer": "Free chiropractic care for active military, their family members, wounded veterans, and Gold Star dependents (call to ask how to start)",
+      "source": "https://www.daleychiropractic.com/us/",
+      "quote": "where our office provides chiropractic care to all Active Military, their family members, Wounded Veterans, and Gold Star Dependents at no cost",
+      "checked": "2026-12-26",
+      "lat": 41.00741,
+      "lon": -81.58992,
+      "label": "107 5th Street SE, Barberton, OH"
     },
     {
       "id": "addr:massage-awesome-berea",
@@ -24950,6 +24998,18 @@
       "label": "117 Sandusky Street, Pittsburgh, PA"
     },
     {
+      "id": "addr:barrett-whole-body-chiropractic-pleasant-hills",
+      "name": "Barrett Whole Body Chiropractic",
+      "category": "Health",
+      "offer": "Free chiropractic care for active military, their families, wounded warriors, and Gold Star dependents through the Patriot Project (call to set up an appointment)",
+      "source": "https://www.wholebodychiropracticpa.com/",
+      "quote": "The Patriot Project is a movement to provide chiropractic care to all Active Military, their families, Wounded Warriors and Gold Star Dependents at NO CHARGE.",
+      "checked": "2026-12-26",
+      "lat": 40.32961,
+      "lon": -79.9451,
+      "label": "571 Clairton Blvd, Pleasant Hills, PA"
+    },
+    {
       "id": "addr:habitat-for-humanity-of-bucks-county-restore-quakertown",
       "name": "Habitat for Humanity of Bucks County ReStore",
       "category": "Home",
@@ -25524,6 +25584,18 @@
       "lat": 32.79341,
       "lon": -79.94887,
       "label": "511 Rutledge Avenue, Charleston, SC"
+    },
+    {
+      "id": "addr:musc-wellness-center-charleston",
+      "name": "MUSC Wellness Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty military and veterans qualify for the corporate membership rate: $91 a month instead of $99 (proof of affiliation needed at registration)",
+      "source": "https://www.musc.edu/community/wellness-center/membership",
+      "quote": "Below are the current groups that qualify for corporate memberships MUSC Alumni and Retirees Accel Health Activity Duty Military and Veterans First Responders",
+      "checked": "2026-12-26",
+      "lat": 32.78251,
+      "lon": -79.95057,
+      "label": "45 Courtenay Drive, Charleston, SC"
     },
     {
       "id": "addr:old-exchange-and-provost-dungeon-charleston",
@@ -26664,6 +26736,18 @@
       "lat": 35.12534,
       "lon": -89.95936,
       "label": "3050 Central Avenue, Memphis, TN"
+    },
+    {
+      "id": "addr:orpheum-theatre-memphis-memphis",
+      "name": "Orpheum Theatre Memphis",
+      "category": "Theme Parks and Attractions",
+      "offer": "Discounted rush tickets for military personnel with a valid ID, offered for select shows and sold at the box office from 10 am on show day (ask for the amount)",
+      "source": "https://orpheum-memphis.com/plan-a-visit/faqs",
+      "quote": "Rush tickets are discounted tickets that are occasionally available for select shows and offered to students, teachers, military personnel, and first responders with valid ID.",
+      "checked": "2026-12-26",
+      "lat": 35.14001,
+      "lon": -90.05507,
+      "label": "203 S Main St, Memphis, TN"
     },
     {
       "osm": "n13943839201",
