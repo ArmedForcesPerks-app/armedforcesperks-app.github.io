@@ -1,0 +1,44 @@
+[
+{
+"k": "AFP-10262#2",
+"id": "AFP-10262",
+"name": "YMCA",
+"street": "5835 East Carson Street",
+"unit": "",
+"city": "Lakewood",
+"state": "CA",
+"zip": "90712",
+"conf": "full",
+"summary": "",
+"quotes": [],
+"src": ""
+},
+{
+"k": "AFP-10262#2b",
+"id": "AFP-10262",
+"name": "YMCA",
+"street": "5835 E Carson St",
+"unit": "",
+"city": "Lakewood",
+"state": "CA",
+"zip": "90713",
+"conf": "full",
+"summary": "",
+"quotes": [],
+"src": ""
+},
+{
+"k": "AFP-10262#4",
+"id": "AFP-10262",
+"name": "YMCA",
+"street": "15530 Woodruff Avenue",
+"unit": "",
+"city": "Bellflower",
+"state": "CA",
+"zip": "90706",
+"conf": "full",
+"summary": "",
+"quotes": [],
+"src": ""
+}
+]
