@@ -31562,6 +31562,18 @@
       "label": "7145 S Buffalo Dr, Las Vegas, NV"
     },
     {
+      "id": "addr:arabesque-dance-and-fitness-studio-las-vegas",
+      "name": "Arabesque Dance and Fitness Studio",
+      "category": "Child Care and Family",
+      "offer": "10% off total tuition for active-duty and veteran military households (one discount per household, cannot be combined; ask the front desk to apply)",
+      "source": "https://www.adfslv.com/faq/",
+      "quote": "Military Discount : Active-duty and veteran military households receive a 10% total tuition discount in recognition of their service. Please note: Only one discount may be applied per household. Discounts cannot be combined.",
+      "checked": "2026-12-27",
+      "lat": 36.02024,
+      "lon": -115.26706,
+      "label": "8060 Blue Diamond Road, Las Vegas, NV"
+    },
+    {
       "id": "addr:ashtons-classic-barbers-las-vegas",
       "name": "Ashton's Classic Barbers",
       "category": "Personal Care",
@@ -35256,6 +35268,18 @@
       "lat": 35.23155,
       "lon": -97.47939,
       "label": "2400 Westport Dr, Norman, OK"
+    },
+    {
+      "id": "addr:a-balanced-body-massage-therapy-clinic-oklahoma-city",
+      "name": "A Balanced Body Massage Therapy Clinic",
+      "category": "Health",
+      "offer": "$5 off any spa service for military, police, and firefighter personnel",
+      "source": "https://www.balancedbodymtc.com/massage",
+      "quote": "All military, police and firefighter personnel will receive $5 OFF any spa service at A Balanced Body Massage Therapy Clinic.",
+      "checked": "2026-12-27",
+      "lat": 35.36323,
+      "lon": -97.5323,
+      "label": "1006 Southwest 104th Street, Oklahoma City, OK"
     },
     {
       "id": "addr:american-banjo-museum-oklahoma-city-9",
