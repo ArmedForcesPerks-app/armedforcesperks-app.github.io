@@ -926,6 +926,18 @@
       "label": "1962 Yukon Drive, Fairbanks, AK"
     },
     {
+      "id": "addr:alaska-wildlife-conservation-center-girdwood",
+      "name": "Alaska Wildlife Conservation Center",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active-duty and retired military and their dependents on the first Monday of each month, October through April; show ID or a pay stub when you buy",
+      "source": "https://alaskawildlife.org/a-special-thank-you-to-our-military-guests/",
+      "quote": "As a token of our gratitude, we invite all active duty and retired military personnel, along with their dependents, to enjoy free admission on the first Monday of each month from October through April.",
+      "checked": "2026-12-27",
+      "lat": 60.82145,
+      "lon": -148.98441,
+      "label": "43520 Seward Highway, Girdwood, AK"
+    },
+    {
       "id": "addr:alyeska-nordic-spa-girdwood",
       "name": "Alyeska Nordic Spa",
       "category": "Personal Care",
@@ -5294,6 +5306,18 @@
       "label": "3200 Freedom Park Dr, McClellan, CA"
     },
     {
+      "id": "addr:mt-shasta-ski-park-mccloud",
+      "name": "Mt. Shasta Ski Park",
+      "category": "Outdoors and Fitness",
+      "offer": "$50 lift tickets any day of the week for active duty, veterans, and retired military with a United States military ID (family IDs do not qualify)",
+      "source": "https://www.skipark.com/winter/lift-tickets-1",
+      "quote": "We are proud to offer $50 lift tickets any day of the week to all active duty, veterans, and retired military personnel with ID. Discount is for person(s) with United States Military ID ONLY. Does not apply to Military family IDs.",
+      "checked": "2026-12-27",
+      "lat": 41.33201,
+      "lon": -122.2021,
+      "label": "4500 Ski Park Hwy, McCloud, CA"
+    },
+    {
       "id": "addr:milan-institute-student-salon-and-spa-merced",
       "name": "Milan Institute Student Salon & Spa",
       "category": "Personal Care",
@@ -9362,6 +9386,18 @@
       "label": "7711 East Academy Boulevard, Denver, CO"
     },
     {
+      "id": "addr:durango-and-silverton-narrow-gauge-railroad-durango",
+      "name": "Durango & Silverton Narrow Gauge Railroad",
+      "category": "Theme Parks and Attractions",
+      "offer": "20% off Standard-Class coach or gondola tickets for active and retired military and disabled veterans plus up to 3 family members; call to book; not on special events",
+      "source": "https://durangotrain.com/hot-deals/",
+      "quote": "The D&SNGRR is proud to offer a 20% discount on Round Trip Train Standard-Class coach or gondola tickets to active and retired military and disabled veterans. This discount will also be extended for up to 3 additional immediate family members in the same reservation.",
+      "checked": "2026-12-27",
+      "lat": 37.26905,
+      "lon": -107.88223,
+      "label": "479 Main Ave, Durango, CO"
+    },
+    {
       "osm": "n12696669375",
       "name": "Colorado Karting Circuit at Centennial Airport",
       "category": "Outdoors and Fitness",
@@ -9444,6 +9480,18 @@
       "lat": 39.59299,
       "lon": -106.0946,
       "label": "700 North Summit Blvd, Frisco, CO"
+    },
+    {
+      "id": "addr:glenwood-caverns-adventure-park-glenwood-springs",
+      "name": "Glenwood Caverns Adventure Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military discount at the Gondola ticket window (ask for the amount); tell the cashier before you pay; in-person purchases only, one discount per transaction",
+      "source": "https://www.glenwoodcaverns.com/ufaq/discounts-do-you-offer-any-discounts/",
+      "quote": "Discounts are available at the Gondola ticket window for members of the military and seniors 65+. Be sure to tell the cashier prior to purchasing to receive the military or senior discounts. Only one discount per transaction.",
+      "checked": "2026-12-27",
+      "lat": 39.55363,
+      "lon": -107.33239,
+      "label": "51000 Two Rivers Plaza Road, Glenwood Springs, CO"
     },
     {
       "id": "addr:granby-ranch-granby",
@@ -10872,6 +10920,18 @@
       "lat": 30.75993,
       "lon": -86.56789,
       "label": "Crestview, FL"
+    },
+    {
+      "id": "addr:tops-charters-crystal-river",
+      "name": "Tops Charters",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off any Crystal River fishing trip for active duty and retired military and first responders; show photo ID at check-in and enter code MILFIRST10 in the booking notes",
+      "source": "https://www.topscharters.com/article/10-off-crystal-river-fishing-trips-for-military-first-responde",
+      "quote": "Enjoy 10% off any fishing trip in Crystal River if you are active duty or retired military or an active or retired first responder",
+      "checked": "2026-12-27",
+      "lat": 28.90064,
+      "lon": -82.63407,
+      "label": "12073 W Fort Island Trail, Crystal River, FL"
     },
     {
       "id": "addr:teacups-puppies-and-boutique-davie",
@@ -14750,6 +14810,18 @@
       "label": "108 Mary Alice Park Road, Cumming, GA"
     },
     {
+      "id": "addr:festive-water-paddlesports-cumming",
+      "name": "Festive Water Paddlesports",
+      "category": "Outdoors and Fitness",
+      "offer": "5% off in-store and online orders and free shipping on select items for military members, first responders, and public service personnel in the US",
+      "source": "https://festivewater.com/pages/public-service-program",
+      "quote": "members of our Public Service Program receive 5% off in-store and online orders and free shipping on select items In honor of your support and service, we offer a discount to Military members, First Responders, and public service personnel in the US.",
+      "checked": "2026-12-27",
+      "lat": 34.24927,
+      "lon": -84.05154,
+      "label": "5285 Lake Pointe Center Dr, Cumming, GA"
+    },
+    {
       "id": "addr:dallas-tire-dallas",
       "name": "Dallas Tire",
       "category": "Auto",
@@ -16704,6 +16776,18 @@
       "lat": 41.97383,
       "lon": -87.65934,
       "label": "5035 North Broadway, Chicago, IL"
+    },
+    {
+      "id": "addr:wendella-boats-chicago",
+      "name": "Wendella Boats",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active-duty military and spouses 50% off Mon-Thu with military ID; veterans and Reservists $10 off Mon-Thu with ID; ticket office only, not online or on holidays",
+      "source": "https://wendellaboats.com/products/90-minute-chicago-river-architecture-tour",
+      "quote": "Active-duty military and spouses: 50% off Monday–Thursday with valid military ID Veterans and Reservists: $10 off Monday–Thursday with valid ID",
+      "checked": "2026-12-27",
+      "lat": 41.88937,
+      "lon": -87.62439,
+      "label": "400 N Michigan Ave, Chicago, IL"
     },
     {
       "id": "addr:homehero-roofing-downers-grove-2333",
@@ -28118,6 +28202,18 @@
       "label": "1220 Fifth Avenue, New York, NY"
     },
     {
+      "id": "addr:new-york-harbor-tours-new-york",
+      "name": "New York Harbor Tours",
+      "category": "Theme Parks and Attractions",
+      "offer": "15% off boat tours for active and retired members of the armed forces; fill out the form on the military discount page to get a promo code for any New York Harbor cruise",
+      "source": "https://www.newyorkharbortours.com/military-discount",
+      "quote": "As a thank you for your service we offer a 15% discount on our tours. To take advantage of this discount use the contact form to the right to reach out to Captain Dave. Captain Dave will get you fixed up with a promo code which you can use to book any New York Harbor cruise",
+      "checked": "2026-12-27",
+      "lat": 40.72465,
+      "lon": -74.01108,
+      "label": "215 West St, New York, NY"
+    },
+    {
       "id": "addr:one-world-observatory-new-york",
       "name": "One World Observatory",
       "category": "Theme Parks and Attractions",
@@ -30096,6 +30192,18 @@
       "lat": 35.46544,
       "lon": -97.50594,
       "label": "409 E California Ave, Oklahoma City, OK"
+    },
+    {
+      "id": "addr:bricktown-water-taxi-oklahoma-city",
+      "name": "Bricktown Water Taxi",
+      "category": "Theme Parks and Attractions",
+      "offer": "Discount for active-duty service members on water taxi tickets with valid identification (ask for the amount)",
+      "source": "https://bricktownwatertaxi.com/faqs/",
+      "quote": "Do you offer a military discount? Yes, we offer a discount for active-duty individual service members with valid identification.",
+      "checked": "2026-12-27",
+      "lat": 35.46525,
+      "lon": -97.50921,
+      "label": "111 S Mickey Mantle Dr, Oklahoma City, OK"
     },
     {
       "id": "addr:community-thrift-on-reno-oklahoma-city",
@@ -42396,6 +42504,18 @@
       "lat": 44.4583,
       "lon": -73.1795,
       "label": "366 Dorset St, South Burlington, VT"
+    },
+    {
+      "id": "addr:sugarbush-resort-warren",
+      "name": "Sugarbush Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Lift tickets for active, retired, and veteran military and dependents: $89.50 early/late season, $134.50 regular season, Mon-Fri non-holiday only; ID at ticket window",
+      "source": "https://www.sugarbush.com/plan-your-trip/lift-tickets/redemption-details",
+      "quote": "All Active, Retired, Veteran Military and their dependents qualify for a discount on lift tickets at Sugarbush Resort. $89.50 early/late season and $134.50 regular season, Monday-Friday non-holiday only. Military status is verified at the ticket window with a valid form of Military ID.",
+      "checked": "2026-12-27",
+      "lat": 44.14508,
+      "lon": -72.87839,
+      "label": "1840 Sugarbush Access Road, Warren, VT"
     },
     {
       "id": "addr:northern-stage-white-river-junction",
