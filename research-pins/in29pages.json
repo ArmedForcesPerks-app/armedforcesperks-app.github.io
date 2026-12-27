@@ -14,14 +14,16 @@
   "conf": "full",
   "src": "https://www.chicagohistory.org/visit-us/",
   "summary": "Free admission with ID for all active-duty military and all veterans (adults otherwise pay $24, or $19 for Chicago residents) at the Chicago History Museum in Chicago, Illinois; free Blue Star Museums admission for active military families in summer",
-  "quotes": [],
+  "quotes": [
+   "US Armed Services: All active-duty military and all veterans"
+  ],
   "naddr": 1,
   "zdist": 15.1,
   "zbase": "Glenview",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-06",
-  "dump": true
+  "dump": false
  },
  {
   "k": "AFP-7075#1",
@@ -38,13 +40,15 @@
   "conf": "full",
   "src": "https://www.buddhablisssf.com/offers",
   "summary": "15% off sessions of 60 minutes or longer at Buddha Bliss Massage & Wellness in San Francisco, CA for police and military (also first responders, teachers, seniors 60+, and full-time students); show ID or proof of employment",
-  "quotes": [],
+  "quotes": [
+   "Police and Military Appreciation"
+  ],
   "naddr": 1,
   "zdist": 3.1,
   "zbase": "Coast Guard Station San Francisco",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-22",
-  "dump": true
+  "dump": false
  }
 ]
