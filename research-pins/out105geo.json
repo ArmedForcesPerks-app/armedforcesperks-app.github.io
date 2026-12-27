@@ -1,0 +1,1 @@
+{"AFP-6267#1": {"geo": {"match": "Match", "type": "Non_Exact", "matched": "12970 HWY 8 BUS, EL CAJON, CA, 92021", "lat": 32.82414, "lon": -116.91295}}, "AFP-6339#1": {"geo": {"match": "No_Match", "nominatim": "nominatim_no_match"}}}
