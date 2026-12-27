@@ -194,6 +194,18 @@
       "label": "2065 Kauhikoa Road, Haiku, HI"
     },
     {
+      "id": "addr:polynesian-cultural-center-laie",
+      "name": "Polynesian Cultural Center",
+      "category": "Theme Parks and Attractions",
+      "offer": "GovX members, including military and veterans, choose one perk per order: a one-tier evening show seat upgrade or a $20 Hukilau Marketplace voucher per guest",
+      "source": "https://www.polynesia.com/govx-discount",
+      "quote": "Available to all GOVX members and their families! Military Active Duty & Veterans Law Enforcement Officers & Agencies First Responders Firefighters, EMTs & Paramedics Medical Personnel Doctors, Nurses & Healthcare Workers Government Employees",
+      "checked": "2026-12-27",
+      "lat": 21.64025,
+      "lon": -157.92044,
+      "label": "55-370 Kamehameha Hwy, Laie, HI"
+    },
+    {
       "id": "addr:sea-life-park-hawaii-waimanalo",
       "name": "Sea Life Park Hawaii",
       "category": "Theme Parks and Attractions",
@@ -7610,6 +7622,18 @@
       "label": "208 3236 990 Highland Dr, Solana Beach, CA"
     },
     {
+      "id": "addr:north-coast-repertory-theatre-solana-beach",
+      "name": "North Coast Repertory Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "$20 main stage show tickets for active military with ID (call the Box Office; based on availability; not valid for Variety Night performances)",
+      "source": "https://northcoastrep.org/blue-star",
+      "quote": "North Coast Repertory Theatre offers $20 tickets (well below half price for main stage shows) to Active military with I.D.",
+      "checked": "2026-12-27",
+      "lat": 32.99548,
+      "lon": -117.25201,
+      "label": "987 Lomas Santa Fe Dr, Solana Beach, CA"
+    },
+    {
       "id": "addr:elverhoj-museum-of-history-and-art-solvang",
       "name": "Elverhoj Museum of History and Art",
       "category": "Theme Parks and Attractions",
@@ -12362,6 +12386,30 @@
       "label": "8201 International Drive, Orlando, FL"
     },
     {
+      "id": "addr:ripleys-crazy-golf-orlando-orlando",
+      "name": "Ripley's Crazy Golf Orlando",
+      "category": "Theme Parks and Attractions",
+      "offer": "20% off for military and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-crazy-golf-orlando/faq",
+      "quote": "We offer 20% off for Military and First Responders.",
+      "checked": "2026-12-27",
+      "lat": 28.4427,
+      "lon": -81.4703,
+      "label": "8441 International Dr, Orlando, FL"
+    },
+    {
+      "id": "addr:ripleys-mirror-maze-orlando-orlando",
+      "name": "Ripley's Mirror Maze Orlando",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off for active military, veterans, first responders, and their immediate family (spouses and children)",
+      "source": "https://www.ripleys.com/attractions/ripleys-mirror-maze-orlando/faq",
+      "quote": "We offer 30% off for active military, veterans, first responders, and their immediate family (spouses and children).",
+      "checked": "2026-12-27",
+      "lat": 28.44727,
+      "lon": -81.4709,
+      "label": "8189 International Dr, Orlando, FL"
+    },
+    {
       "id": "addr:the-salt-room-oviedo-oviedo",
       "name": "The Salt Room Oviedo",
       "category": "Health",
@@ -12540,6 +12588,18 @@
       "lat": 30.17866,
       "lon": -85.79902,
       "label": "9907 Front Beach Road, Panama City Beach, FL"
+    },
+    {
+      "id": "addr:ripleys-mirror-maze-panama-city-beach-panama-city-beach",
+      "name": "Ripley's Mirror Maze Panama City Beach",
+      "category": "Theme Parks and Attractions",
+      "offer": "20% off the First Class Pass ticket for active military and veterans and their immediate family (spouses and children)",
+      "source": "https://www.ripleys.com/attractions/ripleys-marvelous-mirror-maze-panama-city-beach/faq",
+      "quote": "We offer 20% off for active military and veterans, and their immediate family (spouses and children) on our First Class Pass ticket.",
+      "checked": "2026-12-27",
+      "lat": 30.17866,
+      "lon": -85.79902,
+      "label": "9907 Front Beach Rd, Panama City Beach, FL"
     },
     {
       "osm": "n14112438468",
@@ -13092,6 +13152,30 @@
       "lat": 29.88803,
       "lon": -81.31006,
       "label": "14 St Francis Street, St. Augustine, FL"
+    },
+    {
+      "id": "addr:ripleys-bayfront-mini-golf-st-augustine",
+      "name": "Ripley's Bayfront Mini Golf",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off for active military and veterans and their immediate family (spouses and children)",
+      "source": "https://www.ripleys.com/attractions/ripleys-bayfront-mini-golf-st-augustine/faq",
+      "quote": "We offer 30% discounts for active military and veterans and their immediate family (spouses and children).",
+      "checked": "2026-12-27",
+      "lat": 29.8918,
+      "lon": -81.31073,
+      "label": "111 Ave Menendez, St. Augustine, FL"
+    },
+    {
+      "id": "addr:ripleys-believe-it-or-not-st-augustine-st-augustine",
+      "name": "Ripley's Believe It or Not! St. Augustine",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off for active military and veterans and their immediate family (spouses and children)",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-st-augustine/faq",
+      "quote": "We offer 30% discounts for active military and veterans and their immediate family (spouses and children).",
+      "checked": "2026-12-27",
+      "lat": 29.89952,
+      "lon": -81.3145,
+      "label": "19 San Marco Ave, St. Augustine, FL"
     },
     {
       "id": "addr:ripleys-red-train-tours-st-augustine",
@@ -20354,6 +20438,30 @@
       "label": "10530 Old National Pike, Newmarket, MD"
     },
     {
+      "id": "addr:ripleys-believe-it-or-not-ocean-city-ocean-city",
+      "name": "Ripley's Believe It or Not! Ocean City",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-ocean-city/faq",
+      "quote": "We offer 25% off for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 38.3289,
+      "lon": -75.08617,
+      "label": "401 S Atlantic Ave, Ocean City, MD"
+    },
+    {
+      "id": "addr:ripleys-mirror-maze-ocean-city-ocean-city",
+      "name": "Ripley's Mirror Maze Ocean City",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-marvelous-mirror-maze-ocean-city/faq",
+      "quote": "We offer 25% off for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 38.3289,
+      "lon": -75.08617,
+      "label": "401 S Atlantic Ave, Ocean City, MD"
+    },
+    {
       "osm": "n14178731810",
       "name": "Robert G. Winnard, D.M.D",
       "category": "Health",
@@ -22740,6 +22848,18 @@
       "lat": 38.77098,
       "lon": -90.49282,
       "label": "1362 S 5th St, St Charles, MO"
+    },
+    {
+      "id": "addr:busch-stadium-classic-tour-st-louis",
+      "name": "Busch Stadium Classic Tour",
+      "category": "Theme Parks and Attractions",
+      "offer": "Classic Tour tickets for $20 instead of $22 for active military with ID (seniors 60+ pay the same rate)",
+      "source": "https://www.mlb.com/cardinals/ballpark/tours/classic",
+      "quote": "Classic Tour Adults - $22 Seniors (60+)/Active Military with ID - $20 Children (15 and under) - $18",
+      "checked": "2026-12-27",
+      "lat": 38.62251,
+      "lon": -90.193,
+      "label": "700 Clark Avenue, St. Louis, MO"
     },
     {
       "id": "addr:city-museum-st-louis",
@@ -25394,6 +25514,18 @@
       "label": "Plaistow, NH"
     },
     {
+      "id": "addr:waterville-valley-resort-waterville-valley",
+      "name": "Waterville Valley Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "$10 off the ticket window rate on lift tickets for military (available at the ticket window only)",
+      "source": "https://www.waterville.com/lift-tickets",
+      "quote": "Military & College discounts are only available at the ticket window. Military & college discounts = $10 off ticket window rate",
+      "checked": "2026-12-27",
+      "lat": 43.96498,
+      "lon": -71.52856,
+      "label": "Waterville Valley Resort, Waterville Valley, NH"
+    },
+    {
       "id": "addr:atlantic-city-lx-limo-atlantic-city",
       "name": "Atlantic City LX Limo",
       "category": "Travel",
@@ -26316,6 +26448,18 @@
       "lat": 33.39332,
       "lon": -104.52281,
       "label": "114 N Main Street, Roswell, NM"
+    },
+    {
+      "id": "addr:ski-santa-fe-santa-fe",
+      "name": "Ski Santa Fe",
+      "category": "Outdoors and Fitness",
+      "offer": "Military lift tickets for $84 on weekdays and $96 on weekends and holidays (full or half day) for active duty, retired, Reserve, and National Guard (military ID)",
+      "source": "https://skisantafe.com/lift-tickets",
+      "quote": "Military* Weekday Full Day: $84 Half Day: $84 Weekend / Holiday Full Day: $96 Half Day: $96",
+      "checked": "2026-12-27",
+      "lat": 35.79597,
+      "lon": -105.80137,
+      "label": "Ski Santa Fe, Santa Fe, NM"
     },
     {
       "id": "addr:101-barbershop-henderson",
@@ -32738,6 +32882,78 @@
       "label": "40 Patriots Point Rd, Mt. Pleasant, SC"
     },
     {
+      "id": "addr:ripleys-believe-it-or-not-myrtle-beach-myrtle-beach",
+      "name": "Ripley's Believe It or Not! Myrtle Beach",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-myrtle-beach/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 33.69271,
+      "lon": -78.87923,
+      "label": "901 N Ocean Blvd, Myrtle Beach, SC"
+    },
+    {
+      "id": "addr:ripleys-crazy-golf-myrtle-beach-myrtle-beach",
+      "name": "Ripley's Crazy Golf Myrtle Beach",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-crazy-golf-myrtle-beach/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 33.69278,
+      "lon": -78.87916,
+      "label": "915 N Ocean Blvd, Myrtle Beach, SC"
+    },
+    {
+      "id": "addr:ripleys-haunted-adventure-myrtle-beach-myrtle-beach",
+      "name": "Ripley's Haunted Adventure Myrtle Beach",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-haunted-adventure-myrtle-beach/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 33.69278,
+      "lon": -78.87916,
+      "label": "915 N Ocean Blvd, Myrtle Beach, SC"
+    },
+    {
+      "id": "addr:ripleys-illusion-lab-myrtle-beach-myrtle-beach",
+      "name": "Ripley's Illusion Lab Myrtle Beach",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-illusion-lab-myrtle-beach/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 33.69279,
+      "lon": -78.87915,
+      "label": "917 N Ocean Blvd, Myrtle Beach, SC"
+    },
+    {
+      "id": "addr:ripleys-mirror-maze-myrtle-beach-myrtle-beach",
+      "name": "Ripley's Mirror Maze Myrtle Beach",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-mirror-maze-myrtle-beach/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 33.69277,
+      "lon": -78.87917,
+      "label": "913 N Ocean Blvd, Myrtle Beach, SC"
+    },
+    {
+      "id": "addr:ripleys-super-fun-zone-myrtle-beach-myrtle-beach",
+      "name": "Ripley's Super Fun Zone Myrtle Beach",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-super-fun-zone-myrtle-beach/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 33.69271,
+      "lon": -78.87923,
+      "label": "901 N Ocean Blvd, Myrtle Beach, SC"
+    },
+    {
       "id": "addr:fleet-feet-augusta-and-north-augusta-north-augusta",
       "name": "Fleet Feet Augusta and North Augusta",
       "category": "Clothing and Shoes",
@@ -33578,6 +33794,18 @@
       "label": "800 Parkway, Gatlinburg, TN"
     },
     {
+      "id": "addr:ripleys-davy-crockett-mini-golf-gatlinburg",
+      "name": "Ripley's Davy Crockett Mini Golf",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-davy-crockett-mini-golf-gatlinburg/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.72417,
+      "lon": -83.51004,
+      "label": "188 Parkway, Gatlinburg, TN"
+    },
+    {
       "id": "addr:ripleys-haunted-adventure-gatlinburg",
       "name": "Ripley's Haunted Adventure",
       "category": "Theme Parks and Attractions",
@@ -33590,6 +33818,18 @@
       "label": "908 Parkway, Gatlinburg, TN"
     },
     {
+      "id": "addr:ripleys-mirror-maze-gatlinburg-gatlinburg",
+      "name": "Ripley's Mirror Maze Gatlinburg",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-mirror-maze-gatlinburg/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.71304,
+      "lon": -83.51371,
+      "label": "623 Parkway, Gatlinburg, TN"
+    },
+    {
       "id": "addr:ripleys-motion-blaster-gatlinburg",
       "name": "Ripley's Motion Blaster",
       "category": "Theme Parks and Attractions",
@@ -33600,6 +33840,18 @@
       "lat": 35.71068,
       "lon": -83.51889,
       "label": "904 Parkway, Gatlinburg, TN"
+    },
+    {
+      "id": "addr:ripleys-mountain-coaster-gatlinburg",
+      "name": "Ripley's Mountain Coaster",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-mountain-coaster-gatlinburg/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.71743,
+      "lon": -83.51122,
+      "label": "386 Parkway, Gatlinburg, TN"
     },
     {
       "id": "addr:ripleys-super-fun-zone-gatlinburg",
@@ -34142,6 +34394,18 @@
       "label": "1950 Parkway, Pigeon Forge, TN"
     },
     {
+      "id": "addr:ripleys-super-fun-park-pigeon-forge",
+      "name": "Ripley's Super Fun Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-super-fun-park-pigeon-forge/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.77598,
+      "lon": -83.54324,
+      "label": "4061 Parkway, Pigeon Forge, TN"
+    },
+    {
       "id": "addr:the-comedy-barn-theater-pigeon-forge",
       "name": "The Comedy Barn Theater",
       "category": "Sports and Event Tickets",
@@ -34176,6 +34440,18 @@
       "lat": 35.8395,
       "lon": -83.56688,
       "label": "109 Nascar Drive, Sevierville, TN"
+    },
+    {
+      "id": "addr:ripleys-old-macdonalds-farm-mini-golf-sevierville",
+      "name": "Ripley's Old MacDonald's Farm Mini-Golf",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off single attraction tickets and 15% off U-pick combos for military members with proof of service (can be extended to up to four guests)",
+      "source": "https://www.ripleys.com/attractions/ripleys-old-macdonalds-farm-mini-golf-sevierville/faq",
+      "quote": "Military members with proof of service will receive 30% off single attraction tickets and 15% off U-pick combos, and they can extend this discount to up to four guests.",
+      "checked": "2026-12-27",
+      "lat": 35.83274,
+      "lon": -83.57229,
+      "label": "1639 Parkway, Sevierville, TN"
     },
     {
       "id": "addr:smoky-dog-lodge-sevierville",
@@ -35894,6 +36170,66 @@
       "label": "3750 South State Highway 161, Grand Prairie, TX"
     },
     {
+      "id": "addr:louis-tussauds-waxworks-grand-prairie-grand-prairie",
+      "name": "Louis Tussaud's Waxworks Grand Prairie",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off super combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/louis-tussauds-palace-of-wax-grand-prairie/faq",
+      "quote": "We offer 25% off super combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 32.76199,
+      "lon": -97.00289,
+      "label": "601 E Palace Pkwy, Grand Prairie, TX"
+    },
+    {
+      "id": "addr:ripleys-7d-moving-theater-grand-prairie-grand-prairie",
+      "name": "Ripley's 7D Moving Theater Grand Prairie",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off super combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-7d-moving-theater-grand-prairie/faq",
+      "quote": "We offer 25% off super combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 32.76199,
+      "lon": -97.00289,
+      "label": "601 E Palace Pkwy, Grand Prairie, TX"
+    },
+    {
+      "id": "addr:ripleys-believe-it-or-not-grand-prairie-grand-prairie",
+      "name": "Ripley's Believe It or Not! Grand Prairie",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off super combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-grand-prairie/faq",
+      "quote": "We offer 25% off super combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 32.76199,
+      "lon": -97.00289,
+      "label": "601 E Palace Pkwy, Grand Prairie, TX"
+    },
+    {
+      "id": "addr:ripleys-mirror-maze-grand-prairie-grand-prairie",
+      "name": "Ripley's Mirror Maze Grand Prairie",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off super combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-enchanted-mirror-maze-grand-prairie/faq",
+      "quote": "We offer 25% off super combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 32.76199,
+      "lon": -97.00289,
+      "label": "601 E Palace Pkwy, Grand Prairie, TX"
+    },
+    {
+      "id": "addr:ripleys-power-up-arena-grand-prairie",
+      "name": "Ripley's Power Up Arena",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off super combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-power-up-grand-prairie/faq",
+      "quote": "We offer 25% off super combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 32.76199,
+      "lon": -97.00289,
+      "label": "601 E Palace Pkwy, Grand Prairie, TX"
+    },
+    {
       "id": "addr:meow-wolf-the-real-unreal-grapevine",
       "name": "Meow Wolf The Real Unreal",
       "category": "Theme Parks and Attractions",
@@ -37454,6 +37790,18 @@
       "label": "5450 Babcock Road, San Antonio, TX"
     },
     {
+      "id": "addr:louis-tussauds-waxworks-san-antonio-san-antonio",
+      "name": "Louis Tussaud's Waxworks San Antonio",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off 4-Way Combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/louis-tussauds-waxworks-san-antonio/faq",
+      "quote": "We offer 25% off our 4-Way Combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 29.42523,
+      "lon": -98.48708,
+      "label": "301 Alamo Plaza, San Antonio, TX"
+    },
+    {
       "id": "addr:mcnay-art-museum-san-antonio",
       "name": "McNay Art Museum",
       "category": "Theme Parks and Attractions",
@@ -37548,6 +37896,42 @@
       "lat": 29.43555,
       "lon": -98.70395,
       "label": "10718 Potranco Rd, San Antonio, TX"
+    },
+    {
+      "id": "addr:ripleys-4d-moving-theater-san-antonio-san-antonio",
+      "name": "Ripley's 4D Moving Theater San Antonio",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off 4-Way Combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-4d-moving-theater-san-antonio/faq",
+      "quote": "We offer 25% off our 4-Way Combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 29.42531,
+      "lon": -98.48706,
+      "label": "307 Alamo Plaza, San Antonio, TX"
+    },
+    {
+      "id": "addr:ripleys-believe-it-or-not-san-antonio-san-antonio",
+      "name": "Ripley's Believe It or Not! San Antonio",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off 4-Way Combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-san-antonio/faq",
+      "quote": "We offer 25% off our 4-Way Combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 29.42531,
+      "lon": -98.48706,
+      "label": "307 Alamo Plaza, San Antonio, TX"
+    },
+    {
+      "id": "addr:ripleys-illusion-lab-san-antonio-san-antonio",
+      "name": "Ripley's Illusion Lab San Antonio",
+      "category": "Theme Parks and Attractions",
+      "offer": "25% off 4-Way Combo tickets for active military, veterans, and first responders",
+      "source": "https://www.ripleys.com/attractions/ripleys-illusion-lab-san-antonio/faq",
+      "quote": "We offer 25% off our 4-Way Combo tickets for active military, veterans, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 29.42523,
+      "lon": -98.48708,
+      "label": "301 Alamo Plaza, San Antonio, TX"
     },
     {
       "id": "addr:sa-jiu-jitsu-academy-san-antonio",
@@ -38184,6 +38568,18 @@
       "lat": 40.87881,
       "lon": -111.89029,
       "label": "1065 South 500 West, Bountiful, UT"
+    },
+    {
+      "id": "addr:brian-head-resort-brian-head",
+      "name": "Brian Head Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Active Duty Military season pass for $499 with restricted access (blackout dates Dec 27 to 31, Jan 16 and 17, and Feb 13 and 14; active duty only)",
+      "source": "https://www.brianhead.com/season-passes/",
+      "quote": "Active duty only: not valid for dependents, reserves, National Guard, retired military or veterans Blackout Dates: Dec 27–31, 2026; Jan 16–17, 2027; Feb 13–14, 2027 Benefits: None. Pricing: All ages | $499",
+      "checked": "2026-12-27",
+      "lat": 37.70015,
+      "lon": -112.84577,
+      "label": "329 State Rte 143, Brian Head, UT"
     },
     {
       "id": "addr:rockys-tire-cedar-city",
@@ -41150,6 +41546,18 @@
       "label": "1 Busch Gardens Boulevard, Williamsburg, VA"
     },
     {
+      "id": "addr:catfish-cove-mini-golf-williamsburg",
+      "name": "Catfish Cove Mini-Golf",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off admission for active and retired military members",
+      "source": "https://www.ripleys.com/attractions/catfish-cove-mini-golf/faq",
+      "quote": "Active and retired military members receive 30% off admission at Ripley's Believe It or Not, Mirror Maze, and Catfish Cove Mini Golf in Williamsburg, VA.",
+      "checked": "2026-12-27",
+      "lat": 37.29493,
+      "lon": -76.72528,
+      "label": "1799 Richmond Rd, Williamsburg, VA"
+    },
+    {
       "id": "addr:dav-thrift-stores-williamsburg",
       "name": "DAV Thrift Stores",
       "category": "Retail",
@@ -41232,6 +41640,18 @@
       "lat": 37.29538,
       "lon": -76.72481,
       "label": "1735 Richmond Road, Williamsburg, VA"
+    },
+    {
+      "id": "addr:ripleys-mirror-maze-williamsburg-williamsburg",
+      "name": "Ripley's Mirror Maze Williamsburg",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off admission for active and retired military members",
+      "source": "https://www.ripleys.com/attractions/ripleys-mirror-maze-williamsburg/faq",
+      "quote": "Active and retired military members receive 30% off admission at Ripley's Believe It or Not, Mirror Maze, and Catfish Cove Mini Golf in Williamsburg, VA.",
+      "checked": "2026-12-27",
+      "lat": 37.29485,
+      "lon": -76.72524,
+      "label": "1735 Richmond Rd, Williamsburg, VA"
     },
     {
       "osm": "n11989144546",
@@ -43248,6 +43668,18 @@
       "lat": 42.68081,
       "lon": -89.0255,
       "label": "221 Dodge St, Janesville, WI"
+    },
+    {
+      "id": "addr:ripleys-tommy-bartlett-exploratory-lake-delton",
+      "name": "Ripley's Tommy Bartlett Exploratory",
+      "category": "Theme Parks and Attractions",
+      "offer": "30% off tickets for active military, veterans, and first responders and their immediate families (spouses and children)",
+      "source": "https://www.ripleys.com/attractions/tommy-bartlett-exploratory/faq",
+      "quote": "We offer 30% off tickets for active military, veterans, and first responders and their immediate families (spouses and children).",
+      "checked": "2026-12-27",
+      "lat": 43.59551,
+      "lon": -89.79356,
+      "label": "510 Wisconsin Dells Parkway North, Lake Delton, WI"
     },
     {
       "id": "addr:cruise-lake-geneva-lake-geneva",
