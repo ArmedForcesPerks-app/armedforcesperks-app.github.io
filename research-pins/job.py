@@ -436,6 +436,17 @@ def main():
                         if len(mw) >= 14:
                             break
                     r['page']['milwin'] = mw
+                if it.get('dump_rx'):
+                    rxx = re.compile(it['dump_rx'], re.I)
+                    mw2, last2 = [], -10**6
+                    for m in rxx.finditer(raw):
+                        if m.start() - last2 < 60:
+                            continue
+                        last2 = m.start()
+                        mw2.append(raw[max(0, m.start() - 160):m.end() + 200].replace('\n', ' '))
+                        if len(mw2) >= 12:
+                            break
+                    r['page']['rxwin'] = mw2
         res[k] = r
     ok = sum(1 for r in res.values() if r.get('page', {}).get('ok'))
     mt = sum(1 for r in res.values() if r['geo'].get('match') == 'Match')

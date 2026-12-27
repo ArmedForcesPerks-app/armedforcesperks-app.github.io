@@ -14,14 +14,17 @@
   "conf": "full",
   "src": "https://www.musc.edu/community/wellness-center/membership",
   "summary": "Active duty and veterans: $8 off monthly membership ($91 instead of $99) at the MUSC Wellness Center in Charleston, South Carolina",
-  "quotes": [],
+  "quotes": [
+   "Below are the current groups that qualify for corporate memberships MUSC Alumni and Retirees Accel Health Activity Duty Military and Veterans First Responders"
+  ],
   "naddr": 1,
   "zdist": 4.0,
   "zbase": "Coast Guard Station Charleston",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-04",
-  "dump": true
+  "dump": false,
+  "dump_rx": "\\$\\s?(91|99|8)\\b"
  },
  {
   "k": "AFP-2817#1",
@@ -38,14 +41,16 @@
   "conf": "full",
   "src": "https://www.monmouthcountyparks.com/page.aspx?Id=2580",
   "summary": "Military and veterans: $13 off 18 holes walking, Monday to Thursday ($38 instead of $51 without a golf pass, $42 with one), at Charleston Springs Golf Course in Millstone, New Jersey",
-  "quotes": [],
+  "quotes": [
+   "Active/Retired military service members and veterans are eligible to receive discounted greens fees at Charleston Springs Golf Course Monday through Thursday."
+  ],
   "naddr": 1,
   "zdist": 17.5,
   "zbase": "National Guard Lawrenceville",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-05",
-  "dump": true
+  "dump": false
  },
  {
   "k": "AFP-3411#1",
@@ -62,14 +67,16 @@
   "conf": "full",
   "src": "https://www.wholebodychiropracticpa.com/",
   "summary": "Free chiropractic care for active military, their families, wounded warriors, and Gold Star dependents through the Patriot Project at Barrett Whole Body Chiropractic in Pleasant Hills, near Pittsburgh",
-  "quotes": [],
+  "quotes": [
+   "The Patriot Project is a movement to provide chiropractic care to all Active Military, their families, Wounded Warriors and Gold Star Dependents at NO CHARGE."
+  ],
   "naddr": 1,
   "zdist": 15.2,
   "zbase": "Pittsburgh International Airport Air National Guard Base",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-18",
-  "dump": true
+  "dump": false
  },
  {
   "k": "AFP-3491#1",
@@ -86,14 +93,16 @@
   "conf": "full",
   "src": "https://orpheum-memphis.com/plan-a-visit/faqs",
   "summary": "Amount not listed: discounted rush tickets for military personnel with a valid ID at the Orpheum Theatre in Memphis, offered only for some shows, announced on social media 24 to 48 hours ahead, and sold at the box office from 10 am on show day",
-  "quotes": [],
+  "quotes": [
+   "Rush tickets are discounted tickets that are occasionally available for select shows and offered to students, teachers, military personnel, and first responders with valid ID."
+  ],
   "naddr": 1,
   "zdist": 6.4,
   "zbase": "Naval Surface Warfare Center Carderock Division Memphis Detachment",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-18",
-  "dump": true
+  "dump": false
  },
  {
   "k": "AFP-3609#1",
@@ -110,14 +119,16 @@
   "conf": "full",
   "src": "https://www.daleychiropractic.com/us/",
   "summary": "Chiropractic care at no cost for active military, their family members, wounded veterans, and Gold Star dependents at Daley Chiropractic Healthcare Clinic in Barberton",
-  "quotes": [],
+  "quotes": [
+   "where our office provides chiropractic care to all Active Military, their family members, Wounded Veterans, and Gold Star Dependents at no cost"
+  ],
   "naddr": 1,
   "zdist": 25.2,
   "zbase": "National Guard Camp Ravenna Joint Military Training Center",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-19",
-  "dump": true
+  "dump": false
  },
  {
   "k": "AFP-5834#1",
@@ -134,37 +145,43 @@
   "conf": "full",
   "src": "https://www.pacificcollege.edu/patients/san-diego",
   "summary": "Discounted return-visit rates on student-intern acupuncture, herbal consults, and massage for active, retired, and dependent military at Pacific College's San Diego clinic",
-  "quotes": [],
+  "quotes": [
+   "Discounted rates for return visits are available for the following with appropriate proof: Seniors (over 60) Military (active, retired, or dependent) College Students"
+  ],
   "naddr": 1,
   "zdist": 2.6,
   "zbase": "Mission Gorge Recreation Area",
   "seasonal": false,
   "expires": null,
   "lastConfirmed": "2026-12-22",
-  "dump": true
+  "dump": false,
+  "dump_rx": "\\$\\s?(35|42|45|55)\\b"
  },
  {
-  "k": "AFP-9339#1",
-  "id": "AFP-9339",
-  "name": "Veteran's Auto Repair Center (Madison Heights, MI)",
-  "cat": "Auto",
+  "k": "AFP-6427#1",
+  "id": "AFP-6427",
+  "name": "Forest History Center (Minnesota Historical Society, Grand Rapids, MN)",
+  "cat": "Theme Parks and Attractions",
   "scope": "Local",
   "where": "In store",
-  "street": "1222 E 11 Mile Rd",
+  "street": "2609 County Road 76",
   "unit": "",
-  "city": "Madison Heights",
-  "state": "MI",
-  "zip": "48071",
+  "city": "Grand Rapids",
+  "state": "MN",
+  "zip": "55744",
   "conf": "full",
-  "src": "https://veterans-auto-repair.com/",
-  "summary": "Amount not listed: year-round military discount for veterans and active duty at Veteran's Auto Repair Center in Madison Heights, MI (veteran-owned shop)",
-  "quotes": [],
+  "src": "https://www.mnhs.org/foresthistory/visit/hours",
+  "summary": "Veterans and active military pay $12 instead of the $15 adult price at the Forest History Center in Grand Rapids, Minnesota (seniors 65+ and college students pay the same); seasonal schedule",
+  "quotes": [
+   "Admission Cost Adult $15 Seniors ages 65+, Veterans, Active military, College students $12"
+  ],
   "naddr": 1,
-  "zdist": 2.9,
-  "zbase": "Detroit Arsenal",
-  "seasonal": false,
+  "zdist": null,
+  "zbase": null,
+  "seasonal": true,
   "expires": null,
-  "lastConfirmed": "2026-12-26",
-  "dump": true
+  "lastConfirmed": "2026-12-22",
+  "dump": false,
+  "dump_rx": "\\$\\s?(12|15)\\b"
  }
 ]
