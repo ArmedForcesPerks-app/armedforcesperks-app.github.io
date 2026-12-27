@@ -494,6 +494,18 @@
       "label": "4721 Aircraft Drive, Anchorage, AK"
     },
     {
+      "id": "addr:alaska-fitness-anchorage",
+      "name": "Alaska Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Specially priced memberships for military members (ask for the amount)",
+      "source": "https://alaskafitness.net/frequently-asked-questions/",
+      "quote": "We offer specially priced memberships for couples, families, students, seniors and members of the military.",
+      "checked": "2026-12-26",
+      "lat": 61.19613,
+      "lon": -149.88324,
+      "label": "2700 A Street, Anchorage, AK"
+    },
+    {
       "id": "addr:alaska-rock-gym-anchorage",
       "name": "Alaska Rock Gym",
       "category": "Outdoors and Fitness",
@@ -1632,6 +1644,18 @@
       "lat": 33.66162,
       "lon": -112.18658,
       "label": "19420 N 59th Ave, Glendale, AZ"
+    },
+    {
+      "id": "addr:goodyear-recreation-campus-goodyear",
+      "name": "Goodyear Recreation Campus",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discounts on recreation campus passes (ask for the amount); passes are for Goodyear residents and their guests",
+      "source": "https://grc.goodyearaz.gov/grc-pass-information",
+      "quote": "We offer a variety of pass options for individuals and families, as well as scholarships and military discounts.",
+      "checked": "2026-12-26",
+      "lat": 33.44214,
+      "lon": -112.39262,
+      "label": "420 South Estrella Parkway, Goodyear, AZ"
     },
     {
       "id": "addr:st-peters-montessori-school-litchfield-park",
@@ -10406,6 +10430,18 @@
       "label": "211 Pleasant Home Rd, Augusta, GA"
     },
     {
+      "id": "addr:walker-chiropractic-augusta",
+      "name": "Walker Chiropractic",
+      "category": "Health",
+      "offer": "\"Got Your 6\" special (x-rays, consultation, and adjustment) for active military, first responders, and immediate family (call for the price)",
+      "source": "https://augustachiro.com/plans-and-specials/",
+      "quote": "GOT YOUR 6 Digital x-rays Consultation Adjustment For all first responders, active military and immediate family members.",
+      "checked": "2026-12-26",
+      "lat": 33.51358,
+      "lon": -82.05468,
+      "label": "104 Woodland Rd, Augusta, GA"
+    },
+    {
       "id": "addr:affordable-chiropractic-canton",
       "name": "Affordable Chiropractic",
       "category": "Health",
@@ -18098,6 +18134,18 @@
       "label": "515 Village Court, Garner, NC"
     },
     {
+      "id": "addr:heads-up-salon-and-barber-havelock",
+      "name": "Heads Up Salon & Barber",
+      "category": "Personal Care",
+      "offer": "$15 military haircut for active duty ($5 less than the $20 men's clipper cut)",
+      "source": "https://www.headsupnc.com/services.asp",
+      "quote": "Military haircut (active duty) 15.00 (Active duty )Military regulation haircut or fade of your choice.",
+      "checked": "2026-12-26",
+      "lat": 34.8856,
+      "lon": -76.9157,
+      "label": "13 Park Lane, Havelock, NC"
+    },
+    {
       "id": "addr:trusted-appliance-repair-huntersville",
       "name": "Trusted Appliance Repair",
       "category": "Home",
@@ -23462,6 +23510,18 @@
       "label": "601 East High Street, Elizabethtown, PA"
     },
     {
+      "id": "addr:fergusons-therapeutic-massage-elizabethtown",
+      "name": "Ferguson's Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "Free therapeutic bodywork for veterans through Hands for Heroes, a set number of sessions each month",
+      "source": "https://fergusonstherapeuticmassage.abmp.com/home",
+      "quote": "Ferguson's Therapeutic Massage has joined with Hands for Heroes to provide therapeutic bodywork at no charge to our Veterans.",
+      "checked": "2026-12-26",
+      "lat": 40.15066,
+      "lon": -76.6083,
+      "label": "133 W High Street, Elizabethtown, PA"
+    },
+    {
       "id": "addr:a-compassionate-hart-massage-therapy-erie",
       "name": "A Compassionate Hart Massage Therapy",
       "category": "Personal Care",
@@ -26676,6 +26736,18 @@
       "lat": 30.32523,
       "lon": -95.49506,
       "label": "3708 W Davis St, Conroe, TX"
+    },
+    {
+      "id": "addr:freedom-gym-conroe",
+      "name": "Freedom Gym",
+      "category": "Outdoors and Fitness",
+      "offer": "Special memberships for veterans, active military, and first responders (ask for the amount)",
+      "source": "https://www.thefreedomgym.com/memberships",
+      "quote": "If you're a veteran, active military, or first responder we offer special memberships with gratitude and support.",
+      "checked": "2026-12-26",
+      "lat": 30.33896,
+      "lon": -95.42353,
+      "label": "1673 N Loop 336 E, Conroe, TX"
     },
     {
       "id": "addr:living-water-massage-and-spa-conroe",
@@ -32424,6 +32496,18 @@
       "lat": 47.17673,
       "lon": -122.52081,
       "label": "6151 Steilacoom Blvd SW, Lakewood, WA"
+    },
+    {
+      "id": "addr:goody-cutz-barber-and-beauty-lakewood",
+      "name": "Goody Cutz Barber & Beauty",
+      "category": "Personal Care",
+      "offer": "Discounted haircut for active duty and veterans every Monday (ask for the amount)",
+      "source": "https://www.goodycutz.com/",
+      "quote": "Military Monday Discounted haircut for active duty and veterans every Monday.",
+      "checked": "2026-12-26",
+      "lat": 47.17291,
+      "lon": -122.48382,
+      "label": "9312 S Tacoma Way, Lakewood, WA"
     },
     {
       "id": "addr:good-cheer-thrift-stores-langley",
