@@ -1,0 +1,1 @@
+{"G92:AFP-2907:kauffman": {"geo": {"match": "Match", "type": "Non_Exact", "matched": "1601 BROADWAY ST, KANSAS CITY, MO, 64108", "lat": 39.0946, "lon": -94.58859}}, "G92:AFP-3864:rice": {"geo": {"match": "Match", "type": "Exact", "matched": "2540 TIMES BLVD, HOUSTON, TX, 77005", "lat": 29.71671, "lon": -95.4174}}}
