@@ -18,6 +18,10 @@
 //    where the map goes for each state is a table in place-search.js). What is typed is never saved
 //    and never put in the address bar, and the file is never asked for before a search.
 //  - No brand logos on the map (the logo permissions cover the app only).
+//  - "Military places near me" (assets/places-box.js) is a second public file, /data/places.json, the same for
+//    everyone. Once the map opens, the page only asks whether that file exists (a request that downloads nothing)
+//    and shows the box if it does. The file itself downloads when the box is first opened. Neither request
+//    carries your location or anything you typed, and the closest places are worked out here.
 //
 // Every value from the store and deal lists is put on the page as plain text, never as HTML.
 
@@ -36,6 +40,7 @@ import {
 } from './locations-lib.js';
 import { allIcon, groupIcon } from './phosphor.js';
 import { findPlace, parseQuery, STATES } from './place-search.js';
+import { createPlacesBox } from './places-box.js';
 import { announce, el, fillIcons, pageReady, plural } from './ui.js';
 
 window.afpDealsStarted = true;
@@ -67,6 +72,10 @@ const MAX_PLACE_BYTES = 400_000;
 const EXTRA_GROUPS = new Map([['Personal Care', 'health']]);
 /** The category group a category belongs to, or null when it is in none (it then shows under All). */
 const groupOf = (category) => groupOfCategory(category) ?? EXTRA_GROUPS.get(category) ?? null;
+
+/** What a screen reader says about the map, without and with the military places on it. */
+const MAP_TITLE = 'Map of stores. The store list on this page shows the same stores.';
+const MAP_TITLE_WITH_PLACES = 'Map of stores and military places. The lists on this page show the same places.';
 
 const NOTICES = {
   denied:
@@ -122,6 +131,7 @@ const els = {
   noticeText: $('notice-text'),
   noticeRetry: $('notice-retry'),
   selected: $('selected'),
+  placesSlot: $('places-slot'),
   loading: $('loading'),
   listError: $('list-error'),
   listRetry: $('list-retry'),
@@ -195,6 +205,29 @@ let noMatch = false;
 let map = null;
 let mapLib = null;
 let styleLoaded = false;
+
+/** The military places on the map right now (the picked groups' places that have a spot), in the order the map's source has them. */
+let milPins = [];
+/**
+ * "Military places near me": the folded box under the map. It stays out of the page until the list exists on this website,
+ * downloads the list when it is first opened, and measures "closest" from the same point as the store list.
+ */
+const places = createPlacesBox({
+  host: els.placesSlot,
+  today,
+  deals: () => data?.deals ?? null,
+  where: () => {
+    const fromMap = view.zoom >= MIN_LIST_ZOOM && !!map;
+    return {
+      from: fromMap ? view.center : anchor(),
+      fromMap,
+      hasMap: !!map,
+      label: !fromMap && searched && !searched.area ? searched.label : '',
+    };
+  },
+  onChange: () => updateMilitary(),
+  onPick: (place) => pickPlace(place, true),
+});
 
 // ---------------------------------------------------------------------------
 // Loading the store list and the deal list
@@ -386,7 +419,7 @@ async function createMap() {
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
-      locale: { 'Map.Title': 'Map of stores. The store list on this page shows the same stores.' },
+      locale: { 'Map.Title': MAP_TITLE },
     });
   } catch (err) {
     // No WebGL (an old computer, or a browser setting that turns it off).
@@ -465,7 +498,48 @@ function addLayers() {
     paint: { 'circle-radius': 8, 'circle-color': pin, 'circle-stroke-width': 2, 'circle-stroke-color': ring },
   });
 
-  // The store you picked, on top in a second color AND larger, so it doesn't rely on color alone.
+  // Military places (bases, base stores, VA places), only while the box is open and groups are picked: a hollow ring with a dot,
+  // where the stores are solid dots, so the two never rely on color alone. Grouped into numbered circles like the stores.
+  const milDisc = dark ? '#121212' : '#FFFFFF';
+  const milRing = dark ? '#FFFFFF' : '#0A3161';
+  milPins = places.pins();
+  map.addSource('military', { type: 'geojson', data: militaryFeatures(), cluster: true, clusterRadius: 44, clusterMaxZoom: 13 });
+  map.addLayer({
+    id: 'mil-clusters',
+    type: 'circle',
+    source: 'military',
+    filter: ['has', 'point_count'],
+    paint: {
+      'circle-color': milDisc,
+      'circle-radius': ['step', ['get', 'point_count'], 15, 10, 18, 50, 22, 200, 27],
+      'circle-stroke-width': 4,
+      'circle-stroke-color': milRing,
+    },
+  });
+  map.addLayer({
+    id: 'mil-cluster-count',
+    type: 'symbol',
+    source: 'military',
+    filter: ['has', 'point_count'],
+    layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-allow-overlap': true },
+    paint: { 'text-color': milRing },
+  });
+  map.addLayer({
+    id: 'mil-pins',
+    type: 'circle',
+    source: 'military',
+    filter: ['!', ['has', 'point_count']],
+    paint: { 'circle-radius': 10, 'circle-color': milDisc, 'circle-stroke-width': 4, 'circle-stroke-color': milRing },
+  });
+  map.addLayer({
+    id: 'mil-dots',
+    type: 'circle',
+    source: 'military',
+    filter: ['!', ['has', 'point_count']],
+    paint: { 'circle-radius': 3.5, 'circle-color': milRing },
+  });
+
+  // The store or military place you picked, on top in a second color AND larger, so it doesn't rely on color alone.
   map.addSource('selected', { type: 'geojson', data: selectedFeatures() });
   map.addLayer({
     id: 'selected-pin',
@@ -479,9 +553,25 @@ const point = (lon, lat, properties = {}) => ({ type: 'Feature', properties, geo
 const collection = (features) => ({ type: 'FeatureCollection', features });
 const meFeatures = () => collection(me ? [point(me.lon, me.lat)] : []);
 const storeFeatures = () => collection(mapStores.map((s, i) => point(s.lon, s.lat, { i })));
-function selectedFeatures() {
+const militaryFeatures = () => collection(milPins.map((p, i) => point(p.lon, p.lat, { i })));
+/** The spot of the picked store, or of the picked military place. */
+function selectedSpot() {
   const s = selectedStore();
+  if (s) return s;
+  const p = places.selected();
+  return p && p.lat !== null ? p : null;
+}
+function selectedFeatures() {
+  const s = selectedSpot();
   return collection(s ? [point(s.lon, s.lat)] : []);
+}
+
+/** The box changed what is on the map (its picks, its open or closed state, the place picked in it): draw the military pins again. */
+function updateMilitary() {
+  milPins = places.pins();
+  map?.getSource('military')?.setData(militaryFeatures());
+  map?.getSource('selected')?.setData(selectedFeatures());
+  map?.getCanvas().setAttribute('aria-label', milPins.length ? MAP_TITLE_WITH_PLACES : MAP_TITLE);
 }
 
 function flyTo(p, zoom) {
@@ -503,6 +593,7 @@ function onMove(e) {
     return;
   }
   renderList();
+  places.refresh();
 }
 
 /** The map is being used again (moved, zoomed, a pin tapped): the stores under it come back. */
@@ -521,7 +612,7 @@ function featureAt(pt) {
   ];
   let best = null;
   let bestDist = Infinity;
-  for (const f of map.queryRenderedFeatures(box, { layers: ['clusters', 'store-pins'] })) {
+  for (const f of map.queryRenderedFeatures(box, { layers: ['clusters', 'store-pins', 'mil-clusters', 'mil-pins'] })) {
     const at = map.project(f.geometry.coordinates);
     const dist = Math.hypot(at.x - pt.x, at.y - pt.y);
     if (dist < bestDist) {
@@ -537,21 +628,29 @@ async function onMapClick(e) {
   if (!f) return;
   stopNoMatch();
   const props = f.properties ?? {};
+  const military = f.layer?.id?.startsWith('mil-');
   if (props.cluster) {
     // A numbered circle: zoom in until it splits apart.
     let zoom = 12;
     try {
-      zoom = await map.getSource('stores').getClusterExpansionZoom(props.cluster_id);
+      zoom = await map.getSource(military ? 'military' : 'stores').getClusterExpansionZoom(props.cluster_id);
     } catch {
       // keep the default
     }
     map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(zoom + 0.3, 16), duration: motionQuery.matches ? 0 : 500 });
     return;
   }
+  if (military) {
+    const pin = milPins[props.i];
+    if (pin) pickPlace(places.get(pin.id), false);
+    return;
+  }
   const s = mapStores[props.i];
   if (!s) return;
   const id = storeId(s);
   selectedId = selectedId === id ? null : id;
+  // One thing is picked at a time: a store, or a military place.
+  if (selectedId) places.select(null);
   render();
   if (selectedId) {
     announce(`Showing ${brandName(s)}`);
@@ -593,6 +692,8 @@ function openMap() {
   if (hadFocus) els.title.focus();
   void loadData();
   void createMap();
+  // Does the list of military places exist yet? (A request that downloads nothing; the box shows only if it does.)
+  void places.probe();
   render();
 }
 
@@ -612,6 +713,7 @@ function render() {
   renderTiles();
   renderSelected();
   renderList();
+  places.refresh();
   if (data) els.updated.textContent = ` Store list updated ${formatDate(data.stores.osmDate ?? data.stores.generated)}.`;
 }
 
@@ -866,6 +968,7 @@ function showPlace(i) {
   const pick = found.picks[i];
   if (!pick) return;
   found.at = i;
+  places.select(null);
   // A city or ZIP code opens close up; a state (the pick says how far) shows whole, below the zoom where the list of stores starts.
   searched = { label: pick.label, lat: pick.lat, lon: pick.lon, zoom: pick.zoom ?? NEAR_ZOOM, area: !!pick.area };
   // About half the width of a map this far out, in degrees, until the map says where it really is.
@@ -936,17 +1039,49 @@ function pickFromList(id) {
   const s = mapStores.find((x) => storeId(x) === id);
   if (!s) return;
   selectedId = id;
+  places.select(null);
   flyTo(s, Math.max(view.zoom, 13));
   render();
+  bringIntoView(els.selected);
+  $('sel-name')?.focus({ preventScroll: true });
+}
+
+/** After a pick in a list: beside the list (a computer) the card comes into view; on a phone the map is at the top of the screen with the card right under it. */
+function bringIntoView(card) {
   const smooth = motionQuery.matches ? 'auto' : 'smooth';
   if (twoColumns.matches) {
-    // The map stays in view beside the list; bring the store's card into view.
-    els.selected.scrollIntoView({ block: 'nearest', behavior: smooth });
+    card.scrollIntoView({ block: 'nearest', behavior: smooth });
   } else {
-    // On a phone: the map at the top of the screen, with the store's card right under it.
     window.scrollTo({ top: els.mapBox.getBoundingClientRect().top + window.scrollY - stuckBarHeight() - 8, behavior: smooth });
   }
-  $('sel-name')?.focus({ preventScroll: true });
+}
+
+/**
+ * A military place was picked: its card goes first in its box and its pin turns gold. From a card in the box (`fromList`) the map
+ * moves to it; a tap on a pin leaves the map where it is. Picking the same place again lets go of it.
+ */
+function pickPlace(place, fromList) {
+  if (!place) return;
+  if (places.selected()?.id === place.id) {
+    places.select(null);
+    render();
+    return;
+  }
+  // One thing is picked at a time: a store, or a military place.
+  selectedId = null;
+  places.select(place.id);
+  if (fromList) flyTo(place, Math.max(view.zoom, 11));
+  render();
+  announce(`Showing ${place.name}`);
+  const card = $('pl-selected');
+  if (!card) return;
+  if (fromList) {
+    bringIntoView(card);
+    $('pl-sel-name')?.focus({ preventScroll: true });
+  } else {
+    // On a phone the place's card is right under the map: bring it into view if it's below.
+    card.scrollIntoView({ block: 'nearest', behavior: motionQuery.matches ? 'auto' : 'smooth' });
+  }
 }
 
 function wire() {
