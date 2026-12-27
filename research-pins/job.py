@@ -157,7 +157,7 @@ def html_coords(html):
         add(m.group(1), m.group(2))
     for m in re.finditer(r'itemprop=["\']latitude["\'][^>]*?content=["\'](-?\d{1,3}\.\d+)["\'][\s\S]{0,200}?itemprop=["\']longitude["\'][^>]*?content=["\'](-?\d{1,3}\.\d+)["\']', html, re.I):
         add(m.group(1), m.group(2))
-    return out[:8]
+    return out[:150]
 
 
 def links_all(html, base, cap=600):
