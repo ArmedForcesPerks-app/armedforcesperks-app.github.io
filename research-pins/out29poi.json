@@ -1,0 +1,1 @@
+{"AFP-3572#1": {"geo": {"match": "poi_raw", "tried": [{"q": "Lookout Pass Ski Area, Idaho", "results": []}, {"q": "Lookout Pass Ski and Recreation Area, Wallace, Idaho", "results": []}, {"q": "Lookout Pass Lodge, Mullan, Idaho", "results": []}]}}}
