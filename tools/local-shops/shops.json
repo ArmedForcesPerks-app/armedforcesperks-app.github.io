@@ -710,6 +710,18 @@
       "label": "1841 East Parks Highway, Wasilla, AK"
     },
     {
+      "id": "addr:menard-sports-center-wasilla",
+      "name": "Menard Sports Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Military ID holders pay $6 instead of $10 for public ice skating and $4 for a single track use; hours run through April 30, 2027",
+      "source": "https://www.cityofwasilla.gov/260/Facility-Rates",
+      "quote": "(65 and up) or with Military ID : $6 Families (up to 4 members): $30 Additional",
+      "checked": "2026-12-26",
+      "lat": 61.5719237,
+      "lon": -149.5171881,
+      "label": "1001 S Clapp Street, Wasilla, AK"
+    },
+    {
       "osm": "w1192519336",
       "name": "Berman Museum",
       "category": "Theme Parks and Attractions",
@@ -8702,6 +8714,18 @@
       "label": "3301 Lake Cypress Rd, Kenansville, FL"
     },
     {
+      "id": "addr:six-fins-charter-key-west",
+      "name": "Six Fins Charter",
+      "category": "Theme Parks and Attractions",
+      "offer": "20% off any Six Fins boat charter booked directly, taken off at the dock with a military ID, for active duty, veterans, retirees, and families",
+      "source": "https://sixfinscharter.com/key-west-military-discount/",
+      "quote": "Military discounts in Key West: 20% off Six Fins boat charters",
+      "checked": "2026-12-26",
+      "lat": 24.5649327,
+      "lon": -81.7391713,
+      "label": "7001 Shrimp Rd, Key West, FL"
+    },
+    {
       "id": "addr:sunset-watersports-key-west",
       "name": "Sunset Watersports",
       "category": "Theme Parks and Attractions",
@@ -13212,6 +13236,18 @@
       "lat": 42.13965,
       "lon": -87.91332,
       "label": "98 E Dundee Rd, Wheeling, IL"
+    },
+    {
+      "id": "addr:bella-cosa-jewelers-willowbrook",
+      "name": "Bella Cosa Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "2% to 20% off jewelry, depending on the item, in store and online for active duty, Guard, Reserve, veterans, retirees, and first responders",
+      "source": "https://www.bellacosajewelers.com/pages/military-first-responders-discount",
+      "quote": "2. Provide a valid military email or proper identification. 3. Receive a 2% to 20% off discount code depending on the",
+      "checked": "2026-12-26",
+      "lat": 41.7590021,
+      "lon": -87.9435157,
+      "label": "7163 S. Kingery Highway, Willowbrook, IL"
     },
     {
       "id": "addr:bella-cosa-jewelers-wilmette",
@@ -18830,6 +18866,18 @@
       "label": "205 Talton Street, Mount Olive, NC"
     },
     {
+      "id": "addr:kitty-hawk-kites-hang-gliding-school-nags-head",
+      "name": "Kitty Hawk Kites Hang Gliding School",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% off dune hang gliding lessons and tandem hang gliding flights for military personnel and their immediate family, year round",
+      "source": "https://www.kittyhawk.com/groups/military/",
+      "quote": "For any military person, and their immediate family, we’ll take 10% off",
+      "checked": "2026-12-26",
+      "lat": 35.9658884,
+      "lon": -75.6338452,
+      "label": "302 Carolista Drive, Nags Head, NC"
+    },
+    {
       "osm": "w178456245",
       "name": "Outer Banks Family YMCA",
       "category": "Outdoors and Fitness",
@@ -22226,6 +22274,18 @@
       "label": "1480 Pearl Road, Brunswick, OH"
     },
     {
+      "id": "addr:roediger-chiropractic-chardon",
+      "name": "Roediger Chiropractic",
+      "category": "Health",
+      "offer": "Special discount for active military personnel and first responders at this chiropractic clinic (ask for the amount)",
+      "source": "https://www.roedigerchiropractic.com/new-patients/",
+      "quote": "We offer discounts for military, first responders, and nurses.",
+      "checked": "2026-12-26",
+      "lat": 41.5715624,
+      "lon": -81.2034784,
+      "label": "401 South St, Chardon, OH"
+    },
+    {
       "id": "addr:18-8-fine-mens-salon-oakley-cincinnati",
       "name": "18|8 Fine Men's Salon Oakley",
       "category": "Personal Care",
@@ -23448,6 +23508,18 @@
       "lat": 44.0554,
       "lon": -121.30242,
       "label": "510 NE 3rd Street, Bend, OR"
+    },
+    {
+      "id": "addr:central-oregon-community-college-student-massage-clinic",
+      "name": "Central Oregon Community College Student Massage Clinics",
+      "category": "Personal Care",
+      "offer": "Free student massage clinic appointments for military veterans with a valid ID, October through May (call 541-318-3756 to schedule)",
+      "source": "https://cocc.edu/programs/massage/student-massage-clinics",
+      "quote": "Public $30 Staff/Faculty $20* K-12 Teacher $20* Student $5* Military Veteran FREE* *For discount patron must provide a valid",
+      "checked": "2026-12-26",
+      "lat": 44.070687,
+      "lon": -121.3484377,
+      "label": "2600 NW College Way, Bend, OR"
     },
     {
       "osm": "w507091539",
@@ -26702,6 +26774,18 @@
       "label": "2746 Old Lebanon Rd, Nashville, TN"
     },
     {
+      "id": "addr:the-parthenon-nashville",
+      "name": "The Parthenon",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active duty and veteran military get $2 off the adult ticket with a physical or digital ID, bought on site at the Ticket Counter or Museum Store",
+      "source": "https://www.nashvilleparthenon.com/hours-admission",
+      "quote": "discount on the Adult ($15) ticket: Educator College student Military—Active & Veteran Group rates available for",
+      "checked": "2026-12-26",
+      "lat": 36.1497159,
+      "lon": -86.8133822,
+      "label": "2500 West End Avenue, Nashville, TN"
+    },
+    {
       "id": "addr:the-work-massage-nashville",
       "name": "The Work Massage",
       "category": "Personal Care",
@@ -28248,6 +28332,18 @@
       "lat": 32.96284,
       "lon": -97.04561,
       "label": "3000 Grapevine Mills Pkwy, Grapevine, TX"
+    },
+    {
+      "id": "addr:first-tire-and-automotive-greatwood",
+      "name": "First Tire & Automotive",
+      "category": "Auto",
+      "offer": "5% off eligible tire and service purchases in store for active-duty service members, military retirees, and veterans (not extended to spouses or family)",
+      "source": "https://www.firsttireandauto.com/military-discount",
+      "quote": "Active-duty service members, military retirees, and veterans save 5% in store at First Tire & Automotive.",
+      "checked": "2026-12-26",
+      "lat": 29.561075,
+      "lon": -95.688119,
+      "label": "20015 Southwest Fwy, Greatwood, TX"
     },
     {
       "id": "addr:starlight-dance-company-helotes",
@@ -30132,6 +30228,18 @@
       "lat": 40.50769,
       "lon": -111.4125,
       "label": "55 East Center Street, Heber City, UT"
+    },
+    {
+      "id": "addr:bootlegged-barber-co-herriman",
+      "name": "Bootlegged Barber Co.",
+      "category": "Personal Care",
+      "offer": "$10 off services for active-duty military and veterans at the Herriman shop",
+      "source": "https://www.bootleggedbarber.com/",
+      "quote": "90 min $113 $10 off services for active-duty military and veterans.",
+      "checked": "2026-12-26",
+      "lat": 40.5350873,
+      "lon": -112.0159786,
+      "label": "5257 Anthem Peak Ln, Herriman, UT"
     },
     {
       "osm": "n14077320339",
