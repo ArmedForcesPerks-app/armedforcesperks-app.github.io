@@ -1,0 +1,424 @@
+[
+{
+"k": "AFP-1432#1",
+"name": "alma collective",
+"city": "Hinesville",
+"state": "GA",
+"queries": [
+"alma collective, Hinesville, Georgia",
+"alma collective studio, Hinesville, GA"
+]
+},
+{
+"k": "AFP-1544#1",
+"name": "Stone Climbing",
+"city": "St. Augustine",
+"state": "FL",
+"queries": [
+"Stone Climbing, St. Augustine, Florida",
+"115 Strongway Court, St. Augustine, FL"
+]
+},
+{
+"k": "AFP-2129#1",
+"name": "FoxDen Fitness",
+"city": "Summerville",
+"state": "SC",
+"queries": [
+"FoxDen Fitness, Summerville, South Carolina",
+"FoxDen CrossFit, Summerville, SC"
+]
+},
+{
+"k": "AFP-2931#1",
+"name": "Yuma Top Team",
+"city": "Yuma",
+"state": "AZ",
+"queries": [
+"Yuma Top Team, Yuma, Arizona"
+]
+},
+{
+"k": "AFP-3079#1",
+"name": "NuSpine Chiropractic",
+"city": "Cibolo",
+"state": "TX",
+"queries": [
+"NuSpine Chiropractic, Cibolo, Texas"
+]
+},
+{
+"k": "AFP-3109#1",
+"name": "Victorum Athletics",
+"city": "Lancaster",
+"state": "CA",
+"queries": [
+"Victorum Athletics, Lancaster, California"
+]
+},
+{
+"k": "AFP-5263#1",
+"name": "Kneaded Escapes",
+"city": "Fuquay-Varina",
+"state": "NC",
+"queries": [
+"Kneaded Escapes, Fuquay-Varina, North Carolina"
+]
+},
+{
+"k": "AFP-5544#2",
+"name": "Massage Your Way to Health",
+"city": "Valparaiso",
+"state": "IN",
+"queries": [
+"Massage Your Way to Health, Valparaiso, Indiana"
+]
+},
+{
+"k": "AFP-5643#1",
+"name": "Oldest House Museum Complex",
+"city": "St. Augustine",
+"state": "FL",
+"queries": [
+"Oldest House Museum Complex, St. Augustine, Florida",
+"Gonzalez-Alvarez House, St. Augustine"
+]
+},
+{
+"k": "AFP-5718#1",
+"name": "Blue Water Jewelers",
+"city": "St. Augustine",
+"state": "FL",
+"queries": [
+"Blue Water Jewelers, St. Augustine, Florida"
+]
+},
+{
+"k": "AFP-5738#1",
+"name": "Richard I. Bong Veterans Museum",
+"city": "Superior",
+"state": "WI",
+"queries": [
+"Richard I. Bong Veterans Historical Center, Superior, Wisconsin"
+]
+},
+{
+"k": "AFP-5986#1",
+"name": "Dennison Railroad Depot Museum",
+"city": "Dennison",
+"state": "OH",
+"queries": [
+"Dennison Railroad Depot Museum, Dennison, Ohio"
+]
+},
+{
+"k": "AFP-6355#1",
+"name": "Sandy Bottom Boat Tours",
+"city": "Fort Walton Beach",
+"state": "FL",
+"queries": [
+"Sandy Bottom Boat Tours, Fort Walton Beach, Florida"
+]
+},
+{
+"k": "AFP-7070#1",
+"name": "Therapeutic Living",
+"city": "Fairview Heights",
+"state": "IL",
+"queries": [
+"Therapeutic Living, Fairview Heights, Illinois"
+]
+},
+{
+"k": "AFP-7435#1",
+"name": "Westside Recreation Center Veteran Pass",
+"city": "Sioux Falls",
+"state": "SD",
+"queries": [
+"Westside Recreation Center, Sioux Falls, South Dakota"
+]
+},
+{
+"k": "AFP-7652#1",
+"name": "NAS Wildwood Aviation Museum Free Admission for Active Duty U.S. Military",
+"city": "Cape May",
+"state": "NJ",
+"queries": [
+"NAS Wildwood Aviation Museum, Cape May, New Jersey"
+]
+},
+{
+"k": "AFP-7698#1",
+"name": "Florida Children's Museum $2 Off Daily Admission for Active Service and Veterans",
+"city": "Lakeland",
+"state": "FL",
+"queries": [
+"Florida Children's Museum, Lakeland, Florida"
+]
+},
+{
+"k": "AFP-7747#2",
+"name": "Premier Cuts",
+"city": "Kyle",
+"state": "TX",
+"queries": [
+"Premier Cuts, Kyle, Texas"
+]
+},
+{
+"k": "AFP-7772#1",
+"name": "Milan Institute Student Salon & Spa",
+"city": "Houston",
+"state": "TX",
+"queries": [
+"Milan Institute, Houston, Texas"
+]
+},
+{
+"k": "AFP-7933#1",
+"name": "Timberlodge Parlor",
+"city": "Huntington Beach",
+"state": "CA",
+"queries": [
+"Salon Republic Pacific City, Huntington Beach",
+"Timberlodge Parlor, Huntington Beach, California"
+]
+},
+{
+"k": "AFP-8022#1",
+"name": "Escapology",
+"city": "Greenwood",
+"state": "IN",
+"queries": [
+"Escapology, Greenwood, Indiana"
+]
+},
+{
+"k": "AFP-8024#1",
+"name": "Escapology",
+"city": "Burnsville",
+"state": "MN",
+"queries": [
+"Escapology, Burnsville, Minnesota"
+]
+},
+{
+"k": "AFP-8241#1",
+"name": "Friedman JCC Military Membership Discount",
+"city": "Kingston",
+"state": "PA",
+"queries": [
+"Friedman JCC, Kingston, Pennsylvania",
+"Jewish Community Center, Kingston, PA"
+]
+},
+{
+"k": "AFP-8445#1",
+"name": "Scenic Suds Laundry",
+"city": "Iowa Falls",
+"state": "IA",
+"queries": [
+"Scenic Suds Laundry, Iowa Falls, Iowa"
+]
+},
+{
+"k": "AFP-8450#1",
+"name": "Advantage Laundry Solutions",
+"city": "Dallas",
+"state": "OR",
+"queries": [
+"Advantage Laundry Solutions, Dallas, Oregon"
+]
+},
+{
+"k": "AFP-8602#2",
+"name": "Redeemer Health Thrift Store",
+"city": "Warminster",
+"state": "PA",
+"queries": [
+"Redeemer Health Thrift Store, Warminster, Pennsylvania"
+]
+},
+{
+"k": "AFP-8654#1",
+"name": "The Gardener Nursery",
+"city": "Henrico",
+"state": "VA",
+"queries": [
+"The Gardener Nursery, Henrico, Virginia",
+"Gardener Nursery, Glen Allen, VA"
+]
+},
+{
+"k": "AFP-8880#1",
+"name": "Castoff Pet Rescue Thrift Store",
+"city": "Blairsville",
+"state": "GA",
+"queries": [
+"Castoff Pet Rescue Thrift Store, Blairsville, Georgia"
+]
+},
+{
+"k": "AFP-8910#1",
+"name": "MacDonald's Ranch",
+"city": "Scottsdale",
+"state": "AZ",
+"queries": [
+"MacDonald's Ranch, Scottsdale, Arizona"
+]
+},
+{
+"k": "AFP-8911#1",
+"name": "Epic 4x4 Adventures",
+"city": "Moab",
+"state": "UT",
+"queries": [
+"Epic 4x4 Adventures, Moab, Utah"
+]
+},
+{
+"k": "AFP-8980#1",
+"name": "Generational Barbering",
+"city": "Murrieta",
+"state": "CA",
+"queries": [
+"Generational Barbering, Murrieta, California"
+]
+},
+{
+"k": "AFP-9064#1",
+"name": "The Corner Barbershop",
+"city": "Phenix City",
+"state": "AL",
+"queries": [
+"The Corner Barbershop, Phenix City, Alabama"
+]
+},
+{
+"k": "AFP-9100#1",
+"name": "City of Conroe Recreation Centers Military Memberships",
+"city": "Conroe",
+"state": "TX",
+"queries": [
+"C.K. Ray Recreation Center, Conroe, Texas"
+]
+},
+{
+"k": "AFP-9110#1",
+"name": "SteelWorX Gym",
+"city": "Webster",
+"state": "TX",
+"queries": [
+"SteelWorX Gym, Webster, Texas"
+]
+},
+{
+"k": "AFP-9132#1",
+"name": "Greek Garden Eatery",
+"city": "Ogden",
+"state": "UT",
+"queries": [
+"Greek Garden, Newgate Mall, Ogden, Utah",
+"Newgate Mall, Ogden, Utah"
+]
+},
+{
+"k": "AFP-9488#1",
+"name": "National Sign Shop",
+"city": "Feasterville",
+"state": "PA",
+"queries": [
+"National Sign Shop, Feasterville, Pennsylvania"
+]
+},
+{
+"k": "AFP-9588#1",
+"name": "Harvester Veterinary Hospital",
+"city": "Burr Ridge",
+"state": "IL",
+"queries": [
+"Harvester Veterinary Hospital, Burr Ridge, Illinois"
+]
+},
+{
+"k": "AFP-9618#1",
+"name": "My Image Barber Studio",
+"city": "Cincinnati",
+"state": "OH",
+"queries": [
+"My Image Barber Studio, Cincinnati, Ohio"
+]
+},
+{
+"k": "AFP-9664#1",
+"name": "Showroom Windows & Doors",
+"city": "Austin",
+"state": "TX",
+"queries": [
+"Showroom Windows & Doors, Austin, Texas"
+]
+},
+{
+"k": "AFP-9664#2",
+"name": "Showroom Windows & Doors",
+"city": "Lakeway",
+"state": "TX",
+"queries": [
+"Showroom Windows & Doors, Lakeway, Texas"
+]
+},
+{
+"k": "AFP-9688#1",
+"name": "Tactical Gym Elite",
+"city": "Garland",
+"state": "TX",
+"queries": [
+"Tactical Gym Elite, Garland, Texas"
+]
+},
+{
+"k": "AFP-9690#1",
+"name": "Renzo Gracie Jiu Jitsu DFW",
+"city": "Hurst",
+"state": "TX",
+"queries": [
+"Renzo Gracie Jiu Jitsu, Hurst, Texas"
+]
+},
+{
+"k": "AFP-9692#1",
+"name": "Yoga Rocks Dallas",
+"city": "Rowlett",
+"state": "TX",
+"queries": [
+"Yoga Rocks Dallas, Rowlett, Texas"
+]
+},
+{
+"k": "AFP-9694#2",
+"name": "CJJF Texas Jiu-Jitsu",
+"city": "Frisco",
+"state": "TX",
+"queries": [
+"CJJF Texas Jiu-Jitsu, Frisco, Texas"
+]
+},
+{
+"k": "AFP-9862#1",
+"name": "Highland Lakes Veterinary Clinic",
+"city": "Marble Falls",
+"state": "TX",
+"queries": [
+"Highland Lakes Veterinary Clinic, Marble Falls, Texas"
+]
+},
+{
+"k": "AFP-2980#1",
+"name": "Sacramento Mountains Museum & Pioneer Village",
+"city": "Cloudcroft",
+"state": "NM",
+"queries": [
+"Sacramento Mountains Museum, Cloudcroft, New Mexico"
+]
+}
+]
