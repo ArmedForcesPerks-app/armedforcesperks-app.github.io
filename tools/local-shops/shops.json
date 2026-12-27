@@ -2882,6 +2882,18 @@
       "label": "16161 N 81st Street, Scottsdale, AZ"
     },
     {
+      "id": "addr:butterfly-wonderland-scottsdale",
+      "name": "Butterfly Wonderland",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military discount for all active service members with a valid ID, shown at the ticket window (ask for the amount)",
+      "source": "https://www.butterflywonderland.com/plan-your-visit/faqs/",
+      "quote": "Yes, a military discount is available for all active service men and women with a valid ID. Please present your ID at the Butterfly Wonderland ticket window to receive the discount.",
+      "checked": "2026-12-27",
+      "lat": 33.55456,
+      "lon": -111.87599,
+      "label": "9500 East Via De Ventura, Scottsdale, AZ"
+    },
+    {
       "id": "addr:chompies-scottsdale",
       "name": "Chompie's",
       "category": "Food and Restaurants",
@@ -3384,6 +3396,18 @@
       "lat": 32.23577,
       "lon": -110.89849,
       "label": "4414 East Speedway Boulevard, Tucson, AZ"
+    },
+    {
+      "id": "addr:tohono-chul-tucson",
+      "name": "Tohono Chul",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active military admission is $15 instead of the $20 general price",
+      "source": "https://tohonochul.org/visit/",
+      "quote": "Admission Members: Free General: $20 Senior (62+): $15 Active Military: $15 Youth (2-17): $10 Children (under 2): Free",
+      "checked": "2026-12-27",
+      "lat": 32.33984,
+      "lon": -110.98075,
+      "label": "Tohono Chul, Tucson, AZ"
     },
     {
       "id": "addr:tucson-botanical-gardens-tucson",
@@ -11594,6 +11618,18 @@
       "label": "3301 Lake Cypress Rd, Kenansville, FL"
     },
     {
+      "id": "addr:dolphins-plus-key-largo",
+      "name": "Dolphins Plus",
+      "category": "Theme Parks and Attractions",
+      "offer": "15% off dolphin encounters for active members of the military (call to book, cannot be combined with other offers)",
+      "source": "https://www.dolphinsplus.com/special-offers",
+      "quote": "Military Discount If you are an active member of the military and an encounter with dolphins has been on your bucket list, now's the time to do it. Take the plunge and enjoy 15% off. Cannot be combined with any other offer",
+      "checked": "2026-12-27",
+      "lat": 25.08467,
+      "lon": -80.44202,
+      "label": "Corinne Place, Key Largo, FL"
+    },
+    {
       "id": "addr:conch-cart-rentals-key-west",
       "name": "Conch Cart Rentals",
       "category": "Travel",
@@ -12972,6 +13008,18 @@
       "lat": 27.7773,
       "lon": -82.63847,
       "label": "451 4th St N, Saint Petersburg, FL"
+    },
+    {
+      "id": "addr:the-dali-museum-saint-petersburg",
+      "name": "The Dali Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Adult gallery admission is $29 instead of $32 for military (the same rate covers seniors 65+, educators, fire, and police)",
+      "source": "https://thedali.org/visit/buy-tickets/",
+      "quote": "Gallery Admission Dome Add-On (per show) Adult (Age 18-64) $32 $15 **Local Adult (on-site only) $29 $15 *Discounted Adult (Senior age 65+, Educator, Fire, Police, Military) $29 $15",
+      "checked": "2026-12-27",
+      "lat": 27.76599,
+      "lon": -82.63146,
+      "label": "1 Dali Boulevard, Saint Petersburg, FL"
     },
     {
       "id": "addr:the-melting-pot-saint-petersburg",
@@ -22802,6 +22850,18 @@
       "label": "1020 Thompson Blvd, Sedalia, MO"
     },
     {
+      "id": "addr:dickerson-park-zoo-springfield",
+      "name": "Dickerson Park Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission is $14 for adults and teens and $9 for children, for an active or retired military member and up to three additional guests, with valid military ID",
+      "source": "https://dickersonparkzoo.org/visit/general-information/",
+      "quote": "$14 for adults and teens; $9 for children. Military discount for an active or retired military individual and up to three additional guests. General admission rates apply for additional family members. Valid military identification MUST be presented at admission gate to receive discount.",
+      "checked": "2026-12-27",
+      "lat": 37.2549,
+      "lon": -93.30745,
+      "label": "1401 West Norton Road, Springfield, MO"
+    },
+    {
       "id": "addr:history-museum-on-the-square-springfield",
       "name": "History Museum on the Square",
       "category": "Theme Parks and Attractions",
@@ -27590,6 +27650,18 @@
       "label": "121 Golf Links Road, Middletown, NY"
     },
     {
+      "id": "addr:mohonk-preserve-new-paltz",
+      "name": "Mohonk Preserve",
+      "category": "Outdoors and Fitness",
+      "offer": "Free day pass for current and former military service members, or $10 off a household membership, asked for at any staffed trailhead",
+      "source": "https://www.mohonkpreserve.org/join/affordable-access-options/",
+      "quote": "Current and former military service members Are eligible for a complimentary day pass on any day visit or receive $10 off a household membership. To receive your complimentary day pass, please ask for it at any staffed Trailhead.",
+      "checked": "2026-12-27",
+      "lat": 41.75287,
+      "lon": -74.13245,
+      "label": "Mohonk Preserve (Foothills), New Paltz, NY"
+    },
+    {
       "id": "addr:fantastic-cuts-new-windsor",
       "name": "Fantastic Cuts",
       "category": "Personal Care",
@@ -27636,6 +27708,18 @@
       "lat": 40.76283,
       "lon": -73.96783,
       "label": "750 Lexington Ave, New York, NY"
+    },
+    {
+      "id": "addr:central-park-zoo-new-york",
+      "name": "Central Park Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "Discounted tickets for U.S. military and veterans at the Central Park Zoo (ask for the amount)",
+      "source": "https://centralparkzoo.com/plan-your-visit/faqs",
+      "quote": "Currently, specific ticket discounts for the Central Park Zoo are offered for US Military/Veterans, and Museum Council of New York City members.",
+      "checked": "2026-12-27",
+      "lat": 40.76761,
+      "lon": -73.97188,
+      "label": "Central Park Zoo, New York, NY"
     },
     {
       "id": "addr:edge-nyc-new-york",
@@ -27914,6 +27998,18 @@
       "label": "75 North Water Street, Poughkeepsie, NY"
     },
     {
+      "id": "addr:queens-zoo-queens",
+      "name": "Queens Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "Discounted tickets for U.S. military and veterans at the Queens Zoo (ask for the amount)",
+      "source": "https://queenszoo.com/plan-your-visit/faqs",
+      "quote": "Currently, specific ticket discounts for the Queens Zoo are offered for US Military/Veterans, and Museum Council of New York City members.",
+      "checked": "2026-12-27",
+      "lat": 40.74538,
+      "lon": -73.84913,
+      "label": "Queens Zoo, Queens, NY"
+    },
+    {
       "osm": "w86971605",
       "name": "Great Escape",
       "category": "Theme Parks and Attractions",
@@ -28080,6 +28176,18 @@
       "lat": 40.64073,
       "lon": -74.07341,
       "label": "200 Bay Street Landing, Staten Island, NY"
+    },
+    {
+      "id": "addr:staten-island-museum-staten-island",
+      "name": "Staten Island Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active duty military and retired veterans with ID, year-round",
+      "source": "https://www.statenislandmuseum.org/visit/",
+      "quote": "Admission is free to active duty and retired veterans with ID, year-round.",
+      "checked": "2026-12-27",
+      "lat": 40.64452,
+      "lon": -74.10275,
+      "label": "Snug Harbor, Staten Island, NY"
     },
     {
       "id": "addr:staten-island-zoo-military-admission-for-active-duty-an",
@@ -28332,6 +28440,18 @@
       "lat": 41.23456,
       "lon": -81.84146,
       "label": "1480 Pearl Road, Brunswick, OH"
+    },
+    {
+      "id": "addr:pro-football-hall-of-fame-canton",
+      "name": "Pro Football Hall of Fame",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military members and veterans pay $41.95 instead of the $46.95 general admission",
+      "source": "https://www.profootballhof.com/visit",
+      "quote": "Admission Rates General admission: $46.95 Military members/veterans: $41.95 First responders: $41.95 Children (6-12): $38.95",
+      "checked": "2026-12-27",
+      "lat": 40.82102,
+      "lon": -81.39774,
+      "label": "2121 George Halas Drive Northwest, Canton, OH"
     },
     {
       "id": "addr:carevet-of-chagrin-falls-chagrin-falls",
@@ -33518,6 +33638,18 @@
       "label": "1950 Gunbarrel Road, Chattanooga, TN"
     },
     {
+      "id": "addr:tennessee-aquarium-chattanooga",
+      "name": "Tennessee Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "$5 off adult and $3 off youth admission for active military and veterans with a military ID or DD214, applied to everyone in the paying party",
+      "source": "https://tnaqua.org/visit/faqs-policies/",
+      "quote": "Active Military/Veterans (must show military ID or DD214) First Responders (must show paystub/proof of employment) K-12 Educators, including certified Homeschool teachers (must show employee ID, paystub or certification) *The discount equals $5 off adult and $3 off youth admission",
+      "checked": "2026-12-27",
+      "lat": 35.05586,
+      "lon": -85.31102,
+      "label": "1 Broad Street, Chattanooga, TN"
+    },
+    {
       "osm": "w532071299",
       "name": "Cats on Commerce",
       "category": "Pets",
@@ -34742,6 +34874,18 @@
       "label": "3900 Arlington Highlands Blvd., Arlington, TX"
     },
     {
+      "id": "addr:national-medal-of-honor-museum-arlington",
+      "name": "National Medal of Honor Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free general admission for active military with a military ID, at the museum only",
+      "source": "https://mohmuseum.org/plan-your-visit/tickets-and-experiences",
+      "quote": "Active military discount Free general admission available at the Museum only with Military ID.",
+      "checked": "2026-12-27",
+      "lat": 32.75452,
+      "lon": -97.08457,
+      "label": "National Medal of Honor Museum, Arlington, TX"
+    },
+    {
       "id": "addr:peace-of-health-chiropractic-wellness-clinic-arlington",
       "name": "Peace of Health Chiropractic Wellness Clinic",
       "category": "Health",
@@ -35352,6 +35496,18 @@
       "lat": 32.78954,
       "lon": -96.7981,
       "label": "2301 Flora St, Dallas, TX"
+    },
+    {
+      "id": "addr:dallas-zoo-dallas",
+      "name": "Dallas Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "$2 off general admission for up to 2 adults and 2 children with a valid military ID, shown at the ticket booth (not valid July 1 to September 3)",
+      "source": "https://www.dallaszoo.com/plan-your-visit/buy-tickets/",
+      "quote": "$2.00 discount per general admission for up to 2 adults and 2 children with a valid military I.D. Please show your ID at the ticket booth to have the military discount applied to your tickets.",
+      "checked": "2026-12-27",
+      "lat": 32.73697,
+      "lon": -96.8145,
+      "label": "Dallas Zoo, Dallas, TX"
     },
     {
       "id": "addr:east-dallas-crossfit-dallas",
@@ -37802,6 +37958,18 @@
       "label": "301 Alamo Plaza, San Antonio, TX"
     },
     {
+      "id": "addr:magik-theatre-san-antonio",
+      "name": "Magik Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "Single tickets are $25 for military instead of $30 for adults (plus fees); the same price covers children, first responders, seniors, educators, and students",
+      "source": "https://www.magiktheatre.org/ticket-options/",
+      "quote": "Single Tickets $30: Adults (plus fees) $25: Children ages 2-17, Military, First Responders, Seniors (55+), Educators, and Students (plus fees)",
+      "checked": "2026-12-27",
+      "lat": 29.41954,
+      "lon": -98.48796,
+      "label": "South Alamo Street, San Antonio, TX"
+    },
+    {
       "id": "addr:mcnay-art-museum-san-antonio",
       "name": "McNay Art Museum",
       "category": "Theme Parks and Attractions",
@@ -38628,6 +38796,18 @@
       "lat": 41.32227,
       "lon": -111.86402,
       "label": "3567 Nordic Valley Way, Eden, UT"
+    },
+    {
+      "id": "addr:heber-valley-railroad-heber-city",
+      "name": "Heber Valley Railroad",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active duty military and card-carrying veterans ride the scenic trains free, immediate families are 50% off (call the ticket office for this special)",
+      "source": "https://www.hebertrain.com/",
+      "quote": "Active duty U.S. military and card-carrying U.S. military veterans ride free on all scenic trains (Provo Canyon Limited, Deer Creek Express, & Lakeside Limited). Immediate families are 50% off. Please call the ticket office for this special.",
+      "checked": "2026-12-27",
+      "lat": 40.50221,
+      "lon": -111.42452,
+      "label": "450 South 600 West, Heber City, UT"
     },
     {
       "id": "addr:heber-valley-thrift-christian-center-of-park-city-heber",
