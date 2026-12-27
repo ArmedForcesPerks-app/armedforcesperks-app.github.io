@@ -7094,6 +7094,18 @@
       "label": "1450 El Prado, San Diego, CA"
     },
     {
+      "id": "addr:san-diego-opera-san-diego-civic-theatre-san-diego",
+      "name": "San Diego Opera (San Diego Civic Theatre)",
+      "category": "Sports and Event Tickets",
+      "offer": "25% off individual opera tickets for active-duty, Reserve, and National Guard members with a valid military ID (two tickets per ID); call Patron Services",
+      "source": "https://www.sdopera.org/get-tickets/military-discounts",
+      "quote": "We’re proud to offer discounts to active-duty members of our Armed Forces, Reserve, and National Guard. Our military discount is 25% off individual opera tickets.",
+      "checked": "2026-12-27",
+      "lat": 32.71786,
+      "lon": -117.16209,
+      "label": "1100 Third Ave, San Diego, CA"
+    },
+    {
       "id": "addr:san-diego-whale-watch-san-diego",
       "name": "San Diego Whale Watch",
       "category": "Theme Parks and Attractions",
@@ -10632,6 +10644,30 @@
       "lat": 38.9307,
       "lon": -77.02354,
       "label": "3232 Georgia Ave NW, Washington, DC"
+    },
+    {
+      "id": "addr:shakespeare-theatre-company-harman-hall-washington",
+      "name": "Shakespeare Theatre Company (Harman Hall)",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off ticket prices for those serving in or retired from the military (also educators and first responders); show ID or proof of service when you pick up tickets",
+      "source": "https://shakespearetheatre.org/tickets-and-events/special-offers/discount-tickets",
+      "quote": "Educators, Military & First Responders 10% discount on ticket prices for current educators, those serving in or retired from the military, as well as EMS, police, and firefighters. I.D. or proof of service must be provided to pick up tickets.",
+      "checked": "2026-12-27",
+      "lat": 38.89728,
+      "lon": -77.02017,
+      "label": "610 F St NW, Washington, DC"
+    },
+    {
+      "id": "addr:shakespeare-theatre-company-klein-theatre-washington",
+      "name": "Shakespeare Theatre Company (Klein Theatre)",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off ticket prices for those serving in or retired from the military (also educators and first responders); show ID or proof of service when you pick up tickets",
+      "source": "https://shakespearetheatre.org/tickets-and-events/special-offers/discount-tickets",
+      "quote": "Educators, Military & First Responders 10% discount on ticket prices for current educators, those serving in or retired from the military, as well as EMS, police, and firefighters. I.D. or proof of service must be provided to pick up tickets.",
+      "checked": "2026-12-27",
+      "lat": 38.89548,
+      "lon": -77.02199,
+      "label": "450 7th St NW, Washington, DC"
     },
     {
       "id": "addr:studio-theatre-washington-1501",
@@ -19946,6 +19982,18 @@
       "label": "559 Washington St, Boston, MA"
     },
     {
+      "id": "addr:boston-ballet-citizens-opera-house-boston",
+      "name": "Boston Ballet (Citizens Opera House)",
+      "category": "Sports and Event Tickets",
+      "offer": "$30 off each ticket on select dates of all programs except The Nutcracker for military personnel and families; call the box office to order (617.695.6955)",
+      "source": "https://www.bostonballet.org/home/tickets-performances/frequently-asked-questions-boston-ballet-theater-policies/",
+      "quote": "Military personnel and families save $30 per ticket on select dates of all programs, except The Nutcracker . Please call the Box Office for more information and to order at 617.695.6955, Mon–Fri 10 am–4 pm.",
+      "checked": "2026-12-27",
+      "lat": 42.35381,
+      "lon": -71.06233,
+      "label": "539 Washington St, Boston, MA"
+    },
+    {
       "id": "addr:boston-childrens-museum-boston",
       "name": "Boston Children's Museum",
       "category": "Theme Parks and Attractions",
@@ -22214,6 +22262,18 @@
       "label": "2111 Emmons Road, Jackson, MI"
     },
     {
+      "id": "addr:kalamazoo-symphony-orchestra-miller-auditorium-kalamazo",
+      "name": "Kalamazoo Symphony Orchestra (Miller Auditorium)",
+      "category": "Sports and Event Tickets",
+      "offer": "12% off most Kalamazoo Symphony Orchestra concerts for active military personnel and veterans, online, by phone, or in person; ticket fees and exclusions apply",
+      "source": "https://kalamazoosymphony.com/concerts-events/ticket-offers/",
+      "quote": "For most KSO concerts, we offer a 12% discount to active military personnel and veterans. Tickets can be purchased online, by phone, or in person.",
+      "checked": "2026-12-27",
+      "lat": 42.2793,
+      "lon": -85.61565,
+      "label": "1341 Theatre Dr, Kalamazoo, MI"
+    },
+    {
       "osm": "n1722824935",
       "name": "Eric's Cycling & Fitness",
       "category": "Outdoors and Fitness",
@@ -23870,6 +23930,30 @@
       "label": "9020 Northwest Skyview Avenue, Kansas City, MO"
     },
     {
+      "id": "addr:kansas-city-repertory-theatre-copaken-stage-kansas-city",
+      "name": "Kansas City Repertory Theatre (Copaken Stage)",
+      "category": "Sports and Event Tickets",
+      "offer": "20% off single tickets to regular season shows, 10% off holiday shows, for military personnel, veterans, and their families; not for subscriptions; call the box office",
+      "source": "https://kcrep.org/discounts/",
+      "quote": "Military Discounts KCRep is proud to be a Blue Star Theatre, offering 20% off single tickets to regular season shows and 10% off holiday shows to military personnel, veterans, and their families",
+      "checked": "2026-12-27",
+      "lat": 39.09812,
+      "lon": -94.58243,
+      "label": "1 H&R Block Way, Kansas City, MO"
+    },
+    {
+      "id": "addr:kansas-city-repertory-theatre-spencer-theatre-kansas-ci",
+      "name": "Kansas City Repertory Theatre (Spencer Theatre)",
+      "category": "Sports and Event Tickets",
+      "offer": "20% off single tickets to regular season shows, 10% off holiday shows, for military personnel, veterans, and their families; not for subscriptions; call the box office",
+      "source": "https://kcrep.org/discounts/",
+      "quote": "Military Discounts KCRep is proud to be a Blue Star Theatre, offering 20% off single tickets to regular season shows and 10% off holiday shows to military personnel, veterans, and their families",
+      "checked": "2026-12-27",
+      "lat": 39.03752,
+      "lon": -94.57977,
+      "label": "4949 Cherry St, Kansas City, MO"
+    },
+    {
       "id": "addr:kauffman-center-for-the-performing-arts-kansas-city",
       "name": "Kauffman Center for the Performing Arts",
       "category": "Sports and Event Tickets",
@@ -23879,6 +23963,30 @@
       "checked": "2026-12-27",
       "lat": 39.0946,
       "lon": -94.58859,
+      "label": "1601 Broadway Blvd, Kansas City, MO"
+    },
+    {
+      "id": "addr:kc-ballet-todd-bolender-center-kansas-city",
+      "name": "KC Ballet (Todd Bolender Center)",
+      "category": "Sports and Event Tickets",
+      "offer": "Up to 20% off single tickets for active and retired military; not valid online, call the Ticket Office at 816.931.8993; prices may change and some restrictions apply",
+      "source": "https://kcballet.org/faqs/?category=ticketing",
+      "quote": "Active and retired military personnel receive a discount up to 20% off single ticket prices. Prices are subject to change, and some restrictions apply. Not valid online. Call the Ticket Office at 816.931.8993 for more information.",
+      "checked": "2026-12-27",
+      "lat": 39.08347,
+      "lon": -94.59075,
+      "label": "500 W Pershing Rd, Kansas City, MO"
+    },
+    {
+      "id": "addr:lyric-opera-of-kansas-city-kauffman-center-kansas-city",
+      "name": "Lyric Opera of Kansas City (Kauffman Center)",
+      "category": "Sports and Event Tickets",
+      "offer": "20% off mainstage tickets (not season tickets, four per transaction) for current and retired military; show military ID at pickup; reserve by phone or at the box office",
+      "source": "https://kcopera.org/group-sales-and-discounts/",
+      "quote": "Current and retired military members can utilize a 20% ticket discount for mainstage performances, not valid on season tickets. Additional discount details: Patrons using this discount must present a valid military ID upon ticket pick-up.",
+      "checked": "2026-12-27",
+      "lat": 39.09416,
+      "lon": -94.58769,
       "label": "1601 Broadway Blvd, Kansas City, MO"
     },
     {
@@ -33878,6 +33986,18 @@
       "label": "700 Arch Street, Pittsburgh, PA"
     },
     {
+      "id": "addr:pittsburgh-opera-theater-square-box-office-pittsburgh",
+      "name": "Pittsburgh Opera (Theater Square Box Office)",
+      "category": "Sports and Event Tickets",
+      "offer": "20% off all Pittsburgh Opera productions for active duty and retired military; code POMILITARY online, at the box office, or by phone; show military ID at will call",
+      "source": "https://pittsburghopera.org/tickets/promotions-and-discounts/",
+      "quote": "Military Discount Active duty and retired military are eligible for 20% off tickets to all Pittsburgh Opera productions. These tickets are available online with the promo code POMILITARY , at the Box Office, or by calling 412-456-6666.",
+      "checked": "2026-12-27",
+      "lat": 40.44311,
+      "lon": -80.00097,
+      "label": "665 Penn Ave, Pittsburgh, PA"
+    },
+    {
       "id": "addr:pittsburgh-public-theater-pittsburgh",
       "name": "Pittsburgh Public Theater",
       "category": "Sports and Event Tickets",
@@ -39254,6 +39374,30 @@
       "label": "1612 Austin St, Houston, TX"
     },
     {
+      "id": "addr:main-street-theater-match-houston",
+      "name": "Main Street Theater (MATCH)",
+      "category": "Sports and Event Tickets",
+      "offer": "Special discounts (ask for the amount) on MainStage and Theater for Youth tickets for military personnel and immediate families; code BLUESTAR online or call",
+      "source": "https://mainstreettheater.com/blue-star",
+      "quote": "Main Street Theater offers special discounts* on MainStage and Theater for Youth performance tickets to military personnel and their immediate families.",
+      "checked": "2026-12-27",
+      "lat": 29.74035,
+      "lon": -95.37815,
+      "label": "3400 Main St, Houston, TX"
+    },
+    {
+      "id": "addr:main-street-theater-rice-village-houston",
+      "name": "Main Street Theater (Rice Village)",
+      "category": "Sports and Event Tickets",
+      "offer": "Special discounts (ask for the amount) on MainStage and Theater for Youth tickets for military personnel and immediate families; code BLUESTAR online or call",
+      "source": "https://mainstreettheater.com/blue-star",
+      "quote": "Main Street Theater offers special discounts* on MainStage and Theater for Youth performance tickets to military personnel and their immediate families.",
+      "checked": "2026-12-27",
+      "lat": 29.71671,
+      "lon": -95.4174,
+      "label": "2540 Times Blvd, Houston, TX"
+    },
+    {
       "id": "addr:mango-massage-wellness-and-training-houston",
       "name": "Mango Massage Wellness & Training",
       "category": "Personal Care",
@@ -39948,6 +40092,18 @@
       "lat": 29.60551,
       "lon": -95.52702,
       "label": "1522 Texas Parkway, Missouri City, TX"
+    },
+    {
+      "id": "addr:woodforest-wellness-sanctuary-and-spa-montgomery-tx-mon",
+      "name": "Woodforest Wellness Sanctuary & Spa (Montgomery, TX)",
+      "category": "Personal Care",
+      "offer": "10% off all services for veterans, active-duty personnel, law enforcement, firefighters, first responders, and educators; not valid with other offers",
+      "source": "https://www.woodforestwellnesssanctuaryandspa.com/our-massage-services",
+      "quote": "10% Off Discount for Individuals in Public Service Including Veterans, Active-Duty Personnel, Law Enforcement, Firefighters, First Responders, and Educators. 10% Off for All Services",
+      "checked": "2026-12-27",
+      "lat": 30.28337,
+      "lon": -95.56819,
+      "label": "900 New Day Avenue, Montgomery, TX"
     },
     {
       "id": "addr:ninja-nation-murphy",
@@ -45816,6 +45972,18 @@
       "lat": 47.62614,
       "lon": -122.33829,
       "label": "860 Terry Ave N, Seattle, WA"
+    },
+    {
+      "id": "addr:pacific-northwest-ballet-phelps-center-box-office-seatt",
+      "name": "Pacific Northwest Ballet (Phelps Center box office)",
+      "category": "Sports and Event Tickets",
+      "offer": "Half-price day-of-show rush tickets for government and military guests (not The Nutcracker or special events); buy by phone or at the box office with a valid ID",
+      "source": "https://pnb.org/?p=4539",
+      "quote": "Government/Military Tickets can be purchased by calling 206-441-2424 or visiting the Phelps Center or McCaw Hall Box Office. Rush tickets can only be purchased on the day of the show you are attending (excluding George Balanchine’s The Nutcracker® and special events).",
+      "checked": "2026-12-27",
+      "lat": 47.62451,
+      "lon": -122.3514,
+      "label": "301 Mercer St, Seattle, WA"
     },
     {
       "osm": "n2327723388",
