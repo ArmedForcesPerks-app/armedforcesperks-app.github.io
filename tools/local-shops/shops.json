@@ -278,6 +278,18 @@
       "label": "2435 Kaanapali Parkway, Lahaina, HI"
     },
     {
+      "id": "addr:teralani-maui-boat-tours-lahaina",
+      "name": "Teralani Maui Boat Tours",
+      "category": "Theme Parks and Attractions",
+      "offer": "15% off for active-duty military and veterans on Teralani boat tours from Ka'anapali Beach on Maui, Hawaii (Hawaii residents get the same 15%)",
+      "source": "https://teralani.com/all-tours/",
+      "quote": "Yes, we offer 15% off for active-duty military, veterans and kama'aina (Hawaii residents).",
+      "checked": "2026-12-27",
+      "lat": 20.92379,
+      "lon": -156.69293,
+      "label": "2525 Kaanapali Parkway, Lahaina, HI"
+    },
+    {
       "id": "addr:maui-ocean-center-wailuku",
       "name": "Maui Ocean Center",
       "category": "Theme Parks and Attractions",
@@ -336,6 +348,18 @@
       "lat": 21.39391,
       "lon": -157.74153,
       "label": "602 Kailua Road, Kailua, HI"
+    },
+    {
+      "id": "addr:hawaii-healing-arts-college-and-massage-professionals-k",
+      "name": "Hawaii Healing Arts College & Massage Professionals",
+      "category": "Personal Care",
+      "offer": "Military discounts available with licensed massage therapists only (ask for the amount)",
+      "source": "https://www.hhacdirect.com/kailuaclinic",
+      "quote": "Military Discounts Available with Licensed Massage Therapists Only",
+      "checked": "2026-12-27",
+      "lat": 21.39647,
+      "lon": -157.74341,
+      "label": "407 Uluniu Street, Kailua, HI"
     },
     {
       "osm": "n4234911889",
@@ -600,6 +624,18 @@
       "lat": 21.33528,
       "lon": -157.91068,
       "label": "3159 A Koapaka St, Honolulu, HI"
+    },
+    {
+      "id": "addr:hanauma-bay-nature-preserve-honolulu",
+      "name": "Hanauma Bay Nature Preserve",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free entry for active duty U.S. military servicemembers and their dependents with an active duty military ID and a reservation",
+      "source": "https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/",
+      "quote": "However, active duty U.S. military servicemembers and their dependents get free entry with their respective “active duty” military identification and reservations.",
+      "checked": "2026-12-27",
+      "lat": 21.27667,
+      "lon": -157.68665,
+      "label": "8102 Kalanianaole Hwy, Honolulu, HI"
     },
     {
       "osm": "n14054821827",
@@ -1164,6 +1200,18 @@
       "lat": 34.71136,
       "lon": -86.65461,
       "label": "1 Tranquility Base, Huntsville, AL"
+    },
+    {
+      "id": "addr:u-s-veterans-memorial-museum-huntsville",
+      "name": "U.S. Veterans Memorial Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active duty military in uniform",
+      "source": "https://www.memorialmuseum.org/",
+      "quote": "Admission Rates Adults: $5.00 Seniors (65+): $4.00 Students (18 & under): $3.00 Free for Active Duty Military in uniform.",
+      "checked": "2026-12-27",
+      "lat": 34.68992,
+      "lon": -86.58298,
+      "label": "2060-A Airport Road SW, Huntsville, AL"
     },
     {
       "id": "addr:crossfit-oddity-madison",
@@ -3002,6 +3050,18 @@
       "label": "501 E Toughnut Street, Tombstone, AZ"
     },
     {
+      "id": "addr:520-boxing-tucson",
+      "name": "520 Boxing",
+      "category": "Outdoors and Fitness",
+      "offer": "A military discount (ask for the amount), also for first responders and law enforcement",
+      "source": "https://www.520boxing.com/services",
+      "quote": "Ask us about our first responder , military or law enforcement discount",
+      "checked": "2026-12-27",
+      "lat": 32.26479,
+      "lon": -110.97393,
+      "label": "184 W Fort Lowell Rd, Tucson, AZ"
+    },
+    {
       "id": "addr:arizona-sonora-desert-museum-tucson",
       "name": "Arizona-Sonora Desert Museum",
       "category": "Theme Parks and Attractions",
@@ -3398,6 +3458,18 @@
       "label": "3939 S Ave 3 E, Yuma, AZ"
     },
     {
+      "id": "addr:berkeley-acupuncture-project-of-california-albany",
+      "name": "Berkeley Acupuncture Project of California",
+      "category": "Health",
+      "offer": "In-person acupuncture for $20 for veterans and active military, first-time, and return visits (note Veteran or Active Military when booking)",
+      "source": "https://bapnap.janeapp.com/",
+      "quote": "Veterans and Active Military Discount We offer a lowered rate of $20 for first time and return visits of in-person acupuncture for veterans and active military.",
+      "checked": "2026-12-27",
+      "lat": 37.89055,
+      "lon": -122.29499,
+      "label": "1229 Solano Ave, Albany, CA"
+    },
+    {
       "id": "addr:tucker-tire-aliso-viejo",
       "name": "Tucker Tire",
       "category": "Auto",
@@ -3432,6 +3504,18 @@
       "lat": 33.85039,
       "lon": -117.85229,
       "label": "3200 E Carpenter Ave, Anaheim, CA"
+    },
+    {
+      "id": "addr:chance-theater-anaheim",
+      "name": "Chance Theater",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off tickets to Main Series, Holiday Series, and TYA Family Series productions for active or retired military personnel",
+      "source": "https://chancetheater.com/tickets/blue-star-theatres",
+      "quote": "10% off tickets to Main Series, Holiday Series, and TYA Family Series Productions to any active or retired military personnel.",
+      "checked": "2026-12-27",
+      "lat": 33.85963,
+      "lon": -117.79217,
+      "label": "5522 E La Palma Ave, Anaheim, CA"
     },
     {
       "id": "addr:victor-valley-museum-apple-valley",
@@ -3480,6 +3564,18 @@
       "lat": 37.36834,
       "lon": -120.58537,
       "label": "5050 N Santa Fe Ave, Atwater, CA"
+    },
+    {
+      "id": "addr:evolve-performance-and-wellness-auburn",
+      "name": "Evolve Performance & Wellness",
+      "category": "Health",
+      "offer": "15% off chiropractic visits for active military and veterans (not NormaTec visits)",
+      "source": "https://evolveperformwell.janeapp.com/",
+      "quote": "We do offer a 15% off military discount for active military and veterans for Chiropractic visits (there is no discount for NormaTec visits).",
+      "checked": "2026-12-27",
+      "lat": 38.90236,
+      "lon": -121.08316,
+      "label": "11521 Blocker Dr, Auburn, CA"
     },
     {
       "id": "addr:style-nails-and-spa-auburn",
@@ -4320,6 +4416,18 @@
       "lat": 36.87215,
       "lon": -119.7622,
       "label": "1144 East Champlain Drive, Fresno, CA"
+    },
+    {
+      "id": "addr:fresno-chaffee-zoo-fresno",
+      "name": "Fresno Chaffee Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "50% off general admission for up to two guests for active-duty military members (Ticket Booth or Membership Center only)",
+      "source": "https://fcz.org/plan-your-visit/?tab=admission",
+      "quote": "Fresno Chaffee Zoo does offer a military discount on general admission for active-duty military members. The discount is 50% off for up to two guests.",
+      "checked": "2026-12-27",
+      "lat": 36.75032,
+      "lon": -119.82086,
+      "label": "894 West Belmont Avenue, Fresno, CA"
     },
     {
       "id": "addr:milan-institute-student-salon-and-spa-fresno",
@@ -5390,6 +5498,18 @@
       "label": "1906 Oceanside Blvd, Oceanside, CA"
     },
     {
+      "id": "addr:streelman-dds-oceanside",
+      "name": "Streelman DDS",
+      "category": "Health",
+      "offer": "15% off major dental treatments for dependents of active duty personnel",
+      "source": "https://www.streelmandds.com/military/",
+      "quote": "Active Duty Dependent Discounts Dependents of active duty personnel receive a 15 percent discount on major dental treatments.",
+      "checked": "2026-12-27",
+      "lat": 33.1899,
+      "lon": -117.32823,
+      "label": "2123 S El Camino Real, Oceanside, CA"
+    },
+    {
       "id": "addr:the-oceanside-gym",
       "name": "The Oceanside Gym",
       "category": "Outdoors and Fitness",
@@ -5906,6 +6026,42 @@
       "label": "85 Via Pico Plaza, San Clemente, CA"
     },
     {
+      "id": "addr:action-sports-rentals-at-catamaran-resort-hotel-and-spa",
+      "name": "Action Sports Rentals at Catamaran Resort Hotel & Spa",
+      "category": "Travel",
+      "offer": "10% off bare boat rentals (not charters) for military and veterans with a valid military ID or VA card shown at check-in",
+      "source": "https://www.actionsportrentals.com/faq/",
+      "quote": "Yes, to receive a 10% Military discount a Valid Military ID Must be presented at the time you check in to the rental.",
+      "checked": "2026-12-27",
+      "lat": 32.78952,
+      "lon": -117.25326,
+      "label": "3981 Mission Blvd, San Diego, CA"
+    },
+    {
+      "id": "addr:action-sports-rentals-at-paradise-point-resort-san-dieg",
+      "name": "Action Sports Rentals at Paradise Point Resort",
+      "category": "Travel",
+      "offer": "10% off bare boat rentals (not charters) for military and veterans with a valid military ID or VA card shown at check-in",
+      "source": "https://www.actionsportrentals.com/faq/",
+      "quote": "Yes, to receive a 10% Military discount a Valid Military ID Must be presented at the time you check in to the rental.",
+      "checked": "2026-12-27",
+      "lat": 32.77487,
+      "lon": -117.23569,
+      "label": "1404 W Vacation Way, San Diego, CA"
+    },
+    {
+      "id": "addr:action-sports-rentals-at-san-diego-mission-bay-resort-s",
+      "name": "Action Sports Rentals at San Diego Mission Bay Resort",
+      "category": "Travel",
+      "offer": "10% off bare boat rentals (not charters) for military and veterans with a valid military ID or VA card shown at check-in",
+      "source": "https://www.actionsportrentals.com/faq/",
+      "quote": "Yes, to receive a 10% Military discount a Valid Military ID Must be presented at the time you check in to the rental.",
+      "checked": "2026-12-27",
+      "lat": 32.77766,
+      "lon": -117.20957,
+      "label": "1775 E Mission Bay Drive, San Diego, CA"
+    },
+    {
       "id": "addr:aloha-wellness-and-movement-san-diego",
       "name": "Aloha Wellness & Movement",
       "category": "Personal Care",
@@ -6170,6 +6326,18 @@
       "label": "4867 Cass Street, San Diego, CA"
     },
     {
+      "id": "addr:grit-gymnastics-san-diego",
+      "name": "GRIT Gymnastics",
+      "category": "Outdoors and Fitness",
+      "offer": "5% military discount (a 10% discount for a second sibling is also listed)",
+      "source": "https://www.gritgymnasticsclub.com/tuition-pricing",
+      "quote": "We offer a 5% military discount and a 10% sibling discount on the second sibling.",
+      "checked": "2026-12-27",
+      "lat": 32.83275,
+      "lon": -117.15722,
+      "label": "7532 Clairemont Mesa Blvd, San Diego, CA"
+    },
+    {
       "id": "addr:gyminny-kids-san-diego",
       "name": "Gyminny Kids",
       "category": "Child Care and Family",
@@ -6288,6 +6456,18 @@
       "lat": 32.89594,
       "lon": -117.12028,
       "label": "9474 Kearny Villa Rd, San Diego, CA"
+    },
+    {
+      "id": "addr:maritime-museum-of-san-diego-san-diego",
+      "name": "Maritime Museum of San Diego",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission for $20 at walk-up prices instead of $28 for adults ($21.69 online)",
+      "source": "https://sdmaritime.org/visit/general-admission/",
+      "quote": "Adults $28 walk-up • $30.36 online Military & Senior (62+) $20 walk-up • $21.69 online Youth (6–17) $15 walk-up • $16.34 online",
+      "checked": "2026-12-27",
+      "lat": 32.72746,
+      "lon": -117.18009,
+      "label": "1492 N Harbor Dr, San Diego, CA"
     },
     {
       "id": "addr:massage-extraordinaire-san-diego",
@@ -6564,6 +6744,18 @@
       "lat": 32.72752,
       "lon": -117.15351,
       "label": "2080 Pan American Plaza, San Diego, CA"
+    },
+    {
+      "id": "addr:san-diego-divers-san-diego",
+      "name": "San Diego Divers",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discounts and other incentives on purchases (ask for the amount)",
+      "source": "https://sandiegodivers.com/faq",
+      "quote": "We also offer Military discounts and other incentives for purchases.",
+      "checked": "2026-12-27",
+      "lat": 32.91407,
+      "lon": -117.23346,
+      "label": "11675 Sorrento Valley Rd, San Diego, CA"
     },
     {
       "id": "addr:san-diego-model-railroad-museum-san-diego",
@@ -6984,6 +7176,18 @@
       "lat": 37.8086628,
       "lon": -122.409827,
       "label": "Pier 39, San Francisco, CA"
+    },
+    {
+      "id": "addr:oracle-park-daily-public-tour-san-francisco",
+      "name": "Oracle Park Daily Public Tour",
+      "category": "Theme Parks and Attractions",
+      "offer": "Daily public tour tickets for $34 instead of $39 for active US military with a valid ID",
+      "source": "https://www.mlb.com/giants/ballpark/tours/daily-public",
+      "quote": "Tour Prices Adults: $39.00 Seniors (55 & over): $34.00 Kids (3-12): $31.50 Active US Military (with valid ID): $34.00 36 months and under: FREE ** Prices do not include service fees.",
+      "checked": "2026-12-27",
+      "lat": 37.77931,
+      "lon": -122.38997,
+      "label": "24 Willie Mays Plaza, San Francisco, CA"
     },
     {
       "id": "addr:padis-jewelry-san-francisco",
@@ -8042,6 +8246,18 @@
       "label": "30 W Dale St, Colorado Springs, CO"
     },
     {
+      "id": "addr:colorado-springs-philharmonic-colorado-springs",
+      "name": "Colorado Springs Philharmonic",
+      "category": "Sports and Event Tickets",
+      "offer": "Discounted tickets for members of the military with a military ID at the box office (ask for the amount)",
+      "source": "https://csphilharmonic.org/frequentlyaskedquestions",
+      "quote": "Military and Student Tickets We do offer discounted tickets for members of the military and students. To purchase the discounted tickets, please visit the box office with your military or student ID.",
+      "checked": "2026-12-27",
+      "lat": 38.83201,
+      "lon": -104.82538,
+      "label": "190 South Cascade Avenue, Colorado Springs, CO"
+    },
+    {
       "id": "addr:crossfire-thrift-store-colorado-springs",
       "name": "Crossfire Thrift Store",
       "category": "Retail",
@@ -8762,6 +8978,18 @@
       "label": "2121 Children's Museum Drive, Denver, CO"
     },
     {
+      "id": "addr:colorado-symphony-denver",
+      "name": "Colorado Symphony",
+      "category": "Sports and Event Tickets",
+      "offer": "Active military: up to 2 tickets at $5 each and up to 4 at 20% off per concert; veterans: up to 4 tickets at 20% off (military ID or proof of service)",
+      "source": "https://coloradosymphony.org/Tickets/Military-Discount",
+      "quote": "Active military personnel and active Guard and Reserve with a military ID can purchase up to two (2) tickets at $5 each and up to four (4) tickets at 20% o­ff the regular price, per concert title.",
+      "checked": "2026-12-27",
+      "lat": 39.74532,
+      "lon": -104.99728,
+      "label": "1000 14th Street, Denver, CO"
+    },
+    {
       "id": "addr:denver-art-museum-denver",
       "name": "Denver Art Museum",
       "category": "Theme Parks and Attractions",
@@ -8820,6 +9048,18 @@
       "lat": 39.74083,
       "lon": -105.0158,
       "label": "1338 1st St, Denver, CO"
+    },
+    {
+      "id": "addr:naosu-sauna-denver",
+      "name": "NAOSU Sauna",
+      "category": "Personal Care",
+      "offer": "Special rate on unlimited memberships for active military, veterans, healthcare workers, educators, and first responders (ask for the amount; verification required)",
+      "source": "https://www.naosusauna.com/",
+      "quote": "Active military, veterans, healthcare workers, educators, and first responders receive a special rate on our Unlimited Membership.",
+      "checked": "2026-12-27",
+      "lat": 39.76369,
+      "lon": -104.97881,
+      "label": "3145 Larimer Street, Denver, CO"
     },
     {
       "osm": "w1122786749",
@@ -8942,6 +9182,18 @@
       "label": "700 North Summit Blvd, Frisco, CO"
     },
     {
+      "id": "addr:granby-ranch-granby",
+      "name": "Granby Ranch",
+      "category": "Outdoors and Fitness",
+      "offer": "A free winter season pass (Patriot Pass) for active-duty military and 20% off day lift tickets for veterans and retired military",
+      "source": "https://granbyranch.com/tickets-passes",
+      "quote": "we are proud offer our Patriot Pass — a complimentary winter season pass for active-duty military personnel. For retired military and veterans, we offer 20% off of day lift tickets.",
+      "checked": "2026-12-27",
+      "lat": 40.04465,
+      "lon": -105.90636,
+      "label": "1000 Village Rd, Granby, CO"
+    },
+    {
       "id": "addr:altitude-animal-hospital-highlands-ranch",
       "name": "Altitude Animal Hospital",
       "category": "Pets",
@@ -8976,6 +9228,18 @@
       "lat": 39.71029,
       "lon": -105.07676,
       "label": "340 S Teller St, Lakewood, CO"
+    },
+    {
+      "id": "addr:sundance-window-tinting-lakewood",
+      "name": "SunDance Window Tinting",
+      "category": "Auto",
+      "offer": "10% off your total cost with a military ID (police and hospital badges too)",
+      "source": "https://www.sundancewindowtinting.com/discount-coupons",
+      "quote": "If you bring in a military ID, Police badge, or hospital badge, we will give you 10% off your total cost!",
+      "checked": "2026-12-27",
+      "lat": 39.74164,
+      "lon": -105.07575,
+      "label": "7120 West 16th Avenue, Lakewood, CO"
     },
     {
       "id": "addr:littleton-massage-and-sports-recovery-littleton",
@@ -9782,6 +10046,18 @@
       "label": "201 East Capitol Street SE, Washington, DC"
     },
     {
+      "id": "addr:fords-theatre-washington",
+      "name": "Ford's Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "50% off Ford's Theatre mainstage tickets for U.S. military personnel and veterans in Washington, DC",
+      "source": "https://fords.org/discounts/",
+      "quote": "Military Discount Save 50% on Tickets Are you U.S. military personnel or a veteran?",
+      "checked": "2026-12-27",
+      "lat": 38.8963,
+      "lon": -77.02591,
+      "label": "511 10th St NW, Washington, DC"
+    },
+    {
       "id": "addr:hillwood-estate-museum-and-gardens-museum-shop-washingt",
       "name": "Hillwood Estate, Museum & Gardens museum shop",
       "category": "Retail",
@@ -9852,6 +10128,18 @@
       "lat": 38.90042,
       "lon": -77.02884,
       "label": "1250 New York Ave NW, Washington, DC"
+    },
+    {
+      "id": "addr:salsa-with-silvia-washington",
+      "name": "Salsa With Silvia",
+      "category": "Entertainment",
+      "offer": "15% off group dance classes for military personnel",
+      "source": "https://salsawithsilvia.com/pricing/",
+      "quote": "A 15% discount on group classes is available for military personnel.",
+      "checked": "2026-12-27",
+      "lat": 38.9307,
+      "lon": -77.02354,
+      "label": "3232 Georgia Ave NW, Washington, DC"
     },
     {
       "id": "addr:studio-theatre-washington-1501",
@@ -10562,6 +10850,18 @@
       "label": "152 Miracle Strip Pkwy SE, Fort Walton Beach, FL"
     },
     {
+      "id": "addr:crossfit-fort-walton-beach-fort-walton-beach",
+      "name": "CrossFit Fort Walton Beach",
+      "category": "Outdoors and Fitness",
+      "offer": "Monthly unlimited membership for $165 instead of $175 for military and first responders",
+      "source": "https://crossfit-fwb.com/",
+      "quote": "Unlimited memberships are $175 per month, with discounted unlimited memberships of $165 per month for military and first responders.",
+      "checked": "2026-12-27",
+      "lat": 30.43857,
+      "lon": -86.63879,
+      "label": "726 Beal Pkwy NW, Fort Walton Beach, FL"
+    },
+    {
       "id": "addr:fubar-pizza-bar-fort-walton-beach",
       "name": "FUBAR Pizza Bar",
       "category": "Food and Restaurants",
@@ -10608,6 +10908,18 @@
       "lat": 30.41326,
       "lon": -86.61658,
       "label": "29 Jet Drive, Fort Walton Beach, FL"
+    },
+    {
+      "id": "addr:navarre-dolphin-cruise-fort-walton-beach",
+      "name": "Navarre Dolphin Cruise",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% military discount at check-in with valid ID",
+      "source": "https://navarredolphincruise.com/",
+      "quote": "Yes – We offer a 10% Military Discount at check-in with valid ID.",
+      "checked": "2026-12-27",
+      "lat": 30.40402,
+      "lon": -86.61282,
+      "label": "12 Miracle Strip Pkwy SW, Fort Walton Beach, FL"
     },
     {
       "id": "addr:neese-automotive-and-diesel-repair-fort-walton-beach",
@@ -11244,6 +11556,18 @@
       "lat": 24.56106,
       "lon": -81.80141,
       "label": "201 William St, Key West, FL"
+    },
+    {
+      "id": "addr:wild-bill-charters-key-west",
+      "name": "Wild Bill Charters",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off all charters for active U.S. military (mention the website when booking)",
+      "source": "https://wildbillkeywest.com/military-discount/",
+      "quote": "Receive 10% off all charters for all active U.S. military",
+      "checked": "2026-12-27",
+      "lat": 24.55947,
+      "lon": -81.78466,
+      "label": "1801 N Roosevelt Blvd, Key West, FL"
     },
     {
       "id": "addr:fun-spot-america-kissimmee",
@@ -11954,6 +12278,18 @@
       "label": "777 E Princeton Street, Orlando, FL"
     },
     {
+      "id": "addr:orlando-shakespeare-theater-orlando",
+      "name": "Orlando Shakespeare Theater",
+      "category": "Sports and Event Tickets",
+      "offer": "$10 off each ticket (the qualifying person plus one guest) for active and retired military, National Guard, and Reservists",
+      "source": "https://www.orlandoshakes.org/visit-us/ticket-discounts/",
+      "quote": "Military Discount: We offer a $10 discount for all active and retired military, National Guard, or Reservists plus one guest.",
+      "checked": "2026-12-27",
+      "lat": 28.57373,
+      "lon": -81.36747,
+      "label": "812 East Rollins Street, Orlando, FL"
+    },
+    {
       "id": "addr:ripleys-believe-it-or-not-orlando-orlando",
       "name": "Ripley's Believe It or Not! Orlando",
       "category": "Theme Parks and Attractions",
@@ -12240,6 +12576,18 @@
       "lat": 30.52516,
       "lon": -87.21067,
       "label": "8930 North Davis Highway, Pensacola, FL"
+    },
+    {
+      "id": "addr:mbt-divers-pensacola",
+      "name": "MBT Divers",
+      "category": "Outdoors and Fitness",
+      "offer": "Open Water Diver course for $359 instead of $389 for active and retired military",
+      "source": "https://mbtdivers.com/prices",
+      "quote": "Open Water Diver $389.00 Your first step into SCUBA! This class teaches you all the necessary academics and skills to conduct open water dives. This course is the first step to start exploring the underwater world or even in your backyard. Military Discount Open Water Diver $359.00",
+      "checked": "2026-12-27",
+      "lat": 30.38972,
+      "lon": -87.27,
+      "label": "3920 Barrancas Avenue, Pensacola, FL"
     },
     {
       "id": "addr:medical-massage-pensacola-pensacola",
@@ -12770,6 +13118,18 @@
       "label": "2808 34th Street North, St. Petersburg, FL"
     },
     {
+      "id": "addr:twin-brooks-golf-course-st-petersburg",
+      "name": "Twin Brooks Golf Course",
+      "category": "Outdoors and Fitness",
+      "offer": "$5 off the regular posted greens fee on Fridays for active duty and retired military, veterans, National Guard, and reservists with proof of service",
+      "source": "https://golfstpete.com/rates/",
+      "quote": "Twin Brooks : $5 off the regular posted greens fee on Fridays for active duty and retired military, veterans, National Guard, and reservists with proof of U.S. military service.",
+      "checked": "2026-12-27",
+      "lat": 27.82917,
+      "lon": -82.6159,
+      "label": "875 62nd Ave NE, St. Petersburg, FL"
+    },
+    {
       "id": "addr:kyras-solo-hair-studio-stuart",
       "name": "Kyra's Solo Hair Studio",
       "category": "Personal Care",
@@ -13260,6 +13620,18 @@
       "lat": 34.03492,
       "lon": -84.6794,
       "label": "3335 Cobb Pkwy N, Acworth, GA"
+    },
+    {
+      "id": "addr:albany-area-ymca-albany",
+      "name": "Albany Area YMCA",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off membership for military, first responders, medical workers, educators, school employees, and college students (Community Heroes discount, bring ID)",
+      "source": "https://albany.recliquecore.com/memberships-2",
+      "quote": "Community Heroes and College Students Military | First Responders | Medical Workers | Educators | School System Employees | College Students (Please bring ID to verify eligibility) 15%",
+      "checked": "2026-12-27",
+      "lat": 31.58138,
+      "lon": -84.19064,
+      "label": "1701 Gillionville Road, Albany, GA"
     },
     {
       "osm": "w964332460",
@@ -13862,6 +14234,18 @@
       "label": "8186 Veterans Parkway, Columbus, GA"
     },
     {
+      "id": "addr:novo-fitness-studio-columbus",
+      "name": "Novo Fitness Studio",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off for military (also healthcare workers, first responders, students, and teachers)",
+      "source": "https://www.novofitnessstudio.com/specials/",
+      "quote": "That’s why we’re proud to offer a 15% discount to our Military, Healthcare, First Responders, Students, and Teachers .",
+      "checked": "2026-12-27",
+      "lat": 32.56677,
+      "lon": -84.93447,
+      "label": "8186 Veterans Pkwy, Columbus, GA"
+    },
+    {
       "id": "addr:river-flow-yoga-and-wellness-columbus",
       "name": "River Flow Yoga and Wellness",
       "category": "Outdoors and Fitness",
@@ -13968,6 +14352,30 @@
       "lat": 34.41824,
       "lon": -84.11263,
       "label": "Dawsonville, GA"
+    },
+    {
+      "id": "addr:champs-tire-and-service-flakes-mill-road-decatur",
+      "name": "Champs Tire and Service (Flakes Mill Road)",
+      "category": "Auto",
+      "offer": "Military discount of up to $100 off for active-duty military members and veterans",
+      "source": "https://www.champstireandservicega.com/specials/",
+      "quote": "Military Discount up to $100 off",
+      "checked": "2026-12-27",
+      "lat": 33.68019,
+      "lon": -84.23045,
+      "label": "3626 Flakes Mill Rd, Decatur, GA"
+    },
+    {
+      "id": "addr:champs-tire-and-service-s-hairston-road-decatur",
+      "name": "Champs Tire and Service (S Hairston Road)",
+      "category": "Auto",
+      "offer": "Military discount of up to $100 off for active-duty military members and veterans",
+      "source": "https://www.champstireandservicega.com/specials/",
+      "quote": "Military Discount up to $100 off",
+      "checked": "2026-12-27",
+      "lat": 33.71863,
+      "lon": -84.21197,
+      "label": "2530 S Hairston Rd, Decatur, GA"
     },
     {
       "id": "addr:vista-yoga-decatur",
@@ -14136,6 +14544,18 @@
       "lat": 30.67737,
       "lon": -83.20423,
       "label": "5366 Golf Drive, Lake Park, GA"
+    },
+    {
+      "id": "addr:aurora-theatre-lawrenceville",
+      "name": "Aurora Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "Military season passes at the educator rate and $10 off the Playhouse Tix punch pass for active military personnel and their immediate families",
+      "source": "https://www.auroratheatre.com/about/blue-star-theatres/",
+      "quote": "Military Season Pass. The same offer as our Educator Pass, the Military Season Pass gives you the opportunity to purchase any Season Ticket Pass at the educator rate with the exception of Saturday night. Save $10 on Playhouse Tix Pass.",
+      "checked": "2026-12-27",
+      "lat": 33.95733,
+      "lon": -83.9872,
+      "label": "128 East Pike Street, Lawrenceville, GA"
     },
     {
       "id": "addr:furkids-thrift-stores-lawrenceville",
@@ -14966,6 +15386,18 @@
       "label": "4700 Grand Avenue, Des Moines, IA"
     },
     {
+      "id": "addr:greater-des-moines-botanical-garden-des-moines",
+      "name": "Greater Des Moines Botanical Garden",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active and retired military pay $13 instead of the $14 adult admission",
+      "source": "https://dmbotanicalgarden.com/tickets-and-hours/",
+      "quote": "Adults | $14 Active/Retired Military | $13 Children up to 2",
+      "checked": "2026-12-27",
+      "lat": 41.59571,
+      "lon": -93.61549,
+      "label": "909 Robert D. Ray Drive, Des Moines, IA"
+    },
+    {
       "id": "addr:adams-door-grimes",
       "name": "Adams Door",
       "category": "Home",
@@ -15086,6 +15518,18 @@
       "label": "5513 Mills Civic Parkway, West Des Moines, IA"
     },
     {
+      "id": "addr:bogus-basin-mountain-recreation-area-boise",
+      "name": "Bogus Basin Mountain Recreation Area",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off lift tickets in winter and summer for military cardholders, plus discounted season passes",
+      "source": "https://bogusbasin.org/tickets-passes/deals-discounts/",
+      "quote": "Bogus Basin offers a 10% ticket discount to all service people in the summer and winter.",
+      "checked": "2026-12-27",
+      "lat": 43.64342,
+      "lon": -116.20698,
+      "label": "2600 N Bogus Basin Road, Boise, ID"
+    },
+    {
       "id": "addr:clothesline-cleaners-boise-244",
       "name": "Clothesline Cleaners",
       "category": "Home",
@@ -15096,6 +15540,18 @@
       "lat": 43.60223,
       "lon": -116.24341,
       "label": "244 S Orchard St, Boise, ID"
+    },
+    {
+      "id": "addr:discovery-center-of-idaho-boise",
+      "name": "Discovery Center of Idaho",
+      "category": "Theme Parks and Attractions",
+      "offer": "$2 off admission in person for active-duty military members and veterans with a valid military or veteran ID",
+      "source": "https://www.dcidaho.org/discounts-access-programs",
+      "quote": "Military Active-duty military members and veterans receive $2 off admission with a valid military or veteran ID.",
+      "checked": "2026-12-27",
+      "lat": 43.60852,
+      "lon": -116.19859,
+      "label": "131 W Myrtle Street, Boise, ID"
     },
     {
       "id": "addr:elements-massage-bown-crossing-boise",
@@ -15480,6 +15936,18 @@
       "lat": 41.75584,
       "lon": -88.21603,
       "label": "87 Executive Drive, Aurora, IL"
+    },
+    {
+      "id": "addr:brookfield-zoo-chicago-brookfield",
+      "name": "Brookfield Zoo Chicago",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active duty, reserve, and veteran military",
+      "source": "https://www.brookfieldzoo.org/discounts-and-free-days",
+      "quote": "The Zoo provides free admission to all active, reservist and veterans of the military.",
+      "checked": "2026-12-27",
+      "lat": 41.83157,
+      "lon": -87.83581,
+      "label": "3300 Golf Rd, Brookfield, IL"
     },
     {
       "osm": "w909609404",
@@ -16094,6 +16562,18 @@
       "label": "216 S First Ave, Morton, IL"
     },
     {
+      "id": "addr:morton-grove-park-district-morton-grove",
+      "name": "Morton Grove Park District",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off club fitness memberships, fieldhouse rooms, and non-contractual programs for active duty, reserve, veterans, retirees, and immediate family",
+      "source": "https://mortongroveparks.com/military-discounts/",
+      "quote": "The Morton Grove Park District offers a 10% discount for Military Personnel on: Regular-priced Club Fitness Membership Regular-priced Pool Passes for Harrer and Oriole Pools Fieldhouse Room Reservations Non Contractual Recreation Programs",
+      "checked": "2026-12-27",
+      "lat": 42.04091,
+      "lon": -87.79697,
+      "label": "6834 Dempster Street, Morton Grove, IL"
+    },
+    {
       "id": "addr:wright-way-rescue-veterinary-clinic-morton-grove",
       "name": "Wright-Way Rescue Veterinary Clinic",
       "category": "Pets",
@@ -16140,6 +16620,18 @@
       "lat": 40.5093,
       "lon": -88.98398,
       "label": "101 E Beaufort Street, Normal, IL"
+    },
+    {
+      "id": "addr:techny-prairie-activity-center-northbrook-park-district",
+      "name": "Techny Prairie Activity Center (Northbrook Park District)",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off membership dues at the Techny Prairie Activity Center for active duty military personnel and veterans",
+      "source": "https://www.nbparks.org/tpacfitness/membership/",
+      "quote": "Military and Veteran Memberships Active duty military personnel and veterans qualify for a 10% discount off membership dues.",
+      "checked": "2026-12-27",
+      "lat": 42.11907,
+      "lon": -87.82254,
+      "label": "180 Anets Drive, Northbrook, IL"
     },
     {
       "id": "addr:rpm-raceway-oak-brook",
@@ -16574,6 +17066,18 @@
       "label": "1149 Wilmette Ave, Wilmette, IL"
     },
     {
+      "id": "addr:woodridge-park-district-arc-woodridge",
+      "name": "Woodridge Park District ARC",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military get a daily Fitness Center visit for $5 instead of $10, or the track only for $3 instead of $5",
+      "source": "https://www.wpdarc.org/membership/",
+      "quote": "Daily Admission Admission Type Fitness Center Track Only Residents & Nonresidents $10 $5 Senior (Ages 60+) & Active Military $5 $3 Participants ages 14–17 must have a parent or guardian sign a waiver to use the track or Fitness Center.",
+      "checked": "2026-12-27",
+      "lat": 41.73691,
+      "lon": -88.04021,
+      "label": "8201 S Janes Avenue, Woodridge, IL"
+    },
+    {
       "osm": "n9928513857",
       "name": "Zoomies",
       "category": "Pets",
@@ -16608,6 +17112,18 @@
       "lat": 39.15664,
       "lon": -86.49617,
       "label": "850 S Auto Mall Road, Bloomington, IN"
+    },
+    {
+      "id": "addr:lees-martial-arts-bloomington",
+      "name": "Lee's Martial Arts",
+      "category": "Outdoors and Fitness",
+      "offer": "10% discount for active and retired military personnel",
+      "source": "https://www.leesbloomington.com/fees/",
+      "quote": "Military Discount: All active/retired military personnel receive a 10% discount",
+      "checked": "2026-12-27",
+      "lat": 39.16469,
+      "lon": -86.58122,
+      "label": "3822 W Third St, Bloomington, IN"
     },
     {
       "id": "addr:salvation-army-thrift-store-bloomington",
@@ -17666,6 +18182,18 @@
       "label": "804 North Dixie Avenue, Elizabethtown, KY"
     },
     {
+      "id": "addr:iron-brigade-gym-elizabethtown",
+      "name": "Iron Brigade Gym",
+      "category": "Outdoors and Fitness",
+      "offer": "Active and retired military (also medical personnel and emergency response): $5 off monthly membership prices and no enrollment fee",
+      "source": "https://www.ironbrigadegym.net/membership-prices",
+      "quote": "Military (Active and Retired), Medical Personnel, and Emergency Response Individual, Couple, and Family $5 off above membership prices Enrollment Fee waived Annual fee $25",
+      "checked": "2026-12-27",
+      "lat": 37.72679,
+      "lon": -85.83866,
+      "label": "1113 Alex Dr, Elizabethtown, KY"
+    },
+    {
       "id": "addr:lawson-school-of-music-elizabethtown",
       "name": "Lawson School of Music",
       "category": "Entertainment",
@@ -18360,6 +18888,30 @@
       "lat": 42.34284,
       "lon": -71.08568,
       "label": "301 Massachusetts Avenue, Boston, MA"
+    },
+    {
+      "id": "addr:fenway-park-public-tours-boston",
+      "name": "Fenway Park Public Tours",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military tour tickets for $21 instead of $30 for adults on the public tours of Fenway Park",
+      "source": "https://www.mlb.com/redsox/ballpark/tours",
+      "quote": "Adults - $30 Children (3-12) - $21 Military - $21",
+      "checked": "2026-12-27",
+      "lat": 42.34547,
+      "lon": -71.09823,
+      "label": "4 Jersey Street, Boston, MA"
+    },
+    {
+      "id": "addr:freedom-trail-foundation-90-minute-walking-tours-boston",
+      "name": "Freedom Trail Foundation 90-minute walking tours",
+      "category": "Theme Parks and Attractions",
+      "offer": "$2 off each ticket for 90-minute Freedom Trail walking tours ($15 each) for active military service members, veterans, students, and senior citizens",
+      "source": "https://www.thefreedomtrail.org/discounts-savings",
+      "quote": "Tickets for 90-minute Freedom Trail tours are $15 each (a $2 discount) for students, senior citizens, active military service members, and veterans.",
+      "checked": "2026-12-27",
+      "lat": 42.3554,
+      "lon": -71.06376,
+      "label": "139 Tremont St, Boston, MA"
     },
     {
       "id": "addr:isabella-stewart-gardner-museum-boston",
@@ -19454,6 +20006,18 @@
       "label": "11105 Resort Rd, Ellicott City, MD"
     },
     {
+      "id": "addr:touched-by-sharron-ellicott-city",
+      "name": "Touched by Sharron",
+      "category": "Health",
+      "offer": "10% off services for active duty military, veterans, and teachers",
+      "source": "https://www.touchedbysharron.com/discounts",
+      "quote": "I proudly offer 10% off of service to the following: Active Duty Military, Veterans & Teachers",
+      "checked": "2026-12-27",
+      "lat": 39.27473,
+      "lon": -76.80442,
+      "label": "3525-H Ellicott Mills Drive, Ellicott City, MD"
+    },
+    {
       "id": "addr:the-chimney-doctor-fallston",
       "name": "The Chimney Doctor",
       "category": "Home",
@@ -20102,6 +20666,18 @@
       "label": "47884 D. Street, Belleville, MI"
     },
     {
+      "id": "addr:caberfae-peaks-ski-and-golf-cadillac",
+      "name": "Caberfae Peaks Ski & Golf",
+      "category": "Outdoors and Fitness",
+      "offer": "Lift ticket for $29 every Tuesday and Thursday for active and retired military",
+      "source": "https://caberfaepeaks.com/home/cool-deals/",
+      "quote": "Every Tuesday & Thursday, active and retired members of the military can get a lift ticket for only $29.",
+      "checked": "2026-12-27",
+      "lat": 44.24621,
+      "lon": -85.71989,
+      "label": "1 Caberfae Lane, Cadillac, MI"
+    },
+    {
       "id": "addr:jacob-matthew-jewelers-canton",
       "name": "Jacob Matthew Jewelers",
       "category": "Jewelry and Watches",
@@ -20690,6 +21266,18 @@
       "label": "2279 South Airport Rd W, Traverse City, MI"
     },
     {
+      "id": "addr:troy-community-center-troy",
+      "name": "Troy Community Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: Basic Fitness Membership for $13 a month (Troy residents only, military ID and proof of active duty required, not for family or reserve)",
+      "source": "https://rec.troymi.gov/fitness___swim/fitness_center/memberships___passes/index.php",
+      "quote": "Active Military Discount Program: Must present military ID and proof of active military at time of purchase. Discount only available for soldier, not valid for additional family members or reserve personnel. Basic Fitness Membership: $13/month.",
+      "checked": "2026-12-27",
+      "lat": 42.56621,
+      "lon": -83.14794,
+      "label": "3179 Livernois Rd, Troy, MI"
+    },
+    {
       "id": "addr:st-vincent-de-paul-detroit-thrift-stores-utica",
       "name": "St. Vincent de Paul Detroit Thrift Stores",
       "category": "Retail",
@@ -20892,6 +21480,18 @@
       "lat": 45.19722,
       "lon": -93.24896,
       "label": "641 125th Ave NE, Blaine, MN"
+    },
+    {
+      "id": "addr:village-floor-blaine",
+      "name": "Village Floor",
+      "category": "Home",
+      "offer": "10% off qualifying full-price items for active duty military and veterans (also police and firefighters), with a government ID, badge, or other proof",
+      "source": "https://villagefloor.com/promotions/sales/serviceman-discounts/",
+      "quote": "Our company is proud to offer a discount to active duty military, veterans, police & firefighters. Government issued ID, badge, or other proof required. Discount Rules: • 10% OFF on qualifying full retail priced items",
+      "checked": "2026-12-27",
+      "lat": 45.1672,
+      "lon": -93.21507,
+      "label": "2221 108th Lane NE, Blaine, MN"
     },
     {
       "id": "addr:bloomington-carpet-one-floor-and-home-bloomington",
@@ -21206,6 +21806,18 @@
       "label": "824 Marquette Ave S, Minneapolis, MN"
     },
     {
+      "id": "addr:theater-latte-da-minneapolis",
+      "name": "Theater Latte Da",
+      "category": "Sports and Event Tickets",
+      "offer": "20% off single tickets (up to four per production; call to redeem) for military personnel, veterans, and their immediate families",
+      "source": "https://www.latteda.org/discounts",
+      "quote": "We offer 20% off single tickets for military personnel, veterans, and their immediate families.",
+      "checked": "2026-12-27",
+      "lat": 45.00096,
+      "lon": -93.26272,
+      "label": "345 13th Ave NE, Minneapolis, MN"
+    },
+    {
       "id": "addr:monticello-community-center-monticello",
       "name": "Monticello Community Center",
       "category": "Outdoors and Fitness",
@@ -21482,6 +22094,18 @@
       "label": "3665 Talmage Circle, Vadnais Heights, MN"
     },
     {
+      "id": "addr:victoria-recreation-center-victoria",
+      "name": "Victoria Recreation Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military pay the discounted monthly rate of $30 plus tax for residents or $37.50 plus tax for non-residents (adults 19-59 pay $37 or $46.25)",
+      "source": "https://www.victoriamn.gov/community/victoria_recreation_center/recreation_center_membership.php",
+      "quote": "MONTHLY MEMBERSHIPS RESIDENT NON-RESIDENT Discounted Rate (Youth (Up to 18), Seniors (60+), Active Military) $30.00 + Tax $37.50 + Tax Adult (19-59) $37.00 + Tax $46.25 + Tax",
+      "checked": "2026-12-27",
+      "lat": 44.86326,
+      "lon": -93.64662,
+      "label": "8475 Kochia Lane, Victoria, MN"
+    },
+    {
       "id": "addr:coffee-mill-ski-area-wabasha",
       "name": "Coffee Mill Ski Area",
       "category": "Outdoors and Fitness",
@@ -21576,6 +22200,18 @@
       "lat": 36.6407,
       "lon": -93.24605,
       "label": "1425 W 76 Country Blvd, Branson, MO"
+    },
+    {
+      "id": "addr:fully-known-chiropractic-branson",
+      "name": "Fully Known Chiropractic",
+      "category": "Health",
+      "offer": "Free services at least once a week for active military, their families, wounded warriors, and Gold Star dependents through the Patriot Project (not a limited-time offer)",
+      "source": "https://fullyknownchiropractic.com/the-patriot-project",
+      "quote": "To honor the sacrifices made by active military, their families, Wounded Warriors, and All Gold Star Dependents we are dedicating FREE SERVICES AT LEAST ONCE A WEEK to these individuals. THIS IS NOT A LIMITED TIME OFFER",
+      "checked": "2026-12-27",
+      "lat": 36.6692,
+      "lon": -93.21861,
+      "label": "203 Buccaneer Blvd, Branson, MO"
     },
     {
       "id": "addr:the-butterfly-palace-branson",
@@ -21698,6 +22334,30 @@
       "label": "500 W US Hwy 24, Independence, MO"
     },
     {
+      "id": "addr:firley-ymca-jefferson-city-area-ymca-jefferson-city",
+      "name": "Firley YMCA (Jefferson City Area YMCA)",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly membership fees for active military personnel and veterans (military ID or a driver’s license with a Veteran designation)",
+      "source": "https://www.jcymca.org/military-veteran-memberships/",
+      "quote": "in support of active military personnel and veterans and the sacrifices they make for our country and time away from their families, the YMCA offers a 10% discount on monthly membership fees.",
+      "checked": "2026-12-27",
+      "lat": 38.55174,
+      "lon": -92.19209,
+      "label": "525 Ellis Boulevard, Jefferson City, MO"
+    },
+    {
+      "id": "addr:knowles-ymca-jefferson-city-area-ymca-jefferson-city",
+      "name": "Knowles YMCA (Jefferson City Area YMCA)",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off monthly membership fees for active military personnel and veterans (military ID or a driver’s license with a Veteran designation)",
+      "source": "https://www.jcymca.org/military-veteran-memberships/",
+      "quote": "in support of active military personnel and veterans and the sacrifices they make for our country and time away from their families, the YMCA offers a 10% discount on monthly membership fees.",
+      "checked": "2026-12-27",
+      "lat": 38.56121,
+      "lon": -92.18214,
+      "label": "424 Stadium Boulevard, Jefferson City, MO"
+    },
+    {
       "id": "addr:ace-barbershop-kansas-city",
       "name": "Ace Barbershop",
       "category": "Personal Care",
@@ -21816,6 +22476,18 @@
       "lat": 39.1824,
       "lon": -94.59971,
       "label": "1520 NW Vivion Rd, Kansas City, MO"
+    },
+    {
+      "id": "addr:the-coterie-theatre-kansas-city",
+      "name": "The Coterie Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "One free youth ticket with the purchase of a full-price adult ticket for military personnel and their immediate families",
+      "source": "https://thecoterie.org/see-a-show/ways-to-save/",
+      "quote": "As a Blue Star Theatre member, The Coterie offers one free youth ticket with the purchase of a full-price adult ticket to military personnel and their immediate families.",
+      "checked": "2026-12-27",
+      "lat": 39.08329,
+      "lon": -94.58185,
+      "label": "2450 Grand Blvd, Kansas City, MO"
     },
     {
       "id": "addr:benjamin-franklin-plumbing-lees-summit",
@@ -22260,6 +22932,18 @@
       "lat": 30.39347,
       "lon": -88.87611,
       "label": "386 Beach Blvd, Biloxi, MS"
+    },
+    {
+      "id": "addr:salvation-army-kroc-center-mississippi-gulf-coast-bilox",
+      "name": "Salvation Army Kroc Center Mississippi Gulf Coast",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: 17% off a membership package, plus no joiner's fee when you pay in full, with a valid military ID (in person only)",
+      "source": "https://southernusa.salvationarmy.org/KrocMSCoast/membership",
+      "quote": "Please enjoy a waived joiners fee when paid in full, plus 17% discount of membership package. Must present valid military ID. Discount not eligible for online sales must come in person to join and pay.",
+      "checked": "2026-12-27",
+      "lat": 30.40315,
+      "lon": -88.88025,
+      "label": "575 Division St, Biloxi, MS"
     },
     {
       "id": "addr:lion-hills-center-and-golf-course-columbus",
@@ -25406,6 +26090,18 @@
       "label": "1286 Ski Run Road, Alto, NM"
     },
     {
+      "id": "addr:angel-fire-resort-angel-fire",
+      "name": "Angel Fire Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Military lift tickets for veterans, active military, and legal dependents, starting at $115 for adults versus $122 for regular adult tickets (ID verification required)",
+      "source": "https://www.angelfireresort.com/activities/winter-activities/skiing-and-snowboarding/lift-tickets/",
+      "quote": "Starting At* Holiday Walk-Up Adult (18-69) $122 $164 Teen (13-17) $107 $144 Junior (7-12) $83 $109 Child** (0-6) $25 $33 Senior** (70+) $97 $130 Military Adult*** (18-69) $115 $131 Military Teen*** (13-17) $99 $115 Military Junior*** (7-12) $79 $87",
+      "checked": "2026-12-27",
+      "lat": 36.3877,
+      "lon": -105.27304,
+      "label": "10 Miller Lane, Angel Fire, NM"
+    },
+    {
       "id": "addr:sacramento-mountains-museum-and-pioneer-village-cloudcr",
       "name": "Sacramento Mountains Museum & Pioneer Village",
       "category": "Theme Parks and Attractions",
@@ -25814,6 +26510,18 @@
       "label": "8665 West Flamingo Road, Las Vegas, NV"
     },
     {
+      "id": "addr:springs-preserve-las-vegas",
+      "name": "Springs Preserve",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission for $8.95 instead of $9.95 for Nevada resident adults and $18.95 for visiting adults",
+      "source": "https://www.springspreserve.org/visitor-information/tickets.html",
+      "quote": "Nevada resident: $9.95 adults, $4.95 children (ages 3-17), $8.95 senior (age 65+), $8.95 military Visitor/non-resident: $18.95 adults, $10.95 children (ages 3-17), $17.95 senior (age 65+), $8.95 military Children ages 2 and under: Free General Admission",
+      "checked": "2026-12-27",
+      "lat": 36.16885,
+      "lon": -115.19251,
+      "label": "333 S Valley View Blvd, Las Vegas, NV"
+    },
+    {
       "id": "addr:the-academy-of-brazilian-jiu-jitsu-las-vegas",
       "name": "The Academy of Brazilian Jiu-Jitsu",
       "category": "Outdoors and Fitness",
@@ -26078,6 +26786,18 @@
       "label": "1139 Upper Front Street, Binghamton, NY"
     },
     {
+      "id": "addr:bronx-zoo-bronx",
+      "name": "Bronx Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active U.S. military and veterans, plus 50% off tickets for up to 3 guests, with an advance reservation, promo code, and valid ID",
+      "source": "https://bronxzoo.com/plan-your-visit/faqs",
+      "quote": "Active US Military and Veterans are eligible to receive a complementary Bronx Zoo Admission ticket or Limited Admission ticket for themselves and 50% off tickets for up to 3 guests.",
+      "checked": "2026-12-27",
+      "lat": 40.85162,
+      "lon": -73.88209,
+      "label": "2300 Southern Boulevard, Bronx, NY"
+    },
+    {
       "osm": "n10148665567",
       "name": "Dudes Tattoos",
       "category": "Personal Care",
@@ -26150,6 +26870,18 @@
       "label": "569 Grand Avenue, Brooklyn, NY"
     },
     {
+      "id": "addr:new-york-aquarium-brooklyn",
+      "name": "New York Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active U.S. military and veterans, plus 50% off tickets for up to 3 guests, with an advance reservation, promo code, and valid ID",
+      "source": "https://nyaquarium.com/plan-your-visit/faqs",
+      "quote": "Active US Military and Veterans are eligible to receive a complementary New York Aquarium Admission ticket or Limited Admission ticket for themselves and 50% off tickets for up to 3 guests.",
+      "checked": "2026-12-27",
+      "lat": 40.57489,
+      "lon": -73.97443,
+      "label": "602 Surf Avenue, Brooklyn, NY"
+    },
+    {
       "osm": "n5617797688",
       "name": "Peace by Piece Thrift Store",
       "category": "Retail",
@@ -26184,6 +26916,18 @@
       "lat": 40.69781,
       "lon": -73.97149,
       "label": "134 Flushing Ave, Brooklyn, NY"
+    },
+    {
+      "id": "addr:prospect-park-zoo-brooklyn",
+      "name": "Prospect Park Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active U.S. military and veterans, plus 50% off tickets for up to 3 guests, with an advance reservation, promo code, and valid ID",
+      "source": "https://prospectparkzoo.com/plan-your-visit/faqs",
+      "quote": "Active US Military and Veterans are eligible to receive a complementary Prospect Park Zoo Admission ticket for themselves and 50% off tickets for up to 3 guests.",
+      "checked": "2026-12-27",
+      "lat": 40.66382,
+      "lon": -73.963,
+      "label": "450 Flatbush Avenue, Brooklyn, NY"
     },
     {
       "osm": "n2562056333",
@@ -27158,6 +27902,18 @@
       "label": "9090 Destiny USA Dr, Syracuse, NY"
     },
     {
+      "id": "addr:stasis-float-center-syracuse",
+      "name": "Stasis Float Center",
+      "category": "Personal Care",
+      "offer": "15% off regular-priced services for military, veterans, nurses, and first responders with ID (restrictions apply; gift cards not included)",
+      "source": "https://floatsyracuse.com/pricing",
+      "quote": "Military, Veterans, Nurses, & First Responders Discount (with ID): 15% off regular priced services (Restrictions Apply; Gift Cards Not Included.)",
+      "checked": "2026-12-27",
+      "lat": 43.05553,
+      "lon": -76.08843,
+      "label": "2949 Erie Blvd E, Syracuse, NY"
+    },
+    {
       "osm": "w165403304",
       "name": "Syracuse Stage",
       "category": "Entertainment",
@@ -27410,6 +28166,18 @@
       "label": "3400 Vine Street, Cincinnati, OH"
     },
     {
+      "id": "addr:great-american-ball-park-tours-cincinnati",
+      "name": "Great American Ball Park Tours",
+      "category": "Theme Parks and Attractions",
+      "offer": "Ballpark tour tickets for $20 for active military and veterans with ID (adults pay $30 Mon-Fri or $35 Sat-Sun)",
+      "source": "https://www.mlb.com/reds/ballpark/tours",
+      "quote": "Tour Pricing Adults - $30 (Mon-Fri), $35 (Sat-Sun) Kids (age 5-12) $20 Discount kids pricing courtesy of the H.C.S. Foundation Military (active/veteran with I.D.) $20 Discount military pricing courtesy of the Sargent Family Foundation",
+      "checked": "2026-12-27",
+      "lat": 39.09612,
+      "lon": -84.50828,
+      "label": "100 Joe Nuxhall Way, Cincinnati, OH"
+    },
+    {
       "id": "addr:kid-works-creative-learning-center-cincinnati",
       "name": "Kid Works Creative Learning Center",
       "category": "Child Care and Family",
@@ -27480,6 +28248,18 @@
       "lat": 39.09533,
       "lon": -84.61008,
       "label": "5026 Delhi Pike, Cincinnati, OH"
+    },
+    {
+      "id": "addr:reds-hall-of-fame-and-museum-cincinnati",
+      "name": "Reds Hall of Fame and Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission to the Reds Hall of Fame and Museum for active duty military and veterans with a military ID",
+      "source": "https://www.mlb.com/reds/hall-of-fame",
+      "quote": "Active duty military and veterans receive FREE admission with military ID, courtesy of the Sargent Family Foundation.",
+      "checked": "2026-12-27",
+      "lat": 39.09612,
+      "lon": -84.50828,
+      "label": "100 Joe Nuxhall Way, Cincinnati, OH"
     },
     {
       "id": "addr:cleveland-ballet-cleveland",
@@ -27648,6 +28428,18 @@
       "lat": 39.96755,
       "lon": -82.95352,
       "label": "1777 E Broad Street, Columbus, OH"
+    },
+    {
+      "id": "addr:lawn-doctor-of-columbus-columbus",
+      "name": "Lawn Doctor of Columbus",
+      "category": "Home",
+      "offer": "5% off services for military, law enforcement, and first responders",
+      "source": "https://www.lawndoctor.com/westerville-oh/discounts-for-first-responders/",
+      "quote": "We are happy to honor our military, law enforcement, and first responders for their service with a 5% discount on our services.",
+      "checked": "2026-12-27",
+      "lat": 40.05142,
+      "lon": -83.04674,
+      "label": "1005 Old Henderson Road, Columbus, OH"
     },
     {
       "osm": "w605599752",
@@ -27888,6 +28680,18 @@
       "lat": 41.50134,
       "lon": -81.50118,
       "label": "24741 Cedar Rd, Lyndhurst, OH"
+    },
+    {
+      "id": "addr:brightpath-child-care-maineville",
+      "name": "BrightPath Child Care",
+      "category": "Child Care and Family",
+      "offer": "10% off childcare tuition for eligible active-duty military families",
+      "source": "https://brightpathkids.com/us/locations/maineville",
+      "quote": "We proudly offer a 10% childcare tuition discount to eligible active-duty military families, helping make quality daycare, preschool, and early childhood education more accessible while supporting families who serve.",
+      "checked": "2026-12-27",
+      "lat": 39.34607,
+      "lon": -84.22112,
+      "label": "120 Grandin Rd, Maineville, OH"
     },
     {
       "id": "addr:maumee-valley-habitat-for-humanity-restore-maumee",
@@ -28406,6 +29210,18 @@
       "label": "5 SW 5th St, Lawton, OK"
     },
     {
+      "id": "addr:pippin-brothers-home-services-lawton",
+      "name": "Pippin Brothers Home Services",
+      "category": "Home",
+      "offer": "5% off heating, AC, and plumbing for active duty, veterans, and retirees living off base in Lawton and nearby towns",
+      "source": "https://pippinbrothers.com/military-discounts-benefits/",
+      "quote": "5% military discount on heating, AC & plumbing for active duty, veterans and retirees living off base in Lawton and nearby towns.",
+      "checked": "2026-12-27",
+      "lat": 34.60398,
+      "lon": -98.38491,
+      "label": "207 SE D Avenue, Lawton, OK"
+    },
+    {
       "id": "addr:the-grapplers-cove-lawton",
       "name": "The Grappler's Cove",
       "category": "Outdoors and Fitness",
@@ -28704,6 +29520,18 @@
       "lat": 35.41915,
       "lon": -97.54787,
       "label": "4640 S Pennsylvania Ave, Oklahoma City, OK"
+    },
+    {
+      "id": "addr:science-museum-oklahoma-oklahoma-city",
+      "name": "Science Museum Oklahoma",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military: $3 off admission with a valid ID (in person only, not online)",
+      "source": "https://www.sciencemuseumok.org/tickets",
+      "quote": "Military with ID $3 Off",
+      "checked": "2026-12-27",
+      "lat": 35.52322,
+      "lon": -97.47583,
+      "label": "2020 Remington Place, Oklahoma City, OK"
     },
     {
       "id": "addr:the-melting-pot-oklahoma-city",
@@ -29148,6 +29976,18 @@
       "lat": 45.50478,
       "lon": -122.65483,
       "label": "2505 SE 11th Ave, Portland, OR"
+    },
+    {
+      "id": "addr:heritage-barbershop-portland",
+      "name": "Heritage Barbershop",
+      "category": "Personal Care",
+      "offer": "$5 off for active-duty military, kids, and seniors (discount applied in the shop)",
+      "source": "https://www.heritagebarbershop.com/services",
+      "quote": "$ 5 off Kids*, Seniors, Active-Duty Military Senior discount available weekdays 9:00am–12:00pm. Discounts will be applied in shop.",
+      "checked": "2026-12-27",
+      "lat": 45.52293,
+      "lon": -122.64399,
+      "label": "2137-B East Burnside Street, Portland, OR"
     },
     {
       "osm": "w368248037",
@@ -31094,6 +31934,18 @@
       "label": "1 Floral Ave, Providence, RI"
     },
     {
+      "id": "addr:roger-williams-park-zoo-providence",
+      "name": "Roger Williams Park Zoo",
+      "category": "Theme Parks and Attractions",
+      "offer": "50% off regular daytime admission for active and retired military veterans with a valid military ID plus a second ID",
+      "source": "https://www.rwpzoo.org/discounts-offers/",
+      "quote": "Military Discounts Save on Daytime Zoo Admission: All active and retired United States military veterans who show a valid military ID plus another form of identification (e.g., driver’s license) receive a 50% discount on regular daytime Zoo admission.",
+      "checked": "2026-12-27",
+      "lat": 41.78608,
+      "lon": -71.41946,
+      "label": "1000 Elmwood Avenue, Providence, RI"
+    },
+    {
       "id": "addr:trinity-repertory-company-providence",
       "name": "Trinity Repertory Company",
       "category": "Sports and Event Tickets",
@@ -31212,6 +32064,18 @@
       "lat": 32.44057,
       "lon": -80.7055,
       "label": "2433 Boundary St, Beaufort, SC"
+    },
+    {
+      "id": "addr:crossfit843-bluffton",
+      "name": "CrossFit843",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military: $149 a month instead of the $169 individual rate (also married couples, first responders, and full-time college students)",
+      "source": "https://www.crossfit843.com/new-page-1",
+      "quote": "Rates (Month to month non-contractional) $169 (Individual) $149 (Married Couples, Active Military, First Responders, Full-Time College students)",
+      "checked": "2026-12-27",
+      "lat": 32.25858,
+      "lon": -80.86409,
+      "label": "18 Scott Way, Bluffton, SC"
     },
     {
       "id": "addr:michael-read-massage-bluffton",
@@ -31428,6 +32292,18 @@
       "lat": 34.12431,
       "lon": -80.87632,
       "label": "718 Fashion Drive, Columbia, SC"
+    },
+    {
+      "id": "addr:deep-waters-jiu-jitsu-columbia",
+      "name": "Deep Waters Jiu Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty, military, and veterans: $135 a month instead of the $145 standard rate (also college students, educators, and first responders)",
+      "source": "https://www.deepwatersjj.com/news",
+      "quote": "Our standard rate is $145 month . We offer a discount for Active Duty/Military/Vets/College Students/Educators/And First Responders of $135 a month .",
+      "checked": "2026-12-27",
+      "lat": 34.00882,
+      "lon": -81.02406,
+      "label": "1901 Hampton St, Columbia, SC"
     },
     {
       "id": "addr:edventure-childrens-museum-columbia",
@@ -31704,6 +32580,18 @@
       "lat": 32.79206,
       "lon": -79.87025,
       "label": "695 Coleman Blvd, Mount Pleasant, SC"
+    },
+    {
+      "id": "addr:boone-hall-plantation-mt-pleasant",
+      "name": "Boone Hall Plantation",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission for $27 instead of the $30 adult price",
+      "source": "https://www.boonehallplantation.com/tour-detail",
+      "quote": "Regular Adult Admission $30 Seniors-Military-AAA $27 Children (6-12) $12 Children 5 and under admitted free with adult",
+      "checked": "2026-12-27",
+      "lat": 32.8472,
+      "lon": -79.82669,
+      "label": "1235 Long Point Rd, Mt. Pleasant, SC"
     },
     {
       "id": "addr:patriots-point-naval-and-maritime-museum-mt-pleasant",
@@ -34730,6 +35618,18 @@
       "label": "8700 Main Street, Frisco, TX"
     },
     {
+      "id": "addr:the-float-spot-frisco",
+      "name": "The Float Spot",
+      "category": "Personal Care",
+      "offer": "15% off full-priced individual services for active military, veterans, and first responders with a valid qualifying ID",
+      "source": "https://thefloatspot.com/float-spot-book/",
+      "quote": "Active Military, Veterans & First Responders Receive 15% off full-priced individual services. Our way of saying thank you for your service. Valid qualifying ID required.",
+      "checked": "2026-12-27",
+      "lat": 33.11242,
+      "lon": -96.8393,
+      "label": "4040 Legacy Drive, Frisco, TX"
+    },
+    {
       "id": "addr:viva-chiropractic-center-frisco",
       "name": "Viva Chiropractic Center",
       "category": "Health",
@@ -35882,6 +36782,18 @@
       "label": "2005 Co Rd 129, Pearland, TX"
     },
     {
+      "id": "addr:house-of-beauty-austin-pflugerville",
+      "name": "House of Beauty Austin",
+      "category": "Personal Care",
+      "offer": "10% off your visit for active-duty service members, veterans, and military spouses with a military ID",
+      "source": "https://www.houseofbeautyaustin.com/",
+      "quote": "Military Discount — 10% Off. For active-duty service members, veterans, and military spouses. Thank you for your service — just show your military ID at checkout and save 10% on your visit.",
+      "checked": "2026-12-27",
+      "lat": 30.44987,
+      "lon": -97.63819,
+      "label": "305 North Heatherwilde Boulevard, Pflugerville, TX"
+    },
+    {
       "id": "addr:spoleti-salon-pflugerville",
       "name": "Spoleti Salon",
       "category": "Personal Care",
@@ -36098,6 +37010,18 @@
       "label": "1700 E Palm Valley Blvd, Round Rock, TX"
     },
     {
+      "id": "addr:round-rock-therapeutic-massage-round-rock",
+      "name": "Round Rock Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "10% off single sessions for active duty military, veterans, and first responders",
+      "source": "https://www.roundrocktherapeuticmassage.com/about",
+      "quote": "10% discount off the regular price of single sessions are available for all active duty military, veterans, and first res ponders .",
+      "checked": "2026-12-27",
+      "lat": 30.49071,
+      "lon": -97.68141,
+      "label": "1970 Rawhide Drive, Round Rock, TX"
+    },
+    {
       "osm": "n8501217620",
       "name": "Tao Massage- Round Rock",
       "category": "Personal Care",
@@ -36216,6 +37140,18 @@
       "lat": 29.42303,
       "lon": -98.48826,
       "label": "210 W Market Street, San Antonio, TX"
+    },
+    {
+      "id": "addr:british-swim-school-of-north-san-antonio-la-fitness-bul",
+      "name": "British Swim School of North San Antonio (LA Fitness, Bulverde Road)",
+      "category": "Outdoors and Fitness",
+      "offer": "Special discounts for military, first responders, and teachers on swim lessons (ask for the amount)",
+      "source": "https://britishswimschool.com/north-san-antonio/",
+      "quote": "We proudly offer special discounts for Military, First Responders (Police, EMT, Fire Fighters), and Teachers.",
+      "checked": "2026-12-27",
+      "lat": 29.59685,
+      "lon": -98.42282,
+      "label": "17138 Autry Pond Rd, San Antonio, TX"
     },
     {
       "id": "addr:buckhorn-museum-and-texas-ranger-museum-san-antonio",
@@ -36408,6 +37344,18 @@
       "lat": 29.69526,
       "lon": -98.34441,
       "label": "26495 Natural Bridge Caverns Road, San Antonio, TX"
+    },
+    {
+      "id": "addr:natural-bridge-wildlife-ranch-san-antonio",
+      "name": "Natural Bridge Wildlife Ranch",
+      "category": "Theme Parks and Attractions",
+      "offer": "Discounts for military and first responders (ask for the amount)",
+      "source": "https://www.wildliferanchtexas.com/faq",
+      "quote": "Discounts are also available for military/first responders and AAA members.",
+      "checked": "2026-12-27",
+      "lat": 29.69317,
+      "lon": -98.33516,
+      "label": "26515 Natural Bridge Caverns Road, San Antonio, TX"
     },
     {
       "id": "addr:never-falter-crossfit-san-antonio",
@@ -36926,6 +37874,18 @@
       "label": "100 Texas Ranger Trail, Waco, TX"
     },
     {
+      "id": "addr:texas-sports-hall-of-fame-waco",
+      "name": "Texas Sports Hall of Fame",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active duty military and veterans (adults pay $10)",
+      "source": "https://www.tshof.org/",
+      "quote": "Admission: Adults: $10 Seniors (60+): $8 Students (K–College): $6 Children under 6: Free Active Duty Military & Veterans: Free",
+      "checked": "2026-12-27",
+      "lat": 31.55215,
+      "lon": -97.11763,
+      "label": "1108 S University Parks Drive, Waco, TX"
+    },
+    {
       "id": "addr:tru-jamaica-restaurant-waco",
       "name": "Tru Jamaica Restaurant",
       "category": "Food and Restaurants",
@@ -37272,6 +38232,18 @@
       "lat": 39.70902,
       "lon": -111.83623,
       "label": "31 N Main Street, Nephi, UT"
+    },
+    {
+      "id": "addr:attention-to-detail-utahs-auto-detailer-ogden",
+      "name": "Attention to Detail - Utah's Auto Detailer",
+      "category": "Auto",
+      "offer": "Military and veteran discount on detailing services for active duty, veterans, and their families (ask for the amount)",
+      "source": "https://www.a2dutah.com/militaryveteran-discounts.html",
+      "quote": "MILITARY / VETERAN DISCOUNT (Valid any day of the week - all year long) We proudly honor active duty military members, veterans, and their families with a special discount on detailing services.",
+      "checked": "2026-12-27",
+      "lat": 41.23075,
+      "lon": -111.94607,
+      "label": "1285 20th Street, Ogden, UT"
     },
     {
       "id": "addr:el-monte-golf-course-ogden",
@@ -37874,6 +38846,18 @@
       "label": "6879 Langston Blvd, Arlington, VA"
     },
     {
+      "id": "addr:the-fitness-equation-ashburn",
+      "name": "The Fitness Equation",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military: 10% off monthly dues (primary term members only)",
+      "source": "https://thefitnessequation.com/community-hero-specials/",
+      "quote": "Military Military 10% Monthly Dues* Thank you for your hard work and dedication to the safety of our country. *Certain restrictions apply, primary term members only. Valid for all Military including Retired and Active Duty.",
+      "checked": "2026-12-27",
+      "lat": 39.05048,
+      "lon": -77.45409,
+      "label": "44693 Brimfield Dr, Ashburn, VA"
+    },
+    {
       "osm": "n13368617254",
       "name": "Up! Ultimate Adventure Park",
       "category": "Outdoors and Fitness",
@@ -37932,6 +38916,18 @@
       "lat": 38.79359,
       "lon": -77.27093,
       "label": "9413 Old Burke Lake Road, Burke, VA"
+    },
+    {
+      "id": "addr:the-fitness-equation-chantilly",
+      "name": "The Fitness Equation",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military: 10% off monthly dues (primary term members only)",
+      "source": "https://thefitnessequation.com/community-hero-specials/",
+      "quote": "Military Military 10% Monthly Dues* Thank you for your hard work and dedication to the safety of our country. *Certain restrictions apply, primary term members only. Valid for all Military including Retired and Active Duty.",
+      "checked": "2026-12-27",
+      "lat": 38.92091,
+      "lon": -77.50324,
+      "label": "43360 Defender Dr, Chantilly, VA"
     },
     {
       "id": "addr:body-harmony-lmt-charlottesville",
@@ -38568,6 +39564,18 @@
       "lat": 38.7133205,
       "lon": -77.233766,
       "label": "9030 Power House Road, Lorton, VA"
+    },
+    {
+      "id": "addr:davenport-family-chiropractic-madison",
+      "name": "Davenport Family Chiropractic",
+      "category": "Health",
+      "offer": "15% off for veterans with a valid military or veteran ID at the time of your appointment",
+      "source": "https://davenportfamilychiropractic.janeapp.com/locations/davenport-family-chiropractic/book",
+      "quote": "Veterans - Thank you for your service! Receive a 15% discount with a valid military or veteran ID at the time of your appointment!",
+      "checked": "2026-12-27",
+      "lat": 38.35386,
+      "lon": -78.27896,
+      "label": "2256 South Seminole Trail, Madison, VA"
     },
     {
       "osm": "n13003426625",
@@ -39588,6 +40596,18 @@
       "lat": 36.81677,
       "lon": -75.98793,
       "label": "801 General Booth Boulevard, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:apex-entertainment-virginia-beach",
+      "name": "Apex Entertainment",
+      "category": "Entertainment",
+      "offer": "15% off Apex attractions for active duty military members",
+      "source": "https://www.apexentertainment.com/virginia-beach/know-before-you-go/",
+      "quote": "We proudly offer a 15% discount on Apex attractions for active duty members of the military.",
+      "checked": "2026-12-27",
+      "lat": 36.84092,
+      "lon": -76.13666,
+      "label": "4621 Columbus Street, Virginia Beach, VA"
     },
     {
       "id": "addr:beach-spa-virginia-beach",
@@ -40718,6 +41738,18 @@
       "label": "9312 S Tacoma Way, Lakewood, WA"
     },
     {
+      "id": "addr:lakewood-playhouse-lakewood",
+      "name": "Lakewood Playhouse",
+      "category": "Sports and Event Tickets",
+      "offer": "Military tickets for $25 to musicals (adult $35) and plays (adult $32)",
+      "source": "https://lakewoodplayhouse.org/box-office.html",
+      "quote": "SINGLE TICKET PRICES (2026/2027 Season) Musicals $35 Adult $25 Military Discount $25 Senior Discount (60+) $25 Student/Educator Discount $25 Group 10+ $23 Group 25+ Plays (excluding Where Blooming Flowers Meet The Sky) $32 Adult $25 Military Discount $25",
+      "checked": "2026-12-27",
+      "lat": 47.16471,
+      "lon": -122.51639,
+      "label": "5729 Lakewood Towne Center Blvd SW, Lakewood, WA"
+    },
+    {
       "id": "addr:good-cheer-thrift-stores-langley",
       "name": "Good Cheer Thrift Stores",
       "category": "Retail",
@@ -40872,6 +41904,18 @@
       "lat": 47.80987,
       "lon": -117.34689,
       "label": "17020 N Newport Hwy, Mead, WA"
+    },
+    {
+      "id": "addr:mt-spokane-ski-and-snowboard-park-mead",
+      "name": "Mt. Spokane Ski and Snowboard Park",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military (and current college students): lift tickets at $77 on weekends and holidays and $60 on weekdays",
+      "source": "https://www.mtspokane.com/lift-tickets",
+      "quote": "College-Military Active Military | Current College Student $77 Weekends/Holidays $60 Weekdays",
+      "checked": "2026-12-27",
+      "lat": 47.9211,
+      "lon": -117.09543,
+      "label": "29500 N Mt Spokane Park Dr, Mead, WA"
     },
     {
       "id": "addr:mercer-island-thrift-shop-mercer-island",
@@ -41208,6 +42252,18 @@
       "lat": 47.62045,
       "lon": -122.35226,
       "label": "201 Thomas Street, Seattle, WA"
+    },
+    {
+      "id": "addr:seattle-repertory-theatre-seattle",
+      "name": "Seattle Repertory Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "50% off tickets (code MILITARY, seating restrictions apply) for active duty and veteran military, their immediate families, and Blue Star Families",
+      "source": "https://seattlerep.org/plays/ticket-information/ticket-discounts",
+      "quote": "Military Discount We are happy to offer a 50% discount to active duty and veteran military personnel, their immediate families, and Blue Star Families.",
+      "checked": "2026-12-27",
+      "lat": 47.62452,
+      "lon": -122.35402,
+      "label": "155 Mercer St, Seattle, WA"
     },
     {
       "id": "addr:space-needle-seattle",
@@ -42002,6 +43058,18 @@
       "label": "3136 Humes Rd, Janesville, WI"
     },
     {
+      "id": "addr:ymca-of-northern-rock-county-janesville-janesville",
+      "name": "YMCA of Northern Rock County (Janesville)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a YMCA membership for veterans, with a DD214 or a Wisconsin driver’s license showing VETERAN",
+      "source": "https://ymcanrc.org/military-veterans",
+      "quote": "Veterans Discount All Veterans will receive a 15% discount on their membership at the YMCA of Northern Rock County.",
+      "checked": "2026-12-27",
+      "lat": 42.68081,
+      "lon": -89.0255,
+      "label": "221 Dodge St, Janesville, WI"
+    },
+    {
       "id": "addr:cruise-lake-geneva-lake-geneva",
       "name": "Cruise Lake Geneva",
       "category": "Theme Parks and Attractions",
@@ -42084,6 +43152,18 @@
       "lat": 43.22139,
       "lon": -87.92649,
       "label": "1492 West Mequon Road, Mequon, WI"
+    },
+    {
+      "id": "addr:ymca-of-northern-rock-county-milton-milton",
+      "name": "YMCA of Northern Rock County (Milton)",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off a YMCA membership for veterans, with a DD214 or a Wisconsin driver’s license showing VETERAN",
+      "source": "https://ymcanrc.org/military-veterans",
+      "quote": "Veterans Discount All Veterans will receive a 15% discount on their membership at the YMCA of Northern Rock County.",
+      "checked": "2026-12-27",
+      "lat": 42.7609,
+      "lon": -88.94618,
+      "label": "1360 N Parkview Dr, Milton, WI"
     },
     {
       "id": "addr:discovery-world-milwaukee",
@@ -42480,6 +43560,18 @@
       "lat": 41.15791,
       "lon": -104.83411,
       "label": "4610 Carey Avenue, Cheyenne, WY"
+    },
+    {
+      "id": "addr:cheyenne-little-theatre-players-cheyenne",
+      "name": "Cheyenne Little Theatre Players",
+      "category": "Sports and Event Tickets",
+      "offer": "Military tickets for $27 instead of $31 for adults at musicals and $25 instead of $29 at plays (past and present military and dependents, with ID)",
+      "source": "https://cheyennelittletheatre.org/tickets",
+      "quote": "Musicals Adults - $31.00 Seniors/Military - $27.00 Students - $25.00 Children - $21.00 Melodrama Adults - $23.00 Seniors/Military - $21.00 Students - $19.00 Children - $17.00 Plays Adults - $29.00 Seniors/Military - $25.00",
+      "checked": "2026-12-27",
+      "lat": 41.1457,
+      "lon": -104.77969,
+      "label": "2706 E Pershing Blvd, Cheyenne, WY"
     },
     {
       "osm": "w1085921022",
