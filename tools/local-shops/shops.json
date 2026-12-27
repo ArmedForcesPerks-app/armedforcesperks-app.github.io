@@ -11822,6 +11822,18 @@
       "label": "11815 North Main Street, Jacksonville, FL"
     },
     {
+      "id": "addr:jacksonville-symphony-jacoby-symphony-hall-jacksonville",
+      "name": "Jacksonville Symphony (Jacoby Symphony Hall)",
+      "category": "Sports and Event Tickets",
+      "offer": "$15 tickets to Classical, Concert Organ, and Coffee Series concerts (not Holiday Pops) for active and retired military with ID; reserve a week ahead; limit two per ID",
+      "source": "https://www.jaxsymphony.org/discounts/",
+      "quote": "$15 tickets for all concerts in the Florida Blue Classical Series, Concert Organ Series and the Fleet Landing Coffee Series (excluding Holiday Pops ) are available to all students aged 25 and under and military (active and retired) with valid identification.",
+      "checked": "2026-12-27",
+      "lat": 30.32551,
+      "lon": -81.66228,
+      "label": "300 Water Street, Suite 200, Jacksonville, FL"
+    },
+    {
       "osm": "r13533165",
       "name": "Jacksonville Zoo and Gardens",
       "category": "Theme Parks and Attractions",
@@ -19214,6 +19226,18 @@
       "label": "4200 West Kellogg Drive, Wichita, KS"
     },
     {
+      "id": "addr:wichita-symphony-orchestra-century-ii-concert-hall-wich",
+      "name": "Wichita Symphony Orchestra (Century II Concert Hall)",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off regular-season concert tickets with a valid military ID (subject to availability, not in Section E); call the Box Office, (316) 267-7658",
+      "source": "https://wichitasymphony.org/policies",
+      "quote": "Military Discounts A 10% discount for all regular season concerts is available with a valid military ID. Subject to availability, not applicable in Section E. Please call the Box Office at (316) 267-7658 for more information.",
+      "checked": "2026-12-27",
+      "lat": 37.68594,
+      "lon": -97.3398,
+      "label": "225 W Douglas Ave, Wichita, KS"
+    },
+    {
       "id": "addr:habitat-for-humanity-bowling-green-warren-county-restor",
       "name": "Habitat for Humanity Bowling Green/Warren County ReStore",
       "category": "Home",
@@ -23030,6 +23054,18 @@
       "label": "2450 540th St, Granite Falls, MN"
     },
     {
+      "id": "addr:stages-theatre-company-hopkins-center-for-the-arts-hopk",
+      "name": "Stages Theatre Company (Hopkins Center for the Arts)",
+      "category": "Sports and Event Tickets",
+      "offer": "$5 tickets to all productions for military personnel, veterans, and their immediate families; call the Box Office to reserve; up to 4 tickets for 4 performances a season",
+      "source": "https://www.stagestheatre.org/ticketing-more/",
+      "quote": "$5 tickets are available for all productions for military personnel, Veterans, and their immediate families (includes-spouses, children, and parents of those serving in the military). How to Reserve: Call the Box Office at (952) 979-1111 and let our staff know you qualify for the military discount.",
+      "checked": "2026-12-27",
+      "lat": 44.92443,
+      "lon": -93.41416,
+      "label": "1111 Mainstreet, Hopkins, MN"
+    },
+    {
       "id": "addr:powder-ridge-kimball",
       "name": "Powder Ridge",
       "category": "Outdoors and Fitness",
@@ -26642,6 +26678,18 @@
       "label": "145 S 56th St, Lincoln, NE"
     },
     {
+      "id": "addr:bluebarn-theatre-omaha",
+      "name": "BLUEBARN Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "$5 off a ticket for U.S. military personnel and veterans (up to 4 tickets); call or visit the box office and identify yourself; ID at will call encouraged, not required",
+      "source": "https://bluebarn.org/tickets/",
+      "quote": "BLUEBARN offers a $5 discount for U.S. Military Personnel, as well as veterans. When you call or visit our box office simply identify yourself as military or a veteran. You may purchase up to 4 discounted tickets. Presenting your ID at will call is encouraged but not required.",
+      "checked": "2026-12-27",
+      "lat": 41.24889,
+      "lon": -95.92978,
+      "label": "1106 S 10th St, Omaha, NE"
+    },
+    {
       "id": "addr:carevet-of-west-omaha-omaha",
       "name": "CareVet of West Omaha",
       "category": "Pets",
@@ -29606,6 +29654,18 @@
       "label": "319 West 42nd Street, New York, NY"
     },
     {
+      "id": "addr:lincoln-center-theater-new-york",
+      "name": "Lincoln Center Theater",
+      "category": "Sports and Event Tickets",
+      "offer": "Discounted tickets (ask for the amount) for U.S. military personnel, veterans, and their immediate families through Blue Star Theatres; see the Current Offers page",
+      "source": "https://lct.org/blue-star-theatres",
+      "quote": "Lincoln Center Theater is proud to partner with Theatre Communications Group and Blue Star Families to offer discounted tickets to U.S. Military personnel, veterans and their immediate families.",
+      "checked": "2026-12-27",
+      "lat": 40.77349,
+      "lon": -73.98344,
+      "label": "150 West 65th Street, New York, NY"
+    },
+    {
       "id": "addr:mission-escape-games-escape-rooms-new-york",
       "name": "Mission Escape Games escape rooms",
       "category": "Theme Parks and Attractions",
@@ -32558,6 +32618,18 @@
       "label": "15220 NW Laidlaw Road, Portland, OR"
     },
     {
+      "id": "addr:oregon-symphony-arlene-schnitzer-concert-hall-portland",
+      "name": "Oregon Symphony (Arlene Schnitzer Concert Hall)",
+      "category": "Sports and Event Tickets",
+      "offer": "$20 tickets to select concerts for active military personnel and veterans approved for the discount; call the ticket office the Monday before or buy at the hall",
+      "source": "https://www.orsymphony.org/military-discounts/",
+      "quote": "The Oregon Symphony invites active military personnel and veterans to attend select concerts for just $20 per ticket. Once you have been approved for the Military discount, you may buy tickets by calling our ticket office the Monday before the concert you wish to attend by calling 503.228.1353.",
+      "checked": "2026-12-27",
+      "lat": 45.51711,
+      "lon": -122.68092,
+      "label": "1037 SW Broadway, Portland, OR"
+    },
+    {
       "id": "addr:oregon-zoo-portland",
       "name": "Oregon Zoo",
       "category": "Theme Parks and Attractions",
@@ -33924,6 +33996,18 @@
       "lat": 40.45227,
       "lon": -80.00752,
       "label": "10 Children's Way, Pittsburgh, PA"
+    },
+    {
+      "id": "addr:city-theatre-pittsburgh",
+      "name": "City Theatre",
+      "category": "Sports and Event Tickets",
+      "offer": "25% off tickets for military personnel and their families; use code CityMilitary at checkout or mention the military discount when buying by phone",
+      "source": "https://citytheatrecompany.org/ct_home/promotions",
+      "quote": "As a participating Blue Star Theatre, City Theatre is happy to offer 25% off to military personnel and their families. Use code CityMilitary or mention the military discount when purchasing over the phone. Discount will be reflected in the cart.",
+      "checked": "2026-12-27",
+      "lat": 40.42938,
+      "lon": -79.98528,
+      "label": "1300 Bingham Street, Pittsburgh, PA"
     },
     {
       "id": "addr:cookies-creamery-pittsburgh",
@@ -39314,6 +39398,18 @@
       "label": "5555 Hermann Park Drive, Houston, TX"
     },
     {
+      "id": "addr:houston-symphony-jones-hall-houston",
+      "name": "Houston Symphony (Jones Hall)",
+      "category": "Sports and Event Tickets",
+      "offer": "25% off select Classical and Vitol POPS concerts for active military and their families; buy by phone from the Monday of concert week; show proof at will call",
+      "source": "https://houstonsymphony.org/save",
+      "quote": "The Houston Symphony is proud to salute our military with a 25% discount for all active military personnel and their families. This discount is valid for select Classical and Vitol POPS concerts, based on availability.",
+      "checked": "2026-12-27",
+      "lat": 29.76135,
+      "lon": -95.36519,
+      "label": "615 Louisiana St, Houston, TX"
+    },
+    {
       "id": "addr:houston-zoo-houston",
       "name": "Houston Zoo",
       "category": "Theme Parks and Attractions",
@@ -42048,6 +42144,18 @@
       "lat": 40.7257,
       "lon": -111.82933,
       "label": "2145 East 2100 South, Salt Lake City, UT"
+    },
+    {
+      "id": "addr:utah-symphony-and-utah-opera-abravanel-hall-salt-lake-c",
+      "name": "Utah Symphony and Utah Opera (Abravanel Hall)",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off single tickets to most Utah Symphony and Utah Opera performances for military personnel with a valid ID (limit two per ID); order by phone",
+      "source": "https://usuo.org/tickets/discount-offers/",
+      "quote": "Military Discount Military personnel with valid ID save 10% on single tickets to most Utah Symphony | Utah Opera performances. Limit two discounted tickets per Military ID. Order by phone",
+      "checked": "2026-12-27",
+      "lat": 40.76847,
+      "lon": -111.89528,
+      "label": "123 South Temple, Salt Lake City, UT"
     },
     {
       "id": "addr:utahs-hogle-zoo-salt-lake-city",
