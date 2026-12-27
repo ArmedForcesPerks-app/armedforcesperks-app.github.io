@@ -830,6 +830,18 @@
       "label": "650 Iwilei Rd, Honolulu, HI"
     },
     {
+      "id": "addr:the-bar-method-honolulu-honolulu",
+      "name": "The Bar Method Honolulu",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted rates for military (ask for the amount)",
+      "source": "https://barmethod.com/locations/honolulu/",
+      "quote": "Discounts Offered At this time we are happy to offer discounted rates for our military ‘Ohana.",
+      "checked": "2026-12-27",
+      "lat": 21.29042,
+      "lon": -157.81931,
+      "label": "2758 South King Street, Honolulu, HI"
+    },
+    {
       "osm": "n14054821827",
       "name": "CJJF Central",
       "category": "Outdoors and Fitness",
@@ -3518,6 +3530,18 @@
       "label": "311 North Court Avenue, Tucson, AZ"
     },
     {
+      "id": "addr:endurance-recovery-tucson",
+      "name": "Endurance Recovery",
+      "category": "Health",
+      "offer": "Military and first responder monthly membership for $80 a month (active duty, Guard, or Reserve, police, firefighters, EMTs, nurses, and medical technicians)",
+      "source": "https://endurance-recovery.com/pricing/",
+      "quote": "Active military (Active Duty, Guard, or Reserve), police, firemen, EMT, nurses, and medical technicians. Includes all Individual Monthly Membership benefits. $80 per month",
+      "checked": "2026-12-27",
+      "lat": 32.27285,
+      "lon": -110.97829,
+      "label": "3655 N Oracle Rd, Tucson, AZ"
+    },
+    {
       "id": "addr:flandrau-science-center-and-planetarium-tucson",
       "name": "Flandrau Science Center & Planetarium",
       "category": "Theme Parks and Attractions",
@@ -4140,6 +4164,18 @@
       "lat": 33.15839,
       "lon": -117.35061,
       "label": "325 Carlsbad Village Dr, Carlsbad, CA"
+    },
+    {
+      "id": "addr:karma-spa-carlsbad",
+      "name": "Karma Spa",
+      "category": "Personal Care",
+      "offer": "10% off Monday to Friday for active and retired military (no dependents), cash payment",
+      "source": "https://www.karmamassagespa.com/massage-packages-carlsbad/",
+      "quote": "Pay Cash) Military Special: 10% off Monday-Friday. Active and retired",
+      "checked": "2026-12-27",
+      "lat": 33.17634,
+      "lon": -117.32607,
+      "label": "2614 El Camino Real, Carlsbad, CA"
     },
     {
       "id": "addr:legacy-swim-academy-carlsbad",
@@ -5714,6 +5750,18 @@
       "label": "28231 Marguerite Pkwy, #4, Mission Viejo, CA"
     },
     {
+      "id": "addr:angels-el-toro-transmission-and-auto-repair-mission-vie",
+      "name": "Angel's El Toro Transmission and Auto Repair",
+      "category": "Auto",
+      "offer": "3% off all services for active and retired military (bring proof of service or a veteran’s card; not combined with other promotions)",
+      "source": "https://angelstransmissions.com/coupons/",
+      "quote": "Make sure to bring proof of your service or veteran’s card with you when you visit our shop. Print Coupon Military Discount 3% Off On All Services for Retired & Active Military Ongoing Promo This promotion is not valid in conjunction with other promotions, discounts",
+      "checked": "2026-12-27",
+      "lat": 33.62539,
+      "lon": -117.68043,
+      "label": "23255 Madero, Mission Viejo, CA"
+    },
+    {
       "osm": "n4563152891",
       "name": "Burger Boss",
       "category": "Food and Restaurants",
@@ -6818,6 +6866,18 @@
       "label": "99 Via Pico Plaza, San Clemente, CA"
     },
     {
+      "id": "addr:immersion-therapy-san-clemente",
+      "name": "Immersion Therapy",
+      "category": "Health",
+      "offer": "$147 a month with ID for unlimited communal plunge and sauna (limit 1 per day) for military and first responders (same rate for high school, college, and 65+)",
+      "source": "https://immersion-therapy.com/our-offerings/",
+      "quote": "$147 WITH ID Unlimited Communal Plunge & Sauna Per Month (Limit 1 per day) High School/College Military / First responders Elderly Community (65+)",
+      "checked": "2026-12-27",
+      "lat": 33.42954,
+      "lon": -117.61474,
+      "label": "439 N El Camino Real, San Clemente, CA"
+    },
+    {
       "id": "addr:matt-san-clemente-430",
       "name": "Matt",
       "category": "Personal Care",
@@ -7224,6 +7284,18 @@
       "lat": 32.8785,
       "lon": -117.16656,
       "label": "6904 Miramar Rd, Unit 214, San Diego, CA"
+    },
+    {
+      "id": "addr:go-chiropractic-san-diego",
+      "name": "Go Chiropractic",
+      "category": "Health",
+      "offer": "Chiropractic adjustment visits for military (also students, public service, and over 65): $31 instead of $52 (show proof of full-time enrollment or employment)",
+      "source": "https://gochirosd.com/pricing",
+      "quote": "Chiropractic adjustments: $52/visit Prepaid packages: 20% off of 20 visits 10% off of 10 visits Discounted visits: $31/vis** **Student, military, public service, and over 65YO. Must show proof of full time enrollment or employment to receive discounted care.",
+      "checked": "2026-12-27",
+      "lat": 32.76764,
+      "lon": -117.13983,
+      "label": "2333 Camino Del Rio S, San Diego, CA"
     },
     {
       "id": "addr:grit-gymnastics-san-diego",
@@ -8700,6 +8772,18 @@
       "lat": 32.99548,
       "lon": -117.25201,
       "label": "987 Lomas Santa Fe Dr, Solana Beach, CA"
+    },
+    {
+      "id": "addr:california-nature-art-museum-solvang",
+      "name": "California Nature Art Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Free admission for active military and first responders with ID",
+      "source": "https://www.calnatureartmuseum.org/admission-and-hours",
+      "quote": "$5.00 Children (12 & younger): FREE Active Military & First Responders with ID: FREE Museums for",
+      "checked": "2026-12-27",
+      "lat": 34.59613,
+      "lon": -120.14485,
+      "label": "1511-B Mission Drive, Solvang, CA"
     },
     {
       "id": "addr:elverhoj-museum-of-history-and-art-solvang",
@@ -12086,6 +12170,18 @@
       "label": "1950 West Newport Pike, Wilmington, DE"
     },
     {
+      "id": "addr:studio-8-brazilian-jiu-jitsu-atlantic-beach",
+      "name": "Studio 8 Brazilian Jiu Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Military, first responder, and student rate: $99 a month instead of $165 for adult jiu-jitsu (ages 13 and up); memberships cover both the Mandarin and Mayport schools",
+      "source": "https://studio8bjj.com/memberships/",
+      "quote": "Adults BJJ Ages 13 and Up BJJ Only $165 Per Month Military/1st Responder/Student $99 Per Month Paid in Full Plans",
+      "checked": "2026-12-27",
+      "lat": 30.35047,
+      "lon": -81.41369,
+      "label": "2294 Mayport Rd, Atlantic Beach, FL"
+    },
+    {
       "id": "addr:marathon-barber-studio-bartow",
       "name": "Marathon Barber Studio",
       "category": "Personal Care",
@@ -13298,6 +13394,18 @@
       "label": "2216 Oak St, Jacksonville, FL"
     },
     {
+      "id": "addr:studio-8-brazilian-jiu-jitsu-jacksonville",
+      "name": "Studio 8 Brazilian Jiu Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Military, first responder, and student rate: $99 a month instead of $165 for adult jiu-jitsu (ages 13 and up); memberships cover both the Mandarin and Mayport schools",
+      "source": "https://studio8bjj.com/memberships/",
+      "quote": "Adults BJJ Ages 13 and Up BJJ Only $165 Per Month Military/1st Responder/Student $99 Per Month Paid in Full Plans",
+      "checked": "2026-12-27",
+      "lat": 30.16262,
+      "lon": -81.63269,
+      "label": "11570 San Jose Blvd, Jacksonville, FL"
+    },
+    {
       "id": "addr:the-cummer-museum-of-art-and-gardens-jacksonville",
       "name": "The Cummer Museum of Art & Gardens",
       "category": "Theme Parks and Attractions",
@@ -14148,6 +14256,18 @@
       "lat": 26.16625,
       "lon": -81.79113,
       "label": "1590 Goodlette-Frank Rd, Naples, FL"
+    },
+    {
+      "id": "addr:elementree-yoga-navarre",
+      "name": "ElemenTree Yoga",
+      "category": "Outdoors and Fitness",
+      "offer": "$1 off drop-in yoga classes for active duty military and their spouses and children (show military ID)",
+      "source": "https://www.elementreeyogastudio.com/prices-and-policies",
+      "quote": "$1 off the regular drop in rate. Example: A $15 class would be $14 for active duty",
+      "checked": "2026-12-27",
+      "lat": 30.41361,
+      "lon": -86.8696,
+      "label": "2107 Hwy 87 S, Navarre, FL"
     },
     {
       "id": "addr:jumptastic-inflatables-navarre",
@@ -16166,6 +16286,18 @@
       "label": "258 Chicago Ave, Valparaiso, FL"
     },
     {
+      "id": "addr:indian-river-habitat-for-humanity-restore-vero-beach",
+      "name": "Indian River Habitat for Humanity ReStore",
+      "category": "Home",
+      "offer": "10% off all merchandise every Tuesday (Military Discount Day) for military and their families, with military ID",
+      "source": "https://www.irchabitat.org/restore/",
+      "quote": "Every Tuesday Military Discount Day! Military and their families receive 10 % OFF all merchandise. Military ID is required.",
+      "checked": "2026-12-27",
+      "lat": 27.67637,
+      "lon": -80.40785,
+      "label": "4580 US Hwy 1, Vero Beach, FL"
+    },
+    {
       "osm": "w544675428",
       "name": "Vero Beach Museum of Art",
       "category": "Theme Parks and Attractions",
@@ -17606,6 +17738,18 @@
       "label": "1001 Whitlock Avenue Southwest, Marietta, GA"
     },
     {
+      "id": "addr:sol-yoga-pilates-marietta",
+      "name": "SOL Yoga + Pilates",
+      "category": "Outdoors and Fitness",
+      "offer": "Military, teachers, and first responders: $119 a month on autodraft instead of the $149 listed for unlimited yoga",
+      "source": "https://solyogawestcobb.com/rates/",
+      "quote": "For Teachers, Military, First Responders - $119 Autodraft Limited Yoga Membership - 6",
+      "checked": "2026-12-27",
+      "lat": 33.96697,
+      "lon": -84.66618,
+      "label": "3931 Mary Eliza Trace NW, Marietta, GA"
+    },
+    {
       "osm": "n13406444410",
       "name": "Talisman Rentals",
       "category": "Retail",
@@ -17844,6 +17988,18 @@
       "lat": 32.05495,
       "lon": -81.21137,
       "label": "1448 Dean Forest Rd, Savannah, GA"
+    },
+    {
+      "id": "addr:otium-studios-savannah-savannah",
+      "name": "Otium Studios Savannah",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and first responder membership: $159 a month instead of $169 for unlimited classes (3-month minimum commitment; works at both mat studios)",
+      "source": "https://www.otiumstudios.com/savannah-membership",
+      "quote": "o-membership - $169 military & first responder membershi p - $159 student membershi p - $149 *monthly memberships include use of both our mat studios - see below for reformer studio packages* *3 month minimum commitment: auto-pay*",
+      "checked": "2026-12-27",
+      "lat": 32.07446,
+      "lon": -81.09175,
+      "label": "102 E Liberty St, Savannah, GA"
     },
     {
       "id": "addr:savannah-power-yoga-savannah",
@@ -22082,6 +22238,18 @@
       "label": "25 Evans Way, Boston, MA"
     },
     {
+      "id": "addr:lyric-stage-company-of-boston-boston",
+      "name": "Lyric Stage Company of Boston",
+      "category": "Sports and Event Tickets",
+      "offer": "$10 off tickets for active-duty military and veterans with a valid ID, bought at the box office or by phone",
+      "source": "https://lyricstage.com/tickets/lyric-for-all",
+      "quote": "Active Duty Military and Veteran Military personnel with a valid ID receive $10 off tickets when purchased at the Box Office or over the phone at 617.585.5678.",
+      "checked": "2026-12-27",
+      "lat": 42.34857,
+      "lon": -71.07426,
+      "label": "140 Clarendon Street, Boston, MA"
+    },
+    {
       "id": "addr:museum-of-fine-arts-boston-boston",
       "name": "Museum of Fine Arts, Boston",
       "category": "Theme Parks and Attractions",
@@ -23100,6 +23268,18 @@
       "lat": 38.77762,
       "lon": -76.89001,
       "label": "8222 Shultz Rd, Clinton, MD"
+    },
+    {
+      "id": "addr:the-clarice-smith-performing-arts-center-college-park",
+      "name": "The Clarice Smith Performing Arts Center",
+      "category": "Sports and Event Tickets",
+      "offer": "$10 off regular full-price tickets to select performances for active duty and retired military, fees waived (code MILITARY; show military ID at the ticket office)",
+      "source": "https://theclarice.umd.edu/visit-us/plan-your-visit/ticketing-information",
+      "quote": "Active duty and retired military can access $10 off regular full price tickets for select performances, with fees waived, by using code MILITARY or mentioning this discount when calling the ticket office. Please be prepared to show military ID at the ticket office",
+      "checked": "2026-12-27",
+      "lat": 38.99068,
+      "lon": -76.95044,
+      "label": "8270 Alumni Drive, College Park, MD"
     },
     {
       "id": "addr:12-labours-crossfit-columbia",
@@ -24192,6 +24372,18 @@
       "lat": 42.45535,
       "lon": -83.12289,
       "label": "1149 Hilton Rd, Ferndale, MI"
+    },
+    {
+      "id": "addr:champion-wellness-and-massage-ferndale",
+      "name": "Champion Wellness and Massage",
+      "category": "Personal Care",
+      "offer": "20% off for veterans (also seniors and public servants)",
+      "source": "https://championwellness.massagetherapy.com/",
+      "quote": "Rate: $100 *20% discount rates are available for seniors, veterans, public servants and Champion members (inquire within).",
+      "checked": "2026-12-27",
+      "lat": 42.44986,
+      "lon": -83.14237,
+      "label": "530 Livernois St, Ferndale, MI"
     },
     {
       "osm": "w664479554",
@@ -26558,6 +26750,18 @@
       "label": "154 Park Central Square, Springfield, MO"
     },
     {
+      "id": "addr:justice-jewelers-springfield",
+      "name": "Justice Jewelers",
+      "category": "Jewelry and Watches",
+      "offer": "10% off for military and first responders",
+      "source": "https://justicejewelers.com/pages/military-first-responders-discount",
+      "quote": "Jewelers offers a 10% discount to all those brave men and women. Military &amp; First Responders Discount Justice",
+      "checked": "2026-12-27",
+      "lat": 37.15781,
+      "lon": -93.2232,
+      "label": "3520 E Battlefield Rd, Springfield, MO"
+    },
+    {
       "id": "addr:springfield-comedy-club-springfield",
       "name": "Springfield Comedy Club",
       "category": "Sports and Event Tickets",
@@ -27290,6 +27494,30 @@
       "label": "12 E Lawrence St, Helena, MT"
     },
     {
+      "id": "addr:restore-of-flathead-valley-kalispell",
+      "name": "ReStore of Flathead Valley",
+      "category": "Home",
+      "offer": "5% off in-store merchandise any time at the Habitat for Humanity ReStore in Kalispell, Montana, for active military and veterans (some merchandise exclusions apply)",
+      "source": "https://www.flatheadrestore.org/shop",
+      "quote": "MILITARY & VETERAN DISCOUNT We honor those who serve by offering active Military or Veterans a 5% discount on in-store merchandise*.",
+      "checked": "2026-12-27",
+      "lat": 48.17283,
+      "lon": -114.29542,
+      "label": "2535 US Hwy 93 S, Kalispell, MT"
+    },
+    {
+      "id": "addr:veterans-thrift-northwest-montana-veterans-stand-down-a",
+      "name": "Veterans Thrift, Northwest Montana Veterans Stand Down & Food Pantry",
+      "category": "Retail",
+      "offer": "10% off for all veterans with an ID",
+      "source": "https://veteransfoodpantry.org/veterans-thrift/",
+      "quote": "All veterans get a 10 percent discount with ID.",
+      "checked": "2026-12-27",
+      "lat": 48.21333,
+      "lon": -114.27948,
+      "label": "1349 US Hwy 2 E, Kalispell, MT"
+    },
+    {
       "id": "addr:great-divide-ski-area-marysville",
       "name": "Great Divide Ski Area",
       "category": "Outdoors and Fitness",
@@ -27468,6 +27696,18 @@
       "lat": 34.21786,
       "lon": -78.0228,
       "label": "143 Poole Road, Unit E, Belville, NC"
+    },
+    {
+      "id": "addr:heavenly-touch-day-spa-and-tanning-boone",
+      "name": "Heavenly Touch Day Spa & Tanning",
+      "category": "Personal Care",
+      "offer": "10% off regularly-priced products and services for active, reserve, retired, and veteran military with valid ID",
+      "source": "https://www.heavenlytouchboone.com/packages-discounts",
+      "quote": "Discounts Book an Appointment Our way of saying “thanks.” Military Discount 10% off regularly-priced products and services for active, reservist, retired or veteran US military personnel.",
+      "checked": "2026-12-27",
+      "lat": 36.20193,
+      "lon": -81.67117,
+      "label": "246-D Wilson Dr, Boone, NC"
     },
     {
       "osm": "n10083937600",
@@ -31646,6 +31886,18 @@
       "label": "6150 N Decatur Blvd, Las Vegas, NV"
     },
     {
+      "id": "addr:nuspine-chiropractic-las-vegas-9435",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/tropicana-west",
+      "quote": "Sunday: 9:00am - 1:00pm Lunch Break: 1:00 pm - 1:30 pm We proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-27",
+      "lat": 36.1,
+      "lon": -115.29812,
+      "label": "9435 W Tropicana Ave, Las Vegas, NV"
+    },
+    {
       "id": "addr:rex-center-vegas-las-vegas",
       "name": "Rex Center Vegas",
       "category": "Entertainment",
@@ -32052,6 +32304,18 @@
       "lat": 40.88748,
       "lon": -73.83109,
       "label": "3730 Dyre Avenue, Bronx, NY"
+    },
+    {
+      "id": "addr:the-mj-treatment-spa-and-wellness-bronx",
+      "name": "The MJ Treatment Spa & Wellness",
+      "category": "Personal Care",
+      "offer": "10% off any non-promotional 50, 90, or 120-minute facial or massage, Mon-Thurs, for active duty military (with ID)",
+      "source": "https://www.themjtreatment.com/promos",
+      "quote": "offering a discount to all active duty military personnel 10% off on any non-promotional 50, 90 or 120-minute facials and/or massages Mon-Thurs.",
+      "checked": "2026-12-27",
+      "lat": 40.86973,
+      "lon": -73.87046,
+      "label": "3000 Bronx Park E, Bronx, NY"
     },
     {
       "id": "addr:bam-brooklyn",
@@ -32604,6 +32868,18 @@
       "lat": 41.43308,
       "lon": -74.3747,
       "label": "121 Golf Links Road, Middletown, NY"
+    },
+    {
+      "id": "addr:stillpond-massage-therapy-monroe",
+      "name": "Stillpond Massage Therapy",
+      "category": "Personal Care",
+      "offer": "10% off for military",
+      "source": "https://www.stillpondmassage.us/appointments.html",
+      "quote": "Energy Balancing: $100 10% Military Discount GIFT CERTIFICATES AVAILABLE!!!",
+      "checked": "2026-12-27",
+      "lat": 41.3266,
+      "lon": -74.18973,
+      "label": "677 Route 17M, Monroe, NY"
     },
     {
       "id": "addr:mohonk-preserve-new-paltz",
@@ -34920,6 +35196,18 @@
       "lat": 35.46401,
       "lon": -97.41415,
       "label": "6400 E Reno Avenue, Midwest City, OK"
+    },
+    {
+      "id": "addr:the-barbers-market-mwc-midwest-city",
+      "name": "The Barbers Market MWC",
+      "category": "Personal Care",
+      "offer": "Discounted haircuts for military personnel, veterans, and first responders (ask for the amount)",
+      "source": "https://www.thebarbersmarketmwc.com/services",
+      "quote": "* The Barbers Market is delighted to offer discounted haircuts to our esteemed Military personnel, Veterans, and First Responders.",
+      "checked": "2026-12-27",
+      "lat": 35.45763,
+      "lon": -97.40612,
+      "label": "700 S Air Depot Blvd, Midwest City, OK"
     },
     {
       "osm": "w1056723638",
@@ -38462,6 +38750,18 @@
       "label": "111 East Carolina Avenue, Hartsville, SC"
     },
     {
+      "id": "addr:the-sandbox-childrens-museum-hilton-head-island",
+      "name": "The Sandbox Children's Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Active military: $13 admission instead of the $15 single admission, with U.S. military ID",
+      "source": "https://thesandbox.org/hours-admissions/",
+      "quote": "Single Admission $15 Both adults and children Seniors $13 Adults 65 and over Active Military $13 U.S.",
+      "checked": "2026-12-27",
+      "lat": 32.14418,
+      "lon": -80.75502,
+      "label": "80 Nassau St, Hilton Head Island, SC"
+    },
+    {
       "id": "addr:indian-land-ymca-indian-land",
       "name": "Indian Land YMCA",
       "category": "Outdoors and Fitness",
@@ -39444,6 +39744,18 @@
       "lat": 36.52627,
       "lon": -87.35836,
       "label": "200 South 2nd Street, Clarksville, TN"
+    },
+    {
+      "id": "addr:fitshop-24-7-clarksville",
+      "name": "FitShop 24/7",
+      "category": "Outdoors and Fitness",
+      "offer": "Discount options for military (also people 65 and older, police, students, and teachers): $43 a month for one member and $67 a month for two members",
+      "source": "https://fitshop247.com/pricing/",
+      "quote": "Discount Options (65+, Police Dept., Student, Teacher, Military) Type Bi-Weekly* Monthly Sign-Up Fee One Senior $20.00 $43.00 $50 Two Seniors $31.00 $67.00 $100 Family",
+      "checked": "2026-12-27",
+      "lat": 36.47353,
+      "lon": -87.37701,
+      "label": "1879 Hwy 48, Clarksville, TN"
     },
     {
       "id": "addr:ft-campbell-chiropractic-clarksville",
@@ -41594,6 +41906,18 @@
       "label": "14303 Darmera Ct, Cypress, TX"
     },
     {
+      "id": "addr:bridgelakes-crossfit-cypress",
+      "name": "BridgeLakes CrossFit",
+      "category": "Outdoors and Fitness",
+      "offer": "Military (active and veterans): 15% off CrossFit memberships",
+      "source": "https://www.bridgelakescrossfit.com/memberships",
+      "quote": "Options We offer a 15% discount to all LEOs, First Responders, Nurses, Teachers, Seniors, Military (Active",
+      "checked": "2026-12-27",
+      "lat": 29.95904,
+      "lon": -95.71019,
+      "label": "16698 House & Hahl Road, Cypress, TX"
+    },
+    {
       "id": "addr:escapology-cypress",
       "name": "Escapology",
       "category": "Theme Parks and Attractions",
@@ -41604,6 +41928,18 @@
       "lat": 29.94629,
       "lon": -95.67665,
       "label": "11970 Barker Cypress Road, Cypress, TX"
+    },
+    {
+      "id": "addr:iron-city-gym-cypress",
+      "name": "Iron City Gym",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and veterans: 10% off the $65 Premium membership with valid ID (sign up in person), or the $49 Basic plan for current and prior military",
+      "source": "https://www.ironcitygymtx.com/memberships",
+      "quote": "Premium Membership $65 Per Month $60 sign up fee + plus tax 24/7 Full access to the gym and includes access to sauna cold plunge recovery room . *Military & Veteran Discount: 10% off Premium Membership with valid ID. In-person signup required.",
+      "checked": "2026-12-27",
+      "lat": 29.9458,
+      "lon": -95.66009,
+      "label": "15922 Cypress North Houston Rd, Cypress, TX"
     },
     {
       "id": "addr:dallas-parkway-cleaners-dallas",
@@ -43850,6 +44186,18 @@
       "label": "1522 Texas Parkway, Missouri City, TX"
     },
     {
+      "id": "addr:nuspine-chiropractic-montgomery",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/lake-conroe",
+      "quote": "Monday - Friday: 10:00 AM - 6:00 PM Saturdays: 10:00 AM - 4:00 PM Sundays: 12:00 PM - 4:00 PM We proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-27",
+      "lat": 30.35827,
+      "lon": -95.5953,
+      "label": "15320 State Hwy 105 W, Montgomery, TX"
+    },
+    {
       "id": "addr:woodforest-wellness-sanctuary-and-spa-montgomery-tx-mon",
       "name": "Woodforest Wellness Sanctuary & Spa (Montgomery, TX)",
       "category": "Personal Care",
@@ -44508,6 +44856,18 @@
       "lat": 29.48815,
       "lon": -98.45918,
       "label": "6346 N. New Braunfels, San Antonio, TX"
+    },
+    {
+      "id": "addr:corefit-pilates-and-barre-san-antonio-10003",
+      "name": "COREFIT Pilates & Barre",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off select Pilates and barre class packages for military and students (email the studio with your military or student ID)",
+      "source": "https://corefittx.com/faqs/",
+      "quote": "military & student discounts Yes. We offer 10% off select packages.",
+      "checked": "2026-12-27",
+      "lat": 29.55497,
+      "lon": -98.53558,
+      "label": "10003 NW Military Hwy, San Antonio, TX"
     },
     {
       "id": "addr:cosmic-mayhem-san-antonio",
@@ -46394,6 +46754,18 @@
       "label": "380 West 2650 North, Pleasant View, UT"
     },
     {
+      "id": "addr:usu-eastern-prehistoric-museum-price",
+      "name": "USU Eastern Prehistoric Museum",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military (active, retired, reserves) pay $5 instead of the $7 adult price",
+      "source": "https://eastern.usu.edu/prehistoric-museum/visit/admission",
+      "quote": "Seniors (65 and older) $5.00 Military (active, retired, reserves) $5.00 College",
+      "checked": "2026-12-27",
+      "lat": 39.59962,
+      "lon": -110.80816,
+      "label": "155 E Main St, Price, UT"
+    },
+    {
       "id": "addr:discount-tire-and-automotive-providence",
       "name": "Discount Tire & Automotive",
       "category": "Auto",
@@ -46656,6 +47028,18 @@
       "lat": 40.69535,
       "lon": -111.9395,
       "label": "3576 South Redwood Road, West Valley City, UT"
+    },
+    {
+      "id": "addr:fly-high-woods-cross-woods-cross",
+      "name": "Fly High Woods Cross",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% off regular jump admission for military and law enforcement with ID (once per visit; not combined with memberships, daily specials, parties, or group events)",
+      "source": "https://woodscross.flyhighfun.com/daily-deals/",
+      "quote": "Military/Law Enforcement Discount 10% Off Regular Jump Admission Must present ID for discount. Discount may only be applied once per visit, per day, towards total transaction price. *Cannot be combined with monthly membership perks, daily specials, parties, group events and concessions.",
+      "checked": "2026-12-27",
+      "lat": 40.8686,
+      "lon": -111.91334,
+      "label": "2119 S 1200 W, Woods Cross, UT"
     },
     {
       "osm": "w842206051",
@@ -52068,6 +52452,18 @@
       "lat": 44.093,
       "lon": -87.65636,
       "label": "75 Maritime Drive, Manitowoc, WI"
+    },
+    {
+      "id": "addr:fred-astaire-dance-studios-menomonee-falls",
+      "name": "Fred Astaire Dance Studios",
+      "category": "Outdoors and Fitness",
+      "offer": "Military Introductory Offer on dance lessons for new students (ask for the amount)",
+      "source": "https://www.fredastaire.com/menomonee-falls/fred-astaire-dance-studios-military-discount/",
+      "quote": "At Fred Astaire Dance Studios, we’re proud to support American military service personnel with a special Military Introductory Offer on dance lessons for new students. For the exciting details, contact us today",
+      "checked": "2026-12-27",
+      "lat": 43.17722,
+      "lon": -88.12458,
+      "label": "N87W17317 Main St, Menomonee Falls, WI"
     },
     {
       "id": "addr:rassbach-museum-dunn-county-historical-society-menomoni",
