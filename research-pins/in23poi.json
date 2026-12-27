@@ -1,0 +1,602 @@
+[
+{
+"k": "AFP-1432#1",
+"name": "alma collective",
+"city": "Hinesville",
+"state": "GA",
+"queries": [
+"908 Charles C Frasier Blvd, Hinesville, Georgia",
+"alma collective, Hinesville, Georgia"
+]
+},
+{
+"k": "AFP-1544#1",
+"name": "Stone Climbing",
+"city": "St. Augustine",
+"state": "FL",
+"queries": [
+"115 Strongway Court, St. Augustine, Florida",
+"Stone Climbing, St. Augustine, Florida"
+]
+},
+{
+"k": "AFP-1668#1",
+"name": "CrossFit 234",
+"city": "Dumfries",
+"state": "VA",
+"queries": [
+"3741 Fettler Park Dr, Dumfries, Virginia",
+"CrossFit 234, Dumfries, Virginia"
+]
+},
+{
+"k": "AFP-2824#1",
+"name": "Walter B. Jacobs Nature Center",
+"city": "Shreveport",
+"state": "LA",
+"queries": [
+"8012 Blanchard Furrh Road, Shreveport, Louisiana",
+"Walter B. Jacobs Nature Center, Shreveport, Louisiana"
+]
+},
+{
+"k": "AFP-2931#1",
+"name": "Yuma Top Team",
+"city": "Yuma",
+"state": "AZ",
+"queries": [
+"7015 E 29th St, Yuma, Arizona",
+"Yuma Top Team, Yuma, Arizona"
+]
+},
+{
+"k": "AFP-2961#1",
+"name": "Souris Valley Golf Course",
+"city": "Minot",
+"state": "ND",
+"queries": [
+"2400 14th Ave SW, Minot, North Dakota",
+"Souris Valley Golf Course, Minot, North Dakota"
+]
+},
+{
+"k": "AFP-3079#1",
+"name": "NuSpine Chiropractic",
+"city": "Cibolo",
+"state": "TX",
+"queries": [
+"18238 I 35N, Cibolo, Texas",
+"NuSpine Chiropractic, Cibolo, Texas"
+]
+},
+{
+"k": "AFP-3109#2",
+"name": "Victorum Athletics",
+"city": "Lancaster",
+"state": "CA",
+"queries": [
+"3841 5th St W, Lancaster, California",
+"Victorum Athletics, Lancaster, California"
+]
+},
+{
+"k": "AFP-3406#1",
+"name": "Integrative Healthcare Solutions",
+"city": "Jacksonville Beach",
+"state": "FL",
+"queries": [
+"1313 Beach Blvd, Jacksonville Beach, Florida",
+"Integrative Healthcare Solutions, Jacksonville Beach, Florida"
+]
+},
+{
+"k": "AFP-3428#1",
+"name": "NuSpine Chiropractic",
+"city": "Wake Forest",
+"state": "NC",
+"queries": [
+"3612 Rogers Branch Rd, Wake Forest, North Carolina",
+"NuSpine Chiropractic, Wake Forest, North Carolina"
+]
+},
+{
+"k": "AFP-3606#1",
+"name": "Blitz Chiropractic Center",
+"city": "Monroe Township",
+"state": "NJ",
+"queries": [
+"100 Overlook Dr, Monroe Township, New Jersey",
+"Blitz Chiropractic Center, Monroe Township, New Jersey"
+]
+},
+{
+"k": "AFP-3914#1",
+"name": "Roediger Chiropractic",
+"city": "Chardon",
+"state": "OH",
+"queries": [
+"401 South St, Chardon, Ohio",
+"Roediger Chiropractic, Chardon, Ohio"
+]
+},
+{
+"k": "AFP-4958#1",
+"name": "The Parthenon",
+"city": "Nashville",
+"state": "TN",
+"queries": [
+"2500 West End Avenue, Nashville, Tennessee",
+"The Parthenon, Nashville, Tennessee"
+]
+},
+{
+"k": "AFP-5263#1",
+"name": "Kneaded Escapes",
+"city": "Fuquay-Varina",
+"state": "NC",
+"queries": [
+"1121 Galt Avenue, Fuquay-Varina, North Carolina",
+"Kneaded Escapes, Fuquay-Varina, North Carolina"
+]
+},
+{
+"k": "AFP-5544#2",
+"name": "Massage Your Way to Health",
+"city": "Valparaiso",
+"state": "IN",
+"queries": [
+"259 Indiana Ave, Valparaiso, Indiana",
+"Massage Your Way to Health, Valparaiso, Indiana"
+]
+},
+{
+"k": "AFP-5715#1",
+"name": "Skillman Farm Market",
+"city": "Skillman",
+"state": "NJ",
+"queries": [
+"1932 US Highway 206, Skillman, New Jersey",
+"Skillman Farm Market, Skillman, New Jersey"
+]
+},
+{
+"k": "AFP-5718#1",
+"name": "Blue Water Jewelers",
+"city": "St. Augustine",
+"state": "FL",
+"queries": [
+"505 W Marina Cove, St. Augustine, Florida",
+"Blue Water Jewelers, St. Augustine, Florida"
+]
+},
+{
+"k": "AFP-5773#1",
+"name": "Central Oregon Community College",
+"city": "Bend",
+"state": "OR",
+"queries": [
+"2600 NW College Way, Bend, Oregon",
+"Central Oregon Community College, Bend, Oregon"
+]
+},
+{
+"k": "AFP-5861#1",
+"name": "Kitty Hawk Kites hang gliding, kayak and kiteboarding",
+"city": "Nags Head",
+"state": "NC",
+"queries": [
+"302 Carolista Drive, Nags Head, North Carolina",
+"Kitty Hawk Kites hang gliding, kayak and kiteboarding, Nags Head, North Carolina"
+]
+},
+{
+"k": "AFP-5878#4",
+"name": "First Tire & Automotive",
+"city": "Richmond",
+"state": "TX",
+"queries": [
+"20015 Southwest Freeway, Richmond, Texas",
+"First Tire & Automotive, Southwest Freeway, Richmond, Texas"
+]
+},
+{
+"k": "AFP-6352#1",
+"name": "Six Fins Charter boat charters",
+"city": "Key West",
+"state": "FL",
+"queries": [
+"7001 Shrimp Rd, Key West, Florida",
+"Six Fins Charter, Key West, Florida"
+]
+},
+{
+"k": "AFP-6355#1",
+"name": "Sandy Bottom Boat Tours",
+"city": "Fort Walton Beach",
+"state": "FL",
+"queries": [
+"195 Brooks St SE, Fort Walton Beach, Florida",
+"Sandy Bottom Boat Tours, Fort Walton Beach, Florida"
+]
+},
+{
+"k": "AFP-6913#1",
+"name": "Certified Roofers and General Contractors",
+"city": "Valrico",
+"state": "FL",
+"queries": [
+"4331 Lynx Paw Trail, Valrico, Florida",
+"Certified Roofers and General Contractors, Valrico, Florida"
+]
+},
+{
+"k": "AFP-7070#1",
+"name": "Therapeutic Living",
+"city": "Fairview Heights",
+"state": "IL",
+"queries": [
+"6001 Old Collinsville Road, Fairview Heights, Illinois",
+"Therapeutic Living, Fairview Heights, Illinois"
+]
+},
+{
+"k": "AFP-7652#1",
+"name": "NAS Wildwood Aviation Museum",
+"city": "Cape May",
+"state": "NJ",
+"queries": [
+"500 Forrestal Road, Cape May, New Jersey",
+"NAS Wildwood Aviation Museum, Cape May, New Jersey"
+]
+},
+{
+"k": "AFP-7698#1",
+"name": "Florida Children's Museum",
+"city": "Lakeland",
+"state": "FL",
+"queries": [
+"600 Bonnet Springs, Lakeland, Florida",
+"Florida Children's Museum, Lakeland, Florida"
+]
+},
+{
+"k": "AFP-7747#2",
+"name": "Premier Cuts",
+"city": "Kyle",
+"state": "TX",
+"queries": [
+"340 E FM 150, Kyle, Texas",
+"Premier Cuts, Kyle, Texas"
+]
+},
+{
+"k": "AFP-7772#1",
+"name": "Milan Institute",
+"city": "Houston",
+"state": "TX",
+"queries": [
+"70 FM 1960, Houston, Texas",
+"Milan Institute, Houston, Texas"
+]
+},
+{
+"k": "AFP-7795#1",
+"name": "Menard Sports Center",
+"city": "Wasilla",
+"state": "AK",
+"queries": [
+"1001 S Clapp Street, Wasilla, Alaska",
+"Menard Sports Center, Wasilla, Alaska"
+]
+},
+{
+"k": "AFP-7812#1",
+"name": "Bootlegged Barber Co.",
+"city": "Herriman",
+"state": "UT",
+"queries": [
+"5257 Anthem Peak Ln, Herriman, Utah",
+"Bootlegged Barber Co., Herriman, Utah"
+]
+},
+{
+"k": "AFP-7933#1",
+"name": "Timberlodge Parlor",
+"city": "Huntington Beach",
+"state": "CA",
+"queries": [
+"21058 Pacific Coast Hwy, Huntington Beach, California",
+"Timberlodge Parlor, Huntington Beach, California"
+]
+},
+{
+"k": "AFP-8022#1",
+"name": "Escapology",
+"city": "Greenwood",
+"state": "IN",
+"queries": [
+"8923 S Meridian Street, Greenwood, Indiana",
+"Escapology, Greenwood, Indiana"
+]
+},
+{
+"k": "AFP-8024#1",
+"name": "Escapology",
+"city": "Burnsville",
+"state": "MN",
+"queries": [
+"1060 Burnsville Center, Burnsville, Minnesota",
+"Escapology, Burnsville, Minnesota"
+]
+},
+{
+"k": "AFP-8241#1",
+"name": "Friedman JCC",
+"city": "Kingston",
+"state": "PA",
+"queries": [
+"613 S J Strauss Lane, Kingston, Pennsylvania",
+"Friedman JCC, Kingston, Pennsylvania"
+]
+},
+{
+"k": "AFP-8298#1",
+"name": "Blue Creek Boat Rentals",
+"city": "Dadeville",
+"state": "AL",
+"queries": [
+"397 Marina Point, Dadeville, Alabama",
+"Blue Creek Boat Rentals, Dadeville, Alabama"
+]
+},
+{
+"k": "AFP-8445#1",
+"name": "Scenic Suds Laundry",
+"city": "Iowa Falls",
+"state": "IA",
+"queries": [
+"700 Railroad St, Iowa Falls, Iowa",
+"Scenic Suds Laundry, Iowa Falls, Iowa"
+]
+},
+{
+"k": "AFP-8450#1",
+"name": "Advantage Laundry Solutions",
+"city": "Dallas",
+"state": "OR",
+"queries": [
+"888 SE Monmouth Cut Off Rd, Dallas, Oregon",
+"Advantage Laundry Solutions, Dallas, Oregon"
+]
+},
+{
+"k": "AFP-8654#1",
+"name": "The Gardener Nursery",
+"city": "Henrico",
+"state": "VA",
+"queries": [
+"12685 Broad Street, Henrico, Virginia",
+"The Gardener Nursery, Henrico, Virginia"
+]
+},
+{
+"k": "AFP-8880#1",
+"name": "Castoff Pet Rescue Thrift Store",
+"city": "Blairsville",
+"state": "GA",
+"queries": [
+"19 Cobalt Street, Blairsville, Georgia",
+"Castoff Pet Rescue Thrift Store, Blairsville, Georgia"
+]
+},
+{
+"k": "AFP-8901#1",
+"name": "Bella Cosa Jewelers",
+"city": "Willowbrook",
+"state": "IL",
+"queries": [
+"7163 S Kingery Highway, Willowbrook, Illinois",
+"Bella Cosa Jewelers, Willowbrook, Illinois"
+]
+},
+{
+"k": "AFP-8910#1",
+"name": "MacDonald's Ranch",
+"city": "Scottsdale",
+"state": "AZ",
+"queries": [
+"26540 N Scottsdale Rd, Scottsdale, Arizona",
+"MacDonald's Ranch, Scottsdale, Arizona"
+]
+},
+{
+"k": "AFP-8911#1",
+"name": "Epic 4x4 Adventures",
+"city": "Moab",
+"state": "UT",
+"queries": [
+"11860 S Highway, Moab, Utah",
+"Epic 4x4 Adventures, Moab, Utah"
+]
+},
+{
+"k": "AFP-8912#1",
+"name": "Royal Gorge Route Railroad",
+"city": "Canon City",
+"state": "CO",
+"queries": [
+"401 Water St, Canon City, Colorado",
+"Royal Gorge Route Railroad, Canon City, Colorado"
+]
+},
+{
+"k": "AFP-8980#1",
+"name": "Generational Barbering",
+"city": "Murrieta",
+"state": "CA",
+"queries": [
+"29910 Murrieta Hot Springs, Murrieta, California",
+"Generational Barbering, Murrieta, California"
+]
+},
+{
+"k": "AFP-9100#1",
+"name": "City of Conroe Recreation Centers",
+"city": "Conroe",
+"state": "TX",
+"queries": [
+"1203 Candy Cane Lane, Conroe, Texas",
+"City of Conroe Recreation Centers, Conroe, Texas"
+]
+},
+{
+"k": "AFP-9102#3",
+"name": "Invincible Fitness",
+"city": "Spring",
+"state": "TX",
+"queries": [
+"3625 FM 2920 Rd, Spring, Texas",
+"Invincible Fitness, Spring, Texas"
+]
+},
+{
+"k": "AFP-9110#1",
+"name": "SteelWorX Gym",
+"city": "Webster",
+"state": "TX",
+"queries": [
+"410 Genesis Blvd, Webster, Texas",
+"SteelWorX Gym, Webster, Texas"
+]
+},
+{
+"k": "AFP-9132#1",
+"name": "Greek Garden Eatery",
+"city": "Ogden",
+"state": "UT",
+"queries": [
+"1048 Newgate Mall, Ogden, Utah",
+"Greek Garden Eatery, Ogden, Utah"
+]
+},
+{
+"k": "AFP-9284#1",
+"name": "Pacific Southwest Railway Museum",
+"city": "Campo",
+"state": "CA",
+"queries": [
+"750 Depot Street, Campo, California",
+"Pacific Southwest Railway Museum, Campo, California"
+]
+},
+{
+"k": "AFP-9488#1",
+"name": "National Sign Shop",
+"city": "Feasterville",
+"state": "PA",
+"queries": [
+"163 W Street, Feasterville, Pennsylvania",
+"National Sign Shop, Feasterville, Pennsylvania"
+]
+},
+{
+"k": "AFP-9588#1",
+"name": "Harvester Veterinary Hospital",
+"city": "Burr Ridge",
+"state": "IL",
+"queries": [
+"807 Village Center, Burr Ridge, Illinois",
+"Harvester Veterinary Hospital, Burr Ridge, Illinois"
+]
+},
+{
+"k": "AFP-9603#1",
+"name": "Uncle Ben's Haircuts",
+"city": "Boise",
+"state": "ID",
+"queries": [
+"7007 W Fairview Ave, Boise, Idaho",
+"Uncle Ben's Haircuts, Boise, Idaho"
+]
+},
+{
+"k": "AFP-9603#3",
+"name": "Uncle Ben's Haircuts",
+"city": "Boise",
+"state": "ID",
+"queries": [
+"1308 S Maple Grove, Boise, Idaho",
+"Uncle Ben's Haircuts, Boise, Idaho"
+]
+},
+{
+"k": "AFP-9618#1",
+"name": "My Image Barber Studio",
+"city": "Cincinnati",
+"state": "OH",
+"queries": [
+"5026 Delhi Pike, Cincinnati, Ohio",
+"My Image Barber Studio, Cincinnati, Ohio"
+]
+},
+{
+"k": "AFP-9664#1",
+"name": "Showroom Windows & Doors",
+"city": "Austin",
+"state": "TX",
+"queries": [
+"13717 Burnet Rd, Austin, Texas",
+"Showroom Windows & Doors, Austin, Texas"
+]
+},
+{
+"k": "AFP-9664#2",
+"name": "Showroom Windows & Doors",
+"city": "Lakeway",
+"state": "TX",
+"queries": [
+"1017 Ranch Road, Lakeway, Texas",
+"Showroom Windows & Doors, Lakeway, Texas"
+]
+},
+{
+"k": "AFP-9688#1",
+"name": "Tactical Gym Elite",
+"city": "Garland",
+"state": "TX",
+"queries": [
+"1529 East Interstate 30, Garland, Texas",
+"Tactical Gym Elite, Garland, Texas"
+]
+},
+{
+"k": "AFP-9690#1",
+"name": "Renzo Gracie Jiu Jitsu DFW",
+"city": "Hurst",
+"state": "TX",
+"queries": [
+"420 Grapevine Hwy, Hurst, Texas",
+"Renzo Gracie Jiu Jitsu DFW, Hurst, Texas"
+]
+},
+{
+"k": "AFP-9692#1",
+"name": "Yoga Rocks Dallas",
+"city": "Rowlett",
+"state": "TX",
+"queries": [
+"8405 Lakeview Pkwy, Rowlett, Texas",
+"Yoga Rocks Dallas, Rowlett, Texas"
+]
+},
+{
+"k": "AFP-9694#2",
+"name": "CJJF Texas Jiu-Jitsu",
+"city": "Frisco",
+"state": "TX",
+"queries": [
+"1931 FM 423, Frisco, Texas",
+"CJJF Texas Jiu-Jitsu, Frisco, Texas"
+]
+}
+]
