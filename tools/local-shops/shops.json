@@ -1502,6 +1502,18 @@
       "label": "23 Hwy 268 E, Yellville, AR"
     },
     {
+      "id": "addr:infinite-jiu-jitsu-anthem",
+      "name": "Infinite Jiu-Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Free morning Veterans Jiu-Jitsu classes for veterans and active and former service members, plus 20% off the other programs",
+      "source": "https://infinitearizona.com/programs/veterans-jiu-jitsu/",
+      "quote": "All active military members and veterans can train in any of our other programs for 20% off!",
+      "checked": "2026-12-26",
+      "lat": 33.86527,
+      "lon": -112.14929,
+      "label": "4220 W Opportunity Way, Anthem, AZ"
+    },
+    {
       "osm": "n3661315344",
       "name": "Caring Critters Animal Hospital",
       "category": "Pets",
@@ -1586,6 +1598,18 @@
       "label": "4705 E Carefree Hwy, Cave Creek, AZ"
     },
     {
+      "id": "addr:480-fitness-chandler",
+      "name": "480 Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted memberships for military, first responders, and students (ask for the amount)",
+      "source": "https://www.480fit.com/membership-options/",
+      "quote": "Discounted memberships for military, first responders, and students.",
+      "checked": "2026-12-26",
+      "lat": 33.30603,
+      "lon": -111.87863,
+      "label": "2130 W Chandler Blvd, Chandler, AZ"
+    },
+    {
       "id": "addr:busy-bees-child-care-centers-chandler",
       "name": "Busy Bees child care centers",
       "category": "Child Care and Family",
@@ -1596,6 +1620,18 @@
       "lat": 33.32018,
       "lon": -111.90689,
       "label": "3700 W Ray Rd, Chandler, AZ"
+    },
+    {
+      "id": "addr:chandler-health-and-performance-chandler",
+      "name": "Chandler Health & Performance",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and first responders: 10% discount on gym memberships (also students)",
+      "source": "https://chandlerhealthperformance.com/membership/",
+      "quote": "10% Discount for Military/First Responders and Students",
+      "checked": "2026-12-26",
+      "lat": 33.29328,
+      "lon": -111.83163,
+      "label": "905 S Bogle Ave, Chandler, AZ"
     },
     {
       "id": "addr:chompies-chandler",
@@ -1610,6 +1646,30 @@
       "label": "3481 W Frye Road, Chandler, AZ"
     },
     {
+      "id": "addr:crossfit-crew-chandler",
+      "name": "CrossFit Crew",
+      "category": "Outdoors and Fitness",
+      "offer": "$97 a month military discount rate, contract required (month-to-month unlimited classes are $147)",
+      "source": "https://www.crossfitcrew.com/rates.html",
+      "quote": "MILITARY DISCOUNT $97.00 A Month",
+      "checked": "2026-12-26",
+      "lat": 33.30836,
+      "lon": -111.94846,
+      "label": "6135 W Detroit St, Chandler, AZ"
+    },
+    {
+      "id": "addr:muv-martial-arts-chandler",
+      "name": "MUV Martial Arts",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty military, active first responders, and their immediate families: 15% off ongoing monthly memberships (not the intro trial or gear)",
+      "source": "https://www.muvmartialarts.com/military-first-responder-discount",
+      "quote": "military, active first responders, and their immediate families get 15% off ongoing monthly memberships at MUV.",
+      "checked": "2026-12-26",
+      "lat": 33.26543,
+      "lon": -111.85766,
+      "label": "2815 S Alma School Rd, Chandler, AZ"
+    },
+    {
       "id": "addr:nuspine-chiropractic-chandler",
       "name": "NuSpine Chiropractic",
       "category": "Health",
@@ -1620,6 +1680,18 @@
       "lat": 33.24711,
       "lon": -111.84136,
       "label": "4040 S Arizona Ave, Chandler, AZ"
+    },
+    {
+      "id": "addr:sumits-yoga-chandler-chandler",
+      "name": "Sumits Yoga Chandler",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and first responders: 25% discount when you buy in the studio with a valid ID (also seniors 65 and older, teachers, and full-time students)",
+      "source": "https://sumitsyogachandler.com/pricing/",
+      "quote": "We Offer a 25% Discount to : First Responders, Military, Law Enforcement, Seniors 65+",
+      "checked": "2026-12-26",
+      "lat": 33.32009,
+      "lon": -111.91286,
+      "label": "4080 W Ray Road, Chandler, AZ"
     },
     {
       "id": "addr:tennis-and-pickleball-cabana-chandler",
@@ -1694,6 +1766,18 @@
       "label": "1926 N 4th St, Flagstaff, AZ"
     },
     {
+      "id": "addr:crossfit-obsession-gilbert",
+      "name": "CrossFit Obsession",
+      "category": "Outdoors and Fitness",
+      "offer": "Military, first responders, and students: $149 a month instead of $179 for unlimited CrossFit classes",
+      "source": "https://www.crossfitobsession.com/membership-pricing-request",
+      "quote": "Student / Military / First Responder Discount. Unlimited access $149/month",
+      "checked": "2026-12-26",
+      "lat": 33.28167,
+      "lon": -111.68693,
+      "label": "7400 S Power Rd, Gilbert, AZ"
+    },
+    {
       "id": "addr:evo-swim-school-gilbert",
       "name": "Evo Swim School",
       "category": "Child Care and Family",
@@ -1704,6 +1788,30 @@
       "lat": 33.29225,
       "lon": -111.73915,
       "label": "2161 E Pecos Rd, Gilbert, AZ"
+    },
+    {
+      "id": "addr:gracie-barra-ocotillo-jiu-jitsu-gilbert",
+      "name": "Gracie Barra Ocotillo Jiu Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military and veteran discounts in the Military & Law Enforcement program (ask for the amount)",
+      "source": "https://gilbertjiujitsu.com/programs",
+      "quote": "Active military & veteran discounts",
+      "checked": "2026-12-26",
+      "lat": 33.24995,
+      "lon": -111.77257,
+      "label": "5505 S Lindsay Rd, Gilbert, AZ"
+    },
+    {
+      "id": "addr:saule-yoga-gilbert",
+      "name": "Saule Yoga",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and first responders: 20% off drop-in classes and packages, plus a $105 membership instead of the $130 monthly membership",
+      "source": "https://www.saule-yoga.com/pricing",
+      "quote": "$105 Military & First Responder Membership",
+      "checked": "2026-12-26",
+      "lat": 33.31158,
+      "lon": -111.77281,
+      "label": "2335 S Lindsay Road, Gilbert, AZ"
     },
     {
       "osm": "w136669299",
@@ -1814,6 +1922,18 @@
       "label": "11700 W Avra Valley Rd, Marana, AZ"
     },
     {
+      "id": "addr:ares-arizona-bjj-mesa",
+      "name": "Ares Arizona BJJ",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounts for military, law enforcement, and first responders (ask for the amount)",
+      "source": "https://aresazbjj.com/",
+      "quote": "Discounts for Military, Law Enforcement & First Responders",
+      "checked": "2026-12-26",
+      "lat": 33.38425,
+      "lon": -111.85754,
+      "label": "1660 S Alma School Rd, Mesa, AZ"
+    },
+    {
       "id": "addr:commemorative-air-force-airbase-arizona-mesa",
       "name": "Commemorative Air Force Airbase Arizona",
       "category": "Theme Parks and Attractions",
@@ -1824,6 +1944,30 @@
       "lat": 33.45305,
       "lon": -111.73595,
       "label": "2017 North Greenfield Road, Mesa, AZ"
+    },
+    {
+      "id": "addr:crossfit-incite-mesa",
+      "name": "CrossFit Incite",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military and law enforcement: $165 a month instead of $189 for unlimited CrossFit",
+      "source": "https://www.crossfitincite.com/membership-pricing-request",
+      "quote": "$165/month We're proud to offer special membership pricing for active military and law",
+      "checked": "2026-12-26",
+      "lat": 33.28495,
+      "lon": -111.65225,
+      "label": "7303 S Hawes Rd, Mesa, AZ"
+    },
+    {
+      "id": "addr:crossfit-shokunin-mesa",
+      "name": "CrossFit Shokunin",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and first responders: Service Member Rate of $100 a month instead of $175 for unlimited CrossFit",
+      "source": "https://www.crossfitshokunin.com/membership-pricing",
+      "quote": "$100 / month Discounted unlimited membership for eligible first responders, military, fire, and police.",
+      "checked": "2026-12-26",
+      "lat": 33.41552,
+      "lon": -111.76867,
+      "label": "2850 E Main Street, Mesa, AZ"
     },
     {
       "id": "addr:evo-swim-school-mesa",
@@ -1850,6 +1994,30 @@
       "label": "1501 E Main St, Mesa, AZ"
     },
     {
+      "id": "addr:on-the-rock-martial-arts-mesa",
+      "name": "On The Rock Martial Arts",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounts for active duty military, veterans, and first responders (ask for the amount)",
+      "source": "https://ontherockmartialarts.com/",
+      "quote": "Family, First Responder and Military discounts.",
+      "checked": "2026-12-26",
+      "lat": 33.41506,
+      "lon": -111.6309,
+      "label": "9333 East Apache Trail, Mesa, AZ"
+    },
+    {
+      "id": "addr:phantom-az-bjj-mesa",
+      "name": "Phantom AZ BJJ",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty military, veterans, and first responders: 10% off membership",
+      "source": "https://phantombjjaz.com/",
+      "quote": "Active-duty military, veterans, and first responders get 10% off membership at Phantom AZ BJJ.",
+      "checked": "2026-12-26",
+      "lat": 33.42219,
+      "lon": -111.84981,
+      "label": "855 W University Dr, Mesa, AZ"
+    },
+    {
       "id": "addr:pristine-barbershop-mesa",
       "name": "Pristine Barbershop",
       "category": "Personal Care",
@@ -1860,6 +2028,30 @@
       "lat": 33.40073,
       "lon": -111.6846,
       "label": "801 S Power Rd, Mesa, AZ"
+    },
+    {
+      "id": "addr:radius-fitness-mesa",
+      "name": "Radius Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Discount for military, first responders, and teachers (ask for the amount)",
+      "source": "https://radius-fitness.com/",
+      "quote": "discount for Military, First responders, and Teachers",
+      "checked": "2026-12-26",
+      "lat": 33.38263,
+      "lon": -111.61653,
+      "label": "1839 S Crismon Rd, Mesa, AZ"
+    },
+    {
+      "id": "addr:united-mma-east-mesa-mesa",
+      "name": "United MMA East Mesa",
+      "category": "Outdoors and Fitness",
+      "offer": "Military, veterans, and EMS: 15% discount (ask which memberships it covers)",
+      "source": "https://www.unitedmmaaz.com/contact",
+      "quote": "Ask about our 15% Discount For All Military, Vets & EMS.",
+      "checked": "2026-12-26",
+      "lat": 33.38031,
+      "lon": -111.66745,
+      "label": "1925 S Sossaman Rd, Mesa, AZ"
     },
     {
       "id": "addr:uptown-jungle-fun-park-mesa",
@@ -1958,6 +2150,18 @@
       "label": "7608 W Cactus Rd, Peoria, AZ"
     },
     {
+      "id": "addr:ability360-sports-and-fitness-center-phoenix",
+      "name": "Ability360 Sports & Fitness Center",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted membership for military members, past and present, and a discounted rate for household family members through the Military Access Pass (ask for the amounts)",
+      "source": "https://ability360.org/sports-fitness/military/",
+      "quote": "In appreciation of your service, we offer a discounted membership that includes access to our Sports & Fitness Center",
+      "checked": "2026-12-26",
+      "lat": 33.44687,
+      "lon": -111.97467,
+      "label": "5031 E Washington St, Phoenix, AZ"
+    },
+    {
       "id": "addr:arizona-opera-phoenix",
       "name": "Arizona Opera",
       "category": "Sports and Event Tickets",
@@ -2004,6 +2208,18 @@
       "lat": 33.44805,
       "lon": -112.02078,
       "label": "2835 E Washington Street, Phoenix, AZ"
+    },
+    {
+      "id": "addr:black-flag-submission-co-phoenix",
+      "name": "Black Flag Submission Co.",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military, Guard, reserve, and veterans: $80 a month instead of $100 for one adult, or $20 off the multi-person rate",
+      "source": "https://www.blackflagaz.com/prices",
+      "quote": "$80 for one adult, or $20 OFF MULTI PERSON RATE DISCOUNTED RATE FOR THE FOLLOWING: -ACTIVE MILITARY, GUARD, RESERVE OR VETERANS.",
+      "checked": "2026-12-26",
+      "lat": 33.55304,
+      "lon": -112.13722,
+      "label": "3593 W Northern Ave, Phoenix, AZ"
     },
     {
       "id": "addr:chompies-phoenix",
@@ -2138,6 +2354,18 @@
       "label": "1601 Iron Springs Rd, Prescott, AZ"
     },
     {
+      "id": "addr:ethos-martial-arts-queen-creek",
+      "name": "Ethos Martial Arts",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and first responders: $125 a month instead of $175 for all adult classes",
+      "source": "https://ethosmartialartsaz.com/pricing",
+      "quote": "Service Discount Military & First Responders $ 125 per month All adult classes",
+      "checked": "2026-12-26",
+      "lat": 33.21219,
+      "lon": -111.68316,
+      "label": "18530 E San Tan Blvd, Queen Creek, AZ"
+    },
+    {
       "id": "addr:gem-luxe-nail-lounge-queen-creek",
       "name": "GEM LUXE Nail Lounge",
       "category": "Personal Care",
@@ -2148,6 +2376,30 @@
       "lat": 33.25026,
       "lon": -111.63138,
       "label": "20928 E Heritage Loop Rd, Queen Creek, AZ"
+    },
+    {
+      "id": "addr:gracie-barra-queen-creek-queen-creek",
+      "name": "Gracie Barra Queen Creek",
+      "category": "Outdoors and Fitness",
+      "offer": "Dedicated pricing for service members in the Military & Law Enforcement program (ask for the amount)",
+      "source": "https://queencreekjiujitsu.com/programs",
+      "quote": "Dedicated pricing for service members",
+      "checked": "2026-12-26",
+      "lat": 33.20115,
+      "lon": -111.63059,
+      "label": "6100 W Hunt Hwy, Queen Creek, AZ"
+    },
+    {
+      "id": "addr:patriot-martial-arts-academy-queen-creek",
+      "name": "Patriot Martial Arts Academy",
+      "category": "Outdoors and Fitness",
+      "offer": "Discount for veterans, military, and first responders (ask for the amount)",
+      "source": "https://queencreekmartialarts.com/pricing",
+      "quote": "Discounts Veteran, military & first-responder Educator discount College student discount",
+      "checked": "2026-12-26",
+      "lat": 33.24722,
+      "lon": -111.61292,
+      "label": "22130 S Scotland Ct, Queen Creek, AZ"
     },
     {
       "id": "addr:az-manual-physical-therapy-scottsdale",
@@ -2184,6 +2436,30 @@
       "lat": 33.47889,
       "lon": -111.92609,
       "label": "2765 N Scottsdale Rd, Scottsdale, AZ"
+    },
+    {
+      "id": "addr:fight-ready-mma-and-fitness-scottsdale",
+      "name": "Fight Ready MMA & Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "Discount on all membership tiers for active duty military, veterans, police, fire, and EMS personnel (ask for the amount)",
+      "source": "https://www.fightready.com/membership-options",
+      "quote": "Active duty military, veterans, police, fire, and EMS personnel receive a discount on all membership tiers.",
+      "checked": "2026-12-26",
+      "lat": 33.58207,
+      "lon": -111.89467,
+      "label": "8666 E Shea Blvd, Scottsdale, AZ"
+    },
+    {
+      "id": "addr:fortified-fitness-az-scottsdale",
+      "name": "Fortified Fitness AZ",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and students: $150 discounted rate for all classes, open gyms, and equipment, compared with $185 for monthly unlimited",
+      "source": "https://fortifiedfitness-az.com/pricing/",
+      "quote": "Military/ Student $150 discounted rate access to all classes",
+      "checked": "2026-12-26",
+      "lat": 33.61885,
+      "lon": -111.90119,
+      "label": "14575 N 83rd Pl, Scottsdale, AZ"
     },
     {
       "id": "addr:superior-blinds-scottsdale",
@@ -2292,6 +2568,18 @@
       "lat": 33.41483,
       "lon": -111.91384,
       "label": "1520 E Apache Blvd, Tempe, AZ"
+    },
+    {
+      "id": "addr:jay-pages-jiu-jitsu-and-mma-tempe",
+      "name": "Jay Pages Jiu-Jitsu and MMA",
+      "category": "Outdoors and Fitness",
+      "offer": "Military/Veteran Membership from $35 a month on a 12-month contract (standard price listed at $55)",
+      "source": "https://jaypagesjjmma.com/",
+      "quote": "Book a trial Military/Veteran Membership From $35 per month 30 days notice 12 Month Contract",
+      "checked": "2026-12-26",
+      "lat": 33.35858,
+      "lon": -111.96642,
+      "label": "6745 S Harl Ave, Tempe, AZ"
     },
     {
       "osm": "n319993485",
@@ -2988,6 +3276,18 @@
       "lat": 34.25729,
       "lon": -118.60396,
       "label": "21803 Devonshire Street, Chatsworth, CA"
+    },
+    {
+      "id": "addr:murdocks-moving-and-storage-chico",
+      "name": "Murdock's Moving & Storage",
+      "category": "Moving and Storage",
+      "offer": "A discount on moving services for active-duty, reserve, National Guard, and veteran families (ask for the amount)",
+      "source": "https://murdocksmoving.com/military-moving/",
+      "quote": "Active-duty, reserve, National Guard, and veteran families receive a discount on our services as a thank-you for their service to the country.",
+      "checked": "2026-12-26",
+      "lat": 39.77585,
+      "lon": -121.85053,
+      "label": "1160 E Eaton Rd, Chico, CA"
     },
     {
       "id": "addr:planes-of-fame-air-museum-chino",
@@ -4152,6 +4452,18 @@
       "lat": 33.17486,
       "lon": -117.36197,
       "label": "1821 S Coast Hwy, Oceanside, CA"
+    },
+    {
+      "id": "addr:ragescape-rage-and-escape-rooms-oceanside",
+      "name": "Ragescape Rage & Escape Rooms",
+      "category": "Entertainment",
+      "offer": "15% off every rage room, paint splatter room, and escape room session for military, veterans, Guard and Reserve, first responders, medical staff, and teachers",
+      "source": "https://www.ragescaperooms.com/heroes/",
+      "quote": "Ragescape gives 15% off to military, veterans, Guard and Reserve, law enforcement, fire, EMT, nurses and medical, and teachers.",
+      "checked": "2026-12-26",
+      "lat": 33.19348,
+      "lon": -117.35654,
+      "label": "1906 Oceanside Blvd, Oceanside, CA"
     },
     {
       "id": "addr:the-oceanside-gym",
@@ -5760,6 +6072,18 @@
       "lat": 37.97777,
       "lon": -120.34128,
       "label": "13891 Mono Way, Sonora, CA"
+    },
+    {
+      "id": "addr:ski-renter-south-lake-tahoe",
+      "name": "Ski Renter",
+      "category": "Outdoors and Fitness",
+      "offer": "20% off ski and board packages for military and first responders with a military or first responder ID",
+      "source": "https://skirenter.com/",
+      "quote": "Bring your first responder or military ID in and get 20% off on SKI and BOARD packages.",
+      "checked": "2026-12-26",
+      "lat": 38.94571,
+      "lon": -119.95541,
+      "label": "1093 Ski Run Blvd, South Lake Tahoe, CA"
     },
     {
       "osm": "w97576538",
@@ -9002,6 +9326,18 @@
       "label": "7000 Bryan Dairy Road, Largo, FL"
     },
     {
+      "id": "addr:flying-squirrel-sports-lutz",
+      "name": "Flying Squirrel Sports",
+      "category": "Entertainment",
+      "offer": "50% off jump time for armed forces members, past and present, and their immediate family (spouses and children) with a Military ID",
+      "source": "https://flyingsquirrelsports.us/lutz-florida/discounts/",
+      "quote": "Please bring your Military ID. 50% off jump time for the immediate family",
+      "checked": "2026-12-26",
+      "lat": 28.18577,
+      "lon": -82.43575,
+      "label": "22930 State Road 54, Lutz, FL"
+    },
+    {
       "id": "addr:russells-western-wear-lutz",
       "name": "Russell's Western Wear",
       "category": "Clothing and Shoes",
@@ -10106,6 +10442,18 @@
       "label": "20 Aviles Street, St. Augustine, FL"
     },
     {
+      "id": "addr:scuba-host-st-petersburg",
+      "name": "SCUBA Host",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off all scuba training courses with code HEROES10 for active-duty members, Guard and Reserve, veterans, military retirees, and first responders",
+      "source": "https://scubahost.com/military-first-responder-discount/",
+      "quote": "SCUBA Host offers 10% off all scuba training courses",
+      "checked": "2026-12-26",
+      "lat": 27.77732,
+      "lon": -82.68939,
+      "label": "4131 5th Ave N, St. Petersburg, FL"
+    },
+    {
       "id": "addr:sunken-gardens-st-petersburg",
       "name": "Sunken Gardens",
       "category": "Theme Parks and Attractions",
@@ -10536,6 +10884,18 @@
       "lat": 26.66774,
       "lon": -80.06954,
       "label": "1301 Summit Boulevard, West Palm Beach, FL"
+    },
+    {
+      "id": "addr:flying-squirrel-sports-weston",
+      "name": "Flying Squirrel Sports",
+      "category": "Entertainment",
+      "offer": "50% off jump time for armed forces members, past and present, and their immediate family (spouses and children) with a Military ID",
+      "source": "https://flyingsquirrelsports.us/weston-florida/discounts/",
+      "quote": "Please bring your Military ID. 50% off jump time for the immediate family",
+      "checked": "2026-12-26",
+      "lat": 26.07719,
+      "lon": -80.36824,
+      "label": "3305 Corporate Ave, Weston, FL"
     },
     {
       "id": "addr:campeao-united-jiu-jitsu-acworth",
@@ -11606,6 +11966,18 @@
       "label": "9420 Willeo Road, Roswell, GA"
     },
     {
+      "id": "addr:true-strength-mma-roswell",
+      "name": "True Strength MMA",
+      "category": "Outdoors and Fitness",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://www.truestrengthmma.com/pricing",
+      "quote": "*Ask about our Military, 1st Responders, and College discounts.",
+      "checked": "2026-12-26",
+      "lat": 34.03188,
+      "lon": -84.33967,
+      "label": "710 Holcomb Bridge Road, Roswell, GA"
+    },
+    {
       "id": "addr:escapology-sandy-springs",
       "name": "Escapology",
       "category": "Theme Parks and Attractions",
@@ -12350,6 +12722,18 @@
       "label": "400 West Overland Road, Meridian, ID"
     },
     {
+      "id": "addr:flying-squirrel-sports-moscow",
+      "name": "Flying Squirrel Sports",
+      "category": "Entertainment",
+      "offer": "50% off jump time for armed forces members, past and present, and their immediate family (spouses and children) with a Military ID",
+      "source": "https://flyingsquirrelsports.us/moscow-idaho/discounts/",
+      "quote": "Please bring your Military ID. 50% off jump time for the immediate family",
+      "checked": "2026-12-26",
+      "lat": 46.73451,
+      "lon": -117.0374,
+      "label": "231 Warbonnet Dr, Moscow, ID"
+    },
+    {
       "osm": "w954708577",
       "name": "Idaho Youth Ranch Thrift Store",
       "category": "Retail",
@@ -12924,6 +13308,18 @@
       "lat": 41.54281,
       "lon": -87.8668,
       "label": "10200 191st St, Mokena, IL"
+    },
+    {
+      "id": "addr:westbrooks-morton-roller-rink-morton",
+      "name": "Westbrook's Morton Roller Rink",
+      "category": "Entertainment",
+      "offer": "Veterans age 18 and up pay $3 admission, or $7 in total with skate rental (cash only)",
+      "source": "https://www.mortonrollerrink.com/",
+      "quote": "Veteran Discount $ 3 / Age 18+ Roller skate rental: $4 In-line skate rental: $4 (Total $7)",
+      "checked": "2026-12-26",
+      "lat": 40.60878,
+      "lon": -89.46157,
+      "label": "216 S First Ave, Morton, IL"
     },
     {
       "osm": "w1028767898",
@@ -21758,6 +22154,18 @@
       "label": "55 Sand Hill Road, Gardiner, NY"
     },
     {
+      "id": "addr:grand-island-fun-center-grand-island",
+      "name": "Grand Island Fun Center",
+      "category": "Entertainment",
+      "offer": "10% off the total order for active military, veterans, police, and firefighters with a valid ID",
+      "source": "https://www.islandfuncenter.com/coupons",
+      "quote": "10% off total order for active military, veterans, police and f ire fighters with a valid ID.",
+      "checked": "2026-12-26",
+      "lat": 43.03369,
+      "lon": -78.97423,
+      "label": "2660 Grand Island Blvd, Grand Island, NY"
+    },
+    {
       "id": "addr:gnh-lumber-and-home-greenville",
       "name": "GNH Lumber & Home",
       "category": "Home",
@@ -24458,6 +24866,18 @@
       "label": "401 Hollow Road, East Stroudsburg, PA"
     },
     {
+      "id": "addr:two-ts-mini-golf-and-family-entertainment-center-easton",
+      "name": "Two T's Mini Golf & Family Entertainment Center",
+      "category": "Entertainment",
+      "offer": "10% off all attractions for military and seniors with a valid ID",
+      "source": "https://www.twotsgolf.com/",
+      "quote": "Two T's offers a Senior & Military discounts with valid ID 10% OFF ALL ATTRACTIONS CONTACT US",
+      "checked": "2026-12-26",
+      "lat": 40.73974,
+      "lon": -75.23808,
+      "label": "3521 Sullivan Trail, Easton, PA"
+    },
+    {
       "osm": "w200502111",
       "name": "Brandt's Farm and Small Pet Supplies",
       "category": "Home",
@@ -24564,6 +24984,18 @@
       "lat": 40.02982,
       "lon": -75.59995,
       "label": "912 Springdale Dr, Exton, PA"
+    },
+    {
+      "id": "addr:funzilla-fairless-hills",
+      "name": "Funzilla",
+      "category": "Entertainment",
+      "offer": "10% off regular open Jump & Play packages every day for active military and veterans with a valid military ID",
+      "source": "https://www.funzillapa.com/weekly-specials-fun-adventure-park-funzilla-fairless-hills-pa/",
+      "quote": "and a daily 10% military discount for veterans and active military.",
+      "checked": "2026-12-26",
+      "lat": 40.19063,
+      "lon": -74.83354,
+      "label": "500 Lincoln Hwy, Fairless Hills, PA"
     },
     {
       "id": "addr:good-stuff-thrift-fairless-hills",
@@ -27386,6 +27818,18 @@
       "label": "3440 Bell Street, Amarillo, TX"
     },
     {
+      "id": "addr:dallas-west-dance-centre-argyle",
+      "name": "Dallas West Dance Centre",
+      "category": "Child Care and Family",
+      "offer": "20% off tuition for active military and retired career military (20+ years), and 15% off for retired military",
+      "source": "https://www.dallaswestdance.com/pricing",
+      "quote": "Military & First-responder Discount : 20% off regular tuition",
+      "checked": "2026-12-26",
+      "lat": 33.10113,
+      "lon": -97.19168,
+      "label": "125 FM 407, Argyle, TX"
+    },
+    {
       "id": "addr:absolute-recomp-arlington",
       "name": "Absolute Recomp",
       "category": "Outdoors and Fitness",
@@ -28116,6 +28560,18 @@
       "lat": 31.80669,
       "lon": -106.50945,
       "label": "4799 North Mesa Street, El Paso, TX"
+    },
+    {
+      "id": "addr:aquatic-adventures-el-paso",
+      "name": "Aquatic Adventures",
+      "category": "Outdoors and Fitness",
+      "offer": "10% discount with a valid ID for first responders, including active-duty and veteran military personnel",
+      "source": "https://www.aquaticadventuresllc.com/index.html",
+      "quote": "a 10% discount to first responders, including active-duty and veteran military personnel",
+      "checked": "2026-12-26",
+      "lat": 31.78989,
+      "lon": -106.35255,
+      "label": "9900 Edgemere Blvd, El Paso, TX"
     },
     {
       "osm": "n14366273391",
@@ -29558,6 +30014,18 @@
       "label": "3033 W Parker Rd, Plano, TX"
     },
     {
+      "id": "addr:penn-coastal-fishing-guide-services-port-aransas",
+      "name": "Penn Coastal Fishing Guide Services",
+      "category": "Outdoors and Fitness",
+      "offer": "10% military discount on fishing guide trips, with ID (you meet the captain at Fisherman's Wharf)",
+      "source": "https://penncoastal.com/",
+      "quote": "We are proud to offer a 10% military discount.",
+      "checked": "2026-12-26",
+      "lat": 27.8397,
+      "lon": -97.0599,
+      "label": "900 Tarpon St, Port Aransas, TX"
+    },
+    {
       "id": "addr:xlr8-port-aransas-port-aransas",
       "name": "XLR8 Port Aransas",
       "category": "Outdoors and Fitness",
@@ -29832,6 +30300,18 @@
       "lat": 29.49122,
       "lon": -98.69778,
       "label": "10520 Culebra Rd, San Antonio, TX"
+    },
+    {
+      "id": "addr:green-acres-golf-and-games-san-antonio",
+      "name": "Green Acres Golf & Games",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% military discount on all individually priced attractions, such as mini golf, and go karts (not packages, specials, or tokens)",
+      "source": "https://www.greenacresgolfandgames.com/",
+      "quote": "10% Military Discount available for all individually priced attractions (not applicable to packages, specials, or tokens).",
+      "checked": "2026-12-26",
+      "lat": 29.37318,
+      "lon": -98.29355,
+      "label": "9782 U.S. Highway 87 East, San Antonio, TX"
     },
     {
       "id": "addr:hair-by-heidy-san-antonio",
@@ -33518,6 +33998,18 @@
       "label": "1656 Basin St SW, Ephrata, WA"
     },
     {
+      "id": "addr:flying-squirrel-sports-everett",
+      "name": "Flying Squirrel Sports",
+      "category": "Entertainment",
+      "offer": "20% off jump time for armed forces members, past and present, and their immediate family (spouses and children) with a Military ID",
+      "source": "https://flyingsquirrelsports.us/everett-washington/discounts/",
+      "quote": "Please bring your Military ID. 20% off jump time for the immediate family",
+      "checked": "2026-12-26",
+      "lat": 47.91429,
+      "lon": -122.21558,
+      "label": "1325 SE Everett Mall Way, Everett, WA"
+    },
+    {
       "id": "addr:game-on-nw-everett",
       "name": "Game On NW",
       "category": "Entertainment",
@@ -34296,6 +34788,18 @@
       "lat": 47.67646,
       "lon": -117.42621,
       "label": "2020 North Monroe Street, Spokane, WA"
+    },
+    {
+      "id": "addr:flying-squirrel-sports-spokane-valley",
+      "name": "Flying Squirrel Sports",
+      "category": "Entertainment",
+      "offer": "50% off jump time for armed forces members, past and present, and their immediate family (spouses and children) with a Military ID",
+      "source": "https://flyingsquirrelsports.us/spokane-valley-washington/discounts/",
+      "quote": "Please bring your Military ID. 50% off jump time for the immediate family",
+      "checked": "2026-12-26",
+      "lat": 47.65698,
+      "lon": -117.19913,
+      "label": "15312 E Sprague Ave, Spokane Valley, WA"
     },
     {
       "id": "addr:miller-home-inspection-stanwood",
