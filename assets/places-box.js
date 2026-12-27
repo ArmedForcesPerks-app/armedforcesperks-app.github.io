@@ -224,8 +224,6 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
             id: 'pl-toggle',
             'aria-expanded': String(open),
             'aria-controls': 'pl-body',
-            'aria-labelledby': 'pl-title',
-            'aria-describedby': open ? null : 'pl-sub',
             'data-act': 'toggle',
             'data-fk': 'head',
           },
@@ -234,7 +232,9 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
             'span',
             { class: 'pl-head-text' },
             el('span', { class: 'pl-title', id: 'pl-title', text: 'Military places near me' }),
-            open ? null : el('span', { class: 'pl-sub', id: 'pl-sub', text: 'Bases, base stores, VA places, and veteran groups' }),
+            // The button is named by everything it shows (WCAG 2.5.3, "label in name"): the title, then the line under it
+            // while it is closed. The plain space between the two keeps their words apart for checkers that read the text.
+            ...(open ? [] : [' ', el('span', { class: 'pl-sub', id: 'pl-sub', text: 'Bases, base stores, VA places, and veteran groups' })]),
           ),
           icon('expand', 'pl-chev'),
         ),
@@ -497,7 +497,8 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
       place.checked ? el('p', { class: 'pl-small', text: `Checked ${formatDate(place.checked)}` }) : null,
       dealChips(relatedDealIds(data, place)),
     ];
-    return el('li', { class: isSelected ? 'pl-card pl-card-sel' : 'pl-card', 'data-id': place.id }, ...card);
+    // The picked place's card sits above the tiles, not in a list, so it is a plain box (a list item has to be in a list).
+    return el(isSelected ? 'div' : 'li', { class: isSelected ? 'pl-card pl-card-sel' : 'pl-card', 'data-id': place.id }, ...card);
   }
 
   /** Cards that only link out to an official finder (the veteran groups, and the two exchanges' store finders). No pin, no logo. */

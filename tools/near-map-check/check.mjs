@@ -293,6 +293,9 @@ async function placesBox(page, log, label, outDir, prefix) {
   await page.waitForSelector('#places-slot #pl-toggle', { timeout: 20_000 });
   ok(asks().join() === 'HEAD /data/places.json', `${label}: the page asked whether the list exists once, without downloading it`, few(asks()));
   ok((await page.getAttribute('#pl-toggle', 'aria-expanded')) === 'false', `${label}: the box starts closed`);
+  // WCAG 2.5.3: the button's name has every word it shows (its title and the line under it), or voice control can't say it.
+  const wordsOnButton = (await page.locator('#pl-toggle').innerText()).replace(/\s+/g, ' ').trim();
+  ok((await page.getByRole('button', { name: wordsOnButton }).count()) === 1, `${label}: the closed box's button is named by all the words on it`, `shows "${wordsOnButton}"`);
   if (!(await mapDrawn(page, log, `${label}, box closed`))) return;
   drawn(log, (await look(page)).military === 0, `${label}: no military places on the map while the box is closed`);
   await page.click('#pl-toggle');
@@ -314,6 +317,8 @@ async function placesBox(page, log, label, outDir, prefix) {
   if (!(await mapDrawn(page, log, `${label}, place picked`))) return;
   drawn(log, (await look(page)).picked > 0, `${label}: picking ${name} in the box marks it on the map`);
   ok(((await page.textContent('#pl-sel-name')) || '').trim() === name, `${label}: the box shows the card of ${name}`);
+  // A list item has to sit in a list, and the picked place's card sits above the tiles, so it is not one.
+  ok((await page.evaluate(() => document.querySelector('#pl-selected .pl-card-sel').tagName)) === 'DIV', `${label}: the picked place's card is a plain box, not a list item outside a list`);
   await picture(page, outDir, `${prefix}-military-places`);
   ok(asks().length === 2, `${label}: the list was asked for twice in all, the check and the download`, few(asks()));
 }
