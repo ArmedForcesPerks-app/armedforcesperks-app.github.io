@@ -444,7 +444,7 @@ def main():
                             continue
                         last2 = m.start()
                         mw2.append(raw[max(0, m.start() - 160):m.end() + 200].replace('\n', ' '))
-                        if len(mw2) >= 12:
+                        if len(mw2) >= it.get('dump_n', 12):
                             break
                     r['page']['rxwin'] = mw2
         res[k] = r
