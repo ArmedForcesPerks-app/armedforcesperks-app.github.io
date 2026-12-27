@@ -1,0 +1,142 @@
+[
+{
+"k": "AFP-3935#1",
+"name": "Fort Concho",
+"city": "San Angelo",
+"state": "TX",
+"queries": [
+"Fort Concho, San Angelo, Texas",
+"Fort Concho National Historic Landmark, San Angelo, Texas"
+]
+},
+{
+"k": "AFP-8574#1",
+"name": "Heart of Georgia Hospice Thrift Store",
+"city": "Warner Robins",
+"state": "GA",
+"queries": [
+"Heart of Georgia Hospice Thrift Store, Warner Robins, Georgia",
+"Hospice thrift store, Watson Boulevard, Warner Robins, Georgia"
+]
+},
+{
+"k": "AFP-7844#1",
+"name": "Brighton Recreation Center",
+"city": "Brighton",
+"state": "CO",
+"queries": [
+"Brighton Recreation Center, Brighton, Colorado",
+"Oasis Family Aquatic Park, Brighton, Colorado"
+]
+},
+{
+"k": "AFP-8280#1",
+"name": "Community Thrift",
+"city": "Oklahoma City",
+"state": "OK",
+"queries": [
+"Community Thrift, Oklahoma City, Oklahoma",
+"Community Thrift Store, South Pennsylvania Avenue, Oklahoma City, Oklahoma"
+]
+},
+{
+"k": "AFP-8582#1",
+"name": "WomanHaven Thrift Store",
+"city": "El Centro",
+"state": "CA",
+"queries": [
+"WomanHaven Thrift Store, El Centro, California",
+"WomanHaven, El Centro, California"
+]
+},
+{
+"k": "AFP-8887#1",
+"name": "More Pennies from Heaven",
+"city": "Enumclaw",
+"state": "WA",
+"queries": [
+"More Pennies from Heaven, Enumclaw, Washington",
+"Plateau Outreach Ministries, Enumclaw, Washington"
+]
+},
+{
+"k": "AFP-7563#1",
+"name": "Synetic Theater",
+"city": "Arlington",
+"state": "VA",
+"queries": [
+"Synetic Theater, Arlington, Virginia",
+"Synetic Theater, Crystal City, Arlington, Virginia"
+]
+},
+{
+"k": "AFP-5781#1",
+"name": "Pineforest Jewelry",
+"city": "Houston",
+"state": "TX",
+"queries": [
+"Pineforest Jewelry, Houston, Texas",
+"Pineforest Jewelry, East Sam Houston Parkway, Houston, Texas"
+]
+},
+{
+"k": "AFP-2960#1",
+"name": "ASK Fitness",
+"city": "Minot",
+"state": "ND",
+"queries": [
+"ASK Fitness, Minot, North Dakota",
+"ASK Fitness, North Broadway, Minot, North Dakota"
+]
+},
+{
+"k": "AFP-8289#1",
+"name": "Goodwill Northern Michigan",
+"city": "Traverse City",
+"state": "MI",
+"queries": [
+"Goodwill, South Airport Road West, Traverse City, Michigan",
+"Goodwill Northern Michigan, Traverse City, Michigan"
+]
+},
+{
+"k": "AFP-8593#1",
+"name": "Goodwill West Texas",
+"city": "Abilene",
+"state": "TX",
+"queries": [
+"Goodwill, North 1st Street, Abilene, Texas",
+"Goodwill West Texas, Abilene, Texas"
+]
+},
+{
+"k": "AFP-9130#1",
+"name": "Goodwill Industries of Central Florida",
+"city": "Orlando",
+"state": "FL",
+"queries": [
+"Goodwill, South Orange Blossom Trail, Orlando, Florida",
+"Goodwill Industries of Central Florida, Orlando, Florida"
+]
+},
+{
+"k": "AFP-3557#1",
+"name": "Heroes & Dragons Comics",
+"city": "Colorado Springs",
+"state": "CO",
+"queries": [
+"Heroes & Dragons Comics, Colorado Springs, Colorado",
+"Heroes and Dragons, Austin Bluffs Parkway, Colorado Springs, Colorado"
+]
+},
+{
+"k": "AFP-8876#1",
+"name": "Thrifty Shopper",
+"city": "Auburn",
+"state": "NY",
+"queries": [
+"Thrifty Shopper, Grant Avenue, Auburn, New York",
+"Thrifty Shopper, Auburn, New York"
+]
+}
+]
