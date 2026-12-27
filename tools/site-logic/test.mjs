@@ -816,6 +816,47 @@ test('a price or percent the deal does not say anywhere else is never hidden wit
   assert.equal(publicNotes('Read live Dec 18. The page banner shows a public 20% off site-wide offer, which is not part of this row.', '10% off for military').kept, null);
 });
 
+test('"Good to know" also hides the newer research wording (the app\'s Dec 27 filter) and still keeps what people need', () => {
+  // The app's filter was widened after a read of the whole Deals tab (9,122 deals): about 2,200 deals added since the Dec 24
+  // list use wording the Dec 26 filter did not know ("Read it again in January", what a barber's booking page listed). The
+  // website uses the same code, pasted from the app's public-notes.js, so it answers exactly as the app does.
+  const hidden = [
+    ['Read it again in January.', null],
+    ['Valid for active duty only. Read it again in January.', 'Valid for active duty only.'],
+    ['Valid for active duty only; read the page again in spring 2027.', 'Valid for active duty only.'],
+    ['Offer ends Jan 31. Nothing was submitted or contacted, and no account was created.', 'Offer ends Jan 31.'],
+    ['No form was submitted. Offer valid for veterans.', 'Offer valid for veterans.'],
+    ['The page shows no edit date; the offer runs through March.', 'The offer runs through March.'],
+    ['Active duty Yes (all branches, all ranks); veterans need a VA card.', 'Veterans need a VA card.'],
+    ['Valid at every location. Scope Nationwide: the offer is the same everywhere.', 'Valid at every location.'],
+    ['Checked by hand because the webstore blocks automated readers.', null],
+    ['Law text read: the statute covers veterans.', null],
+    // What was looked up on a barber's booking page.
+    ['The shop lists no website on Booksy.', null],
+    ['Booksy pages for this shop list 14 barbers, one per barber.', null],
+    ['Show your military ID at the chair. The page lists 14 barbers.', 'Show your military ID at the chair.'],
+    ['Its mobile tag says the barber travels; the prices here are the list prices.', null],
+  ];
+  for (const [sheet, shown] of hidden) assert.equal(publicNotes(sheet).kept, shown, sheet);
+  // A shop's own temporary Booksy promotion is not the military price: it goes, with its percent, and the rest of the note stays.
+  const promo = 'A Booksy promotion showed up to 10% off when checked, which is temporary. Bring your military ID.';
+  assert.equal(publicNotes(promo, 'Military haircut $30').kept, 'Bring your military ID.');
+  assert.equal(publicNotes('A Booksy promotion showed up to 10% off when checked, which is temporary.', 'Military haircut $30').kept, null);
+  // Wording that only looks like a research remark is about the deal and stays.
+  const kept = [
+    'Valid ID required. Read the terms again before you sign.',
+    'The scope of the offer covers all store locations.',
+    'Show your military ID. The shop lists its hours on the door.',
+    'Active duty and veterans get 10% off; Guard and Reserve get the same.',
+  ];
+  for (const text of kept) assert.equal(publicNotes(text).kept, text, text);
+  // Hiding is done once: a cleaned note comes out the same.
+  for (const [sheet] of hidden) {
+    const once = publicNotes(sheet).kept;
+    if (once) assert.equal(publicNotes(once).kept, once, sheet);
+  }
+});
+
 test('every page reads deals through parseDeal, so research remarks never reach a "Good to know" box', () => {
   const raw = JSON.parse(read('data/deals.json')).deals[0];
   assert.equal(parseDeal({ ...raw, notes: 'Read live Dec 18, 2026 in the built-in browser.' }).notes, null, 'nothing left, so no box');
@@ -826,7 +867,9 @@ test('every page reads deals through parseDeal, so research remarks never reach 
 });
 
 test('no research remark is left in the notes of the real deal list as the site shows it', () => {
-  const telltale = [/built-in browser/i, /\bRead live\b/, /for Chris/, /FLAG FOR/, /AFP-\d{4}/, /page reader|page fetch tool|deal scout/i, /saved[- ]cop(?:y|ies)/i, /master sheet/i, /\bthe scout\b/, /\bI opened the\b/, /read from a screenshot/i, /seasonal rechecks/i];
+  const telltale = [/built-in browser/i, /\bRead live\b/, /for Chris/, /FLAG FOR/, /AFP-\d{4}/, /page reader|page fetch tool|deal scout/i, /saved[- ]cop(?:y|ies)/i, /master sheet/i, /\bthe scout\b/, /\bI opened the\b/, /read from a screenshot/i, /seasonal rechecks/i,
+    // The newer wording (the app's Dec 27 filter).
+    /\bread (?:it|the page|the site) again\b/i, /nothing was submitted/i, /\bno (?:edit|update) date/i, /lists no website on/i, /Booksy promotion showed/i, /\bScope (?:Nationwide|Regional|Local|State|Online|Worldwide)\b/];
   let withNotes = 0;
   for (const d of deals) {
     if (!d.notes) continue;

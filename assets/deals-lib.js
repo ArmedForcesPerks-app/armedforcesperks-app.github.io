@@ -394,21 +394,27 @@ export function stripRestricted(text        )         {
  */
 
 /**
- * Remarks about the research itself (any capitals). Every pattern here starts at the start of a word: the
- * `\b` is put in front of all of them at once below, which makes scanning a long sentence twice as fast.
+ * Everything from here to publicNotes() is the app's own code (src/lib/deals.ts, Dec 27, 2026), pasted whole so the website
+ * answers exactly as the app does: with the rule that never hides a price or percent the deal does not say elsewhere, with
+ * DEALS_CHECK_VERSION 3 (which also hides the scout's and the reader's own steps) and with the newer wording a read of the
+ * whole Deals tab found on Dec 27 ("Read it again in January", "Nothing was submitted or contacted", what was looked up on a
+ * barber's booking page). To update it, paste the app's next public-notes.js here in the same place and run the site tests.
+ * The regular expressions use look-behind (like splitSentences does), so they need Safari 16.4 or newer.
  */
-const NOTE_PARTS           = [
+const NOTE_PARTS = [
   // Notes to whoever keeps the sheet and the importer.
   /FLAG FOR|Master already|master sheet|plain link|Don't describe|Do not describe|Source (?:is|page|URL|used)\b|before publishing|Checked in (?:the )?browser|Rechecked|didn't load|wouldn't load|didn't show|did not load|Linked from|Confirm details|decide whether|drop it if/,
   // When and how a page was read, what was and wasn't opened.
   /built-in browser\b|page reader\b|page fetch tool\b|deal scout\b|(?:saved|stored)[- ]cop(?:y|ies)\b|read (?:live|twice)\b|re-?read\b|(?:first|second|third|fourth) (?:live )?read\b|live read\b|when read\b|browser (?:was )?offline\b|minutes apart\b|\d{1,2}:\d{2} ?UTC\b|(?:AM|PM) Pacific\b/,
-  /(?:not|never|n.t) (?:been )?(?:opened|read)\b|(?:was|were)(?:n.t| not) (?:read|checked|opened)\b|(?:was|were) read\b|not checked\b|nothing was submitted\b|not copied\b|(?:isn|aren).t copied\b|none are copied\b|no [\w ]{1,30} (?:is|are) copied\b/,
+  // When to read it again, and who or what read it ("Read it again in spring 2027", "checked by hand", "the webstore blocks automated readers").
+  /(?:read|look at) (?:it |the page |the site |the pages )?again\b|look again (?:when|in|about|after)\b|law text read\b|checked (?:by hand|with a (?:light )?reader|on a screenshot)\b|automat(?:ed|ic) readers?\b|a person read\b|page showed (?:this|\$\d[\d,.]*) on \d/,
+  /(?:not|never|n.t) (?:been )?(?:opened|read)\b|(?:was|were)(?:n.t| not) (?:read|checked|opened)\b|(?:was|were) read\b|not checked\b|nothing (?:was )?(?:submitted|contacted)\b|no account\b[^.;]{0,30}\b(?:created|submitted)\b|no form (?:was )?(?:opened|submitted)\b|no links\b[^.;]{0,30}\bopened\b|forms? read, not\b|belongs to another thread\b|not copied\b|(?:isn|aren).t copied\b|none (?:is|are) copied\b|no [\w ]{1,30} (?:is|are) copied\b/,
   /judgment call\b|for Chris\b|(?:names?|shows?|lists?|mentions?) no (?:hunting|shooting|live[- ]fire)\b/,
   // The researcher's own steps: "the scout first found a 2021 blog post", "I opened the panel in the browser", "which I read from a screenshot".
-  /(?:the|our) scout(?:.s\b| (?:first |also |only |then )?(?:found|saw|noticed|read|flagged|listed|reported)\b)|I (?:opened|read|clicked|expanded|scrolled|searched|looked|tried|saw)\b|read from (?:a|the) screenshots?\b/,
+  /(?:the|our) scout(?:.s\b| (?:first |also |only |then )?(?:found|saw|noticed|read|flagged|listed|reported)\b)|I (?:also |then |first |only |did not |didn.t |never )?(?:opened|read|clicked|expanded|scrolled|searched|looked|tried|saw|used|went|checked|found)\b|read from (?:a|the) screenshots?\b/,
   // What the page's own footer, dates and metadata showed, and where its address or prices came from.
-  /(?:page|site|its|the|both|their)\s+footers?\b|footers? (?:year|date|says|shows|reads?|lists|text|line)\b|no footer\b|site ?map\b|metadata\b|description tag\b|modified\b|last updated\b|copyright (?:line|year|\d{4})\b/,
-  /page\b[^.;]{0,40}\b(?:isn.t|is not|never) dated\b|page (?:shows?|has|carries|gives) no (?:update |offer )?(?:date|dates|year)\b/,
+  /(?:page|site|its|the|both|their)(?:.s)?\s+footers?\b|prints (?:a |an )?(?:business |contact )?e-?mail\b|page is new\b|footers? (?:year|date|says|shows|reads?|lists|text|line)\b|no footer\b|site ?map\b|metadata\b|description tag\b|modified\b|last updated\b|copyright (?:line|year|\d{4})\b/,
+  /page\b[^.;]{0,40}\b(?:isn.t|is not|never) dated\b|page (?:shows?|has|carries|gives) no (?:edit |update |offer )?(?:date|dates|year)\b|no (?:edit|update) dates?\b|visible text\b|page data\b|last edited\b|(?:post|release|article|page|sheet|publication|flyer|document|blog)\b[^.;]{0,40}\b(?:is|was) dated\b/,
   /(?:page|article|FAQ|post|listing)\b[^.;]{0,50}\b(?:updated|published|created)\b[^.;]{0,15}\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|\d{1,2}\/|20\d\d)/,
   /(?:address|phone|number|hours|prices?)(?: and \w+)? (?:is|are|come|comes|came|taken|copied) (?:from|off)\b/,
   // The sheet itself: rows, map pins, rechecks, what the summary says, the Yes / No columns, a price list copied from a booking page.
@@ -416,219 +422,150 @@ const NOTE_PARTS           = [
   /map pins?\b|pin candidates?\b|no single pin\b|pin needs\b|20-mile rule\b|within (?:about )?20 miles of\b/,
   /recheck\b|Needs review\b/,
   /the summary\b|summary (?:starts|says|doesn.t say|leads|avoids)\b|free label\b|app card\b|app.s (?:verification types|free label)\b/,
-  /spreadsheet\b|(?:verification|audience|scope) column\b|out of the cell\b|marked (?:Yes|No|Unknown|Seasonal)\b|year-round is\b|so Seasonal\b|is Seasonal\b|those flags\b|the military flags\b|service member flags\b|for the flags\b|family flag\b/,
+  // The booking-page lookups (barbershops on Booksy and Squire): how many barbers a page lists, what its tags and addresses say, a temporary promotion that is not the military price, a typo in the page.
+  /lists? no website on\b|shows? no website\b|(?:lists?|has) \d+ barbers\b|lists? no barbers\b|one per barber\b|barber pages\b|Booksy pages\b|mobile tag\b|shop-level\b|Booksy (?:also )?(?:showed|shows)\b|Booksy promotion showed\b|prices here are the list prices\b|amounts above are the regular\b|looks like a typo\b/,
+  /spreadsheet\b|(?:verification|audience|scope) column\b|scope (?:is )?(?:Nationwide|Regional|Local|State|Online|Worldwide)\b|out of the cell\b|marked (?:Yes|No|Unknown|Seasonal)\b|year-round is\b|so Seasonal\b|is Seasonal\b|those flags\b|the military flags\b|service member flags\b|for the flags\b|family flag\b/
 ];
-const INTERNAL_NOTE = new RegExp('\\b(?:' + NOTE_PARTS.map((r) => r.source).join('|') + ')', 'i');
-
-/** A price list copied from a booking page ("Its Booksy page lists Military at $30 next to Haircut at $35"). */
-const NOTE_PRICE_LIST =
-  /Its (?:Booksy|Squire|Square|Vagaro|GlossGenius|Fresha|StyleSeat|MassageBook|Setmore|Acuity)\b[^.]{0,40}\b(?:page|site|profile)\b[^.]{0,45}\b(?:lists?|shows?)\b/;
-
-/** Remarks that are recognised by how they begin: "Look again ...", a note that only repeats a tag, a price list. */
-const INTERNAL_NOTE_START = new RegExp('^(?:Look (?:again|monthly|weekly|back)\\b|(?:EFMP|Gold Star)\\.?$|' + NOTE_PRICE_LIST.source + ')', 'i');
-const NOTE_PRICE_LIST_START = new RegExp('^' + NOTE_PRICE_LIST.source, 'i');
-
-/** The sheet's Yes / No / Unknown columns, written out ("so active duty is Yes and the rest Unknown"). The capital letters matter, so this one is its own pattern. */
-const INTERNAL_NOTE_FLAGS =
-  /\b(?:Unknown\b|(?:is|are|so|they.re|those are) (?:all )?(?:Yes|No)\b|(?:retirees|veterans?|family|families|active duty|Guard and Reserve) (?:Yes|No)\b|verification is\b|retirees follow\b|family follows\b)|\((?:Yes|No|Unknown)\)|\(Yes with\b/;
-
-/** A sentence that starts the way a reading log does ("Read live Dec 18, 2026 in the built-in browser (...); ..."): all of it is research. */
-const READING_LOG =
-  /^(?:Read (?:live|twice|three times|four times|again|fresh|in)\b|Read [A-Z][a-z]{2,8}\.? \d{1,2}\b|Re-?read\b|Found by\b|A (?:first|second|third) (?:live )?read\b|Quotes?:|The (?:home )?(?:page|site)s? (?:was|were) read\b)/;
-
-/** A bracket that only says when or how a page was read or dated, or which other row has it: "(modified Nov 6, 2026)", "(AFP-0199)". */
-const RESEARCH_PAREN =
-  /\s*\((?:see (?:the )?(?:[\w-]+ ){0,3}rechecks?\b|read|re-?read|checked|modified|last modified|(?:the )?(?:page|file|pdf|article|post)(?: was)?(?: last)? (?:modified|updated|published|dated)|updated|last updated|published|created|retrieved|copyright|a saved copy|no saved-copy|page (?:data|footer|metadata)|the page (?:footer|shows no|is not dated|isn.t dated)|its (?:footer|page data)|[^()]{0,40}\bsaved copy\b)[^()]*\)/gi;
+const INTERNAL_NOTE = new RegExp("\\b(?:" + NOTE_PARTS.map((r) => r.source).join("|") + ")", "i");
+const NOTE_PRICE_LIST = /Its (?:Booksy|Squire|Square|Vagaro|GlossGenius|Fresha|StyleSeat|MassageBook|Setmore|Acuity)\b[^.]{0,40}\b(?:page|site|profile)\b[^.]{0,45}\b(?:lists?|shows?)\b/;
+const INTERNAL_NOTE_START = new RegExp("^(?:Look (?:again|monthly|weekly|back)\\b|(?:EFMP|Gold Star)\\.?$|" + NOTE_PRICE_LIST.source + ")", "i");
+const NOTE_PRICE_LIST_START = new RegExp("^" + NOTE_PRICE_LIST.source, "i");
+const INTERNAL_NOTE_FLAGS = /\b(?:Unknown\b|(?:is|are|so|they.re|those are) (?:all )?(?:Yes|No)\b|(?:retirees|veterans?|family|families|active duty|Guard and Reserve) (?:Yes|No)\b|(?:[Aa]ctive duty|[Vv]eterans?(?: and retirees?)?|[Rr]etirees?|[Ss]pouses?|[Ff]amil(?:y|ies)|[Gg]uard(?: and [Rr]eserve)?|[Rr]eserve|[Pp]artner) (?:flags? )?(?:Yes|No)\b|[Ww]here is (?:Both|Online|In[- ]store)\b|verification is\b|retirees follow\b|family follows\b)|\((?:Yes|No|Unknown)\)|\(Yes with\b/;
+const READING_LOG = /^(?:Read (?:live|twice|three times|four times|again|fresh|in)\b|Read [A-Z][a-z]{2,8}\.? \d{1,2}\b|Re-?read\b|Found by\b|A (?:first|second|third) (?:live )?read\b|Quotes?:|The (?:home )?(?:page|site)s? (?:was|were) read\b)/;
+const RESEARCH_PAREN = /\s*\((?:see (?:the )?(?:[\w-]+ ){0,3}rechecks?\b|read|re-?read|checked|modified|last modified|(?:the )?(?:page|file|pdf|article|post)(?: was)?(?: last)? (?:modified|updated|published|dated)|updated|last updated|published|created|retrieved|copyright|a saved copy|no saved-copy|page (?:data|footer|metadata)|the page (?:footer|shows no|is not dated|isn.t dated)|its (?:footer|page data)|[^()]{0,40}\bsaved copy\b)[^()]*\)/gi;
 const ROW_PAREN = /\s*\((?:[^()]*\b)?AFP-\d{4}\b[^()]*\)/g;
-
-function isInternalNote(text        )          {
+function isInternalNote(text) {
   return INTERNAL_NOTE_START.test(text) || INTERNAL_NOTE.test(text) || INTERNAL_NOTE_FLAGS.test(text);
 }
-
-function countOf(text        , ch        )         {
+function countOf(text, ch) {
   return text.split(ch).length - 1;
 }
-
 const NOTE_INITIALISM_END = /(?:^|[\s("'])(?:[A-Za-z]\.){2,}$/;
 const NOTE_ABBREVIATION_END = /\b(?:St|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|Inc|Corp|Co|Ltd|vs|Mil|Gen|Col|Lt|Sgt|Capt|Ft|Rev|incl|approx|esp)\.$/;
 const NOTE_MONTH_END = /\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.$/;
-
-/** True when `piece` goes on with the sentence `prev` (a full stop after "U.S." or "Dec.", inside a quotation or a bracket, before a lower-case word). */
-function continuesNoteSentence(prev        , piece        , quoted         , bracketed         )          {
+function continuesNoteSentence(prev, piece, quoted, bracketed) {
   const first = piece.charCodeAt(0);
   if (first >= 97 && first <= 122) return true;
-  // Only the end of `prev` matters for the next three; the "x" keeps a cut-off start from looking like the start of a word.
-  const tail = prev.length > 14 ? 'x' + prev.slice(-14) : prev;
+  const tail = prev.length > 14 ? "x" + prev.slice(-14) : prev;
   if (NOTE_INITIALISM_END.test(tail) || NOTE_ABBREVIATION_END.test(tail)) return true;
   if (first >= 48 && first <= 57 && NOTE_MONTH_END.test(tail)) return true;
   if (quoted && countOf(prev, '"') % 2 === 1) return true;
-  return bracketed && countOf(prev, '(') > countOf(prev, ')');
+  return bracketed && countOf(prev, "(") > countOf(prev, ")");
 }
-
-/**
- * The sentences of a notes cell. Unlike splitSentences, "U.S. military", "Dec. 5", "Rev. 09/26", text in
- * brackets and a quotation with full stops inside it stay in one piece, so hiding one sentence never leaves
- * half of another behind.
- */
-function splitNoteSentences(text        )           {
+function splitNoteSentences(text) {
   const quoted = text.indexOf('"') !== -1 && countOf(text, '"') % 2 === 0;
-  const bracketed = text.indexOf('(') !== -1 && countOf(text, '(') === countOf(text, ')');
-  const out           = [];
+  const bracketed = text.indexOf("(") !== -1 && countOf(text, "(") === countOf(text, ")");
+  const out = [];
   for (const piece of text.split(/(?<=[.!?])\s+/)) {
     if (!piece) continue;
-    if (out.length && continuesNoteSentence(out[out.length - 1], piece, quoted, bracketed)) out[out.length - 1] += ' ' + piece;
+    if (out.length && continuesNoteSentence(out[out.length - 1], piece, quoted, bracketed)) out[out.length - 1] += " " + piece;
     else out.push(piece);
   }
   return out;
 }
-
-/** The "; " parts of a sentence, not counting a "; " inside brackets or a quotation. */
-function splitNoteClauses(sentence        )           {
-  if (sentence.indexOf(';') === -1) return [sentence];
-  const bits = sentence.split(/(;\s+)/); // text, separator, text, separator, ...
-  const out           = [bits[0]];
+function splitNoteClauses(sentence) {
+  if (sentence.indexOf(";") === -1) return [sentence];
+  const bits = sentence.split(/(;\s+)/);
+  const out = [bits[0]];
   for (let i = 1; i < bits.length; i += 2) {
     const prev = out[out.length - 1];
-    if (countOf(prev, '(') > countOf(prev, ')') || countOf(prev, '"') % 2 === 1) out[out.length - 1] = prev + bits[i] + bits[i + 1];
+    if (countOf(prev, "(") > countOf(prev, ")") || countOf(prev, '"') % 2 === 1) out[out.length - 1] = prev + bits[i] + bits[i + 1];
     else out.push(bits[i + 1]);
   }
   return out;
 }
-
-/** A price or percent as a note writes it: "$30", "$1,200.50", "15%", "15 percent". */
 const NOTE_FIGURE = /\$\s?\d[\d,]*(?:\.\d+)?|\d+(?:\.\d+)?\s?(?:%|percent\b)/gi;
-
-/** The prices and percents in `text`, each in one spelling ("$30.00" is "$30", "15 percent" is "15%"). "$0" only says free, so it is left out. */
-function noteFigures(text        )           {
+function noteFigures(text) {
   const found = text.match(NOTE_FIGURE);
   if (!found) return [];
-  const out           = [];
+  const out = [];
   for (const figure of found) {
-    const n = parseFloat(figure.replace(/[^\d.]/g, ''));
-    if (n > 0) out.push(figure.indexOf('$') === -1 ? n + '%' : '$' + n);
+    const n = parseFloat(figure.replace(/[^\d.]/g, ""));
+    if (n > 0) out.push(figure.indexOf("$") === -1 ? n + "%" : "$" + n);
   }
   return out;
 }
-
-function holdsFigures(text        , wanted          )          {
+function holdsFigures(text, wanted) {
   const have = noteFigures(text);
   return wanted.every((figure) => have.indexOf(figure) !== -1);
 }
-
-/**
- * A remark about something that is not this deal: a public sale, free shipping or another offer on the page, a
- * discount that "isn't military", another listing, a saved copy of the page. Its prices stay hidden with it.
- */
-const NOTE_OTHER_OFFER =
-  /\bnot part of this\b|\bpublic\b[^.;]{0,60}\b(?:sales?|offers?|shipping|discounts?|promotions?|banners?|prices?|pricing)\b|\b(?:isn.t|aren.t|is not|are not|not) (?:a |an )?(?:military|veteran)\b|\b(?:sales?|banners?|promotions?|sitewide|site-wide|store-wide|storewide|clearance)\b|\bbigger than (?:this|the military)\b|\bother listings?\b|\bown row\b|\bis not used\b|\bsaved copy\b|\b(?:the|our) scout(?:.s\b| (?:first |also |only |then )?(?:found|saw|noticed|read)\b)/i;
-
-/** Notes to whoever keeps the sheet and the importer ("FLAG FOR CHRIS: ..."): never shown, whatever they mention. */
-const NOTE_STAFF = new RegExp('\\b(?:' + NOTE_PARTS[0].source + ')', 'i');
-
+const NOTE_OTHER_OFFER = /\bnot part of this\b|\bpublic\b[^.;]{0,60}\b(?:sales?|offers?|shipping|discounts?|promotions?|banners?|prices?|pricing)\b|\b(?:isn.t|aren.t|is not|are not|not) (?:a |an )?(?:military|veteran)\b|\b(?:sales?|banners?|promotions?|sitewide|site-wide|store-wide|storewide|clearance)\b|\bbigger than (?:this|the military)\b|\bother listings?\b|\bown row\b|\bis not used\b|\bsaved copy\b|\b(?:the|our) scout(?:.s\b| (?:first |also |only |then )?(?:found|saw|noticed|read)\b)/i;
+const NOTE_STAFF = new RegExp("\\b(?:" + NOTE_PARTS[0].source + ")", "i");
 const NOTE_NO_DESCRIPTION = /\s*\(no descriptions?\)/g;
-
-/** The parts of a sentence at ", so ...", ", and ...", ", but ...", ", which ...", ", while ..." and ", because ...", each with its comma in front. */
-function splitNoteTail(text        )           {
-  if (text.indexOf(',') === -1) return [text];
-  const bits = text.split(/(,\s+)(?=(?:so|and|but|which|while|because)\b)/i); // text, separator, text, separator, ...
-  const out           = [bits[0]];
+function splitNoteTail(text) {
+  if (text.indexOf(",") === -1) return [text];
+  const bits = text.split(/(,\s+)(?=(?:so|and|but|which|while|because)\b)/i);
+  const out = [bits[0]];
   for (let i = 1; i < bits.length; i += 2) {
     const prev = out[out.length - 1];
-    if (countOf(prev, '(') > countOf(prev, ')') || countOf(prev, '"') % 2 === 1) out[out.length - 1] = prev + bits[i] + bits[i + 1];
+    if (countOf(prev, "(") > countOf(prev, ")") || countOf(prev, '"') % 2 === 1) out[out.length - 1] = prev + bits[i] + bits[i + 1];
     else out.push(bits[i] + bits[i + 1]);
   }
   return out;
 }
-
-/**
- * What to show of a hidden sentence (or "; " part) that holds a price or percent the deal does not show anywhere
- * else (`lost`): a price list as it is, else the part before or after the research remark when that part stands on
- * its own and holds the figures, else all of it. null leaves it hidden: a remark about another offer or listing,
- * a note to whoever keeps the sheet, or a reading log with nothing to cut out.
- */
-function savePriceInNote(piece        , lost          , log         )                                                           {
-  if (NOTE_PRICE_LIST_START.test(piece)) return { text: piece.replace(NOTE_NO_DESCRIPTION, ''), whole: true, dropped: '' };
+function savePriceInNote(piece, lost, log) {
+  if (NOTE_PRICE_LIST_START.test(piece)) return { text: piece.replace(NOTE_NO_DESCRIPTION, ""), whole: true, dropped: "" };
   if (NOTE_OTHER_OFFER.test(piece) || NOTE_STAFF.test(piece)) return null;
-  // A reading log still has its full stop; a part cut out of it gets a new one.
-  const parts = splitNoteTail(log ? piece.replace(/[.!?]+$/, '') : piece);
+  const parts = splitNoteTail(log ? piece.replace(/[.!?]+$/, "") : piece);
   if (parts.length > 1) {
-    const alone = parts.map((part, i) => !isInternalNote(i ? part.replace(/^,\s+/, '') : part));
+    const alone = parts.map((part, i) => !isInternalNote(i ? part.replace(/^,\s+/, "") : part));
     let head = 0;
     while (head < parts.length && alone[head]) head++;
     if (head > 0 && head < parts.length) {
-      const text = parts.slice(0, head).join('');
-      if (holdsFigures(text, lost)) return { text, whole: false, dropped: parts.slice(head).join('').replace(/^,\s+/, '') };
+      const text = parts.slice(0, head).join("");
+      if (holdsFigures(text, lost)) return { text, whole: false, dropped: parts.slice(head).join("").replace(/^,\s+/, "") };
     }
     let tail = parts.length;
     while (tail > 0 && alone[tail - 1]) tail--;
-    // The part after it, from the first part that does not lean on the one before ("which ...").
     for (let start = tail; tail > 0 && start < parts.length; start++) {
-      const text = parts.slice(start).join('').replace(/^,\s+(?:(?:and|but|so)\s+)?/i, '');
+      const text = parts.slice(start).join("").replace(/^,\s+(?:(?:and|but|so)\s+)?/i, "");
       if (/^(?:which|while|because)\b/i.test(text)) continue;
       if (holdsFigures(text, lost)) {
-        return { text: text[0].toUpperCase() + text.slice(1), whole: false, dropped: parts.slice(0, start).join('') };
+        return { text: text[0].toUpperCase() + text.slice(1), whole: false, dropped: parts.slice(0, start).join("") };
       }
       break;
     }
   }
-  return log ? null : { text: piece, whole: true, dropped: '' };
+  return log ? null : { text: piece, whole: true, dropped: "" };
 }
-
-                    
-                                                                   
-                                                                         
-                                           
-                                              
- 
-/** A sentence with something hidden in it (a sentence that is kept as it is stays a plain string). */
-                    
-                    
-                                                                   
-                                                                   
-                    
- 
-
 /**
  * What the app shows as "Good to know": the notes without our research remarks (`removed` lists what was hidden).
  * `beside` is the rest of the deal's text (see textBesideNotes): a price or percent the notes hold that it does not
  * repeat is kept, with as little of the remark around it as can be cut away.
  */
-export function publicNotes(raw        , beside = '')                                             {
-  const units                        = [];
-  const cut           = []; // the brackets cut out of the sentence being read
-  const hide = (found        )         => {
+export function publicNotes(raw, beside = "") {
+  const units = [];
+  const cut = [];
+  const hide = (found) => {
     cut.push(found.trim());
-    return '';
+    return "";
   };
   for (let sentence of splitNoteSentences(raw)) {
     if (READING_LOG.test(sentence)) {
-      units.push({ slots: [{ text: sentence, shown: null, whole: false, log: true }], clauses: false, end: '', removed: [] });
+      units.push({ slots: [{ text: sentence, shown: null, whole: false, log: true }], clauses: false, end: "", removed: [] });
       continue;
     }
     cut.length = 0;
-    if (sentence.indexOf('AFP-') !== -1) sentence = sentence.replace(ROW_PAREN, hide);
-    if (sentence.indexOf('(') !== -1) sentence = sentence.replace(RESEARCH_PAREN, hide);
+    if (sentence.indexOf("AFP-") !== -1) sentence = sentence.replace(ROW_PAREN, hide);
+    if (sentence.indexOf("(") !== -1) sentence = sentence.replace(RESEARCH_PAREN, hide);
     if (!isInternalNote(sentence)) {
       if (!cut.length) units.push(sentence);
-      else units.push({ slots: [{ text: sentence, shown: sentence, whole: true, log: false }], clauses: false, end: '', removed: cut.slice() });
+      else units.push({ slots: [{ text: sentence, shown: sentence, whole: true, log: false }], clauses: false, end: "", removed: cut.slice() });
       continue;
     }
-    // Keep the useful half of "Useful fact; internal remark." sentences.
     const last = sentence.charCodeAt(sentence.length - 1);
     const bare = last === 46 || last === 33 || last === 63 ? sentence.slice(0, -1) : sentence;
     const clauses = splitNoteClauses(bare);
-    const unit           = { slots: [], clauses: clauses.length > 1, end: sentence.slice(bare.length), removed: cut.slice() };
+    const unit = { slots: [], clauses: clauses.length > 1, end: sentence.slice(bare.length), removed: cut.slice() };
     for (const clause of clauses) {
       const hidden = clauses.length === 1 || isInternalNote(clause);
       unit.slots.push({ text: clause, shown: hidden ? null : clause, whole: !hidden, log: false });
     }
     units.push(unit);
   }
-
-  // What is left hidden is final, unless it holds a price or percent that nothing else people see repeats.
-  let seen                     = null;
+  let seen = null;
   for (const unit of units) {
-    if (typeof unit === 'string') continue;
+    if (typeof unit === "string") continue;
     for (const slot of unit.slots) {
       if (slot.shown !== null) continue;
       const figures = noteFigures(slot.text);
@@ -636,7 +573,7 @@ export function publicNotes(raw        , beside = '')                           
         if (!seen) {
           seen = new Set(noteFigures(beside));
           for (const other of units) {
-            if (typeof other === 'string') for (const f of noteFigures(other)) seen.add(f);
+            if (typeof other === "string") for (const f of noteFigures(other)) seen.add(f);
             else for (const s of other.slots) if (s.shown !== null) for (const f of noteFigures(s.shown)) seen.add(f);
           }
         }
@@ -645,7 +582,7 @@ export function publicNotes(raw        , beside = '')                           
         const saved = lost.length ? savePriceInNote(slot.text, lost, slot.log) : null;
         if (saved) {
           slot.whole = saved.whole;
-          slot.shown = unit.clauses ? saved.text : saved.text + (saved.whole ? unit.end : '.');
+          slot.shown = unit.clauses ? saved.text : saved.text + (saved.whole ? unit.end : ".");
           for (const f of noteFigures(saved.text)) known.add(f);
           if (saved.dropped) unit.removed.push(saved.dropped);
           continue;
@@ -654,26 +591,25 @@ export function publicNotes(raw        , beside = '')                           
       unit.removed.push(slot.text);
     }
   }
-
-  const kept           = [];
-  const removed           = [];
+  const kept = [];
+  const removed = [];
   for (const unit of units) {
-    if (typeof unit === 'string') {
+    if (typeof unit === "string") {
       kept.push(unit);
       continue;
     }
     for (const r of unit.removed) removed.push(r);
     if (unit.clauses) {
-      const shown = unit.slots.filter((slot) => slot.shown !== null).map((slot) => slot.shown          );
+      const shown = unit.slots.filter((slot) => slot.shown !== null).map((slot) => slot.shown);
       if (shown.length) {
-        const joined = shown.join('; ');
-        kept.push(joined[0].toUpperCase() + joined.slice(1) + '.');
+        const joined = shown.join("; ");
+        kept.push(joined[0].toUpperCase() + joined.slice(1) + ".");
       }
     } else if (unit.slots[0].shown !== null) {
       kept.push(unit.slots[0].shown);
     }
   }
-  const text = kept.join(' ').trim();
+  const text = kept.join(" ").trim();
   return { kept: text.length ? text : null, removed };
 }
 
