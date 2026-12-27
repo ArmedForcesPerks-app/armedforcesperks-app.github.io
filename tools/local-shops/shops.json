@@ -2834,6 +2834,18 @@
       "label": "702 W Deer Valley Rd, Phoenix, AZ"
     },
     {
+      "id": "addr:kneads-therapy-massage-phoenix",
+      "name": "Kneads Therapy Massage",
+      "category": "Personal Care",
+      "offer": "Discount for emergency personnel and active and inactive military with the appropriate ID: First Responder sessions at 60 minutes $50 and 90 minutes $75",
+      "source": "https://www.massagebook.com/therapists/KneadsTherapyMassageLLC/services",
+      "quote": "First Responder View details If you have the appropriate ID. I offer a discount for Emergency Personnel and both active and inactive military personnel. You will not find a better price! 60min $50",
+      "checked": "2026-12-27",
+      "lat": 33.47956,
+      "lon": -112.07384,
+      "label": "2828 N Central Ave, Suite 1024, Phoenix, AZ"
+    },
+    {
       "id": "addr:my-play-place-phoenix",
       "name": "My Play Place",
       "category": "Entertainment",
@@ -9050,6 +9062,18 @@
       "label": "2112 E Platte Ave, Colorado Springs, CO"
     },
     {
+      "id": "addr:outside-the-mat-llc-colorado-springs",
+      "name": "Outside the Mat LLC",
+      "category": "Health",
+      "offer": "10% off normally priced services and packages for active duty and retired military and their families, Tuesday, Thursday, and Friday by appointment; prepayment required",
+      "source": "https://www.massagebook.com/outside-the-mat-llc/massage/deals/MIL10/162879",
+      "quote": "To honor those in service and the sacrifice they and their family make, we give a 10% discount on all normally-priced services and packages to military personnel (active duty and retired) and their families. ID may be required to verify eligibility at time of first service.",
+      "checked": "2026-12-27",
+      "lat": 38.84712,
+      "lon": -104.77711,
+      "label": "2720 E Yampa St, Suite 4, Colorado Springs, CO"
+    },
+    {
       "osm": "n6043071063",
       "name": "Pet Pawlor",
       "category": "Pets",
@@ -9504,6 +9528,18 @@
       "lat": 39.75096,
       "lon": -104.98459,
       "label": "2220 California Street, Denver, CO"
+    },
+    {
+      "id": "addr:full-spectrum-healing-ltd-denver",
+      "name": "Full Spectrum Healing LTD",
+      "category": "Personal Care",
+      "offer": "15% off every 75-, 90-, or 120-minute massage for U.S. military veterans (new or returning clients); bring proof of veteran status to the first appointment",
+      "source": "https://www.massagebook.com/therapists/full-spectrum-healing-ltd",
+      "quote": "Yes, If you’re a U.S. military veteran, I offer 15% off every 75-, 90-, or 120-minute massage. This is available to new and returning clients, so you can use it whether you’re coming in for the first time or you’ve been on my table for years.",
+      "checked": "2026-12-27",
+      "lat": 39.65023,
+      "lon": -104.89466,
+      "label": "3650 S Ulster St, Denver, CO"
     },
     {
       "id": "addr:meow-wolf-convergence-station-denver",
@@ -11436,6 +11472,18 @@
       "lat": 26.51522,
       "lon": -81.94863,
       "label": "15610 McGregor Boulevard, Fort Myers, FL"
+    },
+    {
+      "id": "addr:the-pampered-soul-massage-and-spa-fort-myers",
+      "name": "The Pampered Soul Massage & Spa",
+      "category": "Personal Care",
+      "offer": "$10 off services for veterans and first responders with proof at checkout (the discount is not on the service menu)",
+      "source": "https://www.massagebook.com/therapists/the-pampered-soul-spa-and-massage",
+      "quote": "We proudly offer $10 off services for veterans and first responders with proof at checkout. This discount is not listed on our service menu.",
+      "checked": "2026-12-27",
+      "lat": 26.51259,
+      "lon": -81.86304,
+      "label": "16313 S Tamiami Trail, Fort Myers, FL"
     },
     {
       "id": "addr:7-chi-fort-pierce",
@@ -14990,6 +15038,18 @@
       "label": "104 Woodland Rd, Augusta, GA"
     },
     {
+      "id": "addr:serenity-and-body-wellness-llc-bloomingdale",
+      "name": "Serenity & Body Wellness LLC",
+      "category": "Personal Care",
+      "offer": "90-minute Veteran's Massage (neuromuscular therapy) for $90; show military ID",
+      "source": "https://www.massagebook.com/therapists/serenity-body-wellness-llc/services",
+      "quote": "VETERAN'S MASSAGE 90 MIN View details Neuromuscular Therapy uses a variety of trigger point techniques to provide a deep and lasting relaxation of your muscular problems. Please show military ID for this massage. 90min $90",
+      "checked": "2026-12-27",
+      "lat": 32.12694,
+      "lon": -81.28247,
+      "label": "1299 US Hwy 80, Bloomingdale, GA"
+    },
+    {
       "id": "addr:andretti-indoor-karting-and-games-buford",
       "name": "Andretti Indoor Karting & Games",
       "category": "Entertainment",
@@ -17508,6 +17568,18 @@
       "lat": 42.09291,
       "lon": -87.82494,
       "label": "2100 Patriot Boulevard, Glenview, IL"
+    },
+    {
+      "id": "addr:bella-knead-massage-gurnee",
+      "name": "Bella Knead Massage",
+      "category": "Personal Care",
+      "offer": "10% off all services for active military and veterans; have ID ready at checkout (not available to family members or for 2-hour treatments)",
+      "source": "https://www.massagebook.com/therapists/bella-knead-massage",
+      "quote": "* Active military and veterans receive 10% off all services. Please have ID ready at checkout to receive a discount. Currently, the military discount is unavailable to family members or for 2-hour treatments.",
+      "checked": "2026-12-27",
+      "lat": 42.36736,
+      "lon": -87.92572,
+      "label": "495 IL-21, Suite 113, Gurnee, IL"
     },
     {
       "id": "addr:crossfit-uxo-gurnee",
@@ -22454,6 +22526,18 @@
       "label": "720 E. 8th Street, Suite 1, Holland, MI"
     },
     {
+      "id": "addr:wildflower-massage-and-mld-holland",
+      "name": "Wildflower Massage & MLD",
+      "category": "Personal Care",
+      "offer": "$5 off therapeutic massage for military and veterans (also seniors 60+, medical workers, and teachers)",
+      "source": "https://www.massagebook.com/therapists/wildflower-massage-amp-mld/services",
+      "quote": "Discount Senior (60+), Medical, Teacher, Military/Veteran Therapeutic Massage View details $5 off Therapeutic Massage for listed people",
+      "checked": "2026-12-27",
+      "lat": 42.77901,
+      "lon": -86.08651,
+      "label": "499 Century Ln, Holland, MI"
+    },
+    {
       "id": "addr:american-flooring-holt",
       "name": "American Flooring",
       "category": "Home",
@@ -25382,6 +25466,30 @@
       "label": "924 Center Street, Apex, NC"
     },
     {
+      "id": "addr:apex-retreat-apex",
+      "name": "Apex Retreat",
+      "category": "Health",
+      "offer": "20% discount for military (active and retired), first responders, teachers, and students",
+      "source": "https://www.massagebook.com/therapists/apex-retreat",
+      "quote": "Happily granting a 20% discount to teachers, students, first responders, and military (active and retired)",
+      "checked": "2026-12-27",
+      "lat": 35.6837,
+      "lon": -78.77965,
+      "label": "4005 Bamburgh Ln, Apex, NC"
+    },
+    {
+      "id": "addr:dynamic-fusion-muscle-therapy-apex",
+      "name": "Dynamic Fusion Muscle Therapy",
+      "category": "Health",
+      "offer": "25% off all full-price services for active military members (also first responders, teachers, seniors 60+, and college students); valid ID on arrival",
+      "source": "https://www.massagebook.com/therapists/DynamicFusionMuscleTherapy",
+      "quote": "We provide a *25% discount on ALL our full-price services to active military members, first responders, teachers, senior citizens (60 years and older), and enrolled college students. Please get in touch with us to apply this discount to your appointment.",
+      "checked": "2026-12-27",
+      "lat": 35.73872,
+      "lon": -78.84936,
+      "label": "119 Salem Towne Court, Apex, NC"
+    },
+    {
       "id": "addr:b-b-barns-garden-center-and-landscaping-arden",
       "name": "B.B. Barns Garden Center and Landscaping",
       "category": "Home",
@@ -26028,6 +26136,18 @@
       "lat": 35.70712,
       "lon": -78.61872,
       "label": "515 Village Court, Garner, NC"
+    },
+    {
+      "id": "addr:muscle-bender-therapeutic-massage-greenville",
+      "name": "Muscle Bender Therapeutic Massage",
+      "category": "Personal Care",
+      "offer": "Military Discount massage for active and retired veterans (ID required): 60 minutes $65, 90 minutes $85, 120 minutes $100",
+      "source": "https://www.massagebook.com/therapists/muscle-bender-therapeutic-massage-/services",
+      "quote": "Military Discount-valid with ID View details This is for both active and retired veterans. ID will be required. 60min $65 90min $85 120min $100",
+      "checked": "2026-12-27",
+      "lat": 35.57603,
+      "lon": -77.362,
+      "label": "1290 E. Arlington Blvd, Greenville, NC"
     },
     {
       "id": "addr:cannon-ymca-harrisburg-harrisburg",
@@ -30530,6 +30650,18 @@
       "label": "Wappingers Falls, NY"
     },
     {
+      "id": "addr:bio-luminous-warsaw",
+      "name": "Bio Luminous",
+      "category": "Personal Care",
+      "offer": "$5 off massage services for military veterans (also nurses, teachers, and people over 65); cash preferred",
+      "source": "https://www.massagebook.com/therapists/Bio_Luminous/services",
+      "quote": "Service and Senior Discounted Massage View details Nurses, teachers, military veterans, and folks over the age of 65 receive $5 off massage services. Cash preferred.",
+      "checked": "2026-12-27",
+      "lat": 42.73786,
+      "lon": -78.12993,
+      "label": "54 Grove St, Warsaw, NY"
+    },
+    {
       "id": "addr:american-top-team-watertown-watertown",
       "name": "American Top Team Watertown",
       "category": "Outdoors and Fitness",
@@ -34034,6 +34166,18 @@
       "label": "312 Woodland Rd, Mount Pocono, PA"
     },
     {
+      "id": "addr:massage-life-co-natrona-heights",
+      "name": "Massage Life Co",
+      "category": "Personal Care",
+      "offer": "Service Member Discount chair, Swedish, or sports massage for military, veterans, EMS, firefighters, paramedics, police, and teachers: 30 min $30, 60 min $60, 90 min $90",
+      "source": "https://www.massagebook.com/therapists/MassageLifeCo/services",
+      "quote": "Service Member Discount View details I would like to thank our EMS, Firefighters, Military, Paramedics, Police, Teachers & Veterans by offering a discount for sessions. Choose from Chair, Swedish or Sports Massage. 30min $30 60min $60 90min $90",
+      "checked": "2026-12-27",
+      "lat": 40.63356,
+      "lon": -79.71405,
+      "label": "2610 Freeport Road, Natrona Heights, PA"
+    },
+    {
       "id": "addr:hess-ice-rink-new-castle",
       "name": "HESS Ice Rink",
       "category": "Outdoors and Fitness",
@@ -34884,6 +35028,18 @@
       "lat": 41.82222,
       "lon": -71.41602,
       "label": "201 Washington Street, Providence, RI"
+    },
+    {
+      "id": "addr:east-bay-therapeutics-llc-warren",
+      "name": "East Bay Therapeutics, LLC",
+      "category": "Health",
+      "offer": "20% off therapeutic massage for veterans (also first responders, medical personnel, teachers, and seniors over 65); proof is needed",
+      "source": "https://www.massagebook.com/therapists/ashley-twining-lmt/services",
+      "quote": "Discounted Therapeutic Massage for First Responders View details This 20% discount applies to all therapeutic massage for all of our first responders, medical personnel, teachers, veterans and senior citizens over the age of 65. *Proof is needed to receive discount*",
+      "checked": "2026-12-27",
+      "lat": 41.71502,
+      "lon": -71.26162,
+      "label": "62 Harris Ave, Warren, RI"
     },
     {
       "id": "addr:the-gamm-theatre-warwick",
@@ -38330,6 +38486,18 @@
       "label": "550 NW Summercrest Blvd, Burleson, TX"
     },
     {
+      "id": "addr:massage-by-dovey-canyon-lake",
+      "name": "Massage by Dovey",
+      "category": "Personal Care",
+      "offer": "Military Discount massage at the studio for active duty and retired military: 60 minutes $78, 90 minutes $107 (the page lists the Travel to me visit separately)",
+      "source": "https://www.massagebook.com/therapists/massagebydovey/services",
+      "quote": "Military Discount View details Thank you to all active duty and retired military. Thank you for serving America, the beautiful. 60min $78 90min $107",
+      "checked": "2026-12-27",
+      "lat": 29.87424,
+      "lon": -98.1892,
+      "label": "14128 FM 306, Canyon Lake, TX"
+    },
+    {
       "id": "addr:the-broadway-barbershop-carrollton",
       "name": "The Broadway Barbershop",
       "category": "Personal Care",
@@ -41426,6 +41594,18 @@
       "label": "10718 Potranco Rd, San Antonio, TX"
     },
     {
+      "id": "addr:pure-massage-co-san-antonio",
+      "name": "Pure Massage Co",
+      "category": "Personal Care",
+      "offer": "Tuesday through Thursday: 60-minute massage from $99 and 90-minute from $149 for active duty, veterans, and military families (deep tissue costs $10 to $15 more)",
+      "source": "https://puremassageco.glossgenius.com/services",
+      "quote": "From Tuesday through Thursday, we invite all active duty, veterans, and military families to enjoy exclusive appreciation perks as a heartfelt thank-you for your dedication (There is a $10 additional charge for Deep Tissue massages). 10 options Price: $99+ Duration: 60+ min",
+      "checked": "2026-12-27",
+      "lat": 29.5095,
+      "lon": -98.76835,
+      "label": "13772 Old FM 471, Suite 201, San Antonio, TX"
+    },
+    {
       "id": "addr:ripleys-4d-moving-theater-san-antonio-san-antonio",
       "name": "Ripley's 4D Moving Theater San Antonio",
       "category": "Theme Parks and Attractions",
@@ -41930,6 +42110,18 @@
       "label": "301 S University Parks Dr, Waco, TX"
     },
     {
+      "id": "addr:majestic-massage-waco",
+      "name": "Majestic Massage",
+      "category": "Personal Care",
+      "offer": "Swedish therapeutic massage for seniors (62 and up), active duty, and retired vets: $65 for an hour; ID required",
+      "source": "https://majesticmassage1.glossgenius.com/services",
+      "quote": "Senior Citizen/Act/Ret Military Select Swedish therapeutic massage with light to medium pressure or stretch for Senior Citizens,Active Duty and Retired Vets. ID is required. 62 and up, $65 for an hour. Price: $65 Duration: 60 min",
+      "checked": "2026-12-27",
+      "lat": 31.53705,
+      "lon": -97.18977,
+      "label": "1603 Lake Success Dr, Waco, TX"
+    },
+    {
       "id": "addr:texas-ranger-hall-of-fame-and-museum-waco",
       "name": "Texas Ranger Hall of Fame and Museum",
       "category": "Theme Parks and Attractions",
@@ -42024,6 +42216,18 @@
       "lat": 33.8714,
       "lon": -98.54229,
       "label": "3910 Call Field Road, Wichita Falls, TX"
+    },
+    {
+      "id": "addr:kings-massage-spa-llc-wichita-falls",
+      "name": "Kings Massage Spa, LLC",
+      "category": "Personal Care",
+      "offer": "10% off for seniors and military",
+      "source": "https://www.massagebook.com/therapists/kingsmassagespa",
+      "quote": "10% off for Seniors and Military.",
+      "checked": "2026-12-27",
+      "lat": 33.90931,
+      "lon": -98.50351,
+      "label": "505 Brook Ave, Wichita Falls, TX"
     },
     {
       "id": "addr:river-bend-nature-center-wichita-falls",
