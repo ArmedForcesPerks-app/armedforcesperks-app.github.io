@@ -171,3 +171,42 @@ test('words with no spaces (a long web address) wrap inside a deal card instead 
     assert.ok(wrapping.has(selector), `${selector} needs overflow-wrap:anywhere so a long address can't widen the page`);
   }
 });
+
+test('big text: nothing on a page may be wider than a phone, even at 150% to 300% text', () => {
+  // The tester's big-text run: at 200% text every page scrolled sideways because the Appearance button was wider than the
+  // screen, and the email address on the Contact page did not wrap at 150%. Words that cannot break, buttons that cannot
+  // shrink and a grid column that grows to its widest card are what push a page wider than the screen. The real check
+  // (tools/big-text-check) opens every page in Chrome; this one keeps the style rules it depends on from being removed.
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const declarationsOf = (selector) => {
+    const found = [];
+    for (const chunk of stripped.split('}')) {
+      const open = chunk.lastIndexOf('{');
+      if (open < 0) continue;
+      const selectors = chunk.slice(chunk.lastIndexOf('{', open - 1) + 1, open).split(',').map((s) => s.trim());
+      if (selectors.includes(selector)) found.push(...chunk.slice(open + 1).split(';').map((d) => d.replace(/\s+/g, '')).filter(Boolean));
+    }
+    return found;
+  };
+  const needs = (selector, declaration, why) => assert.ok(declarationsOf(selector).includes(declaration), `${selector} needs ${declaration}: ${why}`);
+  needs('.deal-list', 'grid-template-columns:minmax(0,1fr)', 'one wide card must not stretch every card');
+  needs('.look-btn', 'max-width:100%', 'the Appearance button may not be wider than the screen');
+  needs('.look-text', 'overflow-wrap:anywhere', 'its words wrap');
+  needs('.btn', 'max-width:100%', 'a button may not be wider than its box');
+  needs('.btn', 'overflow-wrap:anywhere', 'a long word on a button breaks instead of sticking out');
+  needs('.tag', 'max-width:100%', 'a chip may not be wider than its row');
+  needs('.tag', 'overflow-wrap:anywhere', 'a long word on a chip breaks instead of sticking out');
+  needs('.tag-radio', 'max-width:100%', 'a sort chip may not be wider than its row');
+  needs('.view-tabs', 'flex-wrap:wrap', 'the two Saved tabs stack when they do not fit side by side');
+  needs('.nowrap', 'display:inline-block', 'a phrase stays whole while it fits and wraps inside when it cannot');
+  needs('.nowrap', 'max-width:100%', 'and never grows past its line');
+  for (const selector of ['.doc', '.card', '.fold-title', '.fold-body', '.row-title', '.row-detail', '.site-footer', '.sheet']) {
+    needs(selector, 'overflow-wrap:anywhere', 'an address or a long word in running text breaks instead of widening the page');
+  }
+  needs('table', 'overflow-wrap:normal', 'table cells keep their words (a table scrolls inside its own box)');
+  for (const selector of ['.nowrap', '.tag']) {
+    assert.ok(!declarationsOf(selector).some((d) => d.startsWith('white-space:nowrap')), `${selector} must be able to wrap, or a big text size pushes the page wider`);
+  }
+  // The words of the Appearance button are one run of text (not two boxes side by side), so they wrap together.
+  assert.match(readFileSync('assets/site.js', 'utf8'), /h\('span', \{ class: 'look-text' \}, 'Appearance: ', h\('span', \{ 'data-look-now': ''/);
+});

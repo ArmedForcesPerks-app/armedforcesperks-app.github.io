@@ -185,7 +185,8 @@
     // In the footer of every page.
     var links = document.querySelector('.site-footer .links');
     if (links) {
-      var button = h('button', { type: 'button', class: 'look-btn', 'aria-haspopup': 'dialog' }, lookIcon(), h('span', { text: 'Appearance: ' }), h('span', { 'data-look-now': '', text: describe(look) }));
+      // One line of text (not two side-by-side pieces), so a big text size wraps it instead of pushing the page wider.
+      var button = h('button', { type: 'button', class: 'look-btn', 'aria-haspopup': 'dialog' }, lookIcon(), h('span', { class: 'look-text' }, 'Appearance: ', h('span', { 'data-look-now': '', text: describe(look) })));
       links.parentNode.insertBefore(h('p', { class: 'look-row' }, button), links.nextSibling);
       button.addEventListener('click', function () { openLook(button); });
     }
