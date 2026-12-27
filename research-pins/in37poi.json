@@ -1,0 +1,44 @@
+[
+ {
+  "k": "AFP-10155#1",
+  "name": "Brady Veterinary Hospital",
+  "city": "Montesano",
+  "state": "WA",
+  "queries": [
+   "Brady Veterinary Hospital, Montesano, Washington",
+   "450 Monte Brady Road, Montesano, WA"
+  ]
+ },
+ {
+  "k": "AFP-10170#1",
+  "name": "Main Street Animal Clinic",
+  "city": "Oakland",
+  "state": "TN",
+  "queries": [
+   "Main Street Animal Clinic, Oakland, Tennessee",
+   "7980 Highway 64, Oakland, TN"
+  ]
+ },
+ {
+  "k": "AFP-10115#1",
+  "name": "CareVet Country Club Pet Hospital",
+  "city": "Mansfield",
+  "state": "TX",
+  "queries": [
+   "CareVet Country Club Pet Hospital, Mansfield, Texas",
+   "Country Club Pet Hospital, Mansfield, TX",
+   "2250 Matlock Road, Mansfield, Texas"
+  ]
+ },
+ {
+  "k": "AFP-10159#1",
+  "name": "Paw Prints Veterinary Clinic",
+  "city": "Westover",
+  "state": "WV",
+  "queries": [
+   "Paw Prints Veterinary Clinic, Westover, West Virginia",
+   "Paw Prints Veterinary Clinic, Morgantown, WV",
+   "5900 Nancy D Drive, Westover, WV"
+  ]
+ }
+]
