@@ -170,6 +170,18 @@
       "label": "94-440 Mokuola Street, Waipahu, HI"
     },
     {
+      "id": "addr:oahu-bouldering-gym-waipahu",
+      "name": "Oahu Bouldering Gym",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and students (valid ID required, military dependents excluded): discounted climbing prices, for example a 5-visit punch card for $85",
+      "source": "https://www.oahubouldering.com/membershipsandrates-new",
+      "quote": "Military and Student Valid ID required to receive discounted prices. Military dependents excluded. 5 Pass Punch Card $85 Need flexibility? The 5 pass punch card is for 5 separate visits.",
+      "checked": "2026-12-27",
+      "lat": 21.42305,
+      "lon": -158.00523,
+      "label": "94-503 Uke'e Street, Waipahu, HI"
+    },
+    {
       "osm": "w1090372588",
       "name": "Big City Diner",
       "category": "Food and Restaurants",
@@ -806,6 +818,18 @@
       "label": "4835 Kilauea Avenue, Honolulu, HI"
     },
     {
+      "id": "addr:kansept-academy-honolulu",
+      "name": "Känsept Academy",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off all memberships for military personnel, including active duty and veterans, and first responders",
+      "source": "https://kanseptacademy.com/memberships/",
+      "quote": "Känsept Academy is proud to offer a 10% discount on all memberships for military personnel and first responders. Whether you’re active duty, a veteran, or a first responder, you deserve the best training at an affordable rate.",
+      "checked": "2026-12-27",
+      "lat": 21.31612,
+      "lon": -157.87091,
+      "label": "650 Iwilei Rd, Honolulu, HI"
+    },
+    {
       "osm": "n14054821827",
       "name": "CJJF Central",
       "category": "Outdoors and Fitness",
@@ -972,6 +996,18 @@
       "lat": 61.17369,
       "lon": -149.89231,
       "label": "501 West International Airport Rd, Anchorage, AK"
+    },
+    {
+      "id": "addr:snow-blossom-acupuncture-and-float-anchorage",
+      "name": "Snow Blossom Acupuncture & Float",
+      "category": "Health",
+      "offer": "15% off 60- or 90-minute float sessions for veterans, active duty military, and first responders (bring ID; not combined with other discounts)",
+      "source": "https://www.snowblossomak.com/float-tank",
+      "quote": "*15% off 60 or 90 minute Float Sessions for Veterans, Active Duty Military, and First Responders. Not to be combined with other discounts. Please bring ID for verification.",
+      "checked": "2026-12-27",
+      "lat": 61.14621,
+      "lon": -149.87116,
+      "label": "615 E. 82nd Ave, Anchorage, AK"
     },
     {
       "id": "addr:southside-jiu-jitsu-academy-anchorage",
@@ -1680,6 +1716,18 @@
       "lat": 33.21121,
       "lon": -87.57381,
       "label": "2710 Jack Warner Pkwy, Tuscaloosa, AL"
+    },
+    {
+      "id": "addr:cathedral-caverns-state-park-woodville",
+      "name": "Cathedral Caverns State Park",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military rate for the cave tour is $18 with a valid ID (adults pay $20)",
+      "source": "https://alapark.com/parks/cathedral-caverns-state-park/cave-tour",
+      "quote": "Adults 13 years of age and older: $20.00 Children 5 - 12 years of age: $9.00 Children 4 years of age and under: FREE with a paying parent or guardian. Military Rate with Valid ID: $18.00",
+      "checked": "2026-12-27",
+      "lat": 34.57213,
+      "lon": -86.22614,
+      "label": "637 Cave Rd, Woodville, AL"
     },
     {
       "id": "addr:apex-tattoo-studio-conway",
@@ -14246,6 +14294,18 @@
       "label": "9299 Universal Blvd, Orlando, FL"
     },
     {
+      "id": "addr:blue-man-group-orlando-orlando",
+      "name": "Blue Man Group Orlando",
+      "category": "Entertainment",
+      "offer": "25% off adult tickets for active-duty military, veterans, and eligible military members, bought in person at the box office or ICON Park kiosk with military photo ID",
+      "source": "https://www.blueman.com/orlando/discounts/militarytickets",
+      "quote": "Blue Man Group is proud to offer 25% off adult tickets for active-duty military personnel, veterans, and eligible military members. How to Redeem: To receive your discount, visit the Blue Man Group Box Office or ticket kiosk at ICON Park",
+      "checked": "2026-12-27",
+      "lat": 28.44284,
+      "lon": -81.46754,
+      "label": "8390 Universal Blvd, Orlando, FL"
+    },
+    {
       "id": "addr:fun-spot-america-orlando",
       "name": "Fun Spot America",
       "category": "Theme Parks and Attractions",
@@ -15960,6 +16020,18 @@
       "lat": 28.06575,
       "lon": -82.58054,
       "label": "8635 Citrus Park Drive, Tampa, FL"
+    },
+    {
+      "id": "addr:the-florida-aquarium-tampa",
+      "name": "The Florida Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% off your entire order for active or retired military with a valid military ID shown at the ticket window (no online reservation needed)",
+      "source": "https://www.flaquarium.org/visit/tickets-pricing/tickets/",
+      "quote": "Show your valid active or retired military ID at the ticket window to receive 10% off your entire order — no online reservation needed.",
+      "checked": "2026-12-27",
+      "lat": 27.94376,
+      "lon": -82.44713,
+      "label": "701 Channelside Drive, Tampa, FL"
     },
     {
       "id": "addr:thomas-gibson-inc-tampa-8618",
@@ -27806,6 +27878,18 @@
       "label": "5447 Yadkin Rd, Fayetteville, NC"
     },
     {
+      "id": "addr:escapology-fayetteville-fayetteville",
+      "name": "Escapology Fayetteville",
+      "category": "Theme Parks and Attractions",
+      "offer": "10% off all games for veterans and serving military (also first responders, nurses, and teachers): call to book and bring ID when you arrive",
+      "source": "https://www.escapology.com/en/fayetteville-nc/deals",
+      "quote": "We'll extend a standing 10% discount to all First Responders, Veterans, Serving Military, Nurses and Teachers. Just call to book and bring ID when you arrive. this offer is valid on all games!",
+      "checked": "2026-12-27",
+      "lat": 35.05722,
+      "lon": -78.96823,
+      "label": "2770 Freedom Parkway Drive, Fayetteville, NC"
+    },
+    {
       "id": "addr:fadeawaymj-fayetteville-5447",
       "name": "FadeAwayMj",
       "category": "Personal Care",
@@ -28968,6 +29052,18 @@
       "lat": 46.90485,
       "lon": -96.80349,
       "label": "1609 19th Ave N, Fargo, ND"
+    },
+    {
+      "id": "addr:fred-astaire-dance-studios-fargo-west-fargo",
+      "name": "Fred Astaire Dance Studios Fargo West",
+      "category": "Outdoors and Fitness",
+      "offer": "10% discount for service members (retired, active, and reservists) at Fred Astaire Dance Studios Fargo West; offers may vary by studio",
+      "source": "https://www.fredastaire.com/fargo-west/military-discount/",
+      "quote": "Fred Astaire Dance Studios – Fargo West is happy to announce a 10% discount for service members (retired/active/reservist).",
+      "checked": "2026-12-27",
+      "lat": 46.82552,
+      "lon": -96.86186,
+      "label": "4500 36th Ave S, Fargo, ND"
     },
     {
       "id": "addr:macs-hardware-fargo",
@@ -30998,6 +31094,18 @@
       "label": "1702 Southern Blvd SE, Rio Rancho, NM"
     },
     {
+      "id": "addr:zen-medic-wellness-rio-rancho",
+      "name": "Zen Medic Wellness",
+      "category": "Health",
+      "offer": "Everyday discount for military and veterans (also first responders, healthcare workers, and seniors 55 and older); the page lists no amount, so ask for it",
+      "source": "https://zenmedicwellness.abmp.com/services-and-rates",
+      "quote": "Everyday Discount for: *Military/Veteran *First Responder/Healthcare *Senior (55 and older) **VIEW THE PROMOTIONS TAB FOR CURRENT DISCOUNTS**",
+      "checked": "2026-12-27",
+      "lat": 35.23811,
+      "lon": -106.65592,
+      "label": "1424 Deborah Rd SE, Rio Rancho, NM"
+    },
+    {
       "id": "addr:international-ufo-museum-and-research-center-roswell",
       "name": "International UFO Museum & Research Center",
       "category": "Theme Parks and Attractions",
@@ -31212,6 +31320,18 @@
       "lat": 36.05907,
       "lon": -115.26092,
       "label": "7145 S Buffalo Dr, Las Vegas, NV"
+    },
+    {
+      "id": "addr:ashtons-classic-barbers-las-vegas",
+      "name": "Ashton's Classic Barbers",
+      "category": "Personal Care",
+      "offer": "A special haircut price for children, military personnel, police officers, and firefighters, listed as $30 (the description says $25; ask which applies)",
+      "source": "https://www.ashtonsclassicbarbers.com/",
+      "quote": "$30 Children/Active-Military/Police/Fire Haircut At Ashton’s Classic Barbers, we proudly offer a special $25 haircut for children, military personnel, police officers, and firefighters",
+      "checked": "2026-12-27",
+      "lat": 36.04103,
+      "lon": -115.27891,
+      "label": "8090 S. Durango, Las Vegas, NV"
     },
     {
       "id": "addr:barber-ron-o-las-vegas-6910",
@@ -32304,6 +32424,18 @@
       "lat": 40.70951,
       "lon": -73.86909,
       "label": "80-28 Cooper Ave, Glendale, NY"
+    },
+    {
+      "id": "addr:adirondack-salt-cave-glens-falls",
+      "name": "Adirondack Salt Cave",
+      "category": "Health",
+      "offer": "A single 45-minute halotherapy session is $20 instead of $40 for veterans and military, first responders, and seniors 65 and older",
+      "source": "https://adirondacksaltcave.com/salt-cave/",
+      "quote": "Single Session | $40 Seniors 65+, Veteran / Military, and First Responders | $20",
+      "checked": "2026-12-27",
+      "lat": 43.30864,
+      "lon": -73.64773,
+      "label": "11 Broad Street, Glens Falls, NY"
     },
     {
       "id": "addr:grand-island-fun-center-grand-island",
@@ -38762,6 +38894,18 @@
       "label": "1103 Bacons Bridge Road, Summerville, SC"
     },
     {
+      "id": "addr:carolina-charm-barbering-and-grooming-summerville",
+      "name": "Carolina Charm Barbering and Grooming",
+      "category": "Personal Care",
+      "offer": "20% off for military, police officers, firefighters, and EMTs with proper identification",
+      "source": "https://www.carolinacharmgrooming.com/",
+      "quote": "All military, police officers, firefighters and EMT's receive a 20% discount with proper identification",
+      "checked": "2026-12-27",
+      "lat": 32.99887,
+      "lon": -80.22874,
+      "label": "100 O'Malley Drive, Summerville, SC"
+    },
+    {
       "id": "addr:dorchester-habitat-restore-summerville",
       "name": "Dorchester Habitat ReStore",
       "category": "Home",
@@ -41186,6 +41330,18 @@
       "label": "406 Mercedes Street, Benbrook, TX"
     },
     {
+      "id": "addr:corefit-pilates-and-barre-boerne",
+      "name": "COREFIT Pilates & Barre",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off select Pilates and barre class packages for military and students (email the studio with your military or student ID)",
+      "source": "https://corefittx.com/faqs/",
+      "quote": "military & student discounts Yes. We offer 10% off select packages.",
+      "checked": "2026-12-27",
+      "lat": 29.70896,
+      "lon": -98.65782,
+      "label": "27650 IH 10 West, Boerne, TX"
+    },
+    {
       "id": "addr:hays-communities-ymca-buda",
       "name": "Hays Communities YMCA",
       "category": "Outdoors and Fitness",
@@ -41268,6 +41424,18 @@
       "lat": 30.46017,
       "lon": -97.83337,
       "label": "2004 Windy Terrace, Cedar Park, TX"
+    },
+    {
+      "id": "addr:crossfit-cibolo-the-shop-cibolo",
+      "name": "CrossFit Cibolo (The Shop)",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted unlimited CrossFit membership at $135 a month instead of $150 for military, vets, medical workers, first responders, and teachers",
+      "source": "https://www.theshopincibolo.com/services-2-1",
+      "quote": "Unlimited Membership $150/month SIGN UP High School Student Membership $125/month SIGN UP Free Trial (Experienced CrossFitters Only) CONTACT US Discounted Unlimited Membership $135/month (Military, Vets, Medical, First Responders, Teachers)",
+      "checked": "2026-12-27",
+      "lat": 29.56082,
+      "lon": -98.23539,
+      "label": "275 Pfeil Rd, Cibolo, TX"
     },
     {
       "id": "addr:nuspine-chiropractic-cibolo",
@@ -41460,6 +41628,18 @@
       "lat": 32.78954,
       "lon": -96.7981,
       "label": "2301 Flora St, Dallas, TX"
+    },
+    {
+      "id": "addr:dallas-world-aquarium-dallas",
+      "name": "Dallas World Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military admission is $28.95 plus tax for active duty and retired military personnel, and one guest each, with photo ID",
+      "source": "https://dwazoo.com/hours-prices/",
+      "quote": "Military Admission – active duty and retired military personnel, plus one guest, can each purchase admission for $28.95 + tax (photo ID required)",
+      "checked": "2026-12-27",
+      "lat": 32.78329,
+      "lon": -96.80481,
+      "label": "1801 North Griffin St, Dallas, TX"
     },
     {
       "id": "addr:dallas-zoo-dallas",
@@ -41700,6 +41880,18 @@
       "lat": 30.18643,
       "lon": -98.08484,
       "label": "27216 Ranch Road 12, Dripping Springs, TX"
+    },
+    {
+      "id": "addr:anahata-yoga-studio-el-paso",
+      "name": "Anahata Yoga Studio",
+      "category": "Outdoors and Fitness",
+      "offer": "12 yoga classes for $125 at the Seniors and Valued Citizens rate, which includes military (also seniors 65 and older, teachers, students, and first responders)",
+      "source": "https://anahataep.com/rate.html",
+      "quote": "SENIORS AND VALUED CITIZENS RATE 12 CLASSES $125 USD *Seniors: +65 *Valued citizens: teachers, students, first responders & military",
+      "checked": "2026-12-27",
+      "lat": 31.84246,
+      "lon": -106.58017,
+      "label": "5024 Doniphan Dr, El Paso, TX"
     },
     {
       "id": "addr:angry-owl-southwest-grill-and-cantina-el-paso",
@@ -44306,6 +44498,18 @@
       "label": "1255 SW Loop 410, San Antonio, TX"
     },
     {
+      "id": "addr:corefit-pilates-and-barre-san-antonio",
+      "name": "COREFIT Pilates & Barre",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off select Pilates and barre class packages for military and students (email the studio with your military or student ID)",
+      "source": "https://corefittx.com/faqs/",
+      "quote": "military & student discounts Yes. We offer 10% off select packages.",
+      "checked": "2026-12-27",
+      "lat": 29.48815,
+      "lon": -98.45918,
+      "label": "6346 N. New Braunfels, San Antonio, TX"
+    },
+    {
       "id": "addr:cosmic-mayhem-san-antonio",
       "name": "Cosmic Mayhem",
       "category": "Entertainment",
@@ -44568,6 +44772,18 @@
       "lat": 29.35676,
       "lon": -98.50075,
       "label": "605 Southwest Military Drive, San Antonio, TX"
+    },
+    {
+      "id": "addr:mission-crossfit-san-antonio-san-antonio",
+      "name": "Mission CrossFit San Antonio",
+      "category": "Outdoors and Fitness",
+      "offer": "Student and military month-to-month rates: $145 a month for 3 classes a week, or $165 a month for unlimited classes with the Kickstart Nutrition Program",
+      "source": "https://missioncrossfitsa.com/schedule/pricing/",
+      "quote": "STUDENT/MILITARY MONTH-TO-MONTH $145/mo 3X WEEK ACCESS Discounted pricing available on Agreements *$5 Discount for EFT, cash or check Purchase Information STUDENT/MILITARY MONTH-TO-MONTH $165/mo UNLIMITED ACCESS KICKSTART NUTRITION PROGRAM",
+      "checked": "2026-12-27",
+      "lat": 29.52069,
+      "lon": -98.46057,
+      "label": "8842 Broadway St, San Antonio, TX"
     },
     {
       "osm": "w1390841718",
@@ -50810,6 +51026,18 @@
       "label": "7861 63rd Avenue Northeast, Seattle, WA"
     },
     {
+      "id": "addr:seattle-aquarium-seattle",
+      "name": "Seattle Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "$2 off admission for active, retired, and veteran U.S. military, available only at the aquarium's admission gates for the next available time slot",
+      "source": "https://www.seattleaquarium.org/visit/hours-discounts-groups/",
+      "quote": "MILITARY DISCOUNT $2 off admission for active, retired and veteran U.S. military. Available only at the Aquarium’s admission gates for the next available time slot.",
+      "checked": "2026-12-27",
+      "lat": 47.60762,
+      "lon": -122.34322,
+      "label": "1483 Alaskan Way, Seattle, WA"
+    },
+    {
       "id": "addr:seattle-childrens-museum-seattle",
       "name": "Seattle Children's Museum",
       "category": "Theme Parks and Attractions",
@@ -51324,6 +51552,18 @@
       "lat": 47.18423,
       "lon": -122.40768,
       "label": "8021 Portland Ave E, Tacoma, WA"
+    },
+    {
+      "id": "addr:spanaway-fitness-tacoma",
+      "name": "Spanaway Fitness",
+      "category": "Outdoors and Fitness",
+      "offer": "HERO membership for military, fire, and police: $35.99 a month plus tax for 24/7 gym access, no enrollment fee, $25 annual maintenance (eligibility checked in the club)",
+      "source": "https://www.spanawayfitness.com/memberships",
+      "quote": "HERO Essentials $35.99 / month + tax 24/7 access to Spanaway Fitness. Join HERO Essentials ↗ No enrollment fee. $25 annual maintenance. Month-to-month memberships for military, fire, and police personnel. Sign up online, then verify eligibility with our team in the club.",
+      "checked": "2026-12-27",
+      "lat": 47.13135,
+      "lon": -122.43463,
+      "label": "13819 Pacific Ave S, Tacoma, WA"
     },
     {
       "id": "addr:tacoma-comedy-club-tacoma",
