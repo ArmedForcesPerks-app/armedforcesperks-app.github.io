@@ -71,6 +71,63 @@ def geocode(items, size=250):
     return out
 
 
+LD = {}  # url -> structured addresses found in the page's HTML (JSON-LD, microdata, <address> tags)
+
+
+def ld_addresses(html):
+    """Street addresses a page publishes in structured form: schema.org JSON-LD, itemprop microdata and <address> tags (max 10)."""
+    import html as _h
+    out = []
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        blob = m.group(1).strip()
+        try:
+            data = json.loads(blob)
+        except Exception:  # noqa: BLE001
+            try:
+                data = json.loads(re.sub(r'[\x00-\x1f]+', ' ', blob))
+            except Exception:  # noqa: BLE001
+                continue
+        stack, n = [data], 0
+        while stack and n < 600:
+            n += 1
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+                continue
+            if not isinstance(x, dict):
+                continue
+            a = x.get('address')
+            if isinstance(a, list) and a:
+                a = a[0]
+            cand = a if isinstance(a, dict) and a.get('streetAddress') else (x if isinstance(x.get('streetAddress'), str) else None)
+            if cand:
+                out.append({'t': str(x.get('@type'))[:40], 'name': str(x.get('name') or '')[:80], 'street': str(cand.get('streetAddress'))[:100],
+                            'city': str(cand.get('addressLocality') or '')[:50], 'state': str(cand.get('addressRegion') or '')[:30],
+                            'zip': str(cand.get('postalCode') or '')[:10], 'tel': str(x.get('telephone') or '')[:25]})
+            for v in x.values():
+                if isinstance(v, (dict, list)):
+                    stack.append(v)
+    for m in re.finditer(r'itemprop=["\']streetAddress["\'][^>]*>\s*([^<]{3,100}?)\s*<', html, re.I):
+        tail = html[m.end():m.end() + 700]
+
+        def prop(name):
+            mm = re.search(r'itemprop=["\']' + name + r'["\'][^>]*>\s*([^<]{1,50}?)\s*<', tail, re.I)
+            return mm.group(1) if mm else ''
+        out.append({'t': 'microdata', 'name': '', 'street': _h.unescape(m.group(1)), 'city': _h.unescape(prop('addressLocality')),
+                    'state': _h.unescape(prop('addressRegion')), 'zip': prop('postalCode'), 'tel': ''})
+    for m in re.finditer(r'<address[^>]*>(.*?)</address>', html, re.S | re.I):
+        t = re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', ' ', m.group(1)))).strip()
+        if 8 <= len(t) <= 160:
+            out.append({'t': 'address-tag', 'text': t})
+    seen, res = set(), []
+    for o in out:
+        k = json.dumps(o, sort_keys=True)
+        if k not in seen:
+            seen.add(k)
+            res.append(o)
+    return res[:10]
+
+
 def raw_text(url):
     """(raw visible text, error). Same reader as recheck.py; only a timeout, a 429 or a dropped connection is tried again (never a 403 or a robots refusal)."""
     err = None
@@ -78,8 +135,13 @@ def raw_text(url):
         try:
             if not R.allowed(url):
                 return None, 'robots'
+            html = R.get(url)
+            try:
+                LD[url] = ld_addresses(html)
+            except Exception:  # noqa: BLE001
+                LD[url] = []
             p = R.Text()
-            p.feed(R.get(url))
+            p.feed(html)
             return re.sub(r'\s+', ' ', ' '.join(p.out)).strip(), None
         except Exception as e:  # noqa: BLE001
             err = f'{type(e).__name__}: {str(e)[:80]}'
@@ -426,6 +488,8 @@ def main():
                 r['page'] = {'ok': True, 'len': len(raw), 'bot': bool(BOT.search(raw[:600])), 'mil': len(MIL.findall(raw)),
                              'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'risk': risk_scan(raw), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
                              'city_on_page': R.norm(it['city']) in nt}
+                if it.get('ld'):
+                    r['page']['ld'] = LD.get(it.get('src'), [])
                 if it.get('dump'):
                     mw, last = [], -10**6
                     for m in MIL.finditer(raw):
