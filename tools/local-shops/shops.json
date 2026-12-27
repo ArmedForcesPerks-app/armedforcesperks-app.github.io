@@ -146,6 +146,18 @@
       "label": "Windward Mall, 46-056 Kamehameha Highway, Kaneohe, HI"
     },
     {
+      "id": "addr:captain-bruce-kaneohe-sandbar-tours-kaneohe",
+      "name": "Captain Bruce Kaneohe Sandbar Tours",
+      "category": "Theme Parks and Attractions",
+      "offer": "$30 off adult and child tickets on the Kaneohe Sandbar snorkeling tour with code Military, for active duty military ID holders and their children",
+      "source": "https://cptbruce.com/ml-discount.php",
+      "quote": "Remarks Active duty military personnel only This offer is only for military ID holder and his or her children",
+      "checked": "2026-12-26",
+      "lat": 21.43964,
+      "lon": -157.81072,
+      "label": "46-499 Kamehameha Hwy, Kaneohe, HI"
+    },
+    {
       "osm": "n6651547106",
       "name": "The Dragon Upstairs",
       "category": "Food and Restaurants",
@@ -480,6 +492,18 @@
       "lat": 21.33309,
       "lon": -157.86931,
       "label": "1525 Bernice Street, Honolulu, HI"
+    },
+    {
+      "id": "addr:iruka-hawaii-dolphin-honolulu",
+      "name": "Iruka Hawaii Dolphin",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military discount on all tours with a current military ID, not for private charters (ask for the amount)",
+      "source": "https://www.hawaiidolphin.com/discounts/",
+      "quote": "All Tours - Military Discount Aloha, military members! As a thank you for your service",
+      "checked": "2026-12-26",
+      "lat": 21.2933,
+      "lon": -157.85418,
+      "label": "1125 Ala Moana Boulevard, Honolulu, HI"
     },
     {
       "osm": "n14054821827",
@@ -924,6 +948,18 @@
       "lat": 34.69546,
       "lon": -86.59186,
       "label": "3185 Leeman Ferry Rd SW, Huntsville, AL"
+    },
+    {
+      "id": "addr:mosquito-squad-of-huntsville-northern-alabama-huntsvill",
+      "name": "Mosquito Squad of Huntsville - Northern Alabama",
+      "category": "Home",
+      "offer": "10% off services for veterans and first responders (one coupon per property, not valid with other offers)",
+      "source": "https://www.mosquitosquad.com/huntsville/special-offers/",
+      "quote": "10% Off Services For Our Veterans & First Responders Limit one coupon per property.",
+      "checked": "2026-12-26",
+      "lat": 34.74667,
+      "lon": -86.58662,
+      "label": "1305-B Fletcher St, Huntsville, AL"
     },
     {
       "id": "addr:powerhouse-gym-huntsville",
@@ -1584,6 +1620,18 @@
       "lat": 35.16346,
       "lon": -114.55243,
       "label": "985 Airpark Dr, Bullhead City, AZ"
+    },
+    {
+      "id": "addr:mosquito-squad-of-north-phoenix-carefree",
+      "name": "Mosquito Squad of North Phoenix",
+      "category": "Home",
+      "offer": "$50 off the first treatment when you sign up for the year, for military and first responders (proof of service required)",
+      "source": "https://www.mosquitosquad.com/north-phoenix/special-offers/",
+      "quote": "First Responders & Military Discount *proof of service required As of saying thank you to the men & women on the front lines, we are happy to offer $50 off your first treatment when you sign up for the year.",
+      "checked": "2026-12-26",
+      "lat": 33.82885,
+      "lon": -111.92545,
+      "label": "7202 E Cave Creek Rd, Carefree, AZ"
     },
     {
       "id": "addr:tarnick-chiropractic-cave-creek",
@@ -5450,6 +5498,18 @@
       "label": "6845 University Avenue, San Diego, CA"
     },
     {
+      "id": "addr:san-diego-whale-watch-san-diego",
+      "name": "San Diego Whale Watch",
+      "category": "Theme Parks and Attractions",
+      "offer": "Military tickets $58 Monday to Thursday and $66 Friday to Sunday (adults $63 and $73), plus 50% off for military on Mondays, on the sunset cruise",
+      "source": "https://sdwhalewatch.com/our-trips/dolphin-whale-watching-sunset-cruise/",
+      "quote": "Monday – Thursday $63 Adults $58 Military, Senior Citizens & Kids (3-17) Friday – Sunday $73 Adults $66 Military, Senior Citizens & Kids (3-17) Discount Tickets: Military 50% off on Mondays!",
+      "checked": "2026-12-26",
+      "lat": 32.76492,
+      "lon": -117.23796,
+      "label": "1617 Quivira Rd, San Diego, CA"
+    },
+    {
       "osm": "n13726574103",
       "name": "Seaside Buffet",
       "category": "Food and Restaurants",
@@ -6192,6 +6252,18 @@
       "lat": 35.12206,
       "lon": -118.4927,
       "label": "20825 South Street, Tehachapi, CA"
+    },
+    {
+      "id": "addr:mosquito-squad-of-temecula-and-murrieta-temecula",
+      "name": "Mosquito Squad of Temecula & Murrieta",
+      "category": "Home",
+      "offer": "10% off for members of the US military and first responders (fire and police)",
+      "source": "https://www.mosquitosquad.com/temecula-murrieta/special-offers/",
+      "quote": "Military & First Responders Discount We're proud to offer a 10% discount to first responders (fire & police) as well as members of the US Military.",
+      "checked": "2026-12-26",
+      "lat": 33.51705,
+      "lon": -117.16947,
+      "label": "41877 Enterprise Circle N, Temecula, CA"
     },
     {
       "id": "addr:old-town-barbers-temecula",
@@ -10286,6 +10358,18 @@
       "label": "8000 W Broward Blvd, Plantation, FL"
     },
     {
+      "id": "addr:vortex-spring-adventures-ponce-de-leon",
+      "name": "Vortex Spring Adventures",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off diving passes for military (buy at the full-service dive shop when you arrive)",
+      "source": "https://vortexspring.com/diving/",
+      "quote": "10% military discount on diving passes.",
+      "checked": "2026-12-26",
+      "lat": 30.77213,
+      "lon": -85.95117,
+      "label": "1517 Vortex Spring Lane, Ponce de Leon, FL"
+    },
+    {
       "id": "addr:lika-hair-ponte-vedra-beach",
       "name": "Lika Hair",
       "category": "Personal Care",
@@ -14330,6 +14414,18 @@
       "label": "5135 South Emerson Ave, Indianapolis, IN"
     },
     {
+      "id": "addr:mosquito-squad-of-greater-indianapolis-indianapolis",
+      "name": "Mosquito Squad of Greater Indianapolis",
+      "category": "Home",
+      "offer": "10% off for active and retired US military personnel (veteran-owned shop)",
+      "source": "https://www.mosquitosquad.com/greater-indianapolis/special-offers/",
+      "quote": "10% Military Discount Mosquito Squad of Greater Indianapolis is a Veteran Owned Small Business that extends our gratitude to all active and retired US Military personnel.",
+      "checked": "2026-12-26",
+      "lat": 39.88234,
+      "lon": -86.22769,
+      "label": "4021 West 71st Street, Indianapolis, IN"
+    },
+    {
       "id": "addr:newfields-indianapolis",
       "name": "Newfields",
       "category": "Theme Parks and Attractions",
@@ -15324,6 +15420,18 @@
       "lat": 29.95437,
       "lon": -90.06955,
       "label": "115 Bourbon Street, New Orleans, LA"
+    },
+    {
+      "id": "addr:mosquito-squad-of-lafayette-saint-martinville",
+      "name": "Mosquito Squad of Lafayette",
+      "category": "Home",
+      "offer": "10% off for military and first responders (one coupon per property, not valid with other offers)",
+      "source": "https://www.mosquitosquad.com/lafayette-la/special-offers/",
+      "quote": "10% OFF For Military and First Responders Limit one coupon per property.",
+      "checked": "2026-12-26",
+      "lat": 30.21568,
+      "lon": -91.71029,
+      "label": "1034 Ignace Doucet Rd, Saint Martinville, LA"
     },
     {
       "id": "addr:sci-port-discovery-center-shreveport",
@@ -23546,6 +23654,18 @@
       "label": "7245 Far Hills Avenue, Dayton, OH"
     },
     {
+      "id": "addr:mosquito-squad-of-dayton-dayton",
+      "name": "Mosquito Squad of Dayton",
+      "category": "Home",
+      "offer": "10% off services for veterans and first responders (one coupon per property, not valid with other offers)",
+      "source": "https://www.mosquitosquad.com/dayton/special-offers/",
+      "quote": "10% Off Services For Our Veterans & First Responders Limit one coupon per property.",
+      "checked": "2026-12-26",
+      "lat": 39.56842,
+      "lon": -84.18673,
+      "label": "331 E Lytle 5 Points Rd, Dayton, OH"
+    },
+    {
       "osm": "n14029012042",
       "name": "Spin Kemp Laundromat",
       "category": "Retail",
@@ -23580,6 +23700,18 @@
       "lat": 39.7459,
       "lon": -84.1272,
       "label": "3880 Linden Avenue, Dayton, OH"
+    },
+    {
+      "id": "addr:mosquito-squad-of-cincinnati-deer-park",
+      "name": "Mosquito Squad of Cincinnati",
+      "category": "Home",
+      "offer": "10% off services for veterans and first responders (one coupon per property, not valid with other offers)",
+      "source": "https://www.mosquitosquad.com/cincinnati/special-offers/",
+      "quote": "10% Off Services For Our Veterans & First Responders Limit one coupon per property.",
+      "checked": "2026-12-26",
+      "lat": 39.2049,
+      "lon": -84.39399,
+      "label": "4264 Matson Ave, Deer Park, OH"
     },
     {
       "id": "addr:centre-chiropractic-and-wellness-dublin",
@@ -27806,6 +27938,18 @@
       "label": "7337 Tomotley Road, Maryville, TN"
     },
     {
+      "id": "addr:mosquito-squad-of-chattanooga-and-nw-georgia-mcdonald",
+      "name": "Mosquito Squad of Chattanooga & NW Georgia",
+      "category": "Home",
+      "offer": "10% off services for veterans and first responders (one coupon per property, not valid with other offers)",
+      "source": "https://www.mosquitosquad.com/chattanooga-nwgeorgia/special-offers/",
+      "quote": "10% Off Services For Our Veterans & First Responders Limit one coupon per property.",
+      "checked": "2026-12-26",
+      "lat": 35.08861,
+      "lon": -85.01264,
+      "label": "10607 S Lee Hwy, McDonald, TN"
+    },
+    {
       "id": "addr:massage-therapy-by-dlc-memphis",
       "name": "Massage Therapy by DLC",
       "category": "Personal Care",
@@ -28008,6 +28152,18 @@
       "lat": 36.19565,
       "lon": -86.72292,
       "label": "1601 Riverside Drive, Nashville, TN"
+    },
+    {
+      "id": "addr:mosquito-squad-of-knoxville-oak-ridge",
+      "name": "Mosquito Squad of Knoxville",
+      "category": "Home",
+      "offer": "10% off services for veterans and first responders (one coupon per property, not valid with other offers)",
+      "source": "https://www.mosquitosquad.com/knoxville/special-offers/",
+      "quote": "10% Off Services For Our Veterans & First Responders Limit one coupon per property.",
+      "checked": "2026-12-26",
+      "lat": 36.00914,
+      "lon": -84.23834,
+      "label": "95 Midway Ln, Oak Ridge, TN"
     },
     {
       "id": "addr:main-street-animal-clinic-oakland",
@@ -31190,6 +31346,18 @@
       "label": "8680 Louetta Rd, Spring, TX"
     },
     {
+      "id": "addr:geronimo-adventure-park-spring",
+      "name": "Geronimo Adventure Park",
+      "category": "Entertainment",
+      "offer": "10% off with the code MILITARY at checkout for military, with a valid military ID or DD214 shown on arrival",
+      "source": "https://www.geronimoadventurepark.com/faq",
+      "quote": "We offer a 10% military discount.",
+      "checked": "2026-12-26",
+      "lat": 30.07031,
+      "lon": -95.52795,
+      "label": "6749 FM 2920, Spring, TX"
+    },
+    {
       "id": "addr:mma-the-woodlands-spring",
       "name": "MMA The Woodlands",
       "category": "Outdoors and Fitness",
@@ -34272,6 +34440,18 @@
       "lat": 37.289,
       "lon": -76.71803,
       "label": "122 Waller Mill Road, Williamsburg, VA"
+    },
+    {
+      "id": "addr:united-performing-arts-williamsburg",
+      "name": "United Performing Arts",
+      "category": "Child Care and Family",
+      "offer": "10% off tuition for active-duty military and 5% off for retired military (tuition only, one discount per family)",
+      "source": "https://www.unitedperformingarts.net/pricing-and-dress-code",
+      "quote": "Military Families: We want to thank you for your service by offering you a 10% off active duty and a 5% off retired.",
+      "checked": "2026-12-26",
+      "lat": 37.24959,
+      "lon": -76.65897,
+      "label": "1524 Merrimac Trail, Williamsburg, VA"
     },
     {
       "osm": "n12648820102",
