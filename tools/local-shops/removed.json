@@ -136,6 +136,38 @@
       "source": "https://www.spoiledlaser.com/",
       "why": "Medical treatment (med spa injections). The app does not list injectable treatments such as Botox or fillers for now.",
       "removed": "2026-12-26"
+    },
+    {
+      "osm": "n14118320501",
+      "name": "Carolina Functional Neurology Center",
+      "label": "8816 Six Forks Road, Raleigh, NC",
+      "source": "https://www.carolinafnc.com/military",
+      "why": "Medical treatment (a functional neurology clinic). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n13956064856",
+      "name": "Community Care Pharmacy",
+      "label": "Wappingers Falls, NY",
+      "source": "https://communitycare-pharmacy.com/",
+      "why": "Pharmacy (prescription medications). The app does not list prescription treatments for now. A borderline call: the offer is 10% off purchases of $25 or more.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n5483048438",
+      "name": "La Jolla Cosmetic Surgery Centre",
+      "label": "9850 Genesee Avenue, La Jolla, CA",
+      "source": "https://www.ljcsc.com/pricing-promotions/",
+      "why": "Medical treatment (surgical and nonsurgical cosmetic procedures). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n8908045323",
+      "name": "The Bistro at LaBelle Winery",
+      "label": "345 Route 101, Amherst, NH",
+      "source": "https://labellewinery.com/labelle-winery-amherst/the-bistro/",
+      "why": "Borderline under the no-alcohol rule: the restaurant is part of a winery that makes and sells wine. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-27"
     }
   ]
 }
