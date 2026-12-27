@@ -131,6 +131,33 @@ def ld_addresses(html):
 LINKS = {}
 LINKSALL = {}
 WANT_ALL = set()
+COORDS = {}
+
+
+def html_coords(html):
+    """Coordinates a page publishes for its map (JSON-LD geo, itemprop, data- attributes, map links with @lat,lon or ll=/q=/center=), max 8."""
+    out = []
+
+    def add(a, b):
+        try:
+            la, lo = float(a), float(b)
+        except ValueError:
+            return
+        if 18 <= la <= 72 and -170 <= lo <= -60 and (round(la, 5), round(lo, 5)) not in out:
+            out.append((round(la, 5), round(lo, 5)))
+    for m in re.finditer(r'"(?:latitude|lat)"\s*:\s*"?(-?\d{1,3}\.\d+)"?\s*,\s*"(?:longitude|lng|lon|long)"\s*:\s*"?(-?\d{1,3}\.\d+)', html, re.I):
+        add(m.group(1), m.group(2))
+    for m in re.finditer(r'"(?:longitude|lng|lon|long)"\s*:\s*"?(-?\d{1,3}\.\d+)"?\s*,\s*"(?:latitude|lat)"\s*:\s*"?(-?\d{1,3}\.\d+)', html, re.I):
+        add(m.group(2), m.group(1))
+    for m in re.finditer(r'@(-?\d{1,3}\.\d{3,}),(-?\d{1,3}\.\d{3,})', html):
+        add(m.group(1), m.group(2))
+    for m in re.finditer(r'[?&;](?:ll|center|q|destination|daddr|sll|query)=(-?\d{1,3}\.\d{3,})(?:,|%2C)(-?\d{1,3}\.\d{3,})', html):
+        add(m.group(1), m.group(2))
+    for m in re.finditer(r'data-(?:lat|latitude)=["\'](-?\d{1,3}\.\d+)["\'][^>]{0,80}?data-(?:lng|lon|long|longitude)=["\'](-?\d{1,3}\.\d+)["\']', html, re.I):
+        add(m.group(1), m.group(2))
+    for m in re.finditer(r'itemprop=["\']latitude["\'][^>]*?content=["\'](-?\d{1,3}\.\d+)["\'][\s\S]{0,200}?itemprop=["\']longitude["\'][^>]*?content=["\'](-?\d{1,3}\.\d+)["\']', html, re.I):
+        add(m.group(1), m.group(2))
+    return out[:8]
 
 
 def links_all(html, base, cap=600):
@@ -200,6 +227,10 @@ def raw_text(url):
                 LINKS[url] = links_of(html, url)
             except Exception:  # noqa: BLE001
                 LINKS[url] = []
+            try:
+                COORDS[url] = html_coords(html)
+            except Exception:  # noqa: BLE001
+                COORDS[url] = []
             if url in WANT_ALL:
                 try:
                     LINKSALL[url] = links_all(html, url)
@@ -558,6 +589,8 @@ def main():
                     r['page']['ld'] = LD.get(it.get('src'), [])
                 if it.get('links'):
                     r['page']['links'] = LINKS.get(it.get('src'), [])
+                if it.get('coords'):
+                    r['page']['coords'] = COORDS.get(it.get('src'), [])
                 if it.get('linkpat'):
                     lp = re.compile(it['linkpat'], re.I)
                     r['page']['linksall'] = [l for l in LINKSALL.get(it.get('src'), []) if lp.search(l[0])][:it.get('linkmax', 200)]
