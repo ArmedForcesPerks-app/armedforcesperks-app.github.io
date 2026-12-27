@@ -14,15 +14,16 @@
   "conf": "full",
   "src": "https://tucsonbotanical.org/visit/",
   "summary": "$2 off admission for active military at Tucson Botanical Gardens in Tucson, Arizona",
-  "quotes": [],
+  "quotes": [
+   "TBG Ticket Adults $20 Seniors (62 +) & Active Military $18",
+   "Adults $25 Seniors (62 +) & Active Military $20"
+  ],
   "naddr": 1,
   "zdist": 0.0,
   "zbase": "Davis-Monthan Air Force Base",
   "seasonal": false,
   "expires": null,
-  "lastConfirmed": "2026-12-05",
-  "dump": true,
-  "dump_rx": "\\$\\s?(7|10|18|20|25)\\b"
+  "lastConfirmed": "2026-12-05"
  },
  {
   "k": "AFP-2388#1",
@@ -39,15 +40,16 @@
   "conf": "full",
   "src": "https://www.tucsonmuseumofart.org/admissions/",
   "summary": "Free admission for military and veterans at the Tucson Museum of Art in Tucson, Arizona",
-  "quotes": [],
+  "quotes": [
+   "Individuals under the ages of 17, veterans, military, American Alliance of Museums members, North American Reciprocal Museum (NARM) members and TMA members",
+   "General $15 Senior and Educator $12 College Student $10 Individuals under the ages of 17, veterans, military"
+  ],
   "naddr": 1,
   "zdist": 0.0,
   "zbase": "Davis-Monthan Air Force Base",
   "seasonal": false,
   "expires": null,
-  "lastConfirmed": "2026-12-05",
-  "dump": true,
-  "dump_rx": "\\bfree\\b|\\$\\s?15\\b"
+  "lastConfirmed": "2026-12-05"
  },
  {
   "k": "AFP-2390#1",
@@ -64,40 +66,16 @@
   "conf": "full",
   "src": "https://colossalcave.com/tours/",
   "summary": "$2 off the Classic Cave Tour for active military adults with ID at Colossal Cave Mountain Park in Vail, Arizona",
-  "quotes": [],
+  "quotes": [
+   "Active Military Adult with ID: $22",
+   "Adults: $24 • Children (5-12 yrs): $14 • Active Military Adult with ID: $22"
+  ],
   "naddr": 1,
   "zdist": 8.9,
   "zbase": "Davis-Monthan Air Force Base",
   "seasonal": false,
   "expires": null,
-  "lastConfirmed": "2026-12-05",
-  "dump": true,
-  "dump_rx": "\\$\\s?(22|24)\\b"
- },
- {
-  "k": "AFP-2784#1",
-  "id": "AFP-2784",
-  "name": "Imagine Children's Museum",
-  "cat": "Theme Parks and Attractions",
-  "scope": "Local",
-  "where": "In store",
-  "street": "1502 Wall Street",
-  "unit": "",
-  "city": "Everett",
-  "state": "WA",
-  "zip": "",
-  "conf": "full",
-  "src": "https://www.imaginecm.org/faq/",
-  "summary": "Military: $3 off admission at Imagine Children's Museum in Everett, Washington, with military ID",
-  "quotes": [],
-  "naddr": 1,
-  "zdist": 2.0,
-  "zbase": "Naval Station Everett",
-  "seasonal": false,
-  "expires": null,
-  "lastConfirmed": "2026-12-05",
-  "dump": true,
-  "dump_rx": "\\$\\s?(19\\.50|22\\.50)"
+  "lastConfirmed": "2026-12-05"
  },
  {
   "k": "AFP-2849#1",
@@ -115,16 +93,16 @@
   "src": "https://goodenoughsilvermine.com/tours/all-tours.html",
   "summary": "Military and first responders: $5 off the mine and trolley combo, $3 off the trolley tour and $2 off the underground mine tour at Good Enough Mine Tours in Tombstone, Arizona (seniors get the same rates)",
   "quotes": [
-   "Seniors, Military, First Responders"
+   "Cost: Adults: $30 Seniors, Military, First Responders: $25 Children (6-12): $15",
+   "Cost: Adults: $20 Seniors, Military, First Responders: $18 Children (6-12): $10",
+   "Cost: Adults: $15 Seniors, Military, First Responders: $12 Children (6-12): $8"
   ],
   "naddr": 1,
   "zdist": 7.9,
   "zbase": "Fort Huachuca",
   "seasonal": false,
   "expires": null,
-  "lastConfirmed": "2026-12-06",
-  "dump": true,
-  "dump_rx": "\\$\\s?(12|15|18|20|25|30)\\b"
+  "lastConfirmed": "2026-12-06"
  },
  {
   "k": "AFP-5828#1",
@@ -141,15 +119,15 @@
   "conf": "full",
   "src": "https://starlandsports.com/fun-park/pricing-passes/",
   "summary": "Military discount of 1 free attraction for active-duty service members and veterans who show a valid ID at Starland Fun Park in Hanover, Massachusetts",
-  "quotes": [],
+  "quotes": [
+   "1 FREE Attraction We are proud to offer a military discount to Active-Duty Service Members & Veterans. Must show a valid ID."
+  ],
   "naddr": 1,
   "zdist": 19.6,
   "zbase": "Coast Guard Station Boston",
   "seasonal": false,
   "expires": null,
-  "lastConfirmed": "2026-12-22",
-  "dump": true,
-  "dump_rx": "1 free|free attraction"
+  "lastConfirmed": "2026-12-22"
  },
  {
   "k": "AFP-7823#1",
@@ -166,39 +144,42 @@
   "conf": "full",
   "src": "https://pristinebarbershops.com/",
   "summary": "Haircut for $25 instead of the $35 Standard Haircut for active-duty military and first responders at Pristine Barbershop on Power Rd in Mesa, AZ",
-  "quotes": [],
+  "quotes": [
+   "A discounted cut for active-duty military and first responders: sharp precision haircut, detailed finishing, and a clean, regulation-ready look.",
+   "Military & First Responders (Active Only) Our way of saying thank you to those who serve."
+  ],
   "naddr": 1,
   "zdist": 14.4,
   "zbase": "National Guard Papago Military Reservation",
   "seasonal": false,
   "expires": null,
-  "lastConfirmed": "2026-12-24",
-  "dump": true,
-  "dump_rx": "\\$\\s?(25|26|35)\\b"
+  "lastConfirmed": "2026-12-24"
  },
  {
-  "k": "AFP-3974#1",
-  "id": "AFP-3974",
-  "name": "Lancaster Chiropractic Life Center (Lancaster, PA)",
-  "cat": "Health",
+  "k": "AFP-2784#1",
+  "id": "AFP-2784",
+  "name": "Imagine Children's Museum",
+  "cat": "Theme Parks and Attractions",
   "scope": "Local",
   "where": "In store",
-  "street": "1668 Lincoln Hwy E",
+  "street": "1502 Wall Street",
   "unit": "",
-  "city": "Lancaster",
-  "state": "PA",
-  "zip": "17602",
+  "city": "Everett",
+  "state": "WA",
+  "zip": "",
   "conf": "full",
-  "src": "https://www.lancasterpa-chiropractor.com/our-fees/",
-  "summary": "20% off for veterans, active military and full-time police and firefighters at Lancaster Chiropractic Life Center in Lancaster, PA (ID required)",
-  "quotes": [],
+  "src": "https://www.imaginecm.org/faq/",
+  "summary": "Military: $3 off admission at Imagine Children's Museum in Everett, Washington, with military ID",
+  "quotes": [
+   "Military: $19.50 (ID required) Seniors: $19.50 (Age 65 and over)"
+  ],
   "naddr": 1,
-  "zdist": 28.4,
-  "zbase": "Aberdeen Proving Ground",
+  "zdist": 2.0,
+  "zbase": "Naval Station Everett",
   "seasonal": false,
   "expires": null,
-  "lastConfirmed": "2026-12-19",
+  "lastConfirmed": "2026-12-05",
   "dump": true,
-  "dump_rx": "20\\s?%|\\$\\s?(35|210)\\b"
+  "dump_rx": "\\$\\s?(19\\.50|22\\.50)|half[- ]price|Tuesday|Wednesday"
  }
 ]
