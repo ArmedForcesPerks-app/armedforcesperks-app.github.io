@@ -3302,6 +3302,18 @@
       "label": "14998 Cal Aero Drive, Chino, CA"
     },
     {
+      "id": "addr:tiny-office-maids-chino-hills",
+      "name": "Tiny Office Maids",
+      "category": "Home",
+      "offer": "10% off cleaning services for active-duty military (home and office) and for veterans' homes, with a valid military ID or DD-214",
+      "source": "https://www.tinyofficemaids.com/veterans-program",
+      "quote": "10% off for active duty and veterans.",
+      "checked": "2026-12-26",
+      "lat": 33.94761,
+      "lon": -117.6762,
+      "label": "5857 Pine Ave, Chino Hills, CA"
+    },
+    {
       "id": "addr:comforts-cleaning-services-chula-vista",
       "name": "Comforts Cleaning Services",
       "category": "Home",
@@ -3564,6 +3576,18 @@
       "lat": 32.79563,
       "lon": -116.96242,
       "label": "110 N Magnolia Ave, El Cajon, CA"
+    },
+    {
+      "id": "addr:abel-pet-clinic-elk-grove",
+      "name": "Abel Pet Clinic",
+      "category": "Pets",
+      "offer": "10% off visits for veterans and active military personnel",
+      "source": "https://abelpetclinic.com/specials/",
+      "quote": "Veterans and active military personnel receive a 10% discount on their visit!",
+      "checked": "2026-12-26",
+      "lat": 38.42635,
+      "lon": -121.47019,
+      "label": "9098 Laguna Main Street, Elk Grove, CA"
     },
     {
       "id": "addr:blessed-acupuncture-and-wellness-elk-grove",
@@ -6446,6 +6470,18 @@
       "label": "4625 Trail Boss Drive, Castle Rock, CO"
     },
     {
+      "id": "addr:aurora-animal-hospital-centennial",
+      "name": "Aurora Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off for active duty and retired military with ID",
+      "source": "https://www.auroraanimalhospital.com/discounts",
+      "quote": "brave women and men in uniform, we offer a 10% discount to active duty and",
+      "checked": "2026-12-26",
+      "lat": 39.61068,
+      "lon": -104.7529,
+      "label": "20250 E Smoky Hill Rd, Centennial, CO"
+    },
+    {
       "osm": "n11346988362",
       "name": "Bricks & Minifigs Centennial",
       "category": "Retail",
@@ -7214,6 +7250,18 @@
       "label": "8310 Colorado Blvd, Firestone, CO"
     },
     {
+      "id": "addr:frisco-animal-hospital-frisco",
+      "name": "Frisco Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off all pet care amenities and services for active military and veterans",
+      "source": "https://www.friscoanimalhospital.com/specials-and-promos",
+      "quote": "active military and veterans for their service by offering a 10% discount",
+      "checked": "2026-12-26",
+      "lat": 39.59299,
+      "lon": -106.0946,
+      "label": "700 North Summit Blvd, Frisco, CO"
+    },
+    {
       "id": "addr:altitude-animal-hospital-highlands-ranch",
       "name": "Altitude Animal Hospital",
       "category": "Pets",
@@ -7670,6 +7718,18 @@
       "label": "207 Saybrook Road, Higganum, CT"
     },
     {
+      "id": "addr:east-brook-animal-hospital-mansfield-center",
+      "name": "East Brook Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off all pet care amenities and services for active military and veterans",
+      "source": "https://www.eastbrookanimalhospital.com/specials-and-promos",
+      "quote": "active military and veterans for their service by offering a 10% discount",
+      "checked": "2026-12-26",
+      "lat": 41.73811,
+      "lon": -72.19824,
+      "label": "143 Storrs Rd, Mansfield Center, CT"
+    },
+    {
       "id": "addr:mystic-seaport-museum-mystic",
       "name": "Mystic Seaport Museum",
       "category": "Theme Parks and Attractions",
@@ -7776,6 +7836,18 @@
       "lat": 41.32673,
       "lon": -72.19361,
       "label": "88 Pennsylvania Ave, Niantic, CT"
+    },
+    {
+      "id": "addr:norwalk-animal-hospital-norwalk",
+      "name": "Norwalk Animal Hospital",
+      "category": "Pets",
+      "offer": "Military discount on veterinary care for active duty and retired military personnel (ask for the amount)",
+      "source": "https://norwalkanimalhospital.com/promotions/",
+      "quote": "Discounts are available for Active Duty and Retired military personnel.",
+      "checked": "2026-12-26",
+      "lat": 41.13684,
+      "lon": -73.42482,
+      "label": "330 Main Ave, Norwalk, CT"
     },
     {
       "id": "addr:the-maritime-aquarium-at-norwalk-norwalk",
@@ -8124,6 +8196,18 @@
       "lat": 39.28565,
       "lon": -75.62824,
       "label": "32 Artisan Drive, Smyrna, DE"
+    },
+    {
+      "id": "addr:carevet-of-newport-pike-wilmington",
+      "name": "CareVet of Newport Pike",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/newportpike/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 39.71889,
+      "lon": -75.59951,
+      "label": "1212 E Newport Pike, Wilmington, DE"
     },
     {
       "id": "addr:delaware-museum-of-nature-and-science-wilmington",
@@ -9060,6 +9144,18 @@
       "lat": 30.32189,
       "lon": -81.55608,
       "label": "9292 Arlington Expressway, Jacksonville, FL"
+    },
+    {
+      "id": "addr:we-do-locksmith-jacksonville",
+      "name": "We Do Locksmith",
+      "category": "Home",
+      "offer": "Military discount on every locksmith service for active duty, reservists, retirees, veterans, and dependents (ask for the amount)",
+      "source": "https://wedo-locksmith.com/jacksonville/military-discount/",
+      "quote": "Active duty, reservists, retirees, veterans and dependents get a discount on every We Do Locksmith service.",
+      "checked": "2026-12-26",
+      "lat": 30.22201,
+      "lon": -81.59282,
+      "label": "8727 Old Kings Rd S, Jacksonville, FL"
     },
     {
       "id": "addr:beach-bod-moving-jacksonville-beach",
@@ -10236,6 +10332,18 @@
       "lat": 27.91816,
       "lon": -82.33738,
       "label": "3140 South Falkenburg Road, Riverview, FL"
+    },
+    {
+      "id": "addr:carevet-of-ancient-city-saint-augustine",
+      "name": "CareVet of Ancient City",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/ancient-city/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 29.87346,
+      "lon": -81.33316,
+      "label": "425 State Road 207, Saint Augustine, FL"
     },
     {
       "osm": "w162622451",
@@ -11426,6 +11534,18 @@
       "label": "1175 Buford Hwy, Cumming, GA"
     },
     {
+      "id": "addr:barkfield-animal-hospital-cumming",
+      "name": "Barkfield Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off veterinary, boarding, and daycare services for active duty, veteran, and retired military",
+      "source": "https://barkfieldanimalhospital.com/promotions/",
+      "quote": "10% off veterinary, boarding and daycare services for Forsyth County Fire, Police, Emergency Services personnel and military (Active Duty, Veterans, and Retired Service Members)",
+      "checked": "2026-12-26",
+      "lat": 34.19951,
+      "lon": -84.13204,
+      "label": "108 Mary Alice Park Road, Cumming, GA"
+    },
+    {
       "id": "addr:dallas-tire-dallas",
       "name": "Dallas Tire",
       "category": "Auto",
@@ -12278,6 +12398,18 @@
       "label": "401 Mary St, Waycross, GA"
     },
     {
+      "id": "addr:carevet-of-winder-winder",
+      "name": "CareVet of Winder",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/winder/promotions/",
+      "quote": "15% discount on veterinary services to police officers and K9 units, firefighters, active-duty and retired military members, and EMTs and",
+      "checked": "2026-12-26",
+      "lat": 33.9806,
+      "lon": -83.71222,
+      "label": "20 Monroe Hwy, Winder, GA"
+    },
+    {
       "id": "addr:daves-barber-woodstock",
       "name": "Daves Barber",
       "category": "Personal Care",
@@ -12420,6 +12552,18 @@
       "lat": 41.67706,
       "lon": -93.77771,
       "label": "1400 SE Gateway Dr, Grimes, IA"
+    },
+    {
+      "id": "addr:carevet-of-johnston-johnston",
+      "name": "CareVet of Johnston",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/johnston/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 41.67302,
+      "lon": -93.70035,
+      "label": "5985 NW 62nd Ave, Johnston, IA"
     },
     {
       "id": "addr:discover-chiropractic-johnston",
@@ -13140,6 +13284,18 @@
       "lat": 38.6022,
       "lon": -90.01449,
       "label": "9950 Bunkum Road, Fairview Heights, IL"
+    },
+    {
+      "id": "addr:valley-animal-hospital-geneva",
+      "name": "Valley Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off all pet care amenities and services for active military and veterans",
+      "source": "https://www.genevavah.com/specials-and-promos",
+      "quote": "active military and veterans for their service by offering a 10% discount",
+      "checked": "2026-12-26",
+      "lat": 41.88727,
+      "lon": -88.28984,
+      "label": "810 E State St, Geneva, IL"
     },
     {
       "id": "addr:chicago-botanic-garden-glencoe",
@@ -14258,6 +14414,18 @@
       "label": "5836 Grape Rd, Mishawaka, IN"
     },
     {
+      "id": "addr:carevet-of-hawthorne-mt-vernon",
+      "name": "CareVet of Hawthorne",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/hawthorne/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 37.93469,
+      "lon": -87.88597,
+      "label": "903 E 4th Street, Mt Vernon, IN"
+    },
+    {
       "id": "addr:stonewater-acupuncture-and-chiropractic-new-albany",
       "name": "StoneWater Acupuncture & Chiropractic",
       "category": "Health",
@@ -14376,6 +14544,18 @@
       "lat": 41.2287783,
       "lon": -85.796383,
       "label": "3805 Lake City Hwy, Warsaw, IN"
+    },
+    {
+      "id": "addr:bed-and-biscuit-pet-resort-westville",
+      "name": "Bed and Biscuit Pet Resort",
+      "category": "Pets",
+      "offer": "10% off for active-duty military and veterans",
+      "source": "https://bedandabiscuit.com/pet-care/dog-daycare-portage-indiana/",
+      "quote": "10% Discount for Active-Duty Military and Veterans",
+      "checked": "2026-12-26",
+      "lat": 41.52249,
+      "lon": -86.89466,
+      "label": "5701 S US Hwy 421, Westville, IN"
     },
     {
       "id": "addr:eisenhower-presidential-library-and-museum-abilene",
@@ -14748,6 +14928,18 @@
       "lat": 36.85391,
       "lon": -87.4887,
       "label": "2608 Fort Campbell Blvd, Hopkinsville, KY"
+    },
+    {
+      "id": "addr:carevet-at-sheabel-lexington",
+      "name": "CareVet at Sheabel",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/sheabel/promotions/",
+      "quote": "15% discount on veterinary services to police officers and K9 units, firefighters, and active-duty and retired military members.",
+      "checked": "2026-12-26",
+      "lat": 38.01149,
+      "lon": -84.45733,
+      "label": "2568 Richmond Rd, Lexington, KY"
     },
     {
       "id": "addr:kentucky-horse-park-lexington",
@@ -15578,6 +15770,18 @@
       "label": "2 N Washington Sq, Salem, MA"
     },
     {
+      "id": "addr:montessori-beginnings-school-sandwich",
+      "name": "Montessori Beginnings School",
+      "category": "Child Care and Family",
+      "offer": "10% tuition discount for military families (one discount per family; Extended Day fees excluded)",
+      "source": "https://www.montessoribeginnings.com/application-tuition",
+      "quote": "Military families receive a 10% tuition discount (taken from tuition",
+      "checked": "2026-12-26",
+      "lat": 41.69614,
+      "lon": -70.47288,
+      "label": "180 Farmersville Rd, Sandwich, MA"
+    },
+    {
       "id": "addr:king-barber-seekonk",
       "name": "King Barber",
       "category": "Personal Care",
@@ -16176,6 +16380,18 @@
       "lat": 39.3961,
       "lon": -77.43107,
       "label": "355 Ballenger Center Drive, Frederick, MD"
+    },
+    {
+      "id": "addr:politz-enterprises-roofing-frederick",
+      "name": "Politz Enterprises Roofing",
+      "category": "Home",
+      "offer": "$150 off for active duty military and veterans, with proof (ask which jobs it covers)",
+      "source": "https://politzenterprises.com/specials/",
+      "quote": "Military discount (active duty military and veterans, proof required): $150 off!",
+      "checked": "2026-12-26",
+      "lat": 39.4127,
+      "lon": -77.4219,
+      "label": "418 West Patrick St, Frederick, MD"
     },
     {
       "osm": "n6855296589",
@@ -17234,6 +17450,18 @@
       "label": "2709 Fort St, Wyandotte, MI"
     },
     {
+      "id": "addr:nsp-plumbing-wyoming",
+      "name": "NSP Plumbing",
+      "category": "Home",
+      "offer": "10% off plumbing service for active-duty military and veterans",
+      "source": "https://www.needsomeplumbing.com/plumbing-specials",
+      "quote": "Veterans & Military 10% OFF Veterans & Military Discount We're proud to serve",
+      "checked": "2026-12-26",
+      "lat": 42.90183,
+      "lon": -85.72466,
+      "label": "3455 Byron Center Ave SW, Wyoming, MI"
+    },
+    {
       "osm": "n12996336328",
       "name": "Amazing Alterations",
       "category": "Clothing and Shoes",
@@ -17484,6 +17712,18 @@
       "lat": 45.34195,
       "lon": -94.3026,
       "label": "15015 93rd Ave, Kimball, MN"
+    },
+    {
+      "id": "addr:carevet-of-lake-elmo-lake-elmo",
+      "name": "CareVet of Lake Elmo",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/lake-elmo/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 45.0011,
+      "lon": -92.88219,
+      "label": "11051 Stillwater Blvd N, Lake Elmo, MN"
     },
     {
       "osm": "n6416096001",
@@ -18084,6 +18324,18 @@
       "lat": 39.25201,
       "lon": -94.68808,
       "label": "9300 NW 87 Terrace, Kansas City, MO"
+    },
+    {
+      "id": "addr:carevet-at-shoal-creek-kansas-city",
+      "name": "CareVet at Shoal Creek",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/shoal-creek/promotions/",
+      "quote": "15% discount on veterinary services to police officers and K9 units, firefighters, active-duty and retired military members, and EMTs and",
+      "checked": "2026-12-26",
+      "lat": 39.2501,
+      "lon": -94.46504,
+      "label": "8850 N Flintlock Road, Kansas City, MO"
     },
     {
       "id": "addr:fine-alignment-chiropractic-and-wellness-kansas-city",
@@ -19070,6 +19322,18 @@
       "label": "8410 Rea Road, Charlotte, NC"
     },
     {
+      "id": "addr:totalbond-veterinary-hospital-at-paw-creek-charlotte",
+      "name": "TotalBond Veterinary Hospital at Paw Creek",
+      "category": "Pets",
+      "offer": "10% off exam fees for active duty and veteran military members",
+      "source": "https://totalbondvet.com/charlotte-nc/special-offers/",
+      "quote": "our active duty and veteran military members, we offer 10% OFF exam fees.",
+      "checked": "2026-12-26",
+      "lat": 35.29966,
+      "lon": -80.98861,
+      "label": "11226 Mt Holly Rd, Charlotte, NC"
+    },
+    {
       "id": "addr:tyme-day-spa-charlotte",
       "name": "Tyme Day Spa",
       "category": "Personal Care",
@@ -19802,6 +20066,18 @@
       "label": "2800 Raleigh Road Pkwy W, Wilson, NC"
     },
     {
+      "id": "addr:oldtown-veterinary-hospital-winston-salem",
+      "name": "Oldtown Veterinary Hospital",
+      "category": "Pets",
+      "offer": "10% off your pet's exam and services for military and first responders",
+      "source": "https://www.oldtownvet.com/specials-and-promos",
+      "quote": "Oldtown Veterinary Hospital is proud to offer military and first responders 10% off on our services.",
+      "checked": "2026-12-26",
+      "lat": 36.16126,
+      "lon": -80.32418,
+      "label": "3744 Reynolda Rd, Winston-Salem, NC"
+    },
+    {
       "id": "addr:reynolda-house-museum-of-american-art-winston-salem",
       "name": "Reynolda House Museum of American Art",
       "category": "Theme Parks and Attractions",
@@ -19958,6 +20234,18 @@
       "label": "1219 Burdick Expressway E, Minot, ND"
     },
     {
+      "id": "addr:carevet-of-west-fargo-west-fargo",
+      "name": "CareVet of West Fargo",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/west-fargo/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 46.86823,
+      "lon": -96.884,
+      "label": "816 Meyer Drive, West Fargo, ND"
+    },
+    {
       "osm": "n9938174017",
       "name": "Spicy Pie - West Fargo",
       "category": "Food and Restaurants",
@@ -20028,6 +20316,18 @@
       "lat": 40.81308,
       "lon": -96.64428,
       "label": "145 S 56th St, Lincoln, NE"
+    },
+    {
+      "id": "addr:carevet-of-west-omaha-omaha",
+      "name": "CareVet of West Omaha",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/west-omaha/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, and active-duty and retired military members.",
+      "checked": "2026-12-26",
+      "lat": 41.26292,
+      "lon": -96.16305,
+      "label": "15811 W Dodge Frontage Rd, Omaha, NE"
     },
     {
       "osm": "n9063425017",
@@ -20966,6 +21266,18 @@
       "label": "49 Washington Street, Newark, NJ"
     },
     {
+      "id": "addr:the-country-animal-hospital-old-bridge",
+      "name": "The Country Animal Hospital",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://thecountryanimalclinic.com/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 40.35694,
+      "lon": -74.33182,
+      "label": "290 Texas Road, Old Bridge, NJ"
+    },
+    {
       "id": "addr:jersey-pinelands-curling-club-pennsauken-township",
       "name": "Jersey Pinelands Curling Club",
       "category": "Outdoors and Fitness",
@@ -21684,6 +21996,18 @@
       "lat": 36.23928,
       "lon": -115.16451,
       "label": "1631 W Craig Road, North Las Vegas, NV"
+    },
+    {
+      "id": "addr:caughlin-preschool-reno",
+      "name": "Caughlin Preschool",
+      "category": "Child Care and Family",
+      "offer": "10% military discount for qualified active-duty personnel",
+      "source": "https://caughlinpreschool.com/enrollment/",
+      "quote": "10% military discount for qualified active-duty personnel.",
+      "checked": "2026-12-26",
+      "lat": 39.52527,
+      "lon": -119.88642,
+      "label": "1524 Ambassador Drive, Reno, NV"
     },
     {
       "id": "addr:desert-roots-massage-and-coaching-reno",
@@ -22476,6 +22800,18 @@
       "lat": 43.08156,
       "lon": -79.04035,
       "label": "56 Acheson Drive, Niagara Falls, NY"
+    },
+    {
+      "id": "addr:jws-electronics-repair-north-babylon",
+      "name": "JWS Electronics Repair",
+      "category": "Electronics",
+      "offer": "10% off phone, tablet, laptop, and console repairs for active-duty, reserve, National Guard, and veteran military with a military ID or DD-214",
+      "source": "https://jwselectronicsrepair.net/discounts",
+      "quote": "Military & Veterans 10% off Active duty, reserves, National Guard and veterans with military ID or DD-214",
+      "checked": "2026-12-26",
+      "lat": 40.73579,
+      "lon": -73.32021,
+      "label": "1167 Deer Park Ave, North Babylon, NY"
     },
     {
       "id": "addr:cm-performing-arts-center-oakdale",
@@ -24746,6 +25082,18 @@
       "label": "145 Liberty Lane, Chalfont, PA"
     },
     {
+      "id": "addr:carevet-of-lincoln-way-chambersburg",
+      "name": "CareVet of Lincoln Way",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/lincolnway/promotions/",
+      "quote": "15% discount on veterinary services to police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 39.92051,
+      "lon": -77.5925,
+      "label": "1986 Lincoln Way E, Chambersburg, PA"
+    },
+    {
       "id": "addr:the-barn-yard-indoor-playground-collegeville",
       "name": "The Barn Yard Indoor Playground",
       "category": "Entertainment",
@@ -26354,6 +26702,18 @@
       "label": "1616 Blanding Street, Columbia, SC"
     },
     {
+      "id": "addr:pet-friends-veterinary-clinic-columbia",
+      "name": "Pet Friends Veterinary Clinic",
+      "category": "Pets",
+      "offer": "Military discount on veterinary services for active duty, retired, and veteran military personnel (ask for the amount)",
+      "source": "https://www.pfvet.com/special-offers",
+      "quote": "all active duty, retired military personnel, and veterans receive discounted rates on our comprehensive veterinary services",
+      "checked": "2026-12-26",
+      "lat": 34.13874,
+      "lon": -80.94415,
+      "label": "610 E Killian Rd, Columbia, SC"
+    },
+    {
       "osm": "r5776239",
       "name": "Riverbanks Zoo",
       "category": "Theme Parks and Attractions",
@@ -26412,6 +26772,18 @@
       "lat": 33.00255,
       "lon": -80.04212,
       "label": "142 St James Ave, Goose Creek, SC"
+    },
+    {
+      "id": "addr:goose-creek-veterinary-clinic-goose-creek",
+      "name": "Goose Creek Veterinary Clinic",
+      "category": "Pets",
+      "offer": "$10 off for active-duty military members and veterans with a valid military or veteran ID",
+      "source": "https://gcvetclinic.com/promotions/",
+      "quote": "Military Discount $10 off for active-duty military members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 32.98196,
+      "lon": -80.0309,
+      "label": "501 Redbank Rd, Goose Creek, SC"
     },
     {
       "id": "addr:mister-sparky-greenville",
@@ -26664,6 +27036,18 @@
       "lat": 33.04128,
       "lon": -80.14083,
       "label": "414 Nexton Square Drive, Summerville, SC"
+    },
+    {
+      "id": "addr:sangaree-animal-hospital-at-cane-bay-summerville",
+      "name": "Sangaree Animal Hospital at Cane Bay",
+      "category": "Pets",
+      "offer": "10% off regularly priced services for members of the military",
+      "source": "https://www.sangareeanimalhospitalcanebay.com/special-offers/",
+      "quote": "All members of the Military receive 10% OFF regularly priced services",
+      "checked": "2026-12-26",
+      "lat": 33.04073,
+      "lon": -80.13593,
+      "label": "1665 N Main St, Summerville, SC"
     },
     {
       "id": "addr:sink-or-swim-summerville",
@@ -27528,6 +27912,18 @@
       "lat": 36.19565,
       "lon": -86.72292,
       "label": "1601 Riverside Drive, Nashville, TN"
+    },
+    {
+      "id": "addr:main-street-animal-clinic-oakland",
+      "name": "Main Street Animal Clinic",
+      "category": "Pets",
+      "offer": "10% off for military members, first responders, and law enforcement with a valid badge or ID",
+      "source": "https://mainstreet-pet.com/specials/",
+      "quote": "to provide our Community Heroes with a 10% service discount at Main Street Animal",
+      "checked": "2026-12-26",
+      "lat": 35.22878,
+      "lon": -89.5029,
+      "label": "7980 Hwy 64, Oakland, TN"
     },
     {
       "id": "addr:ooltewah-nursery-and-landscape-co-ooltewah",
@@ -28920,6 +29316,18 @@
       "lat": 32.66697,
       "lon": -97.32832,
       "label": "5501 Thelin Street, Fort Worth, TX"
+    },
+    {
+      "id": "addr:vo-vets-animal-hospital-fort-worth",
+      "name": "VO Vets Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off pet care for military service members, veterans, and first responders",
+      "source": "https://vovets.com/current-clients/",
+      "quote": "a 10% discount on pet care at our animal hospitals for military",
+      "checked": "2026-12-26",
+      "lat": 32.95503,
+      "lon": -97.28118,
+      "label": "12650 North Beach St, Fort Worth, TX"
     },
     {
       "id": "addr:ymca-camp-carter-military-camperships-fort-worth",
@@ -30614,6 +31022,18 @@
       "label": "285 Shady Oaks Drive, Southlake, TX"
     },
     {
+      "id": "addr:southlake-crossing-animal-clinic-southlake",
+      "name": "Southlake Crossing Animal Clinic",
+      "category": "Pets",
+      "offer": "10% off on Wednesdays for military and veterans",
+      "source": "https://www.southlakecrossing.com/specials-and-promos",
+      "quote": "Military Discount 10% off 10% off for Military/Veterans on Wednesdays",
+      "checked": "2026-12-26",
+      "lat": 32.9364,
+      "lon": -97.18772,
+      "label": "2340 W Southlake Blvd, Southlake, TX"
+    },
+    {
       "id": "addr:armadillo-escape-room-adventures-spring",
       "name": "Armadillo Escape Room Adventures",
       "category": "Theme Parks and Attractions",
@@ -30648,6 +31068,18 @@
       "lat": 30.13533,
       "lon": -95.43302,
       "label": "25501 Richards Rd, Spring, TX"
+    },
+    {
+      "id": "addr:picture-worth-custom-framing-spring",
+      "name": "Picture Worth Custom Framing",
+      "category": "Retail",
+      "offer": "30% off for military and veterans who show military identification (ask which framing it covers)",
+      "source": "https://picworthcf.com/military-memorabilia/",
+      "quote": "We honor them with a perpetual 30% military discount upon presenting any form of military identification.",
+      "checked": "2026-12-26",
+      "lat": 30.05154,
+      "lon": -95.43083,
+      "label": "19782 I-45, Spring, TX"
     },
     {
       "id": "addr:spring-martial-arts-spring",
@@ -30744,6 +31176,18 @@
       "lat": 30.07315,
       "lon": -95.59267,
       "label": "21255 Spell Circle, Tomball, TX"
+    },
+    {
+      "id": "addr:vo-vets-animal-hospital-trophy-club",
+      "name": "VO Vets Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off pet care for military service members, veterans, and first responders",
+      "source": "https://vovets.com/current-clients/",
+      "quote": "a 10% discount on pet care at our animal hospitals for military",
+      "checked": "2026-12-26",
+      "lat": 32.99298,
+      "lon": -97.18993,
+      "label": "2240 TX-114, Trophy Club, TX"
     },
     {
       "id": "addr:caldwell-zoo-tyler",
@@ -31068,6 +31512,18 @@
       "lat": 41.06631,
       "lon": -111.95715,
       "label": "465 N Wasatch Dr, Layton, UT"
+    },
+    {
+      "id": "addr:utahs-trophy-shop-layton",
+      "name": "Utah's Trophy Shop",
+      "category": "Retail",
+      "offer": "10% off any product or service for past or present U.S. military (some exclusions apply)",
+      "source": "https://www.utahstrophyshop.com/military-discounts/",
+      "quote": "Military Discount: 10% OFF",
+      "checked": "2026-12-26",
+      "lat": 41.06021,
+      "lon": -111.96501,
+      "label": "55 E Gentile Street, Layton, UT"
     },
     {
       "osm": "n13019884605",
@@ -32414,6 +32870,18 @@
       "label": "8895 George Collins Parkway, New Market, VA"
     },
     {
+      "id": "addr:carevet-of-warwick-newport-news",
+      "name": "CareVet of Warwick",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/warwick/promotions/",
+      "quote": "15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and",
+      "checked": "2026-12-26",
+      "lat": 37.05818,
+      "lon": -76.46528,
+      "label": "11117 Jefferson Ave, Newport News, VA"
+    },
+    {
       "id": "addr:dav-thrift-stores-newport-news",
       "name": "DAV Thrift Stores",
       "category": "Retail",
@@ -32556,6 +33024,18 @@
       "lat": 36.865,
       "lon": -76.28482,
       "label": "1800 Monticello Ave, Norfolk, VA"
+    },
+    {
+      "id": "addr:mcdonald-montessori-school-norfolk",
+      "name": "McDonald Montessori School",
+      "category": "Child Care and Family",
+      "offer": "5% tuition discount for active-duty service members",
+      "source": "https://www.mcdonaldmontessori.com/faq/",
+      "quote": "our military families, so we offer a 5% military discount to our",
+      "checked": "2026-12-26",
+      "lat": 36.88546,
+      "lon": -76.2812,
+      "label": "4200 Granby St, Norfolk, VA"
     },
     {
       "osm": "w407224463",
@@ -34130,6 +34610,18 @@
       "label": "8390 W Gage Blvd, Kennewick, WA"
     },
     {
+      "id": "addr:lake-meridian-animal-hospital-kent",
+      "name": "Lake Meridian Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off pet exams for active military and veterans",
+      "source": "https://www.lakemeridiananimalhospital.com/specials-and-promos",
+      "quote": "Our veterinary practice would like to thank active military and veterans for their service by offering a 10% discount on pet exams.",
+      "checked": "2026-12-26",
+      "lat": 47.35856,
+      "lon": -122.16845,
+      "label": "12925 SE Kent Kangley Rd, Kent, WA"
+    },
+    {
       "id": "addr:builders-supply-and-home-center-kettle-falls",
       "name": "Builders Supply & Home Center",
       "category": "Home",
@@ -34368,6 +34860,18 @@
       "lat": 47.58,
       "lon": -122.23451,
       "label": "7710 SE 34th Street, Mercer Island, WA"
+    },
+    {
+      "id": "addr:cascade-animal-clinic-monroe",
+      "name": "Cascade Animal Clinic",
+      "category": "Pets",
+      "offer": "10% off exams for active military and veterans",
+      "source": "https://www.cascadeanimalclinic.com/specials-and-promos",
+      "quote": "Our veterinary practice would like to thank active military and veterans for their service by offering a 10% discount on exams.",
+      "checked": "2026-12-26",
+      "lat": 47.85558,
+      "lon": -121.96924,
+      "label": "121 S Ferry Ave, Monroe, WA"
     },
     {
       "osm": "w219355844",
@@ -34848,6 +35352,18 @@
       "lat": 47.24907,
       "lon": -122.43725,
       "label": "Tacoma, WA"
+    },
+    {
+      "id": "addr:courtesy-auto-service-and-tire-tacoma",
+      "name": "Courtesy Auto Service and Tire",
+      "category": "Auto",
+      "offer": "10% off parts and labor (excluding tires), up to $50, for active duty, reserve, and retired military with a valid military ID",
+      "source": "https://tacomaautorepairshop.com/military-discount/",
+      "quote": "we proudly offer all active duty, reserve, and retired military personnel 10% off parts and labor (excluding tires)",
+      "checked": "2026-12-26",
+      "lat": 47.21816,
+      "lon": -122.46812,
+      "label": "4502 S Steele St, Tacoma, WA"
     },
     {
       "id": "addr:harts-plumbers-electricians-and-hvac-tacoma",
