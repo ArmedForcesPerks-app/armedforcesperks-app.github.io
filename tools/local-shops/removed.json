@@ -248,6 +248,14 @@
       "source": "https://www.wickedwavescapecod.com/military-discount",
       "why": "Outdoor summer waterpark (Wicked Waves): its pages show no winter opening. Add it back in spring 2027 (delete its entry here).",
       "removed": "2026-12-27"
+    },
+    {
+      "osm": "w494951173",
+      "name": "Wake Zone Cable Wakeboard Park",
+      "label": "3501 Northeast 10th Street, Oklahoma City, OK",
+      "source": "https://wakezone.co/",
+      "why": "Outdoor cable wakeboard park: its page shows only fall hours, so it could not be confirmed open now. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
     }
   ]
 }
