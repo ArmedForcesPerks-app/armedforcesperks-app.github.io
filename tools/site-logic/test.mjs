@@ -15,7 +15,7 @@ import { byReach, CATEGORY_GROUPS, checkDealsFile, EMPTY_FILTERS, filterDeals, p
 import { buildMail, copyTextOf, dealNumberOf, fitMessage, looksSensitive, MAIN_EMAIL, MAX_LINK, messageRoom, SUGGESTIONS_EMAIL, TOPICS, topicOf } from '../../assets/mail-form.js';
 import { dealsForMoment, MIN_MOMENT_DEALS, MOMENTS, momentsWithDeals } from '../../assets/moments.js';
 import { pageCount, pageFromParam, pageWindow, PAGE_SIZES, sizeFromParam } from '../../assets/page-window.js';
-import { findPlace, isMilitaryMailZip, isOverseas, MAX_TYPED, normalizeName, parseQuery, shardKey, STATE_VIEWS, STATES, statesFor } from '../../assets/place-search.js';
+import { findPlace, isMilitaryMailZip, MAX_TYPED, normalizeName, parseQuery, shardKey, STATE_VIEWS, STATES, statesFor } from '../../assets/place-search.js';
 import { canRemind, fold, reminderFileName, reminderIcs, reminderParts } from '../../assets/reminder.js';
 import { dealPageUrl, dealShareText, reportProblemUrl } from '../../assets/share.js';
 import { orList } from '../../assets/ui.js';
@@ -246,7 +246,8 @@ test('a territory or a place overseas gets its own answer, and a real town with 
   assert.equal((await find('00000')).status, 'none');
   assert.equal((await find('Kittery, VA')).status, 'other-state');
   assert.equal((await find('1234')).status, 'badzip');
-  // Whole words only.
+  // Whole words only. (isOverseas is imported here, not in the list at the top, which other pull requests add to.)
+  const { isOverseas } = await import('../../assets/place-search.js');
   for (const typed of ['Koreatown', 'Samoans', 'Guama', 'Italyville', 'overseer']) assert.equal(isOverseas(typed), false, typed);
   for (const typed of ['okinawa japan', 'NAPLES, ITALY', 'a  guam   b', 'U.S. Virgin Islands']) assert.equal(isOverseas(typed), true, typed);
 });
