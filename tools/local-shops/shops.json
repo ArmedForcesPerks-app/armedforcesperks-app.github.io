@@ -26,6 +26,18 @@
       "label": "91-1780 Midway Street, Kapolei, HI"
     },
     {
+      "id": "addr:island-family-chiropractic-kapolei",
+      "name": "Island Family Chiropractic",
+      "category": "Health",
+      "offer": "Military discount: 10% off any treatment, cash payments only (not for insurance co-pays or deductibles)",
+      "source": "https://www.islandfamilychiro.com/new-patients/special-offers",
+      "quote": "or deductibles. Military Discount 10% OFF Any Treatment Request Appointment Offer",
+      "checked": "2026-12-26",
+      "lat": 21.33665,
+      "lon": -158.08052,
+      "label": "590 Farrington Hwy, Kapolei, HI"
+    },
+    {
       "osm": "n3684861829",
       "name": "Dolphin Quest Hawaii",
       "category": "Theme Parks and Attractions",
@@ -326,6 +338,42 @@
       "label": "7192 Kalanianaole Hwy, Honolulu, HI"
     },
     {
+      "id": "addr:island-family-chiropractic-honolulu",
+      "name": "Island Family Chiropractic",
+      "category": "Health",
+      "offer": "Military discount: 10% off any treatment, cash payments only (not for insurance co-pays or deductibles)",
+      "source": "https://www.islandfamilychiro.com/new-patients/special-offers",
+      "quote": "or deductibles. Military Discount 10% OFF Any Treatment Request Appointment Offer",
+      "checked": "2026-12-26",
+      "lat": 21.28545,
+      "lon": -157.70842,
+      "label": "377 Keahole St, Honolulu, HI"
+    },
+    {
+      "id": "addr:island-family-chiropractic-honolulu-4510",
+      "name": "Island Family Chiropractic",
+      "category": "Health",
+      "offer": "Military discount: 10% off any treatment, cash payments only (not for insurance co-pays or deductibles)",
+      "source": "https://www.islandfamilychiro.com/new-patients/special-offers",
+      "quote": "or deductibles. Military Discount 10% OFF Any Treatment Request Appointment Offer",
+      "checked": "2026-12-26",
+      "lat": 21.36125,
+      "lon": -157.9276,
+      "label": "4510 Salt Lake Boulevard, Honolulu, HI"
+    },
+    {
+      "id": "addr:ohana-chiropractic-center-honolulu",
+      "name": "Ohana Chiropractic Center",
+      "category": "Health",
+      "offer": "Military discount (ask for the amount)",
+      "source": "https://ohanachiropracticcenter.com/your-first-visit/",
+      "quote": "VISA, MASTERCARD, AMEX, DEBIT, Check or Cash and offer a Military Discount .",
+      "checked": "2026-12-26",
+      "lat": 21.33368,
+      "lon": -157.9091,
+      "label": "3049 Ualena St, Honolulu, HI"
+    },
+    {
       "osm": "n14054821827",
       "name": "CJJF Central",
       "category": "Outdoors and Fitness",
@@ -336,6 +384,18 @@
       "lat": 21.37861,
       "lon": -157.93582,
       "label": "98-390 Kamehameha Highway, Aiea, HI"
+    },
+    {
+      "id": "addr:behruz-chiropractic-aiea",
+      "name": "Behruz Chiropractic",
+      "category": "Health",
+      "offer": "20% off all services (not packages) for military",
+      "source": "https://drbehruz.com/?page_id=697",
+      "quote": "(12 and under) and Military Discount 20% OFF All Services Does not apply to packages",
+      "checked": "2026-12-26",
+      "lat": 21.37929,
+      "lon": -157.93026,
+      "label": "99-128 Aiea Heights Drive, Aiea, HI"
     },
     {
       "id": "addr:alaska-rock-gym-anchorage",
@@ -482,6 +542,18 @@
       "label": "329 Westgate Parkway, Dothan, AL"
     },
     {
+      "id": "addr:healing-touch-chiropractic-fairhope",
+      "name": "Healing Touch Chiropractic",
+      "category": "Health",
+      "offer": "One free adjustment a year for military members through the Patriot Project",
+      "source": "https://www.healtchiro.com/fairhope/",
+      "quote": "Every military member is entitled to one free adjustment annually.",
+      "checked": "2026-12-26",
+      "lat": 30.51663,
+      "lon": -87.88471,
+      "label": "119 Professional Park Dr, Fairhope, AL"
+    },
+    {
       "osm": "r18511323",
       "name": "Huntsville Country Club",
       "category": "Outdoors and Fitness",
@@ -540,6 +612,18 @@
       "lat": 34.6693,
       "lon": -86.77039,
       "label": "9540 Madison Blvd, Madison, AL"
+    },
+    {
+      "id": "addr:healing-touch-chiropractic-mobile",
+      "name": "Healing Touch Chiropractic",
+      "category": "Health",
+      "offer": "One free adjustment a year for military members through the Patriot Project",
+      "source": "https://www.healtchiro.com/mobile/",
+      "quote": "Every military member is entitled to one free adjustment annually.",
+      "checked": "2026-12-26",
+      "lat": 30.66588,
+      "lon": -88.19077,
+      "label": "1110 Hillcrest Rd, Mobile, AL"
     },
     {
       "osm": "w1292188418",
@@ -624,6 +708,18 @@
       "lat": 30.554,
       "lon": -88.17273,
       "label": "5824 U.S. 90, Theodore, AL"
+    },
+    {
+      "id": "addr:in-line-family-chiropractic-fayetteville",
+      "name": "In-Line Family Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://fayettevillebestchiropractor.com/fayetteville-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 36.12938,
+      "lon": -94.11892,
+      "label": "2901 East Zion Road, Fayetteville, AR"
     },
     {
       "id": "addr:golden-paws-pet-resort-flippin",
@@ -746,6 +842,30 @@
       "label": "5102 W Pauline Whitaker Pkwy, Rogers, AR"
     },
     {
+      "id": "addr:dr-lance-audirsch-chiropractic-west-helena",
+      "name": "Dr. Lance Audirsch Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://drlancechiropractic.com/west-helena-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 34.55457,
+      "lon": -90.68559,
+      "label": "1239 US Hwy 49, West Helena, AR"
+    },
+    {
+      "id": "addr:scarbrough-clinic-wynne",
+      "name": "Scarbrough Clinic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://scarbroughclinic.com/wynne-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 35.24655,
+      "lon": -90.77515,
+      "label": "1901 N Killough Rd, Wynne, AR"
+    },
+    {
       "osm": "n3661315344",
       "name": "Caring Critters Animal Hospital",
       "category": "Pets",
@@ -758,6 +878,18 @@
       "label": "189 West Apache Trail, Apache Junction, AZ"
     },
     {
+      "id": "addr:nuspine-chiropractic-avondale",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/avondale",
+      "quote": "proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 33.46436,
+      "lon": -112.34087,
+      "label": "1713 N Dysart Rd, Avondale, AZ"
+    },
+    {
       "id": "addr:snap-fitness-buckeye-buckeye",
       "name": "Snap Fitness Buckeye",
       "category": "Outdoors and Fitness",
@@ -768,6 +900,18 @@
       "lat": 33.37044,
       "lon": -112.57933,
       "label": "827 East Monroe Avenue, Buckeye, AZ"
+    },
+    {
+      "id": "addr:tarnick-chiropractic-cave-creek",
+      "name": "Tarnick Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://tarnickchiropractic.com/cave-creek-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 33.79899,
+      "lon": -111.97963,
+      "label": "4705 E Carefree Hwy, Cave Creek, AZ"
     },
     {
       "id": "addr:busy-bees-child-care-centers-chandler",
@@ -792,6 +936,18 @@
       "lat": 33.29829,
       "lon": -111.91099,
       "label": "3481 W Frye Road, Chandler, AZ"
+    },
+    {
+      "id": "addr:nuspine-chiropractic-chandler",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/ocotillo",
+      "quote": "proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 33.24711,
+      "lon": -111.84136,
+      "label": "4040 S Arizona Ave, Chandler, AZ"
     },
     {
       "id": "addr:verde-valley-habitat-for-humanity-restore-cottonwood",
@@ -926,6 +1082,18 @@
       "label": "199 Kaibab Rd, Page, AZ"
     },
     {
+      "id": "addr:nuspine-chiropractic-peoria",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/lake-pleasant",
+      "quote": "proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 33.71078,
+      "lon": -112.26859,
+      "label": "9746 West Happy Valley Rd, Peoria, AZ"
+    },
+    {
       "osm": "n12255718002",
       "name": "Arizona Reproduction Medicine Specialists",
       "category": "Health",
@@ -974,6 +1142,30 @@
       "label": "3045 West Agua Fria Freeway, Phoenix, AZ"
     },
     {
+      "id": "addr:nuspine-chiropractic-phoenix",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/scottsdale-101",
+      "quote": "proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 33.65862,
+      "lon": -111.93258,
+      "label": "7000 E Mayo Blvd, Phoenix, AZ"
+    },
+    {
+      "id": "addr:the-march-rose-family-chiropractic-phoenix",
+      "name": "The March Rose Family Chiropractic",
+      "category": "Health",
+      "offer": "10% off every chiropractic appointment for active military and veterans (also first responders, healthcare workers, and students)",
+      "source": "https://www.themarchrosefcaz.com/pricing",
+      "quote": "10% (valid for every chiropractic appointment) to the following groups: First Responder (Fire Fighter, EMT, Police etc.) Active",
+      "checked": "2026-12-26",
+      "lat": 33.29425,
+      "lon": -112.06329,
+      "label": "16815 S Desert Foothills Parkway, Phoenix, AZ"
+    },
+    {
       "id": "addr:yavapai-humane-society-thrift-store-prescott",
       "name": "Yavapai Humane Society Thrift Store",
       "category": "Retail",
@@ -996,6 +1188,18 @@
       "lat": 33.25026,
       "lon": -111.63138,
       "label": "20928 E Heritage Loop Rd, Queen Creek, AZ"
+    },
+    {
+      "id": "addr:az-manual-physical-therapy-scottsdale",
+      "name": "AZ Manual Physical Therapy",
+      "category": "Health",
+      "offer": "Military discount for veterans, retired military, and active-duty service members (valid military ID) (ask for the amount)",
+      "source": "https://www.azmanualphysicaltherapy.com/about/faq/",
+      "quote": "offer a military discount to veterans, retired military members, and",
+      "checked": "2026-12-26",
+      "lat": 33.63262,
+      "lon": -111.90548,
+      "label": "16161 N 81st Street, Scottsdale, AZ"
     },
     {
       "id": "addr:chompies-scottsdale",
@@ -1346,6 +1550,30 @@
       "label": "930 Flynn Rd, Camarillo, CA"
     },
     {
+      "id": "addr:tyler-taylor-chiropractic-camarillo",
+      "name": "Tyler Taylor Chiropractic",
+      "category": "Health",
+      "offer": "Military discounts for those who serve in the armed forces (ask for the amount)",
+      "source": "https://www.tylertaylorchiro.com/patients/",
+      "quote": "We also offer military discounts to those who serve valiantly in our armed",
+      "checked": "2026-12-26",
+      "lat": 34.22078,
+      "lon": -119.06166,
+      "label": "445 Rosewood Ave, Camarillo, CA"
+    },
+    {
+      "id": "addr:cambria-smiles-cambria",
+      "name": "Cambria Smiles",
+      "category": "Health",
+      "offer": "10% off all dental services for veterans and active duty military personnel",
+      "source": "https://www.cambriasmiles.com/veterans-special-offer.html",
+      "quote": "Ask about our 10% off veterans special offer for vets and active military",
+      "checked": "2026-12-26",
+      "lat": 35.56379,
+      "lon": -121.08311,
+      "label": "2150 Main St, Cambria, CA"
+    },
+    {
       "id": "addr:blong-pilates-carlsbad",
       "name": "b.long Pilates Carlsbad",
       "category": "Outdoors and Fitness",
@@ -1440,6 +1668,18 @@
       "lat": 32.62371,
       "lon": -116.96942,
       "label": "2015 Birch Road, Chula Vista, CA"
+    },
+    {
+      "id": "addr:park-healing-center-chula-vista",
+      "name": "Park Healing Center",
+      "category": "Health",
+      "offer": "10% off acupuncture and cupping for military and veterans, shown in a banner on the clinic's home page",
+      "source": "https://parkhealingcenter.com/",
+      "quote": "center 10% off ACUPUNCTURE & Cupping for military and Veterans Special Offers!",
+      "checked": "2026-12-26",
+      "lat": 32.63722,
+      "lon": -117.01779,
+      "label": "880 Canarios Ct, Chula Vista, CA"
     },
     {
       "osm": "w669037332",
@@ -1610,6 +1850,18 @@
       "label": "6570 Donlon Way, Dublin, CA"
     },
     {
+      "id": "addr:rancho-san-diego-eyestyles-el-cajon",
+      "name": "Rancho San Diego EyeStyles",
+      "category": "Health",
+      "offer": "25% off frames, lenses, and sunglasses for TRICARE patients and all military personnel",
+      "source": "https://eyestylesoptometry.com/tricare/",
+      "quote": "25% TRICARE & Military Discount Rancho San Diego EyeStyles also offers 25% off",
+      "checked": "2026-12-26",
+      "lat": 32.73897,
+      "lon": -116.93821,
+      "label": "2907 Jamacha Road, El Cajon, CA"
+    },
+    {
       "id": "addr:rodizio-grill-san-diego-el-cajon",
       "name": "Rodizio Grill San Diego",
       "category": "Food and Restaurants",
@@ -1644,6 +1896,18 @@
       "lat": 32.79278,
       "lon": -115.56654,
       "label": "1225 W Main St, El Centro, CA"
+    },
+    {
+      "id": "addr:blessed-acupuncture-and-wellness-elk-grove",
+      "name": "Blessed Acupuncture and Wellness",
+      "category": "Health",
+      "offer": "10% off acupuncture (30 minutes, regular cash rate $85) for U.S. military members with a military or veteran ID",
+      "source": "https://www.blessedacu.com/service-page/u-s-military-members-1",
+      "quote": "Military Members 30 min 30 min 10% off 10% off Laguna Main Plaza",
+      "checked": "2026-12-26",
+      "lat": 38.42635,
+      "lon": -121.47019,
+      "label": "9098 Laguna Main Street, Elk Grove, CA"
     },
     {
       "osm": "w686945868",
@@ -1934,6 +2198,18 @@
       "label": "8881 Dallas Street, La Mesa, CA"
     },
     {
+      "id": "addr:maverick-chiropractic-clinic-la-mesa",
+      "name": "Maverick Chiropractic Clinic",
+      "category": "Health",
+      "offer": "Time of Service discounts for military, first responders, teachers, and students (ask for the amount)",
+      "source": "https://www.maverickchiropracticclinic.com/patient-info",
+      "quote": "offer Time of Service discounts for first responders, military, teachers, and students.",
+      "checked": "2026-12-26",
+      "lat": 32.78185,
+      "lon": -117.01266,
+      "label": "8491 Fletcher Parkway, La Mesa, CA"
+    },
+    {
       "id": "addr:brax-jewelers-laguna-niguel",
       "name": "Brax Jewelers",
       "category": "Jewelry and Watches",
@@ -2018,6 +2294,18 @@
       "label": "531 Lincoln Boulevard, Lincoln, CA"
     },
     {
+      "id": "addr:g-medical-massage-spa-long-beach",
+      "name": "G-Medical Massage Spa",
+      "category": "Health",
+      "offer": "$15 off each session for veterans who show a veterans card (the page also lists 10% off for seniors 60+ and for students)",
+      "source": "https://g-spamassage.com/deals-and-promotions/",
+      "quote": "for this discount 10 % Discount Veterans: We offer $15 off of each session Mention or",
+      "checked": "2026-12-26",
+      "lat": 33.82867,
+      "lon": -118.11649,
+      "label": "3840 Woodruff Avenue, Long Beach, CA"
+    },
+    {
       "id": "addr:sea-breeze-laundry-co-los-alamitos",
       "name": "Sea Breeze Laundry Co.",
       "category": "Home",
@@ -2078,6 +2366,18 @@
       "label": "27690 Santa Margarita Parkway, Mission Viejo, CA"
     },
     {
+      "id": "addr:grit-strength-and-physical-therapy-mission-viejo",
+      "name": "GRIT Strength and Physical Therapy",
+      "category": "Health",
+      "offer": "10% off all services for military and first responders",
+      "source": "https://www.gritstrengthandpt.com/services-1",
+      "quote": "$570.00 Military and first responders get a 10% discount on all services Purchase of a",
+      "checked": "2026-12-26",
+      "lat": 33.54459,
+      "lon": -117.67276,
+      "label": "28892 Marguerite Pkwy, Mission Viejo, CA"
+    },
+    {
       "id": "addr:deangelos-jewelry-modesto",
       "name": "DeAngelos Jewelry",
       "category": "Jewelry and Watches",
@@ -2100,6 +2400,30 @@
       "lat": 37.70001,
       "lon": -121.06659,
       "label": "3900 Pelandale Ave, Modesto, CA"
+    },
+    {
+      "id": "addr:functional-balance-and-integrative-therapies-monterey",
+      "name": "Functional Balance & Integrative Therapies",
+      "category": "Health",
+      "offer": "20% off acupuncture for veterans and active and retired military",
+      "source": "https://functionalbalance.co/compassion-program",
+      "quote": "served us! Learn more 20% off treatments for Veterans, Active and Retired Military With close ties",
+      "checked": "2026-12-26",
+      "lat": 36.58616,
+      "lon": -121.86092,
+      "label": "2100 Garden Rd, Monterey, CA"
+    },
+    {
+      "id": "addr:alcocer-acupuncture-medical-clinic-moreno-valley",
+      "name": "Alcocer Acupuncture Medical Clinic",
+      "category": "Health",
+      "offer": "10% off acupuncture for military and veterans (seniors 65+ also get 10%)",
+      "source": "https://www.alcoceracupuncture.com/discounts-and-promotions.html",
+      "quote": "Military and Veterans - 1 0% Discount",
+      "checked": "2026-12-26",
+      "lat": 33.93898,
+      "lon": -117.24605,
+      "label": "23887 Sunnymead Blvd, Moreno Valley, CA"
     },
     {
       "osm": "n6979098695",
@@ -2174,6 +2498,18 @@
       "label": "431 S Coast Highway, Oceanside, CA"
     },
     {
+      "id": "addr:parmenter-physical-therapy-oceanside",
+      "name": "Parmenter Physical Therapy",
+      "category": "Health",
+      "offer": "$20 off a 1-hour appointment and $10 off a 30-minute appointment for military",
+      "source": "https://www.parmenterphysicaltherapy.com/pricing",
+      "quote": "1-hour Appointment – $150/$130 (Military/Seniors 65 and up) 30-minute Appointment – $85/$75 (Military/Senios 65 and up)",
+      "checked": "2026-12-26",
+      "lat": 33.17486,
+      "lon": -117.36197,
+      "label": "1821 S Coast Hwy, Oceanside, CA"
+    },
+    {
       "id": "addr:the-oceanside-gym",
       "name": "The Oceanside Gym",
       "category": "Outdoors and Fitness",
@@ -2198,6 +2534,18 @@
       "label": "3126 San Luis Rey Rd, Oceanside, CA"
     },
     {
+      "id": "addr:anacapa-chiropractic-oxnard",
+      "name": "Anacapa Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military: prepay for 2 visits and get 2 more visits within 8 weeks",
+      "source": "https://anacapachiropractic.com/",
+      "quote": "For those who serve First responders and military Get 2 free visits within 8 weeks when you prepay for 2 visits.",
+      "checked": "2026-12-26",
+      "lat": 34.16903,
+      "lon": -119.23004,
+      "label": "3550 Harbor Boulevard, Oxnard, CA"
+    },
+    {
       "id": "addr:foothills-compassionate-care-thrift-stores-penn-valley",
       "name": "Foothills Compassionate Care Thrift Stores",
       "category": "Retail",
@@ -2208,6 +2556,18 @@
       "lat": 39.19725,
       "lon": -121.17753,
       "label": "17440 Penn Valley Dr, Penn Valley, CA"
+    },
+    {
+      "id": "addr:one-spine-chiropractic-and-sports-rehab-placentia",
+      "name": "One Spine Chiropractic & Sports Rehab",
+      "category": "Health",
+      "offer": "10% discount for veterans (and first responders)",
+      "source": "https://onespinechiro.com/faqs",
+      "quote": "Yes, we proudly extend a 10% discount to veterans and first responders as a token of our",
+      "checked": "2026-12-26",
+      "lat": 33.90587,
+      "lon": -117.84599,
+      "label": "1211 E Imperial Hwy, Placentia, CA"
     },
     {
       "id": "addr:pleasanton-veterinary-hospital-pleasanton",
@@ -2318,6 +2678,18 @@
       "label": "2435 Albatross Way, Sacramento, CA"
     },
     {
+      "id": "addr:r-tyler-johnson-chiropractic-san-clemente",
+      "name": "R Tyler Johnson Chiropractic",
+      "category": "Health",
+      "offer": "Active duty special: initial evaluation and x-rays for $55 and follow-up treatments for $30 for active duty military and their families",
+      "source": "https://chirosc.com/special-offers/",
+      "quote": "duty members of the military and their families. This includes the initial evaluation and xrays for $55 and follow up treatments for $30.",
+      "checked": "2026-12-26",
+      "lat": 33.43717,
+      "lon": -117.62342,
+      "label": "85 Via Pico Plaza, San Clemente, CA"
+    },
+    {
       "id": "addr:aloha-wellness-and-movement-san-diego",
       "name": "Aloha Wellness & Movement",
       "category": "Personal Care",
@@ -2364,6 +2736,18 @@
       "lat": 32.75509,
       "lon": -117.19772,
       "label": "4016 Wallace Street, San Diego, CA"
+    },
+    {
+      "id": "addr:bodyrevive-wellness-san-diego",
+      "name": "BodyRevive Wellness",
+      "category": "Health",
+      "offer": "20% off for active duty, reserve, Guard, and veterans with a military ID or DD-214",
+      "source": "https://bodyrevivewellness.com/special-offers",
+      "quote": "Ask About Specials 20% Military discount For active duty, reserve, guard",
+      "checked": "2026-12-26",
+      "lat": 32.80971,
+      "lon": -117.11923,
+      "label": "3655 Ruffin Road, San Diego, CA"
     },
     {
       "osm": "w791281427",
@@ -2424,6 +2808,18 @@
       "lat": 32.75558,
       "lon": -117.19719,
       "label": "San Diego, CA"
+    },
+    {
+      "id": "addr:complete-dental-health-san-diego",
+      "name": "Complete Dental Health",
+      "category": "Health",
+      "offer": "$1,000 off Invisalign clear aligner treatment for active-duty military members and their dependents",
+      "source": "https://completedentalhealth.net/military-special/",
+      "quote": "Military Special - Complete Dental Health Call Today! (619) 295-2202 $1,000",
+      "checked": "2026-12-26",
+      "lat": 32.74708,
+      "lon": -117.16507,
+      "label": "3808 Front St, San Diego, CA"
     },
     {
       "osm": "w381012089",
@@ -2582,6 +2978,18 @@
       "label": "7550 Miramar Road, San Diego, CA"
     },
     {
+      "id": "addr:livesmart-chiropractic-and-rehab-san-diego",
+      "name": "LiveSmart Chiropractic & Rehab",
+      "category": "Health",
+      "offer": "10% off self-pay visits for active-duty military, first responders, and their immediate families",
+      "source": "https://www.livesmartchiropractic.com/insurance-pricing",
+      "quote": "we offer a 10% self-pay discount for active-duty military, first responders, and their immediate",
+      "checked": "2026-12-26",
+      "lat": 32.89594,
+      "lon": -117.12028,
+      "label": "9474 Kearny Villa Rd, San Diego, CA"
+    },
+    {
       "id": "addr:massage-extraordinaire-san-diego",
       "name": "Massage Extraordinaire",
       "category": "Personal Care",
@@ -2606,6 +3014,18 @@
       "label": "450 A Street, San Diego, CA"
     },
     {
+      "id": "addr:mira-mesa-chiropractic-san-diego",
+      "name": "Mira Mesa Chiropractic",
+      "category": "Health",
+      "offer": "Special pricing for active duty, veterans, and immediate family (ask for the amount)",
+      "source": "https://www.miramesachiropractic.com/",
+      "quote": "Active Duty, Veterans, and Immediate Family receive special pricing.",
+      "checked": "2026-12-26",
+      "lat": 32.89124,
+      "lon": -117.19436,
+      "label": "5230 Carroll Canyon Rd, San Diego, CA"
+    },
+    {
       "osm": "n12644661701",
       "name": "Mission Valley YMCA",
       "category": "Outdoors and Fitness",
@@ -2628,6 +3048,18 @@
       "lat": 32.90474,
       "lon": -117.21639,
       "label": "4122 Sorrento Valley Boulevard, San Diego, CA"
+    },
+    {
+      "id": "addr:nuspine-chiropractic-san-diego",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/hillcrest",
+      "quote": "a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 32.74856,
+      "lon": -117.15273,
+      "label": "1262 University Ave, San Diego, CA"
     },
     {
       "osm": "n11907519773",
@@ -2664,6 +3096,42 @@
       "lat": 32.76517,
       "lon": -117.23833,
       "label": "1590 Quivira Rd, San Diego, CA"
+    },
+    {
+      "id": "addr:pacific-center-of-health-san-diego",
+      "name": "Pacific Center of Health",
+      "category": "Health",
+      "offer": "$15 off each acupuncture visit after the first ($20 off the first) and $10 off hour-long massages for military personnel",
+      "source": "https://www.pacificcenterofhealth.com/specials-discounts",
+      "quote": "Military, Senior, Student, and Child Discount Receive $20 off your first Acupuncture session.",
+      "checked": "2026-12-26",
+      "lat": 32.83887,
+      "lon": -117.13129,
+      "label": "9150 Chesapeake Drive, San Diego, CA"
+    },
+    {
+      "id": "addr:pacific-wellness-san-diego",
+      "name": "Pacific Wellness",
+      "category": "Health",
+      "offer": "15% discount for military without a VA referral and for first responders on chiropractic care with Dr. Connor",
+      "source": "https://www.pacificwellnessteam.com/chiropractic-services",
+      "quote": "Military without a referral and First Responders can receive a 15% discount with Dr.",
+      "checked": "2026-12-26",
+      "lat": 32.7992,
+      "lon": -117.25233,
+      "label": "4645 Cass Street, San Diego, CA"
+    },
+    {
+      "id": "addr:peninsula-chiropractic-group-san-diego",
+      "name": "Peninsula Chiropractic Group",
+      "category": "Health",
+      "offer": "Discounts for military (ask for the amount)",
+      "source": "https://peninsulachirogroup.com/new-patients",
+      "quote": "You pay visit by visit and Military and Students get discounts .",
+      "checked": "2026-12-26",
+      "lat": 32.74462,
+      "lon": -117.21147,
+      "label": "3065 Rosecrans Place, San Diego, CA"
     },
     {
       "osm": "n4690314280",
@@ -2798,6 +3266,18 @@
       "label": "3167 Commercial Street, San Diego, CA"
     },
     {
+      "id": "addr:stein-chiropractic-san-diego",
+      "name": "Stein Chiropractic",
+      "category": "Health",
+      "offer": "Military rate: visits for $50 each, including the first, for active duty, veterans, and their dependents",
+      "source": "https://www.steinchiropractic.com/military-veteran-chiropractor-san-diego",
+      "quote": "Rate For active duty, veterans, and dependents. $50 every visit, including the first",
+      "checked": "2026-12-26",
+      "lat": 32.83439,
+      "lon": -117.17461,
+      "label": "5450 Clairemont Mesa Blvd, San Diego, CA"
+    },
+    {
       "osm": "n4707747089",
       "name": "T. Claude and Gladys B. Ryan Family YMCA",
       "category": "Outdoors and Fitness",
@@ -2880,6 +3360,18 @@
       "lat": 32.82978,
       "lon": -117.1303,
       "label": "5105 Overland Avenue, San Diego, CA"
+    },
+    {
+      "id": "addr:upgrade-chiropractic-san-diego",
+      "name": "Upgrade Chiropractic",
+      "category": "Health",
+      "offer": "Chiropractic treatment for $55 (reg. $65) and $20 off 60 or 90-minute massages ($95 to $145 instead of $115 to $165) for military",
+      "source": "https://www.upgradechiropractic.com/military",
+      "quote": "Military Appreciation Pricing $115-$165 $95-$145 $20 SAVINGS",
+      "checked": "2026-12-26",
+      "lat": 32.75519,
+      "lon": -117.14587,
+      "label": "1835 El Cajon Blvd, San Diego, CA"
     },
     {
       "id": "addr:woodstocks-pizza-san-diego",
@@ -3086,6 +3578,18 @@
       "label": "500 S Rancho Santa Fe Rd, San Marcos, CA"
     },
     {
+      "id": "addr:vital-health-and-chiropractic-center-san-pedro",
+      "name": "Vital Health & Chiropractic Center",
+      "category": "Health",
+      "offer": "Special military rates from $50 per chiropractic visit, plus rates for acupuncture, spinal decompression, massage, and a reflexology foot bath",
+      "source": "https://vitalchiropracticcenter.com/specials",
+      "quote": "offered.) 5 - Special Military Rates & School Employee Rates! - $50 per visit for Chiropractic or $65 per",
+      "checked": "2026-12-26",
+      "lat": 33.72304,
+      "lon": -118.31312,
+      "label": "1609 West 25th Street, San Pedro, CA"
+    },
+    {
       "osm": "w394467028",
       "name": "Discovery Science Center",
       "category": "Theme Parks and Attractions",
@@ -3096,6 +3600,18 @@
       "lat": 33.7705,
       "lon": -117.86818,
       "label": "2500 Main Street, Santa Ana, CA"
+    },
+    {
+      "id": "addr:one-and-only-chiropractic-santa-ana",
+      "name": "One & Only Chiropractic",
+      "category": "Health",
+      "offer": "20% off for military personnel and first responders",
+      "source": "https://oneandonlychiro.com/new-patients/",
+      "quote": "In addition, military personnel and first responders receive a 20% discount.",
+      "checked": "2026-12-26",
+      "lat": 33.76059,
+      "lon": -117.8357,
+      "label": "1717 Old Tustin Ave, Santa Ana, CA"
     },
     {
       "id": "addr:stokes-tire-service-santa-monica",
@@ -3156,6 +3672,18 @@
       "lat": 34.2823,
       "lon": -118.69448,
       "label": "5040 Barnard Street, Simi Valley, CA"
+    },
+    {
+      "id": "addr:fired-up-chiropractic-solana-beach",
+      "name": "Fired Up Chiropractic",
+      "category": "Health",
+      "offer": "20% off for military, police, fire, EMT, and students after the first exam",
+      "source": "https://www.firedupchiropractic.com/",
+      "quote": "ART not offered at SBWC) 20% discount for Military, Police, Fire, and EMT and Students after",
+      "checked": "2026-12-26",
+      "lat": 32.99212,
+      "lon": -117.27033,
+      "label": "124 Lomas Santa Fe Dr, Solana Beach, CA"
     },
     {
       "osm": "w97576538",
@@ -3338,6 +3866,18 @@
       "label": "13714 East Quincy Avenue, Aurora, CO"
     },
     {
+      "id": "addr:element-chiropractic-boulder",
+      "name": "Element Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://elementchiroclinic.com/boulder-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 39.98458,
+      "lon": -105.22867,
+      "label": "5277 Manhattan Circle, Boulder, CO"
+    },
+    {
       "id": "addr:brighton-recreation-center-and-oasis-family-aquatic-par",
       "name": "Brighton Recreation Center and Oasis Family Aquatic Park",
       "category": "Outdoors and Fitness",
@@ -3348,6 +3888,18 @@
       "lat": 39.97892,
       "lon": -104.81803,
       "label": "500 S 4th Avenue, Brighton, CO"
+    },
+    {
+      "id": "addr:orlando-chiropractic-broomfield",
+      "name": "Orlando Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://docorlando.com/broomfield-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 39.92704,
+      "lon": -105.142,
+      "label": "413 Summit Boulevard, Broomfield, CO"
     },
     {
       "id": "addr:new-horizons-thrift-stores-canon-city",
@@ -3384,6 +3936,30 @@
       "lat": 38.86284,
       "lon": -104.75592,
       "label": "2120 N Academy Circle, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:active-chiropractic-wellness-center-colorado-springs",
+      "name": "Active Chiropractic Wellness Center",
+      "category": "Health",
+      "offer": "Discounts for military (also Medicaid and cash or check payments) (ask for the amount)",
+      "source": "https://activechirowellness.com/",
+      "quote": "To help make care more affordable, we offer Medicaid , military , and cash/check discounts.",
+      "checked": "2026-12-26",
+      "lat": 38.87031,
+      "lon": -104.75728,
+      "label": "2790 N Academy Blvd, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:arctic-acupuncture-clinic-colorado-springs",
+      "name": "Arctic Acupuncture Clinic",
+      "category": "Health",
+      "offer": "20% off the first visit for military and family, shown in a banner at the top of the clinic's website",
+      "source": "https://arcticacupuncture.com/",
+      "quote": "Military and Family first visit: 20% Off Home Online Booking Blog",
+      "checked": "2026-12-26",
+      "lat": 38.86284,
+      "lon": -104.75592,
+      "label": "2120 Academy Circle, Colorado Springs, CO"
     },
     {
       "id": "addr:backyards-and-billiards-colorado-springs",
@@ -3530,6 +4106,18 @@
       "label": "5582 Powers Center Point, Colorado Springs, CO"
     },
     {
+      "id": "addr:life-symmetry-chiropractic-colorado-springs",
+      "name": "Life Symmetry Chiropractic",
+      "category": "Health",
+      "offer": "Additional discount for military personnel, veterans, and their immediate family (ask for the amount)",
+      "source": "https://www.lifesymmetrychiropractic.com/payment-and-discounts",
+      "quote": "our thanks, we offer an additional discount for military personnel, veterans, and their immediate family. Children",
+      "checked": "2026-12-26",
+      "lat": 38.87676,
+      "lon": -104.75902,
+      "label": "3707 Parkmoor Village Dr, Colorado Springs, CO"
+    },
+    {
       "osm": "n3438299599",
       "name": "Nano 108",
       "category": "Food and Restaurants",
@@ -3614,6 +4202,18 @@
       "label": "2331 E Platte Place, Colorado Springs, CO"
     },
     {
+      "id": "addr:premier-alternative-health-center-colorado-springs",
+      "name": "Premier Alternative Health Center",
+      "category": "Health",
+      "offer": "Military discounts on chiropractic care (ask for the amount)",
+      "source": "https://premieralternativehealth.com/payment-options",
+      "quote": "We have military discounts, and payment programs available.",
+      "checked": "2026-12-26",
+      "lat": 38.86327,
+      "lon": -104.81823,
+      "label": "2121 N Weber St, Colorado Springs, CO"
+    },
+    {
       "id": "addr:springs-nails-and-spa-colorado-springs",
       "name": "Springs Nails And Spa",
       "category": "Personal Care",
@@ -3626,6 +4226,18 @@
       "label": "7636 Dublin Blvd, Colorado Springs, CO"
     },
     {
+      "id": "addr:star-dental-institute-colorado-springs",
+      "name": "Star Dental Institute",
+      "category": "Health",
+      "offer": "Dental discounts for military and veterans, with flexible payment plans (ask for the amount)",
+      "source": "https://www.dentalcoloradosprings.com/military-veteran-dentistry/",
+      "quote": "Dental Discounts for Military & Veterans – Special savings to make quality care accessible.",
+      "checked": "2026-12-26",
+      "lat": 38.77503,
+      "lon": -104.81822,
+      "label": "3695 Star Ranch Rd, Colorado Springs, CO"
+    },
+    {
       "id": "addr:stylesome-wigs-colorado-springs",
       "name": "Stylesome Wigs",
       "category": "Personal Care",
@@ -3636,6 +4248,66 @@
       "lat": 38.83957,
       "lon": -104.76747,
       "label": "3275 E Platte Ave, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:summit-chiropractic-colorado-springs",
+      "name": "Summit Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plans (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://summitchiropracticcs.com/colorado-springs-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 38.90019,
+      "lon": -104.85207,
+      "label": "4657 Centennial Boulevard, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:summit-physio-and-performance-colorado-springs",
+      "name": "Summit Physio & Performance",
+      "category": "Health",
+      "offer": "$50 off a 6-session package or $100 off a 12-session package for active duty, veterans, and direct family members",
+      "source": "https://www.summit-physio.com/pricing",
+      "quote": "$183 per session, $100 in savings Military discount: $1,050 - $175/session, $150 in",
+      "checked": "2026-12-26",
+      "lat": 38.85632,
+      "lon": -104.71253,
+      "label": "6150 Stadia Ct, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:summit-physio-and-performance-colorado-springs-469",
+      "name": "Summit Physio & Performance",
+      "category": "Health",
+      "offer": "$50 off a 6-session package or $100 off a 12-session package for active duty, veterans, and direct family members",
+      "source": "https://www.summit-physio.com/pricing",
+      "quote": "$183 per session, $100 in savings Military discount: $1,050 - $175/session, $150 in",
+      "checked": "2026-12-26",
+      "lat": 38.93026,
+      "lon": -104.81896,
+      "label": "469 Windchime Pl, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:summit-physio-and-performance-colorado-springs-1749",
+      "name": "Summit Physio & Performance",
+      "category": "Health",
+      "offer": "$50 off a 6-session package or $100 off a 12-session package for active duty, veterans, and direct family members",
+      "source": "https://www.summit-physio.com/pricing",
+      "quote": "$183 per session, $100 in savings Military discount: $1,050 - $175/session, $150 in",
+      "checked": "2026-12-26",
+      "lat": 38.80731,
+      "lon": -104.84075,
+      "label": "1749 S 8th Street, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:the-clinic-at-cimt-colorado-springs",
+      "name": "The Clinic at CIMT",
+      "category": "Health",
+      "offer": "Annual membership for $30 instead of $60 for military, with $10 off every massage and 10% off at the retail store",
+      "source": "https://clinic.cimt.edu/",
+      "quote": "Annual Rates: Individual: $60 Family: $100 (up to 4 people at the same address) Seniors: $30 (65+) Military: $30 Membership Benefits: $10 off every massage 10% discount at our retail store",
+      "checked": "2026-12-26",
+      "lat": 38.87286,
+      "lon": -104.85559,
+      "label": "1490 W Fillmore St, Colorado Springs, CO"
     },
     {
       "id": "addr:the-cupcake-doctor-colorado-springs",
@@ -3744,6 +4416,18 @@
       "lat": 38.82948,
       "lon": -104.82962,
       "label": "200 South Sierra Madre Street, Colorado Springs, CO"
+    },
+    {
+      "id": "addr:warner-injury-and-chiropractic-center-colorado-springs",
+      "name": "Warner Injury & Chiropractic Center",
+      "category": "Health",
+      "offer": "Military discount for active-duty members and their spouses and children (ask for the amount)",
+      "source": "https://warnerwellnesschiro.com/military-discount/",
+      "quote": "Military Discount in Colorado Springs, CO",
+      "checked": "2026-12-26",
+      "lat": 38.83036,
+      "lon": -104.78743,
+      "label": "155 Printers Pkwy, Colorado Springs, CO"
     },
     {
       "osm": "w34414979",
@@ -3914,6 +4598,18 @@
       "label": "Manitou Springs, CO"
     },
     {
+      "id": "addr:ouray-hot-springs-pool-ouray",
+      "name": "Ouray Hot Springs Pool",
+      "category": "Health",
+      "offer": "20% off daily admission (not passes) for active military, retired military, veterans, and dependents with a valid ID",
+      "source": "https://www.visitouray.com/ourayhotspringspool",
+      "quote": "valid year-round. Military Discount 20% discount on daily admissions (no passes) for",
+      "checked": "2026-12-26",
+      "lat": 38.03003,
+      "lon": -107.67367,
+      "label": "1220 Main Street, Ouray, CO"
+    },
+    {
       "id": "addr:pagosa-springs-humane-society-thrift-store-pagosa-sprin",
       "name": "Pagosa Springs Humane Society Thrift Store",
       "category": "Retail",
@@ -4034,6 +4730,30 @@
       "label": "6190 West 38th Ave, Wheat Ridge, CO"
     },
     {
+      "id": "addr:iselin-chiropractic-wheat-ridge",
+      "name": "Iselin Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://iselinchiropractic.com/wheat-ridge-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 39.76941,
+      "lon": -105.08469,
+      "label": "7835 West 38th Avenue, Wheat Ridge, CO"
+    },
+    {
+      "id": "addr:refuge-physiotherapy-windsor",
+      "name": "Refuge Physiotherapy",
+      "category": "Health",
+      "offer": "10% off for military and first responders",
+      "source": "https://www.refugephysiotherapy.com/services-pricing",
+      "quote": "for Massage Therapy Please note: We offer a Military and First Responder discount of 10%.",
+      "checked": "2026-12-26",
+      "lat": 40.43892,
+      "lon": -104.96857,
+      "label": "7292 Greenridge Road, Windsor, CO"
+    },
+    {
       "osm": "n13463235156",
       "name": "The Colonic Institute",
       "category": "Health",
@@ -4056,6 +4776,18 @@
       "lat": 41.47002,
       "lon": -72.9069,
       "label": "1263 South Main Street, Cheshire, CT"
+    },
+    {
+      "id": "addr:morefitct-east-haddam",
+      "name": "MoreFitCT",
+      "category": "Health",
+      "offer": "10% off for military, first responders, seniors, and students",
+      "source": "https://www.morefitct.com/bodywork/",
+      "quote": "Senior/Student/Military/First Responders discount 10% off Morefit Platinum Clients 10% off Morefit",
+      "checked": "2026-12-26",
+      "lat": 41.45242,
+      "lon": -72.45879,
+      "label": "62 Creamery Rd, East Haddam, CT"
     },
     {
       "id": "addr:barrys-cleaners-and-launderers-east-lyme",
@@ -4370,6 +5102,18 @@
       "label": "650 S Bay Rd, Dover, DE"
     },
     {
+      "id": "addr:dover-health-care-center-dover",
+      "name": "Dover Health Care Center",
+      "category": "Health",
+      "offer": "Military discount for all military members and their families (ask for the amount)",
+      "source": "https://doverhealthcarecenter.com/militarychiropractic",
+      "quote": "to service members. As a member we offer a military discount to all military",
+      "checked": "2026-12-26",
+      "lat": 39.15711,
+      "lon": -75.52949,
+      "label": "212 South Queen Street, Dover, DE"
+    },
+    {
       "id": "addr:bike-line-middletown",
       "name": "Bike Line",
       "category": "Outdoors and Fitness",
@@ -4452,6 +5196,30 @@
       "lat": 26.3496,
       "lon": -80.23025,
       "label": "11435 Palmetto Park Road, Boca Raton, FL"
+    },
+    {
+      "id": "addr:dragon-rises-college-acupuncture-clinic-bradenton",
+      "name": "Dragon Rises College Acupuncture Clinic",
+      "category": "Health",
+      "offer": "Student acupuncture clinic for $45 per visit, or for $35 for Hometown Heroes, Veterans, and Teachers",
+      "source": "https://dragonrises.edu/clinic2/",
+      "quote": "Treatments are $45 per visit, or $35 for Hometown Heroes, Veterans, and Teachers.",
+      "checked": "2026-12-26",
+      "lat": 27.48638,
+      "lon": -82.62051,
+      "label": "1416 59th St W, Bradenton, FL"
+    },
+    {
+      "id": "addr:masters-chiropractic-bradenton",
+      "name": "Masters Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://www.drmasterschiro.com/bradenton-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 27.49718,
+      "lon": -82.56329,
+      "label": "100 3rd Ave W, Bradenton, FL"
     },
     {
       "id": "addr:st-vincent-de-paul-thrift-store-bradenton",
@@ -4620,6 +5388,18 @@
       "lat": 30.38411,
       "lon": -86.36214,
       "label": "11394 US Hwy 98, Destin, FL"
+    },
+    {
+      "id": "addr:bach-chiropractic-and-acupuncture-dunedin",
+      "name": "Bach Chiropractic and Acupuncture",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://bachchirodunedin.com/dunedin-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 28.01926,
+      "lon": -82.77318,
+      "label": "1153 Main Street, Dunedin, FL"
     },
     {
       "osm": "n1727118001",
@@ -5006,6 +5786,18 @@
       "label": "1246 Beach Blvd, Jacksonville Beach, FL"
     },
     {
+      "id": "addr:samson-strength-and-performance-physical-therapy-jackso",
+      "name": "Samson Strength & Performance Physical Therapy",
+      "category": "Health",
+      "offer": "Discount for active duty military and first responders (ask for the amount)",
+      "source": "https://www.samsonphysicaltherapy.com/frequently-asked-questions",
+      "quote": "Ask about our discount for Active Duty Military and First Responders.",
+      "checked": "2026-12-26",
+      "lat": 30.28751,
+      "lon": -81.39321,
+      "label": "408 Beach Boulevard, Jacksonville Beach, FL"
+    },
+    {
       "id": "addr:seaside-shoppes-jacksonville-beach",
       "name": "Seaside Shoppes",
       "category": "Retail",
@@ -5040,6 +5832,18 @@
       "lat": 28.75885,
       "lon": -81.31863,
       "label": "187 Crystal Lake Avenue, Lake Mary, FL"
+    },
+    {
+      "id": "addr:abundant-living-chiropractic-center-lake-park",
+      "name": "Abundant Living Chiropractic Center",
+      "category": "Health",
+      "offer": "Free chiropractic care for active military, veterans, and their families through the Patriot Project",
+      "source": "https://www.abundantlivingchiropractic.com/free-chiropractic-care-for-military",
+      "quote": "FREE CHIROPRACTIC CARE FOR MILITARY",
+      "checked": "2026-12-26",
+      "lat": 26.79868,
+      "lon": -80.06667,
+      "label": "705 Park Ave, Lake Park, FL"
     },
     {
       "id": "addr:camp-frontier-lake-wales",
@@ -5342,6 +6146,18 @@
       "label": "28 Michigan Street, Orlando, FL"
     },
     {
+      "id": "addr:wheeler-chiropractic-pace",
+      "name": "Wheeler Chiropractic",
+      "category": "Health",
+      "offer": "Special discount for military members (ask for the amount)",
+      "source": "https://ifixbacks.com/pricing",
+      "quote": "Military Discount We proudly offer a special discount to thank our",
+      "checked": "2026-12-26",
+      "lat": 30.603,
+      "lon": -87.10689,
+      "label": "5211 Hwy 90, Pace, FL"
+    },
+    {
       "id": "addr:sandhill-crane-golf-club-palm-beach-gardens",
       "name": "Sandhill Crane Golf Club",
       "category": "Outdoors and Fitness",
@@ -5352,6 +6168,18 @@
       "lat": 26.82033,
       "lon": -80.22927,
       "label": "9500 Sandhill Crane Drive, Palm Beach Gardens, FL"
+    },
+    {
+      "id": "addr:collective-soul-yoga-and-wellness-studio-panama-city",
+      "name": "Collective Soul Yoga and Wellness Studio",
+      "category": "Health",
+      "offer": "10% off services and classes for military members, first responders, police officers, and nurses",
+      "source": "https://collectivesoulpc.com/massage",
+      "quote": "We're proud to offer a 10% discount on services and classes to military members, first responders, police officers",
+      "checked": "2026-12-26",
+      "lat": 30.16804,
+      "lon": -85.66018,
+      "label": "1108 Harrison Ave, Panama City, FL"
     },
     {
       "id": "addr:mlk-jr-recreation-center-panama-city",
@@ -5414,6 +6242,18 @@
       "label": "10980 Pines Boulevard, Pembroke Pines, FL"
     },
     {
+      "id": "addr:performance-chiropractic-center-pembroke-pines",
+      "name": "Performance Chiropractic Center",
+      "category": "Health",
+      "offer": "20% off all chiropractic treatments for veterans and active-duty service members",
+      "source": "https://performancechiropracticfl.com/",
+      "quote": "Chiropractic, we proudly support our veterans and active-duty service members. To show our gratitude, we offer 20%",
+      "checked": "2026-12-26",
+      "lat": 26.00849,
+      "lon": -80.27579,
+      "label": "9841 Pines Blvd, Pembroke Pines, FL"
+    },
+    {
       "id": "addr:frets-barbershop-and-salon-pensacola",
       "name": "FRETS Barbershop and Salon",
       "category": "Personal Care",
@@ -5448,6 +6288,18 @@
       "lat": 30.52516,
       "lon": -87.21067,
       "label": "8930 North Davis Highway, Pensacola, FL"
+    },
+    {
+      "id": "addr:medical-massage-pensacola-pensacola",
+      "name": "Medical Massage Pensacola",
+      "category": "Health",
+      "offer": "$10 off each hour of massage for veterans and military (sessions of 60 minutes or longer, valid ID required)",
+      "source": "https://www.medicalmassagepensacola.com/pricing",
+      "quote": "BOOK NOW Veterans and Military Discount $10 off per 1 hour of service Savings will be",
+      "checked": "2026-12-26",
+      "lat": 30.48233,
+      "lon": -87.19696,
+      "label": "2401 Executive Plaza Rd, Pensacola, FL"
     },
     {
       "id": "addr:militia-fitness-pensacola",
@@ -5508,6 +6360,18 @@
       "lat": 30.48668,
       "lon": -87.19893,
       "label": "6224 N 9th Ave, Pensacola, FL"
+    },
+    {
+      "id": "addr:nuhs-veterans-clinic-pinellas-park",
+      "name": "NUHS Veterans Clinic",
+      "category": "Health",
+      "offer": "20% off chiropractic care and other non-PTSD services for veterans and their spouses, plus free acupuncture",
+      "source": "https://www.nuhs.edu/patients/community-outreach/veterans-clinic/",
+      "quote": "A discounted rate of 20% will be offered to veterans and/or spouses for the following non-PTSD",
+      "checked": "2026-12-26",
+      "lat": 27.84274,
+      "lon": -82.72965,
+      "label": "6630 78th Avenue N, Pinellas Park, FL"
     },
     {
       "id": "addr:russells-western-wear-plant-city",
@@ -5642,6 +6506,18 @@
       "label": "5250 Ocean Boulevard, Siesta Key, FL"
     },
     {
+      "id": "addr:family-chiropractic-plus-st-petersburg",
+      "name": "Family Chiropractic Plus",
+      "category": "Health",
+      "offer": "15% off all services for first responders and active and retired military",
+      "source": "https://www.familychiroplus.com/",
+      "quote": "15% discount on all services for first responders and active and retired military.",
+      "checked": "2026-12-26",
+      "lat": 27.77091,
+      "lon": -82.68567,
+      "label": "3862 Central Ave, St Petersburg, FL"
+    },
+    {
       "id": "addr:blue-water-jewelers-st-augustine",
       "name": "Blue Water Jewelers",
       "category": "Jewelry and Watches",
@@ -5664,6 +6540,18 @@
       "lat": 27.18058,
       "lon": -80.23963,
       "label": "1982 SE Federal Hwy, Stuart, FL"
+    },
+    {
+      "id": "addr:tallahassee-community-acupuncture-tallahassee",
+      "name": "Tallahassee Community Acupuncture",
+      "category": "Health",
+      "offer": "Military veterans and their spouses pay a sliding scale for all treatments, including the first visit",
+      "source": "https://www.tallahasseecommunityacupuncture.com/",
+      "quote": "MILITARY VETERAN APPRECIATION Military Veterans (and their Spouses)",
+      "checked": "2026-12-26",
+      "lat": 30.522,
+      "lon": -84.35182,
+      "label": "4909 North Monroe Street, Tallahassee, FL"
     },
     {
       "id": "addr:collective-jiu-jitsu-and-mma-tampa",
@@ -5712,6 +6600,18 @@
       "lat": 27.94105,
       "lon": -82.48518,
       "label": "2506 W Azeele St, Tampa, FL"
+    },
+    {
+      "id": "addr:move-forward-chiropractic-tampa",
+      "name": "Move Forward Chiropractic",
+      "category": "Health",
+      "offer": "15% off the initial examination for first responders and military",
+      "source": "https://moveforwardchiropractic.com/faq",
+      "quote": "15% discount on the initial examination for all first responders and military What is the difference from Upper Cervical",
+      "checked": "2026-12-26",
+      "lat": 28.07936,
+      "lon": -82.50706,
+      "label": "14502 N Dale Mabry Hwy, Tampa, FL"
     },
     {
       "id": "addr:primata-brazilian-jiu-jitsu-tampa",
@@ -5918,6 +6818,18 @@
       "label": "149 SW Shannon Ave, West Melbourne, FL"
     },
     {
+      "id": "addr:sunshine-chiropractic-west-melbourne",
+      "name": "Sunshine Chiropractic",
+      "category": "Health",
+      "offer": "Military discounts come with the Family Plan (ask for the amount)",
+      "source": "https://mysunshinechiro.com/plans-price",
+      "quote": "One plan the whole family can share, with family-share and military discounts.",
+      "checked": "2026-12-26",
+      "lat": 28.07903,
+      "lon": -80.65602,
+      "label": "2104 W New Haven Ave, West Melbourne, FL"
+    },
+    {
       "id": "addr:fred-astaire-dance-studios-west-palm-beach",
       "name": "Fred Astaire Dance Studios",
       "category": "Outdoors and Fitness",
@@ -5952,6 +6864,18 @@
       "lat": 31.6105,
       "lon": -84.21092,
       "label": "2419 Dawson Road, Albany, GA"
+    },
+    {
+      "id": "addr:northeast-chiropractic-center-alpharetta",
+      "name": "Northeast Chiropractic Center",
+      "category": "Health",
+      "offer": "20% military and veteran discount on self-pay chiropractic care",
+      "source": "https://neccga.com/",
+      "quote": "We offer affordable self-pay pricing and a 20% military and veteran discount.",
+      "checked": "2026-12-26",
+      "lat": 33.99587,
+      "lon": -84.28237,
+      "label": "2650 Holcomb Bridge Rd, Alpharetta, GA"
     },
     {
       "osm": "n13659305781",
@@ -6038,6 +6962,18 @@
       "label": "211 Pleasant Home Rd, Augusta, GA"
     },
     {
+      "id": "addr:affordable-chiropractic-canton",
+      "name": "Affordable Chiropractic",
+      "category": "Health",
+      "offer": "Hero discount for military and first responders (ask for the amount)",
+      "source": "https://affordablechiropractic.net/special/",
+      "quote": "special offer we offer a hero discount for military and first responders In An Auto Accident?",
+      "checked": "2026-12-26",
+      "lat": 34.22284,
+      "lon": -84.50531,
+      "label": "1750 Marietta Hwy, Canton, GA"
+    },
+    {
       "osm": "w496205763",
       "name": "North Georgia Zoo & Petting Farm",
       "category": "Theme Parks and Attractions",
@@ -6122,6 +7058,18 @@
       "label": "1452 Concord Blvd, Columbus, GA"
     },
     {
+      "id": "addr:brodwyn-military-chiropractic-columbus",
+      "name": "Brodwyn Military Chiropractic",
+      "category": "Health",
+      "offer": "First visit $28 (exam, first adjustment, and a therapy add-on) and follow-up adjustments $23 for active duty, spouses and children, veterans, and retirees",
+      "source": "https://www.militarychiropractor.com/doctors-schedule/military-pricing",
+      "quote": "Military Chiropractic Prices | $23 Adjustments | Columbus, GA Military",
+      "checked": "2026-12-26",
+      "lat": 32.56572,
+      "lon": -84.93546,
+      "label": "8132 Veterans Parkway, Columbus, GA"
+    },
+    {
       "id": "addr:darbys-patrol-base-columbus",
       "name": "Darby's Patrol Base",
       "category": "Food and Restaurants",
@@ -6156,6 +7104,18 @@
       "lat": 32.47985,
       "lon": -84.99185,
       "label": "1801 1st Avenue, Columbus, GA"
+    },
+    {
+      "id": "addr:affordable-chiropractic-cumming",
+      "name": "Affordable Chiropractic",
+      "category": "Health",
+      "offer": "Hero discount for military and first responders (ask for the amount)",
+      "source": "https://affordablechiropractic.net/special/",
+      "quote": "special offer we offer a hero discount for military and first responders In An Auto Accident?",
+      "checked": "2026-12-26",
+      "lat": 34.17408,
+      "lon": -84.12722,
+      "label": "1175 Buford Hwy, Cumming, GA"
     },
     {
       "id": "addr:dallas-tire-dallas",
@@ -6264,6 +7224,18 @@
       "lat": 31.03764,
       "lon": -81.42117,
       "label": "210 South Riverview Drive, Jekyll Island, GA"
+    },
+    {
+      "id": "addr:advanced-healthcare-center-jesup",
+      "name": "Advanced Healthcare Center",
+      "category": "Health",
+      "offer": "Military adjustment price: $45 per visit with a military ID",
+      "source": "https://www.ahcforhealth.com/patient-center/online-specials",
+      "quote": "Military Adjustment $45 per visit~ Must present Military ID Ask",
+      "checked": "2026-12-26",
+      "lat": 31.60422,
+      "lon": -81.88865,
+      "label": "391 South First Street, Jesup, GA"
     },
     {
       "id": "addr:furkids-thrift-stores-johns-creek",
@@ -6638,6 +7610,18 @@
       "label": "1289 S Houston Lake Road, Warner Robins, GA"
     },
     {
+      "id": "addr:vizzini-chiropractic-clinic-warner-robins",
+      "name": "Vizzini Chiropractic Clinic",
+      "category": "Health",
+      "offer": "Military discount for active duty, retired military, veterans, and their immediate family (ask for the amount)",
+      "source": "https://www.warnerrobinschiropractor.com/military-discount",
+      "quote": "Military Discount in Warner Robins",
+      "checked": "2026-12-26",
+      "lat": 32.61817,
+      "lon": -83.62425,
+      "label": "1437 Watson Blvd, Warner Robins, GA"
+    },
+    {
       "id": "addr:lotts-furniture-waycross",
       "name": "Lott's Furniture",
       "category": "Home",
@@ -6674,6 +7658,18 @@
       "label": "7050 Northeast 14th Street, Ankeny, IA"
     },
     {
+      "id": "addr:hanson-chiropractic-cedar-falls",
+      "name": "Hanson Chiropractic",
+      "category": "Health",
+      "offer": "20% off adjustments on treatment plans for military service members (also students)",
+      "source": "https://hansonchiropracticcf.com/",
+      "quote": "Get 20% Military and Student Discount on Treatment Plans!",
+      "checked": "2026-12-26",
+      "lat": 42.51584,
+      "lon": -92.44694,
+      "label": "204 W Seerley Blvd, Cedar Falls, IA"
+    },
+    {
       "osm": "n9607534176",
       "name": "Al's Full Service",
       "category": "Auto",
@@ -6696,6 +7692,18 @@
       "lat": 42.03528,
       "lon": -91.65324,
       "label": "1150 Blairs Ferry Road NE, Cedar Rapids, IA"
+    },
+    {
+      "id": "addr:champion-chiropractic-and-spinal-injury-clive",
+      "name": "Champion Chiropractic & Spinal Injury",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://championfamilychiro.com/clive-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 41.61483,
+      "lon": -93.77283,
+      "label": "11050 Hickman Rd, Clive, IA"
     },
     {
       "id": "addr:soothe-massage-therapy-clive",
@@ -6732,6 +7740,54 @@
       "lat": 41.67706,
       "lon": -93.77771,
       "label": "1400 SE Gateway Dr, Grimes, IA"
+    },
+    {
+      "id": "addr:discover-chiropractic-johnston",
+      "name": "Discover Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://discoverchiropracticdsm.com/johnston-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 41.6548,
+      "lon": -93.74219,
+      "label": "8851 Northpark Drive, Johnston, IA"
+    },
+    {
+      "id": "addr:kneip-chiropractic-le-mars",
+      "name": "Kneip Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://meylorchiropractic.com/le-mars-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 42.79297,
+      "lon": -96.17245,
+      "label": "400 Plymouth Street West, Le Mars, IA"
+    },
+    {
+      "id": "addr:derocher-chiropractic-norwalk",
+      "name": "DeRocher Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://norwalkchiro.com/norwalk-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 41.47997,
+      "lon": -93.67787,
+      "label": "1128 Sunset Drive, Norwalk, IA"
+    },
+    {
+      "id": "addr:oskaloosa-chiropractic-clinic-oskaloosa",
+      "name": "Oskaloosa Chiropractic Clinic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://oskychiro.com/oskaloosa-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 41.29637,
+      "lon": -92.6569,
+      "label": "211 North J Street, Oskaloosa, IA"
     },
     {
       "id": "addr:animal-care-clinic-west-and-metro-cat-hospital-west-des",
@@ -6806,6 +7862,18 @@
       "label": "200 N 6th St, Boise, ID"
     },
     {
+      "id": "addr:upright-chiropractic-boise",
+      "name": "Upright Chiropractic",
+      "category": "Health",
+      "offer": "Military and first responder discount: $10 off all regular adult pricing",
+      "source": "https://www.uprightchiro.com/care-menu",
+      "quote": "Rate $29 Military and First Responder Discount $10 Off all regular adult pricing Wellness Care",
+      "checked": "2026-12-26",
+      "lat": 43.6195,
+      "lon": -116.31687,
+      "label": "10804 W Fairview Ave, Boise, ID"
+    },
+    {
       "id": "addr:elements-massage-eagle-eagle",
       "name": "Elements Massage Eagle",
       "category": "Personal Care",
@@ -6878,6 +7946,18 @@
       "label": "1505 S Eagle Rd, Meridian, ID"
     },
     {
+      "id": "addr:empowered-chiropractic-and-fitness-meridian",
+      "name": "Empowered Chiropractic & Fitness",
+      "category": "Health",
+      "offer": "25% off all services for veterans (also students and teachers) with a valid ID",
+      "source": "https://www.empoweredchiropracticandfitness.com/pages/chiropractic-adjustments",
+      "quote": "teachers, and veterans receive 25% off Chiropractic Adjustments Gentle",
+      "checked": "2026-12-26",
+      "lat": 43.61558,
+      "lon": -116.39149,
+      "label": "1326 N Main St, Meridian, ID"
+    },
+    {
       "osm": "w1383899840",
       "name": "Empyre Fitness",
       "category": "Outdoors and Fitness",
@@ -6938,6 +8018,18 @@
       "label": "144 Wilson Avenue, Pocatello, ID"
     },
     {
+      "id": "addr:salt-and-light-chiropractic-post-falls",
+      "name": "Salt and Light Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://slcidaho.com/post-falls-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 47.71475,
+      "lon": -116.89425,
+      "label": "724 State Hwy 41, Post Falls, ID"
+    },
+    {
       "id": "addr:chicago-swim-school-arlington-heights",
       "name": "Chicago Swim School",
       "category": "Outdoors and Fitness",
@@ -6972,6 +8064,18 @@
       "lat": 41.7542,
       "lon": -87.91204,
       "label": "775 Village Center Drive, Burr Ridge, IL"
+    },
+    {
+      "id": "addr:chicago-college-of-oriental-medicine-acupuncture-clinic",
+      "name": "Chicago College of Oriental Medicine Acupuncture Clinic",
+      "category": "Health",
+      "offer": "Reduced rates for veterans and active-duty military (also adults 60+ and college students) at the acupuncture clinic (ask for the amount)",
+      "source": "https://millenniumacupuncture.com/pricing/",
+      "quote": "reduced rates to: Adults aged 60 and above Veterans and active-duty military personnel College students with a valid student ID",
+      "checked": "2026-12-26",
+      "lat": 41.88537,
+      "lon": -87.62457,
+      "label": "180 N Michigan Ave, Chicago, IL"
     },
     {
       "osm": "n8936283290",
@@ -7034,6 +8138,18 @@
       "label": "2338 West Fullerton Avenue, Chicago, IL"
     },
     {
+      "id": "addr:pacific-college-acupuncture-clinic-chicago",
+      "name": "Pacific College Acupuncture Clinic",
+      "category": "Health",
+      "offer": "Discounted acupuncture rates for military personnel and veterans at the school clinic (ask for the amount)",
+      "source": "https://www.pacificcollege.edu/patients/chicago",
+      "quote": "Discounts: We offer discounts for seniors (over 60 years of age), students with a valid/current ID, military personnel, and veterans, for acupuncture treatments or herbal consults done by interns or licensed supervisors.",
+      "checked": "2026-12-26",
+      "lat": 41.88071,
+      "lon": -87.63428,
+      "label": "230 W Monroe St, Chicago, IL"
+    },
+    {
       "osm": "n11965807046",
       "name": "PanIQ Escape Room",
       "category": "Entertainment",
@@ -7056,6 +8172,18 @@
       "lat": 41.80013,
       "lon": -87.58803,
       "label": "5221 S Harper Ct, Chicago, IL"
+    },
+    {
+      "id": "addr:pure-chiropractic-downers-grove",
+      "name": "Pure Chiropractic",
+      "category": "Health",
+      "offer": "Discounted care for veterans, active military, first responders, and clergy (ask for the amount)",
+      "source": "https://www.getpurechiro.com/",
+      "quote": "YOUR SEVICE We Proudly Discount Care for Veterans, Active Military, First Responders, and Clergy. CONNECT",
+      "checked": "2026-12-26",
+      "lat": 41.75099,
+      "lon": -88.02382,
+      "label": "1546 75th St, Downers Grove, IL"
     },
     {
       "osm": "w291609696",
@@ -7118,6 +8246,18 @@
       "label": "900 Tri State Pkwy, Gurnee, IL"
     },
     {
+      "id": "addr:therapy-plus-health-solutions-hoffman-estates",
+      "name": "Therapy Plus Health Solutions",
+      "category": "Health",
+      "offer": "Free chiropractic care (Patriot Project) for qualified active-duty military and immediate family, veterans with a service-related disability, and Gold Star dependents",
+      "source": "https://www.therapyplushs.com/new-patient",
+      "quote": "Active Military & Veterans We are grateful for the service and sacrifices our active military and veteran personnel have done.",
+      "checked": "2026-12-26",
+      "lat": 42.05494,
+      "lon": -88.12818,
+      "label": "2200 W Higgins Rd, Hoffman Estates, IL"
+    },
+    {
       "id": "addr:snap-fitness-island-lake-island-lake",
       "name": "Snap Fitness Island Lake",
       "category": "Outdoors and Fitness",
@@ -7166,6 +8306,18 @@
       "label": "400 North Milwaukee Avenue, Libertyville, IL"
     },
     {
+      "id": "addr:nuhs-veterans-clinic-lombard",
+      "name": "NUHS Veterans Clinic",
+      "category": "Health",
+      "offer": "20% off chiropractic care and other non-PTSD services for veterans and their spouses, plus free acupuncture",
+      "source": "https://www.nuhs.edu/patients/community-outreach/veterans-clinic/",
+      "quote": "A discounted rate of 20% will be offered to veterans and/or spouses for the following non-PTSD",
+      "checked": "2026-12-26",
+      "lat": 41.86021,
+      "lon": -88.01447,
+      "label": "200 E Roosevelt Rd, Lombard, IL"
+    },
+    {
       "id": "addr:chicago-swim-school-mokena",
       "name": "Chicago Swim School",
       "category": "Outdoors and Fitness",
@@ -7188,6 +8340,18 @@
       "lat": 41.71029,
       "lon": -88.15428,
       "label": "516 Knoch Knolls Road, Naperville, IL"
+    },
+    {
+      "id": "addr:the-eye-world-naperville",
+      "name": "The Eye World",
+      "category": "Health",
+      "offer": "10% off your entire purchase, including designer eyeglasses, every day for retired, active and non-active military, veterans, and dependents",
+      "source": "https://www.theeyeworld.com/military-discount",
+      "quote": "military 10% off is toward your entire purchase, including our designer eyeglasses",
+      "checked": "2026-12-26",
+      "lat": 41.75527,
+      "lon": -88.14269,
+      "label": "152 W Gartner Rd, Naperville, IL"
     },
     {
       "osm": "n13892429201",
@@ -7286,6 +8450,18 @@
       "label": "139 W Belvidere Rd, Round Lake, IL"
     },
     {
+      "id": "addr:heal-within-chiropractic-schaumburg",
+      "name": "Heal Within Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://healwithinchiro.com/schaumburg-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 42.04582,
+      "lon": -88.05998,
+      "label": "923 N Plum Grove Rd, Schaumburg, IL"
+    },
+    {
       "id": "addr:trusted-cremations-schaumburg",
       "name": "Trusted Cremations",
       "category": "Child Care and Family",
@@ -7296,6 +8472,18 @@
       "lat": 42.06196,
       "lon": -88.03454,
       "label": "1821 Walden Office Square, Schaumburg, IL"
+    },
+    {
+      "id": "addr:therapy-plus-health-solutions-skokie",
+      "name": "Therapy Plus Health Solutions",
+      "category": "Health",
+      "offer": "Free chiropractic care (Patriot Project) for qualified active-duty military and immediate family, veterans with a service-related disability, and Gold Star dependents",
+      "source": "https://www.therapyplushs.com/new-patient",
+      "quote": "Active Military & Veterans We are grateful for the service and sacrifices our active military and veteran personnel have done.",
+      "checked": "2026-12-26",
+      "lat": 42.05713,
+      "lon": -87.74674,
+      "label": "9711 Skokie Blvd, Skokie, IL"
     },
     {
       "osm": "n8279191945",
@@ -7610,6 +8798,18 @@
       "label": "153 East Jefferson Street, Franklin, IN"
     },
     {
+      "id": "addr:penrose-physical-therapy-granger",
+      "name": "Penrose Physical Therapy",
+      "category": "Health",
+      "offer": "50% off all services for active duty, veterans, police, and firefighters",
+      "source": "https://www.penrosetherapy.com/rates",
+      "quote": "Military /Veteran's and Police/Fire Fighter Discount We appreciate your service to our country and community, you always receive 50% off all services.",
+      "checked": "2026-12-26",
+      "lat": 41.72296,
+      "lon": -86.17803,
+      "label": "6910 N Main St, Granger, IN"
+    },
+    {
       "id": "addr:greenwood-christian-martial-arts-greenwood",
       "name": "Greenwood Christian Martial Arts",
       "category": "Outdoors and Fitness",
@@ -7718,6 +8918,18 @@
       "label": "116 N Dixon Rd, Kokomo, IN"
     },
     {
+      "id": "addr:balanced-chiropractic-logansport",
+      "name": "Balanced Chiropractic",
+      "category": "Health",
+      "offer": "$5 off established visits for veterans and active military (Community Heroes discount, also for teachers and first responders)",
+      "source": "https://balancedchiros.com/pricing/",
+      "quote": "visit . Community Heroes: $5 off Established visits (veterans, active",
+      "checked": "2026-12-26",
+      "lat": 40.75847,
+      "lon": -86.32847,
+      "label": "4000 E Market St, Logansport, IN"
+    },
+    {
       "id": "addr:naturally-wood-furniture-and-mattress-michigan-city",
       "name": "Naturally Wood Furniture & Mattress",
       "category": "Home",
@@ -7728,6 +8940,18 @@
       "lat": 41.68753,
       "lon": -86.8744,
       "label": "1106 US Hwy 20, Michigan City, IN"
+    },
+    {
+      "id": "addr:stonewater-acupuncture-and-chiropractic-new-albany",
+      "name": "StoneWater Acupuncture & Chiropractic",
+      "category": "Health",
+      "offer": "15% off non-service-connected care for veterans and active members; at least one no-charge visit a week for active duty, wounded warriors, and service-connected injuries",
+      "source": "https://www.stonewateracdc.com/the-patriot-project",
+      "quote": "We will extend a Veterans/Active Members Discount of 15% to all Care Provided Not relating to a",
+      "checked": "2026-12-26",
+      "lat": 38.28391,
+      "lon": -85.8215,
+      "label": "152 East Main Street, New Albany, IN"
     },
     {
       "id": "addr:hearts-open-hands-on-therapeutic-massage-sheridan",
@@ -7850,6 +9074,18 @@
       "label": "910 Commons Place, Manhattan, KS"
     },
     {
+      "id": "addr:nuspine-chiropractic-overland-park",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/overland-park",
+      "quote": "a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 38.8838,
+      "lon": -94.68711,
+      "label": "8748 West 135th Street, Overland Park, KS"
+    },
+    {
       "osm": "w397921647",
       "name": "FioRito Ristorante",
       "category": "Food and Restaurants",
@@ -7872,6 +9108,18 @@
       "lat": 37.64691,
       "lon": -97.2444,
       "label": "2560 S Rock Rd, Wichita, KS"
+    },
+    {
+      "id": "addr:wheeler-chiropractic-wichita",
+      "name": "Wheeler Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://wheelerchiropractic.com/wichita-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 37.70846,
+      "lon": -97.19706,
+      "label": "12011 E 13th St N, Wichita, KS"
     },
     {
       "osm": "n10908637158",
@@ -8186,6 +9434,18 @@
       "label": "451 Main Street, Greenfield, MA"
     },
     {
+      "id": "addr:harmony-integrative-bodywork-haverhill",
+      "name": "Harmony Integrative Bodywork",
+      "category": "Health",
+      "offer": "5% off for military and veterans, first responders, teachers, and frontline healthcare providers",
+      "source": "https://harmonyintegrativebodywork.com/services-pricing/",
+      "quote": "service, I also offer a 5% discount for military/veterans, first responders, teachers, and",
+      "checked": "2026-12-26",
+      "lat": 42.77467,
+      "lon": -71.07803,
+      "label": "76 Merrimack St, Haverhill, MA"
+    },
+    {
       "id": "addr:lpy-yoga-and-barre-lexington",
       "name": "LPY Yoga & Barre",
       "category": "Outdoors and Fitness",
@@ -8366,6 +9626,18 @@
       "label": "801 Chase Street, Annapolis, MD"
     },
     {
+      "id": "addr:one-physical-therapy-and-fitness-annapolis",
+      "name": "One. Physical Therapy & Fitness",
+      "category": "Health",
+      "offer": "$15 off a massage or acupuncture visit for veterans and military",
+      "source": "https://oneptfw.com/pricing/",
+      "quote": "90 minutes $165 Veterans/Military • $15 off massage or acupuncture • Must mention at",
+      "checked": "2026-12-26",
+      "lat": 38.94379,
+      "lon": -76.48162,
+      "label": "914 Bay Ridge Road, Annapolis, MD"
+    },
+    {
       "id": "addr:smyth-jewelers-annapolis",
       "name": "Smyth Jewelers",
       "category": "Jewelry and Watches",
@@ -8472,6 +9744,18 @@
       "lat": 38.97797,
       "lon": -77.09128,
       "label": "6828 Wisconsin Avenue, Bethesda, MD"
+    },
+    {
+      "id": "addr:demaio-family-chiropractic-and-physical-therapy-bowie",
+      "name": "DeMaio Family Chiropractic & Physical Therapy",
+      "category": "Health",
+      "offer": "30% off chiropractic care and treatment bundles for military, protective services (USSS, DSS), and first responders, and the discount applies to military spouses",
+      "source": "https://demaiochiro.com/appointments/",
+      "quote": "30% Discount on Chiropractic Care 30% Discount on Treatment Bundles Discount applies to Military Spouse",
+      "checked": "2026-12-26",
+      "lat": 38.96374,
+      "lon": -76.71062,
+      "label": "17000 Science Drive, Bowie, MD"
     },
     {
       "id": "addr:chicken-basket-burtonsville",
@@ -8678,6 +9962,18 @@
       "label": "9811 Washingtonian Blvd, Gaithersburg, MD"
     },
     {
+      "id": "addr:demaio-family-chiropractic-and-physical-therapy-gambril",
+      "name": "DeMaio Family Chiropractic & Physical Therapy",
+      "category": "Health",
+      "offer": "30% off chiropractic care and treatment bundles for military, protective services (USSS, DSS), and first responders, and the discount applies to military spouses",
+      "source": "https://demaiochiro.com/appointments/",
+      "quote": "30% Discount on Chiropractic Care 30% Discount on Treatment Bundles Discount applies to Military Spouse",
+      "checked": "2026-12-26",
+      "lat": 39.03415,
+      "lon": -76.68233,
+      "label": "2391 Brandermill Blvd, Gambrills, MD"
+    },
+    {
       "osm": "n13300394498",
       "name": "Grease Police Auto Detailing",
       "category": "Auto",
@@ -8796,6 +10092,18 @@
       "lat": 39.37425,
       "lon": -76.54295,
       "label": "7800 Harford Road, Parkville, MD"
+    },
+    {
+      "id": "addr:collins-chiropractic-center-prince-frederick",
+      "name": "Collins Chiropractic Center",
+      "category": "Health",
+      "offer": "Special time-of-service fees for military and their families",
+      "source": "https://www.collinschiropractic.org/military-and-vets/",
+      "quote": "Chiropractic New Patients Our Fees Discount Care Program Military And Vets Contact Us Collins Chiropractic Center Helps",
+      "checked": "2026-12-26",
+      "lat": 38.55346,
+      "lon": -76.59234,
+      "label": "301 Steeple Chase Dr, Prince Frederick, MD"
     },
     {
       "id": "addr:bender-jcc-of-greater-washington-rockville",
@@ -9074,6 +10382,18 @@
       "label": "1157 South Otsego Avenue, Gaylord, MI"
     },
     {
+      "id": "addr:aamodt-chiropractic-clinic-grand-rapids",
+      "name": "Aamodt Chiropractic Clinic",
+      "category": "Health",
+      "offer": "Care at no cost for active duty military, National Guard members and reservists on active orders, and families while the service member is deployed",
+      "source": "https://www.aamodtchiro.com/specials/",
+      "quote": "special pricing.) #2 We love and support the military! Active duty military, national guard and their direct",
+      "checked": "2026-12-26",
+      "lat": 42.88375,
+      "lon": -85.62159,
+      "label": "1805 44th St SE, Grand Rapids, MI"
+    },
+    {
       "id": "addr:habitat-for-humanity-of-kent-county-restore-grand-rapid",
       "name": "Habitat for Humanity of Kent County ReStore",
       "category": "Home",
@@ -9206,6 +10526,18 @@
       "label": "31390 Plymouth Road, Livonia, MI"
     },
     {
+      "id": "addr:north-coast-spine-and-sport-marquette",
+      "name": "North Coast Spine & Sport",
+      "category": "Health",
+      "offer": "Free initial exam and treatment (otherwise $90) and follow-ups reduced to $120 for 60 minutes or $60 for 30 minutes for active military and veterans",
+      "source": "https://www.northcoastspineandsport.com/pricing",
+      "quote": "Reduced to $120 for 60-minutes and $60 for 30-minute appointments for active military and veterans.",
+      "checked": "2026-12-26",
+      "lat": 46.54147,
+      "lon": -87.39329,
+      "label": "307 S Front St, Marquette, MI"
+    },
+    {
       "id": "addr:st-vincent-de-paul-detroit-thrift-stores-marysville",
       "name": "St. Vincent de Paul Detroit Thrift Stores",
       "category": "Retail",
@@ -9242,6 +10574,18 @@
       "label": "37 N Main Street, Mt. Clemens, MI"
     },
     {
+      "id": "addr:devoted-dental-group-new-baltimore",
+      "name": "Devoted Dental Group",
+      "category": "Health",
+      "offer": "50% off all dental care for active duty service members, veterans, and their families",
+      "source": "https://devoteddentalgroup.com/military-dentist",
+      "quote": "Military Dentist: 50% Off Dental Care",
+      "checked": "2026-12-26",
+      "lat": 42.67563,
+      "lon": -82.77227,
+      "label": "33497 23 Mile Rd, New Baltimore, MI"
+    },
+    {
       "id": "addr:bittersweet-resort-otsego",
       "name": "Bittersweet Resort",
       "category": "Outdoors and Fitness",
@@ -9252,6 +10596,18 @@
       "lat": 42.46444,
       "lon": -85.75069,
       "label": "600 River Road, Otsego, MI"
+    },
+    {
+      "id": "addr:reach-rehab-chiropractic-plymouth",
+      "name": "REACH Rehab + Chiropractic",
+      "category": "Health",
+      "offer": "A veterans discount, with Community OutREACH pricing for veterans, first responders, and their families (ask for the amount)",
+      "source": "https://reachchiro.com/community-outreach/",
+      "quote": "Through our Community OutREACH program, we can proudly offer a veterans discount and a discount for low-income families.",
+      "checked": "2026-12-26",
+      "lat": 42.364,
+      "lon": -83.46972,
+      "label": "915 S Main St, Plymouth, MI"
     },
     {
       "id": "addr:modern-mens-grooming-rochester-hills",
@@ -9350,6 +10706,18 @@
       "label": "5395 Dixie Highway, Waterford, MI"
     },
     {
+      "id": "addr:stillpoint-acupuncture-and-healing-arts-west-bloomfield",
+      "name": "Stillpoint Acupuncture & Healing Arts",
+      "category": "Health",
+      "offer": "10% off treatments for active duty service members, veterans, and first responders (code HEROESUSA)",
+      "source": "https://www.acupuncturestillpoint.com/warrior/support",
+      "quote": "Access Options Automatic 10% Discount Veterans, active duty service members, and first",
+      "checked": "2026-12-26",
+      "lat": 42.53259,
+      "lon": -83.36019,
+      "label": "7115 Orchard Lake Rd, West Bloomfield, MI"
+    },
+    {
       "id": "addr:motown-thrift-westland",
       "name": "Motown Thrift",
       "category": "Retail",
@@ -9372,6 +10740,18 @@
       "lat": 44.77177,
       "lon": -85.50126,
       "label": "5872 US-31 North, Williamsburg, MI"
+    },
+    {
+      "id": "addr:wyandotte-chiropractic-clinic-wyandotte",
+      "name": "Wyandotte Chiropractic Clinic",
+      "category": "Health",
+      "offer": "Two free chiropractic treatments per month for active military and veterans",
+      "source": "https://www.wyandottechiro.com/promotions",
+      "quote": "& VETERANS Two free chiropractic treatments per month for any active",
+      "checked": "2026-12-26",
+      "lat": 42.20602,
+      "lon": -83.18021,
+      "label": "2709 Fort St, Wyandotte, MI"
     },
     {
       "osm": "n12996336328",
@@ -9446,6 +10826,18 @@
       "label": "503 American Blvd W, Bloomington, MN"
     },
     {
+      "id": "addr:live-well-chiropractic-brainerd",
+      "name": "Live Well Chiropractic",
+      "category": "Health",
+      "offer": "50% off all services for veterans and their immediate family, plus six months of free care for active military, through the Military Care Program",
+      "source": "https://www.livewellmn.com/veterans/",
+      "quote": "This program provides 50% off all services in our office for any veteran and their immediate family.",
+      "checked": "2026-12-26",
+      "lat": 46.35492,
+      "lon": -94.21317,
+      "label": "318 W Laurel St, Brainerd, MN"
+    },
+    {
       "id": "addr:pilgrim-dry-cleaners-brooklyn-park",
       "name": "Pilgrim Dry Cleaners",
       "category": "Home",
@@ -9456,6 +10848,18 @@
       "lat": 45.10882,
       "lon": -93.32143,
       "label": "3217 85th Ave N, Brooklyn Park, MN"
+    },
+    {
+      "id": "addr:ayen-chiropractic-byron",
+      "name": "Ayen Chiropractic",
+      "category": "Health",
+      "offer": "20% off adjustments for active military personnel or veterans with a valid military ID",
+      "source": "https://www.ayenchiropractic.com/byron-rochester-promotional-offers",
+      "quote": "our country by offering 20% OFF adjustments. (Just present valid Military ID) Mention this offer when you schedule",
+      "checked": "2026-12-26",
+      "lat": 44.03197,
+      "lon": -92.62617,
+      "label": "1067 4th St NE, Byron, MN"
     },
     {
       "osm": "n6796203877",
@@ -9626,6 +11030,18 @@
       "label": "1829 West Lincoln Avenue, Olivia, MN"
     },
     {
+      "id": "addr:wellfit-chiropractic-owatonna",
+      "name": "WellFit Chiropractic",
+      "category": "Health",
+      "offer": "Free chiropractic care for active duty, Guard, reserve, and veterans (and Gold Star spouses and dependents) through the Patriot Project",
+      "source": "https://www.wellfitmn.com/patriot-project.html",
+      "quote": "free chiropractic care for members of the Active Duty, National Guard, Reserve,...",
+      "checked": "2026-12-26",
+      "lat": 44.08433,
+      "lon": -93.24289,
+      "label": "685 Bridge St W, Owatonna, MN"
+    },
+    {
       "osm": "w1221207719",
       "name": "ProService Automotive",
       "category": "Auto",
@@ -9696,6 +11112,18 @@
       "lat": 44.93981,
       "lon": -93.12859,
       "label": "678 Grand Avenue, Saint Paul, MN"
+    },
+    {
+      "id": "addr:healing-within-acupuncture-and-wellness-studio-stillwat",
+      "name": "Healing Within Acupuncture & Wellness Studio",
+      "category": "Health",
+      "offer": "Community acupuncture and movement classes for $10 for active military, veterans, and first responders with financial need",
+      "source": "https://www.healingwithinacupuncture.com/donation-based-payment/",
+      "quote": "Active military, veterans, and first responders with financial need can receive community acupuncture and take movement classes for $10.",
+      "checked": "2026-12-26",
+      "lat": 45.04806,
+      "lon": -92.80766,
+      "label": "904 S 4th St, Stillwater, MN"
     },
     {
       "id": "addr:wild-mountain-taylors-falls",
@@ -9806,6 +11234,30 @@
       "label": "1715 Wood Street, Fulton, MO"
     },
     {
+      "id": "addr:fine-alignment-chiropractic-and-wellness-kansas-city",
+      "name": "Fine Alignment Chiropractic & Wellness",
+      "category": "Health",
+      "offer": "20% off treatment and a $120 new patient visit for veterans without VA benefits, plus nurses, EMTs, firefighters, and other health and community workers",
+      "source": "https://www.finealignment.com/general-7",
+      "quote": "20% Off Birthworkers (midwives, doulas, lactation consultants, etc) Nurses/EMTs/Firefighters Public Health Workers Community Workers Veterans (W/o VA Benefits) Must Show ID and proof of",
+      "checked": "2026-12-26",
+      "lat": 39.09281,
+      "lon": -94.58236,
+      "label": "1735 Walnut St, Kansas City, MO"
+    },
+    {
+      "id": "addr:heiser-chiropractic-and-acupuncture-kansas-city",
+      "name": "Heiser Chiropractic and Acupuncture",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://heiserchiropractic.com/kansas-city-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 39.25864,
+      "lon": -94.65257,
+      "label": "9020 Northwest Skyview Avenue, Kansas City, MO"
+    },
+    {
       "id": "addr:pantheon-moving-kansas-city",
       "name": "Pantheon Moving",
       "category": "Moving and Storage",
@@ -9900,6 +11352,18 @@
       "lat": 38.70355,
       "lon": -93.26515,
       "label": "1020 Thompson Blvd, Sedalia, MO"
+    },
+    {
+      "id": "addr:rivertowne-family-chiropractic-st-charles",
+      "name": "RiverTowne Family Chiropractic",
+      "category": "Health",
+      "offer": "25% off care plans for first responders and military, veterans included",
+      "source": "https://www.rivertownechiro.com/new-patients/",
+      "quote": "we offer a 25% discount on our care plans for first responders, military (including veterans) and full-time college",
+      "checked": "2026-12-26",
+      "lat": 38.77098,
+      "lon": -90.49282,
+      "label": "1362 S 5th St, St Charles, MO"
     },
     {
       "id": "addr:blind-ambition-st-peters",
@@ -10094,6 +11558,18 @@
       "label": "3112 King Ave W, Billings, MT"
     },
     {
+      "id": "addr:hive-community-wellness-bozeman",
+      "name": "Hive Community Wellness",
+      "category": "Health",
+      "offer": "Community discount of $45 per acupuncture treatment for veterans, Medicare and Medicaid recipients, and students (current ID required)",
+      "source": "https://www.hivecommunitywellness.com/pricing",
+      "quote": "Community discount: $45 treatments for veterans, Medicare and Medicaid recipients, and students (current ID required).",
+      "checked": "2026-12-26",
+      "lat": 45.67535,
+      "lon": -111.06128,
+      "label": "1811 W Koch St, Bozeman, MT"
+    },
+    {
       "id": "addr:lisacs-tire-butte",
       "name": "Lisac's Tire",
       "category": "Auto",
@@ -10118,6 +11594,18 @@
       "label": "300 Country Club Boulevard, Great Falls, MT"
     },
     {
+      "id": "addr:good-medicine-missoula",
+      "name": "Good Medicine",
+      "category": "Health",
+      "offer": "Acupuncture for $40 per treatment for veterans (also Medicare/Medicaid recipients and current students)",
+      "source": "https://www.goodmedicinemt.com/sliding-scalea-acupuncture",
+      "quote": "also proud to offer a $40 treatment rate for Veterans, Medicare/Medicaid recipients, and current",
+      "checked": "2026-12-26",
+      "lat": 46.87408,
+      "lon": -113.99645,
+      "label": "308 W Pine St, Missoula, MT"
+    },
+    {
       "osm": "n14042090020",
       "name": "Apex Bike Shop",
       "category": "Outdoors and Fitness",
@@ -10128,6 +11616,18 @@
       "lat": 35.72887,
       "lon": -78.83644,
       "label": "924 Center Street, Apex, NC"
+    },
+    {
+      "id": "addr:equilibrium-health-acupuncture-arden",
+      "name": "Equilibrium Health Acupuncture",
+      "category": "Health",
+      "offer": "25% off in-office acupuncture treatments for veterans and active and retired military (ID required)",
+      "source": "https://www.equilibriumhealthavl.com/outreach.html",
+      "quote": "25% off treatments for Veterans, Active and Retired Military Having family and friends in",
+      "checked": "2026-12-26",
+      "lat": 35.48112,
+      "lon": -82.52471,
+      "label": "2159 Hendersonville Rd, Arden, NC"
     },
     {
       "id": "addr:christians-united-outreach-center-thrift-store-asheboro",
@@ -10236,6 +11736,30 @@
       "lat": 35.09789,
       "lon": -80.77819,
       "label": "8042 Providence Rd, Charlotte, NC"
+    },
+    {
+      "id": "addr:nova-chiropractic-charlotte",
+      "name": "Nova Chiropractic",
+      "category": "Health",
+      "offer": "10% off the monthly plans and packages for military",
+      "source": "https://www.novachiropractic.org/services",
+      "quote": "advice of doctor Military and senior discount 10% Single Visits One visit only $45 Additional",
+      "checked": "2026-12-26",
+      "lat": 35.30097,
+      "lon": -80.75489,
+      "label": "201 McCullough Dr, Charlotte, NC"
+    },
+    {
+      "id": "addr:nova-chiropractic-charlotte-3535",
+      "name": "Nova Chiropractic",
+      "category": "Health",
+      "offer": "10% off the monthly plans and packages for military",
+      "source": "https://www.novachiropractic.org/services",
+      "quote": "advice of doctor Military and senior discount 10% Single Visits One visit only $45 Additional",
+      "checked": "2026-12-26",
+      "lat": 35.19006,
+      "lon": -80.81075,
+      "label": "3535 Randolph Rd, Charlotte, NC"
     },
     {
       "osm": "n14211098621",
@@ -10430,6 +11954,18 @@
       "label": "6415 Camden Rd, Fayetteville, NC"
     },
     {
+      "id": "addr:revels-chiropractic-fayetteville",
+      "name": "Revels Chiropractic",
+      "category": "Health",
+      "offer": "New patient special for $125, including a full exam and x-rays, with a valid military ID for active duty, retirees, spouses, and dependents",
+      "source": "https://www.revelschiropractic.com/veterans-care",
+      "quote": "As a thank you for your service, we offer a special rate of $125 for new patients",
+      "checked": "2026-12-26",
+      "lat": 35.04428,
+      "lon": -78.97628,
+      "label": "5511 Raeford Rd, Fayetteville, NC"
+    },
+    {
       "id": "addr:lulus-consignment-boutique-fletcher",
       "name": "Lulu's Consignment Boutique",
       "category": "Retail",
@@ -10476,6 +12012,30 @@
       "lat": 34.784671,
       "lon": -77.399647,
       "label": "1250 Western Boulevard, Jacksonville, NC"
+    },
+    {
+      "id": "addr:schilsky-chiropractic-center-jacksonville",
+      "name": "Schilsky Chiropractic Center",
+      "category": "Health",
+      "offer": "Valid military ID: new patient visit $100 (normally $200) and regular visits $40 (normally $50) for active duty, retired military, and family",
+      "source": "https://www.schilskychiropractic.com/military-family-discount/",
+      "quote": "of our exclusive military discount and experience the care you deserve. New Patient Appointments: Normally $200—NOW JUST $100!",
+      "checked": "2026-12-26",
+      "lat": 34.79304,
+      "lon": -77.40943,
+      "label": "312 Dolphin Drive, Jacksonville, NC"
+    },
+    {
+      "id": "addr:area-pain-and-wellness-center-marion",
+      "name": "Area Pain & Wellness Center",
+      "category": "Health",
+      "offer": "20% off as a courtesy discount for active duty military, law enforcement, and full-time firefighters",
+      "source": "https://drandygrant.com/fees-and-insurance",
+      "quote": "Active duty military, law enforcement, and full time firefighters receive a 20% courtesy discount from Dr.",
+      "checked": "2026-12-26",
+      "lat": 35.69658,
+      "lon": -82.02447,
+      "label": "1135 N Main St, Marion, NC"
     },
     {
       "id": "addr:iron-tide-crossfit-morehead-city",
@@ -10658,6 +12218,42 @@
       "label": "650 Shell Drive, Spring Lake, NC"
     },
     {
+      "id": "addr:hesed-bodywork-spring-lake",
+      "name": "Hesed Bodywork",
+      "category": "Health",
+      "offer": "15% off every visit for military, first responders, and healthcare workers",
+      "source": "https://www.hesedbodywork.com/",
+      "quote": "clients on Google & Yelp 15% off Military, first responders & healthcare Family-owned",
+      "checked": "2026-12-26",
+      "lat": 35.25643,
+      "lon": -78.96584,
+      "label": "6791 Overhills Rd, Spring Lake, NC"
+    },
+    {
+      "id": "addr:big-moves-physical-therapy-surf-city",
+      "name": "Big Moves Physical Therapy",
+      "category": "Health",
+      "offer": "10% to 20% off, varying by service, for active duty service members",
+      "source": "https://bigmovespt.com/faq",
+      "quote": "keyboard_arrow_down Yes, we offer an Active Duty Service Member discount of 10% - 20% varying by",
+      "checked": "2026-12-26",
+      "lat": 34.45347,
+      "lon": -77.56381,
+      "label": "13094 State Hwy 50, Surf City, NC"
+    },
+    {
+      "id": "addr:jem-bodywork-therapy-swansboro",
+      "name": "JEM Bodywork Therapy",
+      "category": "Health",
+      "offer": "10% off for active or retired military, spouses, and dependents",
+      "source": "https://jem.abmp.com/home",
+      "quote": "Asked Questions Home 10% OFF FOR ACTIVE OR RETIRED MILITARY, SPOUSES, AND DEPENDENTS Member, Associated",
+      "checked": "2026-12-26",
+      "lat": 34.69376,
+      "lon": -77.13117,
+      "label": "714 W Corbett Avenue, Swansboro, NC"
+    },
+    {
       "id": "addr:pierced-ministries-thrift-store-thomasville",
       "name": "Pierced Ministries Thrift Store",
       "category": "Retail",
@@ -10778,6 +12374,18 @@
       "label": "900 S 26th Street, Bismarck, ND"
     },
     {
+      "id": "addr:modern-movement-bismarck",
+      "name": "Modern Movement",
+      "category": "Health",
+      "offer": "20% off for current military, veterans, firefighters, police officers, and first responders",
+      "source": "https://modernmovementphysio.com/insurance",
+      "quote": "Current military, veterans, firefighters, police officers, and first responders get a 20%",
+      "checked": "2026-12-26",
+      "lat": 46.85259,
+      "lon": -100.77012,
+      "label": "1400 43rd Ave NE, Bismarck, ND"
+    },
+    {
       "id": "addr:macs-hardware-dickinson",
       "name": "MAC'S Hardware",
       "category": "Home",
@@ -10874,6 +12482,18 @@
       "label": "745 31st Avenue East, West Fargo, ND"
     },
     {
+      "id": "addr:the-body-shoppe-lincoln",
+      "name": "The Body Shoppe",
+      "category": "Health",
+      "offer": "10% off for veterans and active military",
+      "source": "https://www.thebodyshoppelincoln.com/",
+      "quote": "We are offering a 10% Military Discount for Vets and Active Military!",
+      "checked": "2026-12-26",
+      "lat": 40.81308,
+      "lon": -96.64428,
+      "label": "145 S 56th St, Lincoln, NE"
+    },
+    {
       "osm": "n9063425017",
       "name": "Dennison Dahlman - Spirited Barbers",
       "category": "Personal Care",
@@ -10884,6 +12504,18 @@
       "lat": 41.24914,
       "lon": -96.04755,
       "label": "8714 Pacific Street, Omaha, NE"
+    },
+    {
+      "id": "addr:faimon-chiropractic-omaha",
+      "name": "Faimon Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://faimonchiro.com/omaha-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 41.20636,
+      "lon": -96.1542,
+      "label": "15330 Weir St, Omaha, NE"
     },
     {
       "id": "addr:heartland-strength-omaha",
@@ -10922,6 +12554,18 @@
       "label": "Omaha, NE"
     },
     {
+      "id": "addr:franck-chiropractic-papillion",
+      "name": "Franck Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://franckchiropractic.com/papillion-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 41.17248,
+      "lon": -96.04383,
+      "label": "955 North Adams Street, Papillion, NE"
+    },
+    {
       "osm": "n8908045323",
       "name": "The Bistro at LaBelle Winery",
       "category": "Food and Restaurants",
@@ -10932,6 +12576,18 @@
       "lat": 42.90163,
       "lon": -71.5756,
       "label": "345 Route 101, Amherst, NH"
+    },
+    {
+      "id": "addr:nest-physical-therapy-bedford",
+      "name": "Nest Physical Therapy",
+      "category": "Health",
+      "offer": "10% off all services for current and former military",
+      "source": "https://nestphysicaltherapy.com/services",
+      "quote": "clients 10% Military Discount Current and former military receive",
+      "checked": "2026-12-26",
+      "lat": 42.96264,
+      "lon": -71.47796,
+      "label": "107 Riverway Place, Bedford, NH"
     },
     {
       "id": "addr:impact-gymnastics-bow",
@@ -11186,6 +12842,18 @@
       "label": "10A Lafayette Road, North Hampton, NH"
     },
     {
+      "id": "addr:deep-peace-nottingham",
+      "name": "Deep Peace",
+      "category": "Health",
+      "offer": "$10 off each 60 or 90-minute session for retirees, active duty military, and full-time students",
+      "source": "https://deeppeace.massagetherapy.com/services-and-rates",
+      "quote": "Retirees, active duty military and full time students receive a $10/session discount off",
+      "checked": "2026-12-26",
+      "lat": 43.15754,
+      "lon": -71.1214,
+      "label": "296 Stage Road, Nottingham, NH"
+    },
+    {
       "osm": "n13530264686",
       "name": "Liberty laundry",
       "category": "Retail",
@@ -11222,6 +12890,18 @@
       "label": "672 North Trenton Avenue, Atlantic City, NJ"
     },
     {
+      "id": "addr:mvp-acupuncture-and-wellness-atlantic-highlands",
+      "name": "MVP Acupuncture & Wellness",
+      "category": "Health",
+      "offer": "10% off with a valid ID for military (also students, first responders, and healthcare workers)",
+      "source": "https://www.mvpacupuncture.com/offerings",
+      "quote": "All Students, First Responders, Healthcare workers and Military receive 10% off with",
+      "checked": "2026-12-26",
+      "lat": 40.41035,
+      "lon": -74.03961,
+      "label": "171 First Ave, Atlantic Highlands, NJ"
+    },
+    {
       "osm": "n14183799771",
       "name": "Sticks & Stones Billiards",
       "category": "Entertainment",
@@ -11234,6 +12914,18 @@
       "label": "34 Lanes Mill Road, Brick Township, NJ"
     },
     {
+      "id": "addr:dynamic-movement-and-therapeutics-brooklawn",
+      "name": "Dynamic Movement & Therapeutics",
+      "category": "Health",
+      "offer": "15% off all services for active military, seniors, and students",
+      "source": "https://painfreemovements.com/what-we-do/massage-therapy/",
+      "quote": "started today Receive a 15% Discount If you are active Military, Senior, or Student you will receive a 15%",
+      "checked": "2026-12-26",
+      "lat": 39.87839,
+      "lon": -75.11588,
+      "label": "600 Browning Ln, Brooklawn, NJ"
+    },
+    {
       "id": "addr:model-quality-cleaner-cape-may",
       "name": "Model Quality Cleaner",
       "category": "Clothing and Shoes",
@@ -11244,6 +12936,18 @@
       "lat": 38.94646,
       "lon": -74.90816,
       "label": "1430 Texas Ave, Cape May, NJ"
+    },
+    {
+      "id": "addr:mkperformance-cherry-hill",
+      "name": "MKPerformance",
+      "category": "Health",
+      "offer": "30 percent off the first 3 services booked for active-duty military with ID (first responders get it too)",
+      "source": "https://www.mkperformancewellness.com/services-9",
+      "quote": "us a try! Active Duty Military We welcome and honor our military service men and women. Thank you for your service! Receive 30%",
+      "checked": "2026-12-26",
+      "lat": 39.91046,
+      "lon": -74.99241,
+      "label": "1401 Marlton Pike E, Cherry Hill, NJ"
     },
     {
       "id": "addr:simplicity-style-salon-clark",
@@ -11522,6 +13226,18 @@
       "label": "1600 B East 10th Street, Alamogordo, NM"
     },
     {
+      "id": "addr:albuquerque-school-of-healing-arts-student-massage-clin",
+      "name": "Albuquerque School of Healing Arts Student Massage Clinic",
+      "category": "Health",
+      "offer": "10% discount for military, seniors, healthcare workers, educators, and students",
+      "source": "https://ashanm.com/student-clinic/",
+      "quote": "one hour and cost $55 A 10% discount is available to military, seniors, healthcare workers, educators and",
+      "checked": "2026-12-26",
+      "lat": 35.07824,
+      "lon": -106.59986,
+      "label": "202 Morningside Drive SE, Albuquerque, NM"
+    },
+    {
       "osm": "w1549248157",
       "name": "Champion Xpress Carwash",
       "category": "Auto",
@@ -11678,6 +13394,30 @@
       "label": "2250 North Rancho Drive, Las Vegas, NV"
     },
     {
+      "id": "addr:nuspine-chiropractic-las-vegas",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/blue-diamond",
+      "quote": "proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 36.03193,
+      "lon": -115.2088,
+      "label": "4965 Blue Diamond Rd, Las Vegas, NV"
+    },
+    {
+      "id": "addr:nuspine-chiropractic-las-vegas-6150",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/aliante",
+      "quote": "proudly offer a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 36.27045,
+      "lon": -115.20681,
+      "label": "6150 N Decatur Blvd, Las Vegas, NV"
+    },
+    {
       "osm": "w1236685710",
       "name": "Spoiled Laser",
       "category": "Personal Care",
@@ -11688,6 +13428,18 @@
       "lat": 36.11436,
       "lon": -115.28115,
       "label": "8665 West Flamingo Road, Las Vegas, NV"
+    },
+    {
+      "id": "addr:wongu-health-center-acupuncture-clinic-las-vegas",
+      "name": "Wongu Health Center Acupuncture Clinic",
+      "category": "Health",
+      "offer": "$5 off follow-up visits for military and veterans (also seniors, students, and others)",
+      "source": "https://www.wonguhealthcenter.com/pricing",
+      "quote": "$5 discount on follow-up visits. Every visit is still one-on-one in a private treatment room. Seniors (65+) Military & Veterans Non-Wongu Students Minors &",
+      "checked": "2026-12-26",
+      "lat": 36.0327,
+      "lon": -115.11832,
+      "label": "8630 S Eastern Ave, Las Vegas, NV"
     },
     {
       "id": "addr:desert-roots-massage-and-coaching-reno",
@@ -11736,6 +13488,18 @@
       "lat": 39.46397,
       "lon": -119.77838,
       "label": "Reno, NV"
+    },
+    {
+      "id": "addr:orchid-medical-massage-therapy-reno",
+      "name": "Orchid Medical Massage Therapy",
+      "category": "Health",
+      "offer": "One hour massage for $75 for all veterans and active military",
+      "source": "https://acmassagetherapy.com/massage-services/specials/",
+      "quote": "NOW $75 ONE HOUR MASSAGE $75 one hour massage for all veterans and active military 25% OFF FIRST MASSAGE",
+      "checked": "2026-12-26",
+      "lat": 39.49007,
+      "lon": -119.80527,
+      "label": "3645 Warren Way, Reno, NV"
     },
     {
       "osm": "w579767215",
@@ -11870,6 +13634,18 @@
       "label": "Brooklyn, NY"
     },
     {
+      "id": "addr:pro-balance-acupuncture-brooklyn",
+      "name": "Pro Balance Acupuncture",
+      "category": "Health",
+      "offer": "Military discount (proof required) on acupuncture (ask for the amount)",
+      "source": "https://www.probalanceacupuncture.com/pages/acupuncture-for-veterans",
+      "quote": "We also accept many insurance plans and proudly offer a military discount.",
+      "checked": "2026-12-26",
+      "lat": 40.6819,
+      "lon": -73.93775,
+      "label": "443 Marcus Garvey Blvd, Brooklyn, NY"
+    },
+    {
       "id": "addr:propel-brooklyn",
       "name": "Propel",
       "category": "Outdoors and Fitness",
@@ -11978,6 +13754,18 @@
       "label": "11513 State Rte 32, Greenville, NY"
     },
     {
+      "id": "addr:back-and-go-chiropractic-jamestown",
+      "name": "Back & Go Chiropractic",
+      "category": "Health",
+      "offer": "Appreciation program pricing of $49 a month for military (active duty and veterans) and first responders",
+      "source": "https://backandgo.com/appreciation-program/",
+      "quote": "Your Wellness Plan: $49/month — Military, Veterans, and First Responders Care that's",
+      "checked": "2026-12-26",
+      "lat": 42.09708,
+      "lon": -79.26893,
+      "label": "484 Fairmount Ave, Jamestown, NY"
+    },
+    {
       "osm": "n763666876",
       "name": "GNH Design Showroom",
       "category": "Home",
@@ -12038,6 +13826,18 @@
       "label": "367 Windsor Hwy, New Windsor, NY"
     },
     {
+      "id": "addr:angrist-chiropractic-and-wellness-care-new-york",
+      "name": "Angrist Chiropractic and Wellness Care",
+      "category": "Health",
+      "offer": "Complimentary 30-minute Patriot Project appointment for military veterans, bookable online",
+      "source": "https://www.angristchiro.com/service-page/the-patriot-project",
+      "quote": "Complimentary West 48th Street Book Now Service Description Are you a Military Vet?",
+      "checked": "2026-12-26",
+      "lat": 40.75819,
+      "lon": -73.98042,
+      "label": "64 West 48th Street, New York, NY"
+    },
+    {
       "id": "addr:big-apple-moving-new-york",
       "name": "Big Apple Moving",
       "category": "Moving and Storage",
@@ -12096,6 +13896,30 @@
       "lat": 40.76072,
       "lon": -73.96742,
       "label": "962 3rd Avenue, New York, NY"
+    },
+    {
+      "id": "addr:yaeji-suh-acupuncture-new-york",
+      "name": "Yaeji Suh Acupuncture",
+      "category": "Health",
+      "offer": "10% off treatment for military and veterans with a valid ID",
+      "source": "https://www.yaejisuhacupuncture.com/",
+      "quote": "$100 [With Valid ID] 10% treatment discount for Military & Veteran [With Valid ID] Herbal",
+      "checked": "2026-12-26",
+      "lat": 40.71002,
+      "lon": -74.00589,
+      "label": "156 William St, New York, NY"
+    },
+    {
+      "id": "addr:yaeji-suh-acupuncture-new-york-1751",
+      "name": "Yaeji Suh Acupuncture",
+      "category": "Health",
+      "offer": "10% off treatment for military and veterans with a valid ID",
+      "source": "https://www.yaejisuhacupuncture.com/",
+      "quote": "$100 [With Valid ID] 10% treatment discount for Military & Veteran [With Valid ID] Herbal",
+      "checked": "2026-12-26",
+      "lat": 40.78135,
+      "lon": -73.94929,
+      "label": "1751 2nd Ave, New York, NY"
     },
     {
       "id": "addr:fantastic-cuts-newburgh",
@@ -12350,6 +14174,18 @@
       "label": "3110 Vandercar Way, Cincinnati, OH"
     },
     {
+      "id": "addr:bliss-chiropractic-and-acupuncture-cincinnati",
+      "name": "Bliss Chiropractic and Acupuncture",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://www.blisschiro.com/cincinnati-anderson-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 39.07269,
+      "lon": -84.34454,
+      "label": "7687 Beechmont Avenue, Cincinnati, OH"
+    },
+    {
       "id": "addr:kid-works-creative-learning-center-cincinnati",
       "name": "Kid Works Creative Learning Center",
       "category": "Child Care and Family",
@@ -12518,6 +14354,18 @@
       "label": "3880 Linden Avenue, Dayton, OH"
     },
     {
+      "id": "addr:centre-chiropractic-and-wellness-dublin",
+      "name": "Centre Chiropractic & Wellness",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://centrechiroandwellness.com/dublin-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 40.10382,
+      "lon": -83.1105,
+      "label": "6678 N Riverside Dr, Dublin, OH"
+    },
+    {
       "osm": "w1159924418",
       "name": "The Root",
       "category": "Outdoors and Fitness",
@@ -12542,6 +14390,18 @@
       "label": "101 River Street, Grand River, OH"
     },
     {
+      "id": "addr:tri-c-massage-therapy-student-clinic-highland-hills",
+      "name": "Tri-C Massage Therapy Student Clinic",
+      "category": "Health",
+      "offer": "Student massage clinic: a 50-minute Swedish massage for $30 with valid ID for veterans and active military ($35 for community members)",
+      "source": "https://www.tri-c.edu/community/community-services/community-health/massage-therapy-clinic.html",
+      "quote": "courses, veterans and active military: $30 with valid ID The clinic is closed on",
+      "checked": "2026-12-26",
+      "lat": 41.4424,
+      "lon": -81.49797,
+      "label": "4250 Richmond Road, Highland Hills, OH"
+    },
+    {
       "id": "addr:kent-state-student-recreation-and-wellness-center-kent",
       "name": "Kent State Student Recreation and Wellness Center",
       "category": "Outdoors and Fitness",
@@ -12552,6 +14412,18 @@
       "lat": 41.14159,
       "lon": -81.34008,
       "label": "1550 Ted Boyd Drive, Kent, OH"
+    },
+    {
+      "id": "addr:university-chiropractic-and-wellness-kent",
+      "name": "University Chiropractic and Wellness",
+      "category": "Health",
+      "offer": "Free chiropractic adjustments (Patriot Project) for active military and their families, and for veterans and retirees themselves; no insurance other than TRICARE",
+      "source": "https://univchiropractic.com/patriot-project",
+      "quote": "Patriot Project offers free chiropractic adjustments for veterans",
+      "checked": "2026-12-26",
+      "lat": 41.15232,
+      "lon": -81.33688,
+      "label": "5960 Horning Road, Kent, OH"
     },
     {
       "id": "addr:the-melting-pot-lyndhurst",
@@ -12600,6 +14472,18 @@
       "lat": 40.09824,
       "lon": -82.81807,
       "label": "6379 Central College Rd, New Albany, OH"
+    },
+    {
+      "id": "addr:stark-state-college-massage-therapy-clinic-north-canton",
+      "name": "Stark State College Massage Therapy Clinic",
+      "category": "Health",
+      "offer": "Veterans get one free monthly visit (then for $15 per later appointment that month)",
+      "source": "https://www.starkstate.edu/community/massage-therapy-clinic/",
+      "quote": "Veterans: One (1) free monthly visit, then $15 for every subsequent appointment that month.",
+      "checked": "2026-12-26",
+      "lat": 40.87114,
+      "lon": -81.44159,
+      "label": "6200 Frank Ave NW, North Canton, OH"
     },
     {
       "osm": "n8944401019",
@@ -12674,6 +14558,18 @@
       "label": "4923 Hudson Dr, Stow, OH"
     },
     {
+      "id": "addr:healthy-family-chiropractic-sylvania",
+      "name": "Healthy Family Chiropractic",
+      "category": "Health",
+      "offer": "Free chiropractic care for veterans and military members through the Patriot Project",
+      "source": "https://www.hfchiropractic.com/affiliates",
+      "quote": "At this office we choose to participate in giving care to veterans and military members free of charge.",
+      "checked": "2026-12-26",
+      "lat": 41.71471,
+      "lon": -83.69492,
+      "label": "5525 Harroun Rd, Sylvania, OH"
+    },
+    {
       "osm": "n13112926801",
       "name": "Petitti Garden Centers",
       "category": "Retail",
@@ -12720,6 +14616,18 @@
       "lat": 41.23171,
       "lon": -80.81989,
       "label": "540 Main Avenue SW, Warren, OH"
+    },
+    {
+      "id": "addr:whole-life-family-chiropractic-warren",
+      "name": "Whole Life Family Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for servicemen and women (ask for the amount)",
+      "source": "https://wholelifefamilychiropractic.com/service-fees/",
+      "quote": "We also offer a military discount to our servicemen and women.",
+      "checked": "2026-12-26",
+      "lat": 41.23785,
+      "lon": -80.73011,
+      "label": "8872 E Market St, Warren, OH"
     },
     {
       "id": "addr:mitchells-salon-and-day-spa-west-chester-township",
@@ -12878,6 +14786,18 @@
       "label": "628 North Main Street, Noble, OK"
     },
     {
+      "id": "addr:ultimate-realm-of-serenity-norman",
+      "name": "Ultimate Realm of Serenity",
+      "category": "Health",
+      "offer": "10% off regular priced services for active, reserve, and guard personnel with a valid military ID",
+      "source": "https://ultimaterealmspa.com/specials/",
+      "quote": "offers, or discounts. Military discount 10% Off Regular Priced Services for Active",
+      "checked": "2026-12-26",
+      "lat": 35.20396,
+      "lon": -97.47469,
+      "label": "2227 W Lindsey Street, Norman, OK"
+    },
+    {
       "osm": "n1952912913",
       "name": "BC Clark Jewelers",
       "category": "Jewelry and Watches",
@@ -12936,6 +14856,18 @@
       "lat": 35.46444,
       "lon": -97.59181,
       "label": "4139 W Reno Ave, Oklahoma City, OK"
+    },
+    {
+      "id": "addr:derryberry-chiropractic-oklahoma-city",
+      "name": "Derryberry Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://www.derryberrychiropractic.com/oklahoma-city-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 35.39202,
+      "lon": -97.42231,
+      "label": "5700 Southeast 74th Street, Oklahoma City, OK"
     },
     {
       "osm": "w1251500932",
@@ -13068,6 +15000,30 @@
       "lat": 36.01957,
       "lon": -95.86859,
       "label": "10030 S Mingo Rd, Tulsa, OK"
+    },
+    {
+      "id": "addr:keathley-opticians-tulsa",
+      "name": "Keathley Opticians",
+      "category": "Health",
+      "offer": "10% off the first purchase for active duty and veteran military personnel",
+      "source": "https://keathleyopticians.com/prescription-glasses/",
+      "quote": "Military members and veterans save 10% on their first purchase.",
+      "checked": "2026-12-26",
+      "lat": 36.07704,
+      "lon": -95.90423,
+      "label": "6025 S Sheridan Rd, Tulsa, OK"
+    },
+    {
+      "id": "addr:schluter-chiropractic-tulsa",
+      "name": "Schluter Chiropractic",
+      "category": "Health",
+      "offer": "Six months of free chiropractic care for returning veterans who deployed overseas between October 2001 and now",
+      "source": "https://www.drschluter.com/veterans-free-care-program/",
+      "quote": "Veterans Free Care Program - Schluter Chiropractic Skip to content",
+      "checked": "2026-12-26",
+      "lat": 36.0461,
+      "lon": -95.86859,
+      "label": "8126 S Mingo Rd, Tulsa, OK"
     },
     {
       "id": "addr:mt-ashland-ski-area-ashland",
@@ -13262,6 +15218,18 @@
       "label": "2443 Southeast Division Street, Portland, OR"
     },
     {
+      "id": "addr:one-body-focus-portland",
+      "name": "One Body Focus",
+      "category": "Health",
+      "offer": "15% off full-price individual services for veterans with proof of veteran status",
+      "source": "https://onebodyfocus.com/",
+      "quote": "Yes, veterans receive 15% discount on full-price individual service rates.",
+      "checked": "2026-12-26",
+      "lat": 45.55582,
+      "lon": -122.83357,
+      "label": "15220 NW Laidlaw Road, Portland, OR"
+    },
+    {
       "osm": "w1453455016",
       "name": "Portland Art Museum",
       "category": "Theme Parks and Attractions",
@@ -13308,6 +15276,18 @@
       "lat": 43.23248,
       "lon": -123.35432,
       "label": "1900 NE Airport Rd, Roseburg, OR"
+    },
+    {
+      "id": "addr:nw-family-chiropractic-salem",
+      "name": "NW Family Chiropractic",
+      "category": "Health",
+      "offer": "Free chiropractic care for active duty military members of any U.S. service branch",
+      "source": "https://nwfamilychiro.net/specials-discounts/",
+      "quote": "Military Appreciation – All active duty military members always receive FREE chiropractic care (any branch of the US service).",
+      "checked": "2026-12-26",
+      "lat": 44.94047,
+      "lon": -122.99178,
+      "label": "752 Hawthorne Ave NE, Salem, OR"
     },
     {
       "osm": "n5118416415",
@@ -13910,6 +15890,18 @@
       "label": "5480 Perkiomen Ave, Reading, PA"
     },
     {
+      "id": "addr:smith-chiropractic-and-wellness-center-reading",
+      "name": "Smith Chiropractic & Wellness Center",
+      "category": "Health",
+      "offer": "10% off every visit for active military and veterans, plus currently serving police, fire, EMS, and corrections",
+      "source": "https://smithcw.com/smith-specials",
+      "quote": "PLAN 25% OFF ← Back FAQ 10 % off, every visit Active : military, EMS, fire & police, currently serving.",
+      "checked": "2026-12-26",
+      "lat": 40.38829,
+      "lon": -75.93493,
+      "label": "3646 Pottsville Pike, Reading, PA"
+    },
+    {
       "osm": "n2546169462",
       "name": "The Knight's Pub",
       "category": "Food and Restaurants",
@@ -13932,6 +15924,18 @@
       "lat": 41.3496,
       "lon": -75.67213,
       "label": "1000 Montage Mountain Rd, Scranton, PA"
+    },
+    {
+      "id": "addr:smith-chiropractic-and-wellness-center-sinking-spring",
+      "name": "Smith Chiropractic & Wellness Center",
+      "category": "Health",
+      "offer": "10% off every visit for active military and veterans, plus currently serving police, fire, EMS, and corrections",
+      "source": "https://smithcw.com/smith-specials",
+      "quote": "PLAN 25% OFF ← Back FAQ 10 % off, every visit Active : military, EMS, fire & police, currently serving.",
+      "checked": "2026-12-26",
+      "lat": 40.32559,
+      "lon": -76.01056,
+      "label": "3443 W Penn Ave, Sinking Spring, PA"
     },
     {
       "id": "addr:elk-mountain-union-dale",
@@ -13968,6 +15972,18 @@
       "lat": 40.22525,
       "lon": -75.05136,
       "label": "539 Jacksonville Rd, Warminster, PA"
+    },
+    {
+      "id": "addr:maddigan-chiropractic-wexford",
+      "name": "Maddigan Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://www.maddiganchiropractic.com/wexford-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 40.61948,
+      "lon": -80.05515,
+      "label": "11104 Perry Highway, Wexford, PA"
     },
     {
       "id": "addr:blue-wave-car-wash-bristol",
@@ -14052,6 +16068,18 @@
       "lat": 41.63157,
       "lon": -71.47154,
       "label": "135 Frenchtown Road, North Kingstown, RI"
+    },
+    {
+      "id": "addr:oceanside-chiropractic-westerly",
+      "name": "Oceanside Chiropractic",
+      "category": "Health",
+      "offer": "Consultation, exam, and first adjustment for $50 for military, police, fire, and EMS, military dependents included",
+      "source": "https://www.oceansidechiropractic.net/promotions",
+      "quote": "Exam and First Adjustment $50. Military discount: Military, Police, Fire",
+      "checked": "2026-12-26",
+      "lat": 41.36042,
+      "lon": -71.81134,
+      "label": "105 Franklin Street, Westerly, RI"
     },
     {
       "id": "addr:crossfit-aiken-aiken",
@@ -14172,6 +16200,18 @@
       "lat": 32.8032,
       "lon": -79.94138,
       "label": "217 Huger Street, Charleston, SC"
+    },
+    {
+      "id": "addr:columbia-family-chiropractic-columbia",
+      "name": "Columbia Family Chiropractic",
+      "category": "Health",
+      "offer": "50% off the first visit for military members and their spouses, every day of the year",
+      "source": "https://www.cfcforhealth.com/post/honoring-our-veterans-thank-you-for-your-service",
+      "quote": "receive 50% off their first visit with us, not just on Veterans Day but",
+      "checked": "2026-12-26",
+      "lat": 34.11259,
+      "lon": -80.89565,
+      "label": "124 N Brickyard Rd, Columbia, SC"
     },
     {
       "id": "addr:creature-comforts-veterinary-hospital-columbia",
@@ -14316,6 +16356,42 @@
       "lat": 32.384,
       "lon": -80.69804,
       "label": "1810 Ribaut Rd, Port Royal, SC"
+    },
+    {
+      "id": "addr:beyond-chiropractic-seneca",
+      "name": "Beyond Chiropractic",
+      "category": "Health",
+      "offer": "15% off services for military with a valid military ID",
+      "source": "https://beyondchirosc.com/",
+      "quote": "Adjustment – $40 Military: Receive 15% off services with a valid military ID. If you",
+      "checked": "2026-12-26",
+      "lat": 34.68594,
+      "lon": -82.9911,
+      "label": "15885 Wells Highway, Seneca, SC"
+    },
+    {
+      "id": "addr:generations-family-chiropractic-spartanburg",
+      "name": "Generations Family Chiropractic",
+      "category": "Health",
+      "offer": "15% off services for military, active or retired, and first responders, and their immediate families",
+      "source": "https://generationsfamilychiropractic.com/faqs",
+      "quote": "a military discount? Yes, ALL military (active or retired) as well as first responders (Police, Fire, Rescue) receive a 15%",
+      "checked": "2026-12-26",
+      "lat": 34.92438,
+      "lon": -81.99308,
+      "label": "211 Wilder Drive, Spartanburg, SC"
+    },
+    {
+      "id": "addr:the-healing-place-spartanburg",
+      "name": "The Healing Place",
+      "category": "Health",
+      "offer": "20% off massages of 60 minutes or longer for military and veterans with a military ID",
+      "source": "https://www.thehealingplacesc.com/specials",
+      "quote": "Military and Veterans enjoy 20% off 60 minute+ massages.",
+      "checked": "2026-12-26",
+      "lat": 34.92686,
+      "lon": -81.96676,
+      "label": "1400 John B White Sr Blvd, Spartanburg, SC"
     },
     {
       "id": "addr:cane-bay-family-ymca-summerville",
@@ -14618,6 +16694,18 @@
       "label": "136 Commerce Street, Clarksville, TN"
     },
     {
+      "id": "addr:ft-campbell-chiropractic-clarksville",
+      "name": "Ft. Campbell Chiropractic",
+      "category": "Health",
+      "offer": "Military discount program for active-duty service members and their dependents (ask for the amount)",
+      "source": "https://ftcampbellchiro.com/tricare/",
+      "quote": "Military Discounts for Chiropractic Care Understanding the",
+      "checked": "2026-12-26",
+      "lat": 36.58827,
+      "lon": -87.41362,
+      "label": "1881 Fort Campbell Blvd, Clarksville, TN"
+    },
+    {
       "id": "addr:furniture-connection-clarksville",
       "name": "Furniture Connection",
       "category": "Home",
@@ -14676,6 +16764,18 @@
       "lat": 36.5303,
       "lon": -87.36004,
       "label": "304 North 2nd Street, Clarksville, TN"
+    },
+    {
+      "id": "addr:tennessee-spine-and-wellness-clarksville",
+      "name": "Tennessee Spine and Wellness",
+      "category": "Health",
+      "offer": "Military discount for active-duty personnel, veterans, and their families (ask for the amount)",
+      "source": "https://www.tennesseespineandwellness.com/chiropractor-clarksville/",
+      "quote": "We also offer a military discount to active-duty personnel, veterans, and their",
+      "checked": "2026-12-26",
+      "lat": 36.57151,
+      "lon": -87.2917,
+      "label": "329 Warfield Blvd, Clarksville, TN"
     },
     {
       "id": "addr:the-great-american-laundromat-clarksville",
@@ -14942,6 +17042,18 @@
       "label": "5829 Main Street, Ooltewah, TN"
     },
     {
+      "id": "addr:performance-chiropractic-and-acupuncture-red-bank",
+      "name": "Performance Chiropractic & Acupuncture",
+      "category": "Health",
+      "offer": "Veterans and active duty who prepay for $400 get $480 of visit credit, or for $750 get $940",
+      "source": "https://www.chattanoogaperformance.com/pricing",
+      "quote": "Veterans & Active Duty Program Buy credit once, get more than you paid for, and use it for any chiropractic or acupuncture visit, for yourself or shared across your family. $400 purchase → $480 in credit (20% bonus) $750 purchase → $940 in credit (25% bonus)",
+      "checked": "2026-12-26",
+      "lat": 35.08347,
+      "lon": -85.31729,
+      "label": "1748 Dayton Blvd, Red Bank, TN"
+    },
+    {
       "id": "addr:smoky-dog-lodge-sevierville",
       "name": "Smoky Dog Lodge",
       "category": "Pets",
@@ -14952,6 +17064,18 @@
       "lat": 35.87152,
       "lon": -83.59436,
       "label": "1301 W Main St, Sevierville, TN"
+    },
+    {
+      "id": "addr:signal-mountain-chiropractic-signal-mountain",
+      "name": "Signal Mountain Chiropractic",
+      "category": "Health",
+      "offer": "Veterans and active duty who prepay for $400 get $480 of family wellness credit, or for $750 get $940",
+      "source": "https://signalmountainchiropractic.com/about-3",
+      "quote": "discount) Veterans & Active Duty: $400 → $480 (20% discount) $750 → $940 (25%",
+      "checked": "2026-12-26",
+      "lat": 35.15025,
+      "lon": -85.32079,
+      "label": "1807 Taft Highway, Signal Mountain, TN"
     },
     {
       "id": "addr:blue-sage-massage-and-day-spa-smyrna",
@@ -15098,6 +17222,18 @@
       "label": "3900 Arlington Highlands Blvd., Arlington, TX"
     },
     {
+      "id": "addr:peace-of-health-chiropractic-wellness-clinic-arlington",
+      "name": "Peace of Health Chiropractic Wellness Clinic",
+      "category": "Health",
+      "offer": "Veterans and healthcare workers get a new patient visit for $72 instead of $95",
+      "source": "https://www.peaceofhealthchiro.com/about",
+      "quote": "at checkout Want to see what you would pay if you were a Veteran or a Healthcare Worker? New Patient Visit $72 + $120",
+      "checked": "2026-12-26",
+      "lat": 32.76732,
+      "lon": -97.06522,
+      "label": "2501 Ave J, Arlington, TX"
+    },
+    {
       "osm": "n2622851516",
       "name": "Best Cleaners",
       "category": "Retail",
@@ -15120,6 +17256,30 @@
       "lat": 30.26987,
       "lon": -97.78979,
       "label": "2805 Bee Caves Road, Austin, TX"
+    },
+    {
+      "id": "addr:claudia-gomez-lmt-austin",
+      "name": "Claudia Gomez, LMT",
+      "category": "Health",
+      "offer": "10% off all services for veterans, teachers, and first responders",
+      "source": "https://claudiagomezlmt.massagetherapy.com/services-and-rates",
+      "quote": "♦ All Services Are Always 10% Off For Veterans, Teachers and First Responders!",
+      "checked": "2026-12-26",
+      "lat": 30.45948,
+      "lon": -97.79487,
+      "label": "13740 Research Blvd, Austin, TX"
+    },
+    {
+      "id": "addr:forever-forward-physical-therapy-austin",
+      "name": "Forever Forward Physical Therapy",
+      "category": "Health",
+      "offer": "20% off cash-pay physical therapy for veterans, active-duty military, and their spouses (show a DD-214 or VA ID once)",
+      "source": "https://foreverforwardpt.com/pricing-insurance/",
+      "quote": "Veterans, active-duty military, and their spouses save 20% on",
+      "checked": "2026-12-26",
+      "lat": 30.21892,
+      "lon": -97.7665,
+      "label": "4300 S Congress Ave, Austin, TX"
     },
     {
       "osm": "w310529950",
@@ -15324,6 +17484,18 @@
       "lat": 30.35144,
       "lon": -95.58123,
       "label": "14547 Lake Business Dr, Conroe, TX"
+    },
+    {
+      "id": "addr:riverchase-rehab-and-wellness-coppell",
+      "name": "Riverchase Rehab and Wellness",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://www.rehabandwellness.com/coppell-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 32.94911,
+      "lon": -96.99354,
+      "label": "870 South Denton Tap Road, Coppell, TX"
     },
     {
       "id": "addr:appliances-4-less-corpus-corpus-christi",
@@ -15602,6 +17774,18 @@
       "label": "3200 Chapel Creek Boulevard, Fort Worth, TX"
     },
     {
+      "id": "addr:viva-chiropractic-center-frisco",
+      "name": "Viva Chiropractic Center",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://vivachiropracticcenter.com/frisco-tx-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 33.16539,
+      "lon": -96.84824,
+      "label": "4645 Avon Lane, Frisco, TX"
+    },
+    {
       "id": "addr:bonnette-neuromuscular-therapy-and-bodywork-galveston",
       "name": "Bonnette Neuromuscular Therapy & Bodywork",
       "category": "Personal Care",
@@ -15672,6 +17856,18 @@
       "lat": 29.34904,
       "lon": -95.01586,
       "label": "6739 Main St, Hitchcock, TX"
+    },
+    {
+      "id": "addr:adkins-chiropractic-houston",
+      "name": "Adkins Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://drchadadkins.com/houston-summerwood-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 29.92325,
+      "lon": -95.1878,
+      "label": "13825 Timber Forest Drive, Houston, TX"
     },
     {
       "id": "addr:caesars-nails-and-spa-houston",
@@ -15878,6 +18074,18 @@
       "label": "2303 West Holcombe Boulevard, Houston, TX"
     },
     {
+      "id": "addr:lake-houston-acupuncture-humble",
+      "name": "Lake Houston Acupuncture",
+      "category": "Health",
+      "offer": "Acupuncture visits for $110 for new patients and for $75 for returning patients who are members of the military (also first responders and teachers)",
+      "source": "https://lakehoustonacupuncture.com/pricing",
+      "quote": "$75 We offer a special discount for military personnel, first responders, and",
+      "checked": "2026-12-26",
+      "lat": 29.99665,
+      "lon": -95.16737,
+      "label": "6730 Atascocita Road, Humble, TX"
+    },
+    {
       "osm": "w1550952996",
       "name": "Justin Automotive",
       "category": "Auto",
@@ -15912,6 +18120,30 @@
       "lat": 29.82602,
       "lon": -95.7764,
       "label": "23347 Clay Road, Katy, TX"
+    },
+    {
+      "id": "addr:the-source-chiropractic-katy",
+      "name": "The Source Chiropractic",
+      "category": "Health",
+      "offer": "Exclusive discounts for active duty military and special discounts for veterans (ask for the amount)",
+      "source": "https://www.thesourcechiropractickaty.com/special/",
+      "quote": "proudly offers exclusive discounts to active duty military",
+      "checked": "2026-12-26",
+      "lat": 29.80067,
+      "lon": -95.8249,
+      "label": "1926 Ave D, Katy, TX"
+    },
+    {
+      "id": "addr:firm-foundation-chiropractic-keller",
+      "name": "Firm Foundation Chiropractic",
+      "category": "Health",
+      "offer": "15% discount for military members and first responders",
+      "source": "https://www.firmfoundationtx.com/faq",
+      "quote": "Military members and first responders receive a 15% discount as a thank-you for their service.",
+      "checked": "2026-12-26",
+      "lat": 32.9298,
+      "lon": -97.25303,
+      "label": "140 Pecan St, Keller, TX"
     },
     {
       "id": "addr:254-repair-killeen",
@@ -15986,6 +18218,18 @@
       "label": "3313 Flat Iron Ct, Leander, TX"
     },
     {
+      "id": "addr:nuspine-chiropractic-leander",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/leander",
+      "quote": "a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 30.58402,
+      "lon": -97.85797,
+      "label": "651 North US Highway 183, Leander, TX"
+    },
+    {
       "osm": "w1410211803",
       "name": "Pointe 183 Animal Hospital",
       "category": "Pets",
@@ -15996,6 +18240,30 @@
       "lat": 30.59926,
       "lon": -97.85783,
       "label": "10861 183A Toll Road, Leander, TX"
+    },
+    {
+      "id": "addr:byroad-chiropractic-lewisville",
+      "name": "Byroad Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://byroadchiropractic.com/lewisville-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 33.04869,
+      "lon": -97.02072,
+      "label": "575 North Valley Parkway, Lewisville, TX"
+    },
+    {
+      "id": "addr:nuspine-chiropractic-lubbock",
+      "name": "NuSpine Chiropractic",
+      "category": "Health",
+      "offer": "Military discount for active duty service members and veterans (ask for the amount)",
+      "source": "https://www.nuspine.com/locations/lubbock",
+      "quote": "a military discount to active duty service members and veterans.",
+      "checked": "2026-12-26",
+      "lat": 33.51981,
+      "lon": -101.90547,
+      "label": "4414 82nd St, Lubbock, TX"
     },
     {
       "id": "addr:xperience-day-spa-lubbock",
@@ -16044,6 +18312,18 @@
       "lat": 33.20622,
       "lon": -96.73298,
       "label": "301 N Custer Rd, McKinney, TX"
+    },
+    {
+      "id": "addr:austin-chiropractic-mckinney",
+      "name": "Austin Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://www.drsethaustin.com/mckinney-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 33.19848,
+      "lon": -96.64413,
+      "label": "2411 Virginia Parkway, McKinney, TX"
     },
     {
       "id": "addr:hair-2-envy-mckinney",
@@ -16176,6 +18456,18 @@
       "lat": 30.07781,
       "lon": -95.23837,
       "label": "25432 Loop 494, Porter, TX"
+    },
+    {
+      "id": "addr:salt-and-light-chiropractic-prosper",
+      "name": "Salt and Light Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://saltandlightchiro.net/prosper-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 33.23583,
+      "lon": -96.78994,
+      "label": "210 S Preston Rd, Prosper, TX"
     },
     {
       "id": "addr:franks-old-town-barber-shop-red-oak",
@@ -16586,6 +18878,18 @@
       "label": "702 9th Avenue N, Texas City, TX"
     },
     {
+      "id": "addr:knead-to-relax-the-woodlands",
+      "name": "Knead to Relax",
+      "category": "Health",
+      "offer": "25% off bodywork for active and retired military with a military ID or DD214",
+      "source": "https://reneelmt.massagetherapy.com/",
+      "quote": "a 25% discount of my bodywork services for any active or retired Military personnel.",
+      "checked": "2026-12-26",
+      "lat": 30.14086,
+      "lon": -95.44822,
+      "label": "26111 Oak Ridge Drive, The Woodlands, TX"
+    },
+    {
       "id": "addr:lions-den-gym-tomball",
       "name": "Lions Den Gym",
       "category": "Outdoors and Fitness",
@@ -16620,6 +18924,18 @@
       "lat": 32.41762,
       "lon": -96.85659,
       "label": "1001 Legacy Ranch Rd, Waxahachie, TX"
+    },
+    {
+      "id": "addr:mcafee-chiropractic-weatherford",
+      "name": "McAfee Chiropractic",
+      "category": "Health",
+      "offer": "Discounts for military and first responders (ask for the amount)",
+      "source": "https://mcafeechiro.com/new-patients/",
+      "quote": "We are in-network with many insurance plans and offer discounts for military and first responders.",
+      "checked": "2026-12-26",
+      "lat": 32.74552,
+      "lon": -97.77872,
+      "label": "930 Hilltop Dr, Weatherford, TX"
     },
     {
       "id": "addr:hotworx-wichita-falls-call-field-wichita-falls",
@@ -17150,6 +19466,18 @@
       "label": "1452 Duke St, Alexandria, VA"
     },
     {
+      "id": "addr:sintara-thai-wellness-alexandria",
+      "name": "Sintara Thai Wellness",
+      "category": "Health",
+      "offer": "10% off bodywork services for active duty and retired military with ID",
+      "source": "https://www.sintarathaiwellness.com/",
+      "quote": "active duty and retired military personnel enjoy 10% off on all",
+      "checked": "2026-12-26",
+      "lat": 38.83415,
+      "lon": -77.06003,
+      "label": "3145 Mount Vernon Avenue, Alexandria, VA"
+    },
+    {
       "id": "addr:the-fountains-day-spa-alexandria",
       "name": "The Fountains Day Spa",
       "category": "Personal Care",
@@ -17292,6 +19620,18 @@
       "lat": 38.79359,
       "lon": -77.27093,
       "label": "9413 Old Burke Lake Road, Burke, VA"
+    },
+    {
+      "id": "addr:body-harmony-lmt-charlottesville",
+      "name": "Body Harmony LMT",
+      "category": "Health",
+      "offer": "10% off the total cost of all sessions except 2-hour sessions for military veterans and dependents with a valid military ID",
+      "source": "https://bodyharmonylmt.com/",
+      "quote": "10% off of total cost of all sessions except 2 hour with valid military ID. Use",
+      "checked": "2026-12-26",
+      "lat": 38.09079,
+      "lon": -78.47443,
+      "label": "2017 Woodbrook Court, Charlottesville, VA"
     },
     {
       "id": "addr:crossfit-krypton",
@@ -17474,6 +19814,18 @@
       "label": "8 Ruckman Road, Fort Monroe, VA"
     },
     {
+      "id": "addr:west-wellness-co-franklin",
+      "name": "West Wellness Co.",
+      "category": "Health",
+      "offer": "15% off chiropractic care for active military, veterans, and first responders",
+      "source": "https://www.westwellnessco.com/services",
+      "quote": "15% discount available for active military, veterans, and first responders.",
+      "checked": "2026-12-26",
+      "lat": 36.67715,
+      "lon": -76.92222,
+      "label": "105 W First Ave, Franklin, VA"
+    },
+    {
       "id": "addr:the-melting-pot-fredericksburg",
       "name": "The Melting Pot",
       "category": "Food and Restaurants",
@@ -17580,6 +19932,18 @@
       "lat": 37.9209405,
       "lon": -76.4825565,
       "label": "6348 Northumberland Highway, Heathsville, VA"
+    },
+    {
+      "id": "addr:chiroguys-chiropractic-henrico",
+      "name": "ChiroGuys Chiropractic",
+      "category": "Health",
+      "offer": "Extra 10% off all services for veterans and first responders",
+      "source": "https://chiroguysrva.com/pricing/",
+      "quote": "Veterans and First Responders receive an extra 10% off all services as a token of our",
+      "checked": "2026-12-26",
+      "lat": 37.63996,
+      "lon": -77.51459,
+      "label": "9175 Staples Mill Road, Henrico, VA"
     },
     {
       "osm": "w802265651",
@@ -18242,6 +20606,30 @@
       "label": "10618 Leesburg Pike, Vienna, VA"
     },
     {
+      "id": "addr:pure-chiropractic-vienna",
+      "name": "Pure Chiropractic",
+      "category": "Health",
+      "offer": "One complimentary chiropractic adjustment each week for a qualifying veteran, active-duty service member, or first responder through the Patriot Project",
+      "source": "https://www.purechiropractic.com/patriot-project/",
+      "quote": "one complimentary chiropractic adjustment each week to a qualifying veteran, active-duty service member, or first responder.",
+      "checked": "2026-12-26",
+      "lat": 38.89123,
+      "lon": -77.27802,
+      "label": "2565 Chain Bridge Rd, Vienna, VA"
+    },
+    {
+      "id": "addr:thai-wellness-center-vienna",
+      "name": "Thai Wellness Center",
+      "category": "Health",
+      "offer": "10% off for active-duty military members and veterans with a military ID",
+      "source": "https://www.thaiwellnesscenterva.com/home",
+      "quote": "we’re offering a 10% discount to all active-duty military members and",
+      "checked": "2026-12-26",
+      "lat": 38.90832,
+      "lon": -77.25934,
+      "label": "407 Church St NE, Vienna, VA"
+    },
+    {
       "id": "addr:prestige-gymnastics-academy-vinton",
       "name": "Prestige Gymnastics Academy",
       "category": "Outdoors and Fitness",
@@ -18396,6 +20784,18 @@
       "lat": 36.7715223,
       "lon": -76.0951984,
       "label": "2121 Landstown Road, Virginia Beach, VA"
+    },
+    {
+      "id": "addr:seven-star-acupuncture-and-wellness-virginia-beach",
+      "name": "Seven Star Acupuncture & Wellness",
+      "category": "Health",
+      "offer": "20% off all services for active duty, veterans, and first responders (show ID at your first visit)",
+      "source": "https://www.sevenstaracu.com/pricing",
+      "quote": "commitment and valor of all active duty service members, veterans, and first-responders in our community. We offer you a 20%",
+      "checked": "2026-12-26",
+      "lat": 36.84454,
+      "lon": -76.13702,
+      "label": "291 Independence Blvd, Virginia Beach, VA"
     },
     {
       "id": "addr:simon-family-jcc",
@@ -18578,6 +20978,18 @@
       "label": "101 Long Green Boulevard, Yorktown, VA"
     },
     {
+      "id": "addr:casobu-community-acupuncture-south-burlington",
+      "name": "CASoBu Community Acupuncture",
+      "category": "Health",
+      "offer": "$5 off return visits for veterans and first responders, who pay $20 instead of $25 for community acupuncture",
+      "source": "https://casobu.org/services/community-acupuncture",
+      "quote": "Please choose “$20 VETERAN Community Acupuncture” for return",
+      "checked": "2026-12-26",
+      "lat": 44.4583,
+      "lon": -73.1795,
+      "label": "366 Dorset St, South Burlington, VT"
+    },
+    {
       "osm": "n10597839416",
       "name": "Green Mountain Bagels",
       "category": "Food and Restaurants",
@@ -18636,6 +21048,18 @@
       "lat": 47.6125,
       "lon": -122.19614,
       "label": "302 108th Ave NE, Bellevue, WA"
+    },
+    {
+      "id": "addr:washington-spa-academy-student-clinic-bellevue",
+      "name": "Washington Spa Academy Student Clinic",
+      "category": "Health",
+      "offer": "$5 off student clinic massages and facials for military personnel, seniors 55+ and alumni",
+      "source": "https://waspaacademy.com/student-clinic",
+      "quote": "European Facial: $50 A $5 discount is available for Military Personnel, Seniors (55+yo), and Alumni.",
+      "checked": "2026-12-26",
+      "lat": 47.61694,
+      "lon": -122.12786,
+      "label": "15921 NE 8th Street, Bellevue, WA"
     },
     {
       "id": "addr:pro-golf-discount-bellingham",
@@ -18974,6 +21398,18 @@
       "label": "17633 Highway 99, Lynnwood, WA"
     },
     {
+      "id": "addr:head-2-toe-spine-and-sports-therapy-lynnwood",
+      "name": "Head 2 Toe Spine & Sports Therapy",
+      "category": "Health",
+      "offer": "Free chiropractic treatment for current or former military through the Patriot Project",
+      "source": "https://www.head2toeclinic.com/head-2-toe-studio-tour",
+      "quote": "So if you are currently serving in the Military or have in the past, give us a call, your treatment is free with us.",
+      "checked": "2026-12-26",
+      "lat": 47.82814,
+      "lon": -122.28035,
+      "label": "3500 188th St SW, Lynnwood, WA"
+    },
+    {
       "osm": "n5213251438",
       "name": "Northpointe Animal Hospital",
       "category": "Pets",
@@ -19058,6 +21494,18 @@
       "label": "1930 Market Street, Mount Vernon, WA"
     },
     {
+      "id": "addr:middle-way-acupuncture-institute-mount-vernon",
+      "name": "Middle Way Acupuncture Institute",
+      "category": "Health",
+      "offer": "$10 off acupuncture treatments for active military and veterans (also seniors 55+, college students, and healthcare workers)",
+      "source": "https://mwai.edu/acupuncture-clinic/",
+      "quote": "active military, veterans, healthcare workers $10 off Acupuncture Clinic Hours Teaching",
+      "checked": "2026-12-26",
+      "lat": 48.42174,
+      "lon": -122.3426,
+      "label": "617 West Division Street, Mount Vernon, WA"
+    },
+    {
       "osm": "w1022637145",
       "name": "Silver Arrow Bowmen",
       "category": "Outdoors and Fitness",
@@ -19092,6 +21540,18 @@
       "lat": 48.28851,
       "lon": -122.64794,
       "label": "790 SE Pioneer Way, Oak Harbor, WA"
+    },
+    {
+      "id": "addr:north-island-chiropractic-and-wellness-center-oak-harbo",
+      "name": "North Island Chiropractic and Wellness Center",
+      "category": "Health",
+      "offer": "Senior and military discount (ask for the amount)",
+      "source": "https://northislandchiropractic.com/",
+      "quote": "The doctor will work you in his schedule as soon as possible Ask about our Senior & Military discount!",
+      "checked": "2026-12-26",
+      "lat": 48.29852,
+      "lon": -122.65196,
+      "label": "520 E Whidbey Ave, Oak Harbor, WA"
     },
     {
       "id": "addr:black-lake-bible-camp-olympia",
@@ -19382,6 +21842,18 @@
       "label": "4026 Pacific Avenue, Tacoma, WA"
     },
     {
+      "id": "addr:cascade-chiropractic-and-massage-tacoma",
+      "name": "Cascade Chiropractic & Massage",
+      "category": "Health",
+      "offer": "Active-duty military pay $25 per treatment; dependents get a discounted rate when paying at the time of service",
+      "source": "https://cascadechiro.com/faqs/",
+      "quote": "THAT IS WHY WE OFFER A SUBSTANTIAL ACTIVE-DUTY MILITARY DISCOUT OF $25/ PER TREATMENT.",
+      "checked": "2026-12-26",
+      "lat": 47.19153,
+      "lon": -122.47366,
+      "label": "7247 S Pine St, Tacoma, WA"
+    },
+    {
       "osm": "n5653310718",
       "name": "Children's Museum of Tacoma",
       "category": "Theme Parks and Attractions",
@@ -19574,6 +22046,18 @@
       "label": "1728 Spooner Avenue, Altoona, WI"
     },
     {
+      "id": "addr:cross-plains-family-chiropractic-cross-plains",
+      "name": "Cross Plains Family Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://cpchiro.com/cross-plains-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 43.11169,
+      "lon": -89.65075,
+      "label": "1823 Bourbon Road, Cross Plains, WI"
+    },
+    {
       "id": "addr:agape-by-michelle-eau-claire",
       "name": "Agape By Michelle",
       "category": "Personal Care",
@@ -19730,6 +22214,18 @@
       "label": "6816 Odana Rd, Madison, WI"
     },
     {
+      "id": "addr:ease-chiropractic-mequon",
+      "name": "Ease Chiropractic",
+      "category": "Health",
+      "offer": "First responders and military get $10 off the monthly wellness plan (youth $49, adult $89) and $10 to $50 off the 6, 10, and 20 visit packages",
+      "source": "https://easewisconsin.com/mequon-affordable-cash-chiropractor",
+      "quote": "First responders/military receive $10 off ADDITIONAL PACKAGES - Need more",
+      "checked": "2026-12-26",
+      "lat": 43.22139,
+      "lon": -87.92649,
+      "label": "1492 West Mequon Road, Mequon, WI"
+    },
+    {
       "id": "addr:st-vincent-de-paul-thrift-stores-milwaukee-milwaukee",
       "name": "St. Vincent de Paul Thrift Stores, Milwaukee",
       "category": "Retail",
@@ -19812,6 +22308,18 @@
       "lat": 44.95906,
       "lon": -89.62808,
       "label": "300 N 3rd St, Wausau, WI"
+    },
+    {
+      "id": "addr:epic-life-chiropractic-wauwatosa",
+      "name": "Epic Life Chiropractic",
+      "category": "Health",
+      "offer": "Discounts for active-duty military, veterans, police officers, firefighters, and EMTs (ask for the amount)",
+      "source": "https://www.chiropractorwauwatosa.com/special-offers/",
+      "quote": "Military and First Responder Discounts To show appreciation for",
+      "checked": "2026-12-26",
+      "lat": 43.06019,
+      "lon": -88.04283,
+      "label": "10425 W North Ave, Wauwatosa, WI"
     },
     {
       "osm": "n12633830398",
