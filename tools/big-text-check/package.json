@@ -1,0 +1,9 @@
+{
+  "name": "big-text-check",
+  "private": true,
+  "description": "Opens every page of the website with the text made bigger and checks that none of them scrolls sideways. Run by .github/workflows/big-text-check.yml.",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
