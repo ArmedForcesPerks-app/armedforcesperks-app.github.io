@@ -1,0 +1,122 @@
+[
+ {
+  "k": "AFP-9061#1",
+  "name": "Fashion Cents Consignment",
+  "city": "Strasburg",
+  "state": "PA",
+  "queries": [
+   "Fashion Cents Consignment, Strasburg, Pennsylvania",
+   "255 North Decatur Street, Strasburg, Pennsylvania"
+  ]
+ },
+ {
+  "k": "AFP-9061#2",
+  "name": "Fashion Cents Consignment",
+  "city": "Ephrata",
+  "state": "PA",
+  "queries": [
+   "Fashion Cents Consignment, Ephrata, Pennsylvania",
+   "240 North Reading Road, Ephrata, Pennsylvania"
+  ]
+ },
+ {
+  "k": "AFP-9061#3",
+  "name": "Fashion Cents Consignment",
+  "city": "East Earl",
+  "state": "PA",
+  "queries": [
+   "Fashion Cents Consignment, East Earl, Pennsylvania",
+   "4315 Division Highway, East Earl, Pennsylvania"
+  ]
+ },
+ {
+  "k": "AFP-9061#4",
+  "name": "Fashion Cents Consignment",
+  "city": "Quarryville",
+  "state": "PA",
+  "queries": [
+   "Fashion Cents Consignment, Quarryville, Pennsylvania",
+   "585 Camargo Road, Quarryville, Pennsylvania"
+  ]
+ },
+ {
+  "k": "AFP-9061#5",
+  "name": "Fashion Cents Consignment",
+  "city": "Morgantown",
+  "state": "PA",
+  "queries": [
+   "Fashion Cents Consignment, Morgantown, Pennsylvania",
+   "150 Morview Boulevard, Morgantown, Pennsylvania"
+  ]
+ },
+ {
+  "k": "AFP-8085#1",
+  "name": "Enhanced Automotive",
+  "city": "San Diego",
+  "state": "CA",
+  "queries": [
+   "Enhanced Automotive, Kearny Mesa Road, San Diego, California",
+   "5640 Kearny Mesa Road, San Diego, California"
+  ]
+ },
+ {
+  "k": "AFP-7660#1",
+  "name": "Eisenhower Presidential Library and Museum",
+  "city": "Abilene",
+  "state": "KS",
+  "queries": [
+   "Eisenhower Presidential Library, Abilene, Kansas",
+   "200 Southeast 4th Street, Abilene, Kansas"
+  ]
+ },
+ {
+  "k": "AFP-8894#1",
+  "name": "Hard Rock Cafe",
+  "city": "San Francisco",
+  "state": "CA",
+  "queries": [
+   "Hard Rock Cafe, Pier 39, San Francisco, California",
+   "Hard Rock Cafe San Francisco, Beach Street"
+  ]
+ },
+ {
+  "k": "AFP-3761#1",
+  "name": "Durham Performing Arts Center",
+  "city": "Durham",
+  "state": "NC",
+  "queries": [
+   "Durham Performing Arts Center, Durham, North Carolina",
+   "123 Vivian Street, Durham, North Carolina"
+  ]
+ },
+ {
+  "k": "AFP-3428#1",
+  "name": "NuSpine Chiropractic",
+  "city": "Wake Forest",
+  "state": "NC",
+  "queries": [
+   "NuSpine Chiropractic, Wake Forest, North Carolina",
+   "3612 Rogers Branch Road, Wake Forest, North Carolina"
+  ]
+ },
+ {
+  "k": "AFP-5684#1",
+  "name": "Limitless Massage Therapy",
+  "city": "Austin",
+  "state": "TX",
+  "queries": [
+   "Limitless Massage Therapy, Austin, Texas",
+   "8700 Menchaca Road, Austin, Texas"
+  ]
+ },
+ {
+  "k": "AFP-9106#1",
+  "name": "Roman Empire Gym",
+  "city": "League City",
+  "state": "TX",
+  "queries": [
+   "Roman Empire Gym, League City, Texas",
+   "451 Spruce Street, League City, Texas"
+  ]
+ }
+]
