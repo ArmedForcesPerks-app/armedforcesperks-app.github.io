@@ -397,7 +397,7 @@ def main():
     for it in items:
         k = it['k']
         r = {'geo': geo.get(k, {'match': 'none'})}
-        raw, err = pages.get(it['src'], (None, 'not read'))
+        raw, err = pages.get(it.get('src'), (None, 'not read'))
         if mode not in ('--geo-only', '--osm-only', '--poi-only'):
             if raw is None:
                 r['page'] = {'ok': False, 'err': err}
