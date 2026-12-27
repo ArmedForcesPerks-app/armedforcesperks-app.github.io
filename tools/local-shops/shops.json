@@ -10982,6 +10982,18 @@
       "label": "1757 North Tate School Road, Cantonment, FL"
     },
     {
+      "id": "addr:clearwater-marine-aquarium-clearwater",
+      "name": "Clearwater Marine Aquarium",
+      "category": "Theme Parks and Attractions",
+      "offer": "Discounted Appreciation Admission for active-duty U.S. military and teachers; reserve online (ask for the amount)",
+      "source": "https://www.cmaquarium.org/visit/faqs/",
+      "quote": "CMA offers active-duty U.S. military, and teachers discounted admission to Clearwater Marine Aquarium with Appreciation Admission that can be reserved online.",
+      "checked": "2026-12-27",
+      "lat": 27.97771,
+      "lon": -82.81901,
+      "label": "249 Windward Passage, Clearwater, FL"
+    },
+    {
       "id": "addr:stella-fishing-co-clearwater-25",
       "name": "Stella Fishing Co.",
       "category": "Outdoors and Fitness",
@@ -11724,6 +11736,30 @@
       "lat": 30.23801,
       "lon": -81.59171,
       "label": "8210 Cypress Plaza Dr, Jacksonville, FL"
+    },
+    {
+      "id": "addr:jacksonville-chiropractic-rehab-and-wellness-center-nor",
+      "name": "Jacksonville Chiropractic Rehab & Wellness Center (Northeast Jacksonville)",
+      "category": "Health",
+      "offer": "Reduced rates on chiropractic plans and packages for military veterans and their families (ask for the amount)",
+      "source": "https://jaxchirorehab.net/military-appreciation.html",
+      "quote": "Military Discounts: We offer reduced rates on chiropractic plans and packages as a sign of gratitude to our military community.",
+      "checked": "2026-12-27",
+      "lat": 30.43768,
+      "lon": -81.58211,
+      "label": "2467 Faye Rd, Suite 4, Jacksonville, FL"
+    },
+    {
+      "id": "addr:jacksonville-chiropractic-rehab-and-wellness-center-wes",
+      "name": "Jacksonville Chiropractic Rehab & Wellness Center (Westside/Orange Park)",
+      "category": "Health",
+      "offer": "Reduced rates on chiropractic plans and packages for military veterans and their families (ask for the amount)",
+      "source": "https://jaxchirorehab.net/military-appreciation.html",
+      "quote": "Military Discounts: We offer reduced rates on chiropractic plans and packages as a sign of gratitude to our military community.",
+      "checked": "2026-12-27",
+      "lat": 30.20418,
+      "lon": -81.73958,
+      "label": "7908 Blanding Blvd, Suite 4, Jacksonville, FL"
     },
     {
       "id": "addr:jacksonville-furniture-mart-jacksonville",
@@ -16766,6 +16802,18 @@
       "label": "724 State Hwy 41, Post Falls, ID"
     },
     {
+      "id": "addr:tamarack-resort-tamarack",
+      "name": "Tamarack Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "A Military season pass is listed for 26/27 (ask for the price); show a valid military ID or DD-214 when you pick up the pass",
+      "source": "https://tamarackidaho.com/activities/allseason-pass",
+      "quote": "Military pass Must show a valid military ID or DD214 upon pass pick up. Age qualification is as of purchase date.",
+      "checked": "2026-12-27",
+      "lat": 44.67001,
+      "lon": -116.1225,
+      "label": "311 Village Dr, Tamarack, ID"
+    },
+    {
       "id": "addr:chicago-swim-school-arlington-heights",
       "name": "Chicago Swim School",
       "category": "Outdoors and Fitness",
@@ -19284,6 +19332,18 @@
       "lat": 37.712,
       "lon": -85.84001,
       "label": "3024 Ring Rd, Elizabethtown, KY"
+    },
+    {
+      "id": "addr:st-john-uniforms-elizabethtown",
+      "name": "St. John Uniforms",
+      "category": "Clothing and Shoes",
+      "offer": "Military discounts on uniforms for active duty, veterans, and their families (ask for the amount); mention the coupon when scheduling; not valid with other offers",
+      "source": "https://www.stjohnuniforms.com/promotions",
+      "quote": "St. John Uniforms proudly offers special military discounts to active duty, veterans, and their families. Contact us today to learn about your military discount eligibility. Not valid with any other offers or promotions.",
+      "checked": "2026-12-27",
+      "lat": 37.71769,
+      "lon": -85.87668,
+      "label": "1111 N Dixie Highway, Suite 15, Elizabethtown, KY"
     },
     {
       "id": "addr:sherlocks-escape-rooms-florence",
@@ -22272,6 +22332,18 @@
       "lat": 42.22606,
       "lon": -85.78535,
       "label": "53109 N Main St, Mattawan, MI"
+    },
+    {
+      "id": "addr:monarch-massage-milford",
+      "name": "Monarch Massage",
+      "category": "Personal Care",
+      "offer": "One-hour massage for donation-only pricing for active-duty and retired military (the page lists no suggested donation)",
+      "source": "https://monarchmassage.co/our-services/",
+      "quote": "Military Service Members Active Duty and Retired: Thank you for your service. Thank you for our Freedom. In honor of your service to our Country, I will provide you a 1-hour massage for donation only pricing.",
+      "checked": "2026-12-27",
+      "lat": 42.58864,
+      "lon": -83.60015,
+      "label": "224 N Main St, Milford, MI"
     },
     {
       "id": "addr:airborne-comics-and-collectibles-mt-clemens",
@@ -25826,6 +25898,18 @@
       "label": "4216 Beryl Road, Raleigh, NC"
     },
     {
+      "id": "addr:carolina-ballet-raleigh",
+      "name": "Carolina Ballet",
+      "category": "Sports and Event Tickets",
+      "offer": "20% off all tickets for active and veteran military; a valid military ID or DD214 with matching photo ID is required to pick up tickets; seating based on availability",
+      "source": "https://carolinaballet.com/special-rates",
+      "quote": "Military Rates We proudly offer Active and Veteran Military a 20% discount on all tickets. A valid Military ID or DD214 with matching photo ID is required when picking up tickets.",
+      "checked": "2026-12-27",
+      "lat": 35.77211,
+      "lon": -78.63945,
+      "label": "2 E South St, Raleigh, NC"
+    },
+    {
       "osm": "n14118320501",
       "name": "Carolina Functional Neurology Center",
       "category": "Health",
@@ -25992,6 +26076,18 @@
       "lat": 35.25643,
       "lon": -78.96584,
       "label": "6791 Overhills Rd, Spring Lake, NC"
+    },
+    {
+      "id": "addr:sugar-mountain-resort-sugar-mountain",
+      "name": "Sugar Mountain Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Active-duty military, spouses, and children 17 and under: full-day lift tickets $53 Monday to Friday, $83 Saturday, Sunday, and holidays (2026-27); military ID",
+      "source": "https://skisugar.com/military/",
+      "quote": "Discounted slope/lift tickets available to all active duty United States military personnel, their spouses, and dependent children 17 & under. Discounts available every day of the season, there are no blackout periods.",
+      "checked": "2026-12-27",
+      "lat": 36.13108,
+      "lon": -81.85745,
+      "label": "1009 Sugar Mountain Dr, Sugar Mountain, NC"
     },
     {
       "id": "addr:big-moves-physical-therapy-surf-city",
@@ -32090,6 +32186,18 @@
       "label": "2300 Sunset Drive, Forest Grove, OR"
     },
     {
+      "id": "addr:mt-hood-skibowl-government-camp",
+      "name": "Mt. Hood Skibowl",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military who buy a day or night lift ticket get a free voucher to ski another day this season; show your military ID and ticket at Guest Services the same day",
+      "source": "https://skibowl.com/tickets-passes/lift-ticket-discounts/",
+      "quote": "After you have skiied for the day or night, show your active military ID and lift ticket in Guest Services to receive a complimentary voucher to ski another day for the current season.",
+      "checked": "2026-12-27",
+      "lat": 45.30902,
+      "lon": -121.79223,
+      "label": "87000 US-26, Government Camp, OR"
+    },
+    {
       "id": "addr:advantage-tire-grants-pass",
       "name": "Advantage Tire",
       "category": "Auto",
@@ -36566,6 +36674,18 @@
       "label": "161 Rains Avenue, Nashville, TN"
     },
     {
+      "id": "addr:nashville-symphony-nashville",
+      "name": "Nashville Symphony",
+      "category": "Sports and Event Tickets",
+      "offer": "10% off up to four tickets for active and retired members of the military (the page doesn't say how to claim; call 615.687.6400)",
+      "source": "https://nashvillesymphony.org/tickets/promotions/special-offers/",
+      "quote": "Military Active and retired members of the military receive a 10% discount on up to four tickets.",
+      "checked": "2026-12-27",
+      "lat": 36.15976,
+      "lon": -86.7755,
+      "label": "One Symphony Place, Nashville, TN"
+    },
+    {
       "id": "addr:nashville-zoo-nashville",
       "name": "Nashville Zoo",
       "category": "Theme Parks and Attractions",
@@ -40322,6 +40442,18 @@
       "label": "5527 North Loop 1604 West, San Antonio, TX"
     },
     {
+      "id": "addr:anytime-fitness-san-antonio-1604-and-new-guilbeau-san-a",
+      "name": "Anytime Fitness San Antonio (1604 & New Guilbeau)",
+      "category": "Outdoors and Fitness",
+      "offer": "A discounted rate for military, first responders, educators, local government, and local corporate partners; show a valid ID card at the club (ask for the amount)",
+      "source": "https://www.anytimefitness.com/locations/san-antonio-texas-4547",
+      "quote": "We offer a discounted rate to our Military / First Responders / Educators / Local Government / Local Corporate Partners. You must present a VALID ID Card while at the Club.",
+      "checked": "2026-12-27",
+      "lat": 29.52947,
+      "lon": -98.68588,
+      "label": "9307 W Loop 1604 N, San Antonio, TX"
+    },
+    {
       "osm": "n3434790394",
       "name": "Auto Service Experts",
       "category": "Auto",
@@ -43226,6 +43358,18 @@
       "label": "1401 Ballentine Boulevard, Norfolk, VA"
     },
     {
+      "id": "addr:scope-arena-sevenvenues-and-norfolk-admirals-norfolk",
+      "name": "Scope Arena (SevenVenues and Norfolk Admirals)",
+      "category": "Sports and Event Tickets",
+      "offer": "Military discount on select shows: code MILITARY at Ticketmaster.com or military ID at the Scope Arena box office; Admirals home games $5 off at the box office",
+      "source": "https://www.sevenvenues.com/discounts",
+      "quote": "Military discounts are valid online at Ticketmaster.com with code MILITARY and in person at the Scope Arena box office with a military ID* Norfolk Admirals offers a $5 military discount for 2026-2027 home games, valid in person at the box office.",
+      "checked": "2026-12-27",
+      "lat": 36.85326,
+      "lon": -76.28689,
+      "label": "201 E Brambleton Ave, Norfolk, VA"
+    },
+    {
       "id": "addr:the-dragonfly-art-studio-norfolk",
       "name": "The Dragonfly Art Studio",
       "category": "Entertainment",
@@ -45564,6 +45708,18 @@
       "lat": 47.19073,
       "lon": -122.28718,
       "label": "615 East Pioneer, Puyallup, WA"
+    },
+    {
+      "id": "addr:the-roost-crossfit-puyallup",
+      "name": "The Roost CrossFit",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off the Unlimited membership ($165 every 4 weeks) for active-duty military and spouses (also first responders, full-time students, and couples in one household)",
+      "source": "https://www.roostcrossfit.com/membership-pricing-request",
+      "quote": "Unlimited $165 Unlimited Classes 24/7 Open Gym Access Monthly Clinics & Seminars Billed Every 4 Weeks 15% Discount for First Responders / LEO / Active-Duty Military and Spouses / Full time students / Couples in the Same Household",
+      "checked": "2026-12-27",
+      "lat": 47.11318,
+      "lon": -122.29685,
+      "label": "15916 99th Ave Ct E, Puyallup, WA"
     },
     {
       "osm": "n12148436269",
