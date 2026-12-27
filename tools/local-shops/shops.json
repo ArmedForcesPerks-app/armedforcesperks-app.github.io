@@ -3434,6 +3434,30 @@
       "label": "6987 West Lilac Road, Bonsall, CA"
     },
     {
+      "id": "addr:all-american-jiu-jitsu-buena-park",
+      "name": "All American Jiu Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and veterans: 10% off monthly membership with ID (police, fire, and EMS also qualify)",
+      "source": "https://allamericanjiujitsu.com/information",
+      "quote": "Show ID for 10% discount on monthly membership for Veteran/Military/Police/Fire/EMS.",
+      "checked": "2026-12-27",
+      "lat": 33.85096,
+      "lon": -118.01129,
+      "label": "7691 N Knott Avenue, Buena Park, CA"
+    },
+    {
+      "id": "addr:touchstone-climbing-burbank",
+      "name": "Touchstone Climbing",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discount for military (ask for the amount)",
+      "source": "https://touchstoneclimbing.com/membership-and-passes/",
+      "quote": "Discounts for: Students, Seniors, Teachers, Military, Juniors Financial assistance available!",
+      "checked": "2026-12-27",
+      "lat": 34.18349,
+      "lon": -118.31106,
+      "label": "266 E Magnolia Blvd, Burbank, CA"
+    },
+    {
       "id": "addr:crossfit-code-4-camarillo",
       "name": "CrossFit Code 4",
       "category": "Outdoors and Fitness",
@@ -3878,6 +3902,18 @@
       "label": "24200 Dana Point Harbor Dr, Dana Point, CA"
     },
     {
+      "id": "addr:red-dragon-karate-diamond-bar",
+      "name": "Red Dragon Karate",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military, first responders, and their immediate family: a lifelong discount of 10% or more (some studios offer more)",
+      "source": "https://www.reddragonkarate.com/military-and-first-responders/",
+      "quote": "At Red Dragon Karate, we proudly offer a lifelong discount of 10% or more to all active-duty and retired military personnel, first responders (police, firefighters, EMTs), and their immediate family members.",
+      "checked": "2026-12-27",
+      "lat": 34.02299,
+      "lon": -117.80942,
+      "label": "23545 Palomino Dr, Diamond Bar, CA"
+    },
+    {
       "id": "addr:happy-paws-kennels-dixon",
       "name": "Happy Paws Kennels",
       "category": "Pets",
@@ -3888,6 +3924,30 @@
       "lat": 38.41645,
       "lon": -121.81524,
       "label": "6677 Midway Road, Dixon, CA"
+    },
+    {
+      "id": "addr:academy-jiu-jitsu-and-kickboxing-downey",
+      "name": "Academy Jiu-Jitsu and Kickboxing",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounts for military, law enforcement, and fire fighters (plus family discounts) (ask for the amount)",
+      "source": "https://academyjj.com/kickboxing/",
+      "quote": "We offer family discounts as well as discounts for military, law enforcement and fire fighters.",
+      "checked": "2026-12-27",
+      "lat": 33.95554,
+      "lon": -118.11282,
+      "label": "9220 Lakewood Blvd, Downey, CA"
+    },
+    {
+      "id": "addr:academy-jiu-jitsu-and-kickboxing-downey-11012",
+      "name": "Academy Jiu-Jitsu and Kickboxing",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounts for military, law enforcement, and fire fighters (plus family discounts) (ask for the amount)",
+      "source": "https://academyjj.com/kickboxing/",
+      "quote": "We offer family discounts as well as discounts for military, law enforcement and fire fighters.",
+      "checked": "2026-12-27",
+      "lat": 33.94165,
+      "lon": -118.13182,
+      "label": "11012 Downey Ave, Downey, CA"
     },
     {
       "osm": "n4986070004",
@@ -4202,6 +4262,42 @@
       "label": "17014 S Vermont Ave, Gardena, CA"
     },
     {
+      "id": "addr:red-dragon-karate-glendora",
+      "name": "Red Dragon Karate",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military, first responders, and their immediate family: a lifelong discount of 10% or more (some studios offer more)",
+      "source": "https://www.reddragonkarate.com/military-and-first-responders/",
+      "quote": "At Red Dragon Karate, we proudly offer a lifelong discount of 10% or more to all active-duty and retired military personnel, first responders (police, firefighters, EMTs), and their immediate family members.",
+      "checked": "2026-12-27",
+      "lat": 34.13598,
+      "lon": -117.86988,
+      "label": "364 W Foothill Blvd, Glendora, CA"
+    },
+    {
+      "id": "addr:red-dragon-karate-glendora-1775",
+      "name": "Red Dragon Karate",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military, first responders, and their immediate family: a lifelong discount of 10% or more (some studios offer more)",
+      "source": "https://www.reddragonkarate.com/military-and-first-responders/",
+      "quote": "At Red Dragon Karate, we proudly offer a lifelong discount of 10% or more to all active-duty and retired military personnel, first responders (police, firefighters, EMTs), and their immediate family members.",
+      "checked": "2026-12-27",
+      "lat": 34.12909,
+      "lon": -117.83158,
+      "label": "1775 E State Rte 66, Glendora, CA"
+    },
+    {
+      "id": "addr:red-dragon-karate-glendora-1826",
+      "name": "Red Dragon Karate",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military, first responders, and their immediate family: a lifelong discount of 10% or more (some studios offer more)",
+      "source": "https://www.reddragonkarate.com/military-and-first-responders/",
+      "quote": "At Red Dragon Karate, we proudly offer a lifelong discount of 10% or more to all active-duty and retired military personnel, first responders (police, firefighters, EMTs), and their immediate family members.",
+      "checked": "2026-12-27",
+      "lat": 34.12865,
+      "lon": -117.83041,
+      "label": "1826 E State Rte 66, Glendora, CA"
+    },
+    {
       "id": "addr:foothills-compassionate-care-thrift-stores-grass-valley",
       "name": "Foothills Compassionate Care Thrift Stores",
       "category": "Retail",
@@ -4406,6 +4502,18 @@
       "label": "15144 Valley Blvd, La Puente, CA"
     },
     {
+      "id": "addr:red-dragon-karate-la-verne",
+      "name": "Red Dragon Karate",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military, first responders, and their immediate family: a lifelong discount of 10% or more (some studios offer more)",
+      "source": "https://www.reddragonkarate.com/military-and-first-responders/",
+      "quote": "At Red Dragon Karate, we proudly offer a lifelong discount of 10% or more to all active-duty and retired military personnel, first responders (police, firefighters, EMTs), and their immediate family members.",
+      "checked": "2026-12-27",
+      "lat": 34.11693,
+      "lon": -117.76809,
+      "label": "3836 Emerald Ave, La Verne, CA"
+    },
+    {
       "id": "addr:brax-jewelers-laguna-niguel",
       "name": "Brax Jewelers",
       "category": "Jewelry and Watches",
@@ -4514,6 +4622,18 @@
       "label": "1801 North H St, Lompoc, CA"
     },
     {
+      "id": "addr:carpio-jiu-jitsu-long-beach",
+      "name": "Carpio Jiu Jitsu",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounts for military and first responders (ask for the amount)",
+      "source": "https://www.carpiojiujitsu.com/pricing",
+      "quote": "Discounts available for military, first responders and multiple memberships.",
+      "checked": "2026-12-27",
+      "lat": 33.847,
+      "lon": -118.12551,
+      "label": "5474 Del Amo Boulevard, Long Beach, CA"
+    },
+    {
       "id": "addr:g-medical-massage-spa-long-beach",
       "name": "G-Medical Massage Spa",
       "category": "Health",
@@ -4524,6 +4644,66 @@
       "lat": 33.82867,
       "lon": -118.11649,
       "label": "3840 Woodruff Avenue, Long Beach, CA"
+    },
+    {
+      "id": "addr:long-beach-rising-long-beach",
+      "name": "Long Beach Rising",
+      "category": "Outdoors and Fitness",
+      "offer": "Military: $80 a month (billed $20 weekly) for a full-access membership, instead of $90",
+      "source": "https://www.longbeachrising.com/memberships",
+      "quote": "Academic |military | First Responder | Medical | Social Worker $80 per month (billed $20 weekly) This option is full access.",
+      "checked": "2026-12-27",
+      "lat": 33.78265,
+      "lon": -118.19096,
+      "label": "205 E Anaheim St, Long Beach, CA"
+    },
+    {
+      "id": "addr:pools-of-hope-long-beach",
+      "name": "Pools of Hope",
+      "category": "Outdoors and Fitness",
+      "offer": "Free membership for veterans (restrictions apply), plus free and reduced-cost aquatic exercise, physical therapy, and swim lessons for veterans and their families",
+      "source": "https://caaquatictherapy.com/veterans-programs/",
+      "quote": "Free Membership Free Membership to Veterans.",
+      "checked": "2026-12-27",
+      "lat": 33.87773,
+      "lon": -118.20385,
+      "label": "6801 Long Beach Blvd, Long Beach, CA"
+    },
+    {
+      "id": "addr:ymca-of-greater-long-beach-long-beach",
+      "name": "YMCA of Greater Long Beach",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military: 10% off monthly dues and no joiner fee",
+      "source": "https://www.lbymca.org/programs/teens-family/military-outreach",
+      "quote": "All active and retired military please enjoy 100% off our joiners fee and 10% off monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 33.84581,
+      "lon": -118.18501,
+      "label": "4949 Atlantic Avenue, Long Beach, CA"
+    },
+    {
+      "id": "addr:ymca-of-greater-long-beach-long-beach-1720",
+      "name": "YMCA of Greater Long Beach",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military: 10% off monthly dues and no joiner fee",
+      "source": "https://www.lbymca.org/programs/teens-family/military-outreach",
+      "quote": "All active and retired military please enjoy 100% off our joiners fee and 10% off monthly dues.",
+      "checked": "2026-12-27",
+      "lat": 33.78739,
+      "lon": -118.12354,
+      "label": "1720 N Bellflower Blvd, Long Beach, CA"
+    },
+    {
+      "id": "addr:yoga108-long-beach",
+      "name": "Yoga108",
+      "category": "Outdoors and Fitness",
+      "offer": "Military personnel: 10% off class packs (school teachers and full-time students also get 10% off)",
+      "source": "https://www.yoga108studio.com/pricing",
+      "quote": "10% discount on class packs for military personnel, school teachers, and full-time students.",
+      "checked": "2026-12-27",
+      "lat": 33.77044,
+      "lon": -118.18993,
+      "label": "242 E 3rd St, Long Beach, CA"
     },
     {
       "id": "addr:sea-breeze-laundry-co-los-alamitos",
@@ -4548,6 +4728,18 @@
       "lat": 34.14984,
       "lon": -118.28214,
       "label": "4700 Western Heritage Way, Los Angeles, CA"
+    },
+    {
+      "id": "addr:enter-martial-arts-los-angeles",
+      "name": "Enter Martial Arts",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and emergency service discounts (teacher and senior discounts too) (ask for the amount)",
+      "source": "https://www.entermartialarts-la.com/classes-and-specials",
+      "quote": "We also offer teacher, military, emergency service, and senior discounts!",
+      "checked": "2026-12-27",
+      "lat": 33.99919,
+      "lon": -118.44206,
+      "label": "12932 Venice Blvd, Los Angeles, CA"
     },
     {
       "id": "addr:geffen-playhouse-los-angeles",
@@ -4644,6 +4836,30 @@
       "lat": 34.0611,
       "lon": -118.36808,
       "label": "6330 San Vicente Boulevard, Los Angeles, CA"
+    },
+    {
+      "id": "addr:touchstone-climbing-los-angeles",
+      "name": "Touchstone Climbing",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discount for military (ask for the amount)",
+      "source": "https://touchstoneclimbing.com/membership-and-passes/",
+      "quote": "Discounts for: Students, Seniors, Teachers, Military, Juniors Financial assistance available!",
+      "checked": "2026-12-27",
+      "lat": 34.09098,
+      "lon": -118.31799,
+      "label": "1107 North Bronson Ave, Los Angeles, CA"
+    },
+    {
+      "id": "addr:touchstone-climbing-los-angeles-1375",
+      "name": "Touchstone Climbing",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discount for military (ask for the amount)",
+      "source": "https://touchstoneclimbing.com/membership-and-passes/",
+      "quote": "Discounts for: Students, Seniors, Teachers, Military, Juniors Financial assistance available!",
+      "checked": "2026-12-27",
+      "lat": 34.0383,
+      "lon": -118.23347,
+      "label": "1375 E 6th Street, Los Angeles, CA"
     },
     {
       "id": "addr:aerospace-museum-of-california-mcclellan",
@@ -5150,6 +5366,18 @@
       "label": "745 North Gene Autry Trail, Palm Springs, CA"
     },
     {
+      "id": "addr:socal-fight-factory-palmdale",
+      "name": "SoCal Fight Factory",
+      "category": "Outdoors and Fitness",
+      "offer": "Military: $99 a month plus a $100 setup fee (12-month term) instead of $139 a month for new members, with unlimited jiu-jitsu, boxing, Muay Thai, and wrestling",
+      "source": "https://socalfightfactory.com/pricing",
+      "quote": "MILITARY MEMBERSHIP $99 /MO + $100 SETUP Military rate with eligibility verification Unlimited access to classes Brazilian Jiu-Jitsu Boxing Muay Thai Wrestling",
+      "checked": "2026-12-27",
+      "lat": 34.58013,
+      "lon": -118.0922,
+      "label": "2027 E Palmdale Blvd, Palmdale, CA"
+    },
+    {
       "id": "addr:theatreworks-silicon-valley-palo-alto",
       "name": "TheatreWorks Silicon Valley",
       "category": "Sports and Event Tickets",
@@ -5162,6 +5390,30 @@
       "label": "1305 Middlefield Rd, Palo Alto, CA"
     },
     {
+      "id": "addr:fight-academy-pasadena-pasadena",
+      "name": "Fight Academy Pasadena",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounts for military (and for families, teachers, and nurses) (ask for the amount)",
+      "source": "https://fightacademypasadena.com/?page_id=7890",
+      "quote": "Ask us about discounts for Families, Military, Teachers and Nurses!",
+      "checked": "2026-12-27",
+      "lat": 34.14571,
+      "lon": -118.1514,
+      "label": "36 W Colorado Blvd, Pasadena, CA"
+    },
+    {
+      "id": "addr:touchstone-climbing-pasadena",
+      "name": "Touchstone Climbing",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discount for military (ask for the amount)",
+      "source": "https://touchstoneclimbing.com/membership-and-passes/",
+      "quote": "Discounts for: Students, Seniors, Teachers, Military, Juniors Financial assistance available!",
+      "checked": "2026-12-27",
+      "lat": 34.16512,
+      "lon": -118.15057,
+      "label": "1100 N Fair Oaks Ave, Pasadena, CA"
+    },
+    {
       "id": "addr:foothills-compassionate-care-thrift-stores-penn-valley",
       "name": "Foothills Compassionate Care Thrift Stores",
       "category": "Retail",
@@ -5172,6 +5424,18 @@
       "lat": 39.19725,
       "lon": -121.17753,
       "label": "17440 Penn Valley Dr, Penn Valley, CA"
+    },
+    {
+      "id": "addr:mosquito-squad-of-north-orange-county-placentia",
+      "name": "Mosquito Squad of North Orange County",
+      "category": "Home",
+      "offer": "10% discount for members of the US military and first responders (fire and police); limit one coupon per household",
+      "source": "https://www.mosquitosquad.com/north-orange-county/special-offers/",
+      "quote": "First Responder & Military Discount We're proud to offer a 10% discount to first responders (fire & police) as well as members of the US Military.",
+      "checked": "2026-12-27",
+      "lat": 33.86472,
+      "lon": -117.8312,
+      "label": "740 S Van Buren St, Placentia, CA"
     },
     {
       "id": "addr:one-spine-chiropractic-and-sports-rehab-placentia",
@@ -5268,6 +5532,18 @@
       "lat": 34.07383,
       "lon": -117.37025,
       "label": "1519A S Riverside Ave, Rialto, CA"
+    },
+    {
+      "id": "addr:warzone-boxing-club-rialto",
+      "name": "Warzone Boxing Club",
+      "category": "Outdoors and Fitness",
+      "offer": "Free programs for veterans and active duty military: a free men’s boxing class, plus free gym access during open hours (DD214 or military ID required)",
+      "source": "https://www.warzoneboxingclub.com/veterans",
+      "quote": "We offer FREE programs to our United States Service Men and Women.",
+      "checked": "2026-12-27",
+      "lat": 34.10016,
+      "lon": -117.3702,
+      "label": "123 S Riverside Ave, Rialto, CA"
     },
     {
       "id": "addr:maturango-museum-ridgecrest",
@@ -6434,6 +6710,18 @@
       "label": "10615 Tierrasanta Boulevard, San Diego, CA"
     },
     {
+      "id": "addr:red-dragon-karate-san-dimas",
+      "name": "Red Dragon Karate",
+      "category": "Outdoors and Fitness",
+      "offer": "Active duty and retired military, first responders, and their immediate family: a lifelong discount of 10% or more (some studios offer more)",
+      "source": "https://www.reddragonkarate.com/military-and-first-responders/",
+      "quote": "At Red Dragon Karate, we proudly offer a lifelong discount of 10% or more to all active-duty and retired military personnel, first responders (police, firefighters, EMTs), and their immediate family members.",
+      "checked": "2026-12-27",
+      "lat": 34.10661,
+      "lon": -117.80503,
+      "label": "146 E Bonita Ave, San Dimas, CA"
+    },
+    {
       "id": "addr:arun-wellness-san-francisco",
       "name": "ARUN Wellness",
       "category": "Personal Care",
@@ -7010,6 +7298,18 @@
       "label": "16007 Crenshaw Blvd, Torrance, CA"
     },
     {
+      "id": "addr:gracie-university-torrance-headquarters-torrance",
+      "name": "Gracie University Torrance Headquarters",
+      "category": "Outdoors and Fitness",
+      "offer": "Military and active-duty law enforcement discounts, plus family-size memberships (ask for the amount)",
+      "source": "https://gracie-torrance.com/faqs/",
+      "quote": "We also offer active duty law enforcement and military discounts.",
+      "checked": "2026-12-27",
+      "lat": 33.83126,
+      "lon": -118.32696,
+      "label": "2440 W Carson St, Torrance, CA"
+    },
+    {
       "id": "addr:one-hour-heating-and-air-conditioning-torrance",
       "name": "One Hour Heating & Air Conditioning",
       "category": "Home",
@@ -7022,6 +7322,30 @@
       "label": "2707 Plaza del Amo, Torrance, CA"
     },
     {
+      "id": "addr:plaza-del-amo-animal-hospital-and-pet-keeper-torrance",
+      "name": "Plaza Del Amo Animal Hospital & Pet Keeper",
+      "category": "Pets",
+      "offer": "10% off for active-duty military and veterans",
+      "source": "https://www.plazadelamoanimalhospital.com/specials-and-promos",
+      "quote": "Military Discount 10% OFF Military members (both active and veterans) receive 10% OFF!",
+      "checked": "2026-12-27",
+      "lat": 33.81567,
+      "lon": -118.34355,
+      "label": "3430 Fujita St, Torrance, CA"
+    },
+    {
+      "id": "addr:touchstone-climbing-torrance",
+      "name": "Touchstone Climbing",
+      "category": "Outdoors and Fitness",
+      "offer": "Membership discount for military (ask for the amount)",
+      "source": "https://touchstoneclimbing.com/membership-and-passes/",
+      "quote": "Discounts for: Students, Seniors, Teachers, Military, Juniors Financial assistance available!",
+      "checked": "2026-12-27",
+      "lat": 33.84989,
+      "lon": -118.35353,
+      "label": "20120 Hawthorne Blvd, Torrance, CA"
+    },
+    {
       "id": "addr:uptown-jungle-fun-park-upland",
       "name": "Uptown Jungle Fun Park",
       "category": "Entertainment",
@@ -7032,6 +7356,18 @@
       "lat": 34.08916,
       "lon": -117.67007,
       "label": "380 S Mountain Ave, Upland, CA"
+    },
+    {
+      "id": "addr:warzone-boxing-club-upland",
+      "name": "Warzone Boxing Club",
+      "category": "Outdoors and Fitness",
+      "offer": "Free programs for veterans and active duty military: a free men’s boxing class, plus free gym access during open hours (DD214 or military ID required)",
+      "source": "https://www.warzoneboxingclub.com/veterans",
+      "quote": "We offer FREE programs to our United States Service Men and Women.",
+      "checked": "2026-12-27",
+      "lat": 34.10545,
+      "lon": -117.67014,
+      "label": "916 N Mountain Ave, Upland, CA"
     },
     {
       "id": "addr:milan-institute-student-salon-and-spa-vacaville",
@@ -9552,6 +9888,18 @@
       "lat": 27.97707,
       "lon": -82.82864,
       "label": "25 Causeway Blvd, Clearwater, FL"
+    },
+    {
+      "id": "addr:clermont-boat-rental-clermont",
+      "name": "Clermont Boat Rental",
+      "category": "Outdoors and Fitness",
+      "offer": "10% off any day with code HEROES10 for veterans, police officers, firefighters, and first responders",
+      "source": "https://clermontboatrental.com/",
+      "quote": "Veterans, police officers, firefighters and first responders get 10% off any day with code HEROES10.",
+      "checked": "2026-12-27",
+      "lat": 28.52951,
+      "lon": -81.78313,
+      "label": "10354 Cypress Cove Ln, Clermont, FL"
     },
     {
       "osm": "n12891706540",
@@ -16826,6 +17174,18 @@
       "label": "835 E 1st St N, Wichita, KS"
     },
     {
+      "id": "addr:prairie-ridge-animal-hospital-wichita",
+      "name": "Prairie Ridge Animal Hospital",
+      "category": "Pets",
+      "offer": "10% military discount for active-duty military members and veterans",
+      "source": "https://www.prairieridgeah.com/specials-and-promos",
+      "quote": "Honoring Our Heroes with a 10% Military Discount Thank you for your service! We’re proud to offer a special discount to active-duty military members and veterans.",
+      "checked": "2026-12-27",
+      "lat": 37.66458,
+      "lon": -97.48529,
+      "label": "12412 W Kellogg Ave, Wichita, KS"
+    },
+    {
       "id": "addr:sedgwick-county-zoo-wichita",
       "name": "Sedgwick County Zoo",
       "category": "Theme Parks and Attractions",
@@ -16932,6 +17292,18 @@
       "lat": 37.70837,
       "lon": -85.87308,
       "label": "804 North Dixie Avenue, Elizabethtown, KY"
+    },
+    {
+      "id": "addr:lawson-school-of-music-elizabethtown",
+      "name": "Lawson School of Music",
+      "category": "Entertainment",
+      "offer": "5% off for active and retired military and their children",
+      "source": "https://www.lawsonmusic.org/classes",
+      "quote": "The Lawson School of Music offers a 5% discount to active and retired military persons and their children.",
+      "checked": "2026-12-27",
+      "lat": 37.69267,
+      "lon": -85.85747,
+      "label": "114 East Dixie Avenue, Elizabethtown, KY"
     },
     {
       "osm": "w679505100",
@@ -18266,6 +18638,18 @@
       "label": "801 Chase Street, Annapolis, MD"
     },
     {
+      "id": "addr:bay-ridge-animal-hospital-annapolis",
+      "name": "Bay Ridge Animal Hospital",
+      "category": "Pets",
+      "offer": "10% off all veterinary services for active-duty and retired military with a valid ID",
+      "source": "https://www.bayridgeanimalannapolis.com/special-offers/",
+      "quote": "10% discount on all veterinary services for active duty and retired military",
+      "checked": "2026-12-27",
+      "lat": 38.93762,
+      "lon": -76.45556,
+      "label": "48 Bay Ridge Ave, Annapolis, MD"
+    },
+    {
       "id": "addr:one-physical-therapy-and-fitness-annapolis",
       "name": "One. Physical Therapy & Fitness",
       "category": "Health",
@@ -18528,6 +18912,18 @@
       "lat": 39.21182,
       "lon": -76.93757,
       "label": "12230 Clarksville Pike, Clarksville, MD"
+    },
+    {
+      "id": "addr:petra-moving-company-clinton",
+      "name": "Petra Moving Company",
+      "category": "Moving and Storage",
+      "offer": "15% off moving services for veterans and active duty military, including PCS moves in Washington DC, Maryland, and Northern Virginia",
+      "source": "https://www.petramovingcompany.com/moving-services/military-movers",
+      "quote": "Veterans & Active Duty Military Discount Save 15% Off Moving Services with Petra Moving Company",
+      "checked": "2026-12-27",
+      "lat": 38.77762,
+      "lon": -76.89001,
+      "label": "8222 Shultz Rd, Clinton, MD"
     },
     {
       "id": "addr:12-labours-crossfit-columbia",
@@ -22598,6 +22994,18 @@
       "label": "24502 State Hwy 12, Rodanthe, NC"
     },
     {
+      "id": "addr:willowrun-veterinary-hospital-smithfield",
+      "name": "Willowrun Veterinary Hospital",
+      "category": "Pets",
+      "offer": "10% off veterinary services for active-duty military and veterans",
+      "source": "https://www.willowrunvet.com/special-offers/",
+      "quote": "Get 10% Off Military Discount As a “thank you” to our military service members (active duty and veteran) we offer a 10% discount* on veterinary services.",
+      "checked": "2026-12-27",
+      "lat": 35.49309,
+      "lon": -78.35721,
+      "label": "1417 S Brightleaf Blvd, Smithfield, NC"
+    },
+    {
       "id": "addr:ricks-restaurant-sneads-ferry",
       "name": "Rick's Restaurant",
       "category": "Food and Restaurants",
@@ -26270,6 +26678,18 @@
       "label": "1480 Pearl Road, Brunswick, OH"
     },
     {
+      "id": "addr:carevet-of-chagrin-falls-chagrin-falls",
+      "name": "CareVet of Chagrin Falls",
+      "category": "Pets",
+      "offer": "15% off veterinary services for active-duty and retired military members",
+      "source": "https://www.carevet.com/chagrin-falls/promotions/",
+      "quote": "we proudly offer a 15% discount on veterinary services to teachers and educators, police officers and K9 units, firefighters, active-duty and retired military members, EMTs and paramedics, healthcare workers, and veterinary professionals.",
+      "checked": "2026-12-27",
+      "lat": 41.42751,
+      "lon": -81.37552,
+      "label": "536 E Washington Street, Chagrin Falls, OH"
+    },
+    {
       "id": "addr:roediger-chiropractic-chardon",
       "name": "Roediger Chiropractic",
       "category": "Health",
@@ -26844,6 +27264,18 @@
       "lat": 41.14031,
       "lon": -81.88388,
       "label": "865 West Liberty Street, Medina, OH"
+    },
+    {
+      "id": "addr:new-wave-limousine-mineral-ridge",
+      "name": "New Wave Limousine",
+      "category": "Travel",
+      "offer": "Save up to 10% on select transportation services for active, reserve, and veteran military personnel with ID verification",
+      "source": "https://www.newwavelimousine.com/promos-and-specials",
+      "quote": "of our appreciation to the courageous men and women of the United States Armed Forces, we proudly offer this discount on select services to all ACTIVE , RESERVE , and VETERAN military personnel for \"their exclusive use\" , upon proper identification and verification of credentials.",
+      "checked": "2026-12-27",
+      "lat": 41.14691,
+      "lon": -80.77341,
+      "label": "3500 Union Street, Mineral Ridge, OH"
     },
     {
       "id": "addr:signature-thai-massage-and-wellness-new-albany",
@@ -28022,6 +28454,18 @@
       "label": "2443 Southeast Division Street, Portland, OR"
     },
     {
+      "id": "addr:mr-formal-tuxedos-portland",
+      "name": "Mr. Formal Tuxedos",
+      "category": "Clothing and Shoes",
+      "offer": "10% off every purchase or rental for veterans, in store all year",
+      "source": "https://mrformaltuxedos.com/specials/",
+      "quote": "Veterans Always Save at Mr. Formal As a thank you for your service, Mr. Formal proudly offers 10% off every purchase or rental.",
+      "checked": "2026-12-27",
+      "lat": 45.51501,
+      "lon": -122.65877,
+      "label": "1103 SE 7th Ave, Portland, OR"
+    },
+    {
       "id": "addr:oaks-park-portland",
       "name": "Oaks Park",
       "category": "Theme Parks and Attractions",
@@ -28152,6 +28596,18 @@
       "lat": 44.94545,
       "lon": -123.041,
       "label": "116 Marion St NE, Salem, OR"
+    },
+    {
+      "id": "addr:mr-formal-tuxedos-salem",
+      "name": "Mr. Formal Tuxedos",
+      "category": "Clothing and Shoes",
+      "offer": "10% off every purchase or rental for veterans, in store all year",
+      "source": "https://mrformaltuxedos.com/specials/",
+      "quote": "Veterans Always Save at Mr. Formal As a thank you for your service, Mr. Formal proudly offers 10% off every purchase or rental.",
+      "checked": "2026-12-27",
+      "lat": 44.9436,
+      "lon": -122.98331,
+      "label": "1116 Lancaster Dr NE, Salem, OR"
     },
     {
       "id": "addr:nw-family-chiropractic-salem",
@@ -33456,6 +33912,18 @@
       "lat": 29.27464,
       "lon": -94.85241,
       "label": "1 Hope Boulevard, Galveston, TX"
+    },
+    {
+      "id": "addr:rojas-muay-thai-garland",
+      "name": "Rojas Muay Thai",
+      "category": "Outdoors and Fitness",
+      "offer": "Active military and first responders: 10% off recurring monthly memberships (family memberships too); in the gym only, not online",
+      "source": "https://www.rojasmuaythai.com/enrollmentandmemberships",
+      "quote": "A 10% discount is available for family memberships, active military members, and first responders.",
+      "checked": "2026-12-27",
+      "lat": 32.87479,
+      "lon": -96.61653,
+      "label": "3342 Broadway Blvd, Garland, TX"
     },
     {
       "id": "addr:kyles-cuts-gatesville",
@@ -40176,6 +40644,18 @@
       "lat": 47.24021,
       "lon": -122.5269,
       "label": "2122 Mildred Street West, University Place, WA"
+    },
+    {
+      "id": "addr:mr-formal-tuxedos-vancouver",
+      "name": "Mr. Formal Tuxedos",
+      "category": "Clothing and Shoes",
+      "offer": "10% off every purchase or rental for veterans, in store all year",
+      "source": "https://mrformaltuxedos.com/specials/",
+      "quote": "Veterans Always Save at Mr. Formal As a thank you for your service, Mr. Formal proudly offers 10% off every purchase or rental.",
+      "checked": "2026-12-27",
+      "lat": 45.6623,
+      "lon": -122.5674,
+      "label": "10303 NE 4th Plain Blvd, Vancouver, WA"
     },
     {
       "id": "addr:retails-thrift-store-humane-society-for-southwest-washi",
