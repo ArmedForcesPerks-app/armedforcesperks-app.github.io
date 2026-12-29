@@ -18938,6 +18938,18 @@
       "label": "724 State Hwy 41, Post Falls, ID"
     },
     {
+      "id": "addr:sun-valley-resort-sun-valley",
+      "name": "Sun Valley Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "50% off the daily adult lift ticket for active duty, veteran, and retired military, spouses, and dependents under 18; buy in person at a ticket window with a military ID",
+      "source": "https://www.sunvalley.com/tickets-passes/military-benefits/",
+      "quote": "Active duty, retired military members and veterans are eligible for 50% off the daily adult lift ticket rate, for themselves, spouses and direct dependents under 18 years of age.",
+      "checked": "2026-12-29",
+      "lat": 43.6948,
+      "lon": -114.35435,
+      "label": "1 Sun Valley Rd, Sun Valley, ID"
+    },
+    {
       "id": "addr:tamarack-resort-tamarack",
       "name": "Tamarack Resort",
       "category": "Outdoors and Fitness",
@@ -25250,6 +25262,18 @@
       "label": "3217 85th Ave N, Brooklyn Park, MN"
     },
     {
+      "id": "addr:buck-hill-burnsville",
+      "name": "Buck Hill",
+      "category": "Outdoors and Fitness",
+      "offer": "Senior and Military lift tickets for $39 on weekdays and $54 on weekends and holidays (onsite) for active military and immediate family with proof of active duty",
+      "source": "https://buckhill.com/skiing-snowboarding/rates/",
+      "quote": "***Military discounts are available for active military and immediate family members only. Proof of active duty required at ticket redemption.",
+      "checked": "2026-12-29",
+      "lat": 44.72635,
+      "lon": -93.283,
+      "label": "15400 Buck Hill Road, Burnsville, MN"
+    },
+    {
       "id": "addr:ayen-chiropractic-byron",
       "name": "Ayen Chiropractic",
       "category": "Health",
@@ -25596,6 +25620,18 @@
       "lat": 45.03657,
       "lon": -93.19365,
       "label": "550 County Road D West, New Brighton, MN"
+    },
+    {
+      "id": "addr:mount-ski-gull-nisswa",
+      "name": "Mount Ski Gull",
+      "category": "Outdoors and Fitness",
+      "offer": "15% off snow tubing with ID for military; call ahead to reserve; not combined with other offers or group rates",
+      "source": "https://www.mountskigull.com/tubing.html",
+      "quote": "Military Discount - 15 % OFF with ID, must call ahead to reserve",
+      "checked": "2026-12-29",
+      "lat": 46.45728,
+      "lon": -94.35644,
+      "label": "9898 County 77, Nisswa, MN"
     },
     {
       "id": "addr:macs-hardware-olivia",
@@ -27684,6 +27720,18 @@
       "lat": 34.21786,
       "lon": -78.0228,
       "label": "143 Poole Road, Unit E, Belville, NC"
+    },
+    {
+      "id": "addr:appalachian-ski-mtn-blowing-rock",
+      "name": "Appalachian Ski Mtn",
+      "category": "Outdoors and Fitness",
+      "offer": "$5 off adult ski tickets for active soldiers, spouses, and dependent children; each family member must show a military ID",
+      "source": "https://appskimtn.com/ski-tickets",
+      "quote": "SPECIAL MILITARY DISCOUNT! $5 off adult ski tickets. Applies to active soldier, spouse, and dependent children. Each family member must present military ID.",
+      "checked": "2026-12-29",
+      "lat": 36.17449,
+      "lon": -81.66254,
+      "label": "940 Ski Mountain Rd, Blowing Rock, NC"
     },
     {
       "id": "addr:heavenly-touch-day-spa-and-tanning-boone",
@@ -31526,6 +31574,18 @@
       "label": "27 South Stephanie Street, Henderson, NV"
     },
     {
+      "id": "addr:diamond-peak-ski-resort-incline-village",
+      "name": "Diamond Peak Ski Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Free lift ticket on non-peak weekdays (Monday to Friday) for active duty U.S. military with a valid military ID at the ticket windows; VA and expired IDs not accepted",
+      "source": "https://www.diamondpeak.com/tickets-passes-rentals/special-offers/",
+      "quote": "Military – Receive a free lift ticket on non-peak weekdays (Monday – Friday) with valid military ID.",
+      "checked": "2026-12-29",
+      "lat": 39.25168,
+      "lon": -119.92587,
+      "label": "1210 Ski Way, Incline Village, NV"
+    },
+    {
       "id": "addr:10th-planet-las-vegas-las-vegas",
       "name": "10th Planet Las Vegas",
       "category": "Outdoors and Fitness",
@@ -32112,6 +32172,18 @@
       "lat": 39.48687,
       "lon": -119.78914,
       "label": "4020 Kietzke Lane, Reno, NV"
+    },
+    {
+      "id": "addr:mt-rose-ski-tahoe-reno",
+      "name": "Mt. Rose Ski Tahoe",
+      "category": "Outdoors and Fitness",
+      "offer": "Full-day lift ticket for $79 (active military) or $109 (veterans) with a valid military ID at the ticket window; not valid during holiday periods (listed on the page)",
+      "source": "https://skirose.com/daily-specials/",
+      "quote": "Present a valid military ID at the ticket window and receive a discounted $79 Full-Day Lift Ticket .",
+      "checked": "2026-12-29",
+      "lat": 39.32747,
+      "lon": -119.8793,
+      "label": "22222 Mt. Rose Hwy, Reno, NV"
     },
     {
       "osm": "w1118765542",
@@ -50126,6 +50198,30 @@
       "label": "5906 George Washington Memorial Highway, Yorktown, VA"
     },
     {
+      "id": "addr:bolton-valley-resort-bolton-valley",
+      "name": "Bolton Valley Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "50% off full-day lift tickets and season passes (retail price) for active duty, Guard, Reserve, and dependents; 25% off for veterans, retirees, and dependents",
+      "source": "https://www.boltonvalley.com/winter/tickets-passes/lift-tickets/",
+      "quote": "Active Duty Military Save 50% – Active Military, National Guard, Reserves, and their dependents receive 50% off Season Pass and Full Day / All the Hours lift ticket RETAIL PRICES",
+      "checked": "2026-12-29",
+      "lat": 44.42046,
+      "lon": -72.85105,
+      "label": "4302 Bolton Valley Access Rd, Bolton Valley, VT"
+    },
+    {
+      "id": "addr:burke-mountain-resort-east-burke",
+      "name": "Burke Mountain Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Free day tickets Monday to Friday (non-holiday) and 10% off on weekends and holidays for active duty military and immediate family; veterans get 10% off any day, with ID",
+      "source": "https://www.skiburke.com/tickets-passes/winter-day-tickets",
+      "quote": "Active duty military and their immediate family receive free day tickets Monday through Friday (non-holiday), and 10% off day tickets on weekends and holidays.",
+      "checked": "2026-12-29",
+      "lat": 44.58786,
+      "lon": -71.91662,
+      "label": "223 Sherburne Lodge Rd, East Burke, VT"
+    },
+    {
       "id": "addr:vermont-salt-cave-spa-montgomery",
       "name": "Vermont Salt Cave Spa",
       "category": "Personal Care",
@@ -50148,6 +50244,18 @@
       "lat": 43.70253,
       "lon": -72.30846,
       "label": "1 Montshire Road, Norwich, VT"
+    },
+    {
+      "id": "addr:bromley-mountain-peru",
+      "name": "Bromley Mountain",
+      "category": "Outdoors and Fitness",
+      "offer": "$15 off the window rate of a 1-day lift ticket for active duty and active reserve military, retirees, and dependents with a military ID (1-day tickets only)",
+      "source": "https://www.bromley.com/lift-tickets",
+      "quote": "Military Discount Save $15 off the window rate of 1-day tickets with valid Military ID.",
+      "checked": "2026-12-29",
+      "lat": 43.21352,
+      "lon": -72.93273,
+      "label": "3984 VT Rt. 11, Peru, VT"
     },
     {
       "id": "addr:casobu-community-acupuncture-south-burlington",
@@ -50448,6 +50556,18 @@
       "lat": 47.82876,
       "lon": -119.98487,
       "label": "155 Chelan Falls Rd, Chelan, WA"
+    },
+    {
+      "id": "addr:49-degrees-north-chewelah",
+      "name": "49 Degrees North",
+      "category": "Outdoors and Fitness",
+      "offer": "Military lift tickets for $47 midweek, $54 on Fridays, and $66 on weekends (adult $49, $55, and $72) for active duty, Ready Reserve, and disabled veterans with a valid ID",
+      "source": "https://www.ski49n.com/tickets/day-tickets",
+      "quote": "To qualify for a Military Lift Ticket you must be Active Duty, Ready Reserve, or have Disabled Veteran Status.",
+      "checked": "2026-12-29",
+      "lat": 48.29337,
+      "lon": -117.5714,
+      "label": "3311 Flowery Trail Road, Chewelah, WA"
     },
     {
       "id": "addr:marson-and-marson-lumber-cle-elum",
@@ -51132,6 +51252,18 @@
       "lat": 47.91849,
       "lon": -122.29248,
       "label": "8415 Paine Field Boulevard, Mukilteo, WA"
+    },
+    {
+      "id": "addr:white-pass-ski-area-naches",
+      "name": "White Pass Ski Area",
+      "category": "Outdoors and Fitness",
+      "offer": "Discounted lift tickets and season passes (ask for the amount) for active duty, Guard and Reserve, retirees, and military families; buy ahead and show a military ID",
+      "source": "https://skiwhitepass.com/military-discount-eligibility",
+      "quote": "To show our appreciation, we offer lift ticket and season pass discounts to eligible military members and their families.",
+      "checked": "2026-12-29",
+      "lat": 46.63912,
+      "lon": -121.38847,
+      "label": "48935 US Hwy 12, Naches, WA"
     },
     {
       "osm": "w344371371",
@@ -52274,6 +52406,18 @@
       "label": "7855 State Highway 42, Egg Harbor, WI"
     },
     {
+      "id": "addr:alpine-valley-resort-elkhorn",
+      "name": "Alpine Valley Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "$5 off one full-price lift ticket with a current military ID",
+      "source": "https://www.alpinevalleyresort.com/lift-tickets/",
+      "quote": "Military Rate: $5.00 discount on one full-price ticket with a current military ID",
+      "checked": "2026-12-29",
+      "lat": 42.74877,
+      "lon": -88.42595,
+      "label": "W2501 County Road D, Elkhorn, WI"
+    },
+    {
       "id": "addr:the-laundry-shop-franklin",
       "name": "The Laundry Shop",
       "category": "Home",
@@ -52812,6 +52956,18 @@
       "lat": 38.31795,
       "lon": -81.71404,
       "label": "500 Southridge Blvd, Charleston, WV"
+    },
+    {
+      "id": "addr:winterplace-ski-resort-ghent",
+      "name": "Winterplace Ski Resort",
+      "category": "Outdoors and Fitness",
+      "offer": "Military all-day lift ticket for $55 and rentals for $32 for service members and immediate family with a valid military ID; walk-up sales only, one transaction per ID",
+      "source": "https://winterplace.com/military-specials",
+      "quote": "To take advantage of these special prices you must present a valid Military Identification card when purchasing lift tickets and renting equipment (credit card deposit required for rental equipment).",
+      "checked": "2026-12-29",
+      "lat": 37.59757,
+      "lon": -81.12123,
+      "label": "425 Winterplace Drive, Ghent, WV"
     },
     {
       "id": "addr:river-riders-harpers-ferry",
