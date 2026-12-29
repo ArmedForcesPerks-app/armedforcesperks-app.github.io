@@ -670,6 +670,33 @@ test('the shops taken off the map on purpose are not on the published map, the b
   assert.equal(seen.live.length, shops.filter((s) => !keys.has(shopKey(s))).length);
 });
 
+test('the monthly offer check unpacks a page a server sends compressed, and leaves every other page as it came', () => {
+  // The three One Hour Heating & Air Conditioning pages answer with gzip although we never ask for it; read as text
+  // they were garbage and the offer looked gone (Dec 29, 2026).
+  const root = fileURLToPath(new URL('../..', import.meta.url));
+  const code = [
+    'import gzip, json, sys, zlib',
+    "sys.path.insert(0, 'tools/local-shops')",
+    'import recheck',
+    'page = "<p>Heroes Club: 15% off for military</p>".encode()',
+    'raw = zlib.compressobj(9, zlib.DEFLATED, -zlib.MAX_WBITS)',
+    'raw_deflate = raw.compress(page) + raw.flush()',
+    'print(json.dumps({',
+    '  "gzip_flagged": recheck.unpack(gzip.compress(page), "gzip") == page,',
+    '  "gzip_not_flagged": recheck.unpack(gzip.compress(page), "") == page,',
+    '  "deflate": recheck.unpack(zlib.compress(page), "deflate") == page,',
+    '  "deflate_raw": recheck.unpack(raw_deflate, "deflate") == page,',
+    '  "plain": recheck.unpack(page, "") == page,',
+    '  "flagged_but_plain": recheck.unpack(page, "gzip") == page,',
+    '  "other_encoding": recheck.unpack(page, "br") == page,',
+    '  "capped": len(recheck.unpack(gzip.compress(b"a" * (recheck.MAX_BYTES * 2)), "gzip")) == recheck.MAX_BYTES,',
+    '}))',
+  ].join('\n');
+  const py = spawnSync('python3', ['-c', code], { cwd: root, encoding: 'utf8' });
+  assert.equal(py.status, 0, py.stderr);
+  assert.deepEqual(JSON.parse(py.stdout), { gzip_flagged: true, gzip_not_flagged: true, deflate: true, deflate_raw: true, plain: true, flagged_but_plain: true, other_encoding: true, capped: true });
+});
+
 test('the daily run: a full download once the list is old, else the missing chains, else only the local shops if shops.json changed', () => {
   const full = { run: true, fill: false, localOnly: false, chains: true };
   const today = { haveList: true, ageDays: 5, minAge: 27, missing: [], localChanged: false };

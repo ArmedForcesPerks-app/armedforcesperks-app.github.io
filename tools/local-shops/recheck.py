@@ -17,7 +17,7 @@ side, not the shops'), nothing is recorded and the next run tries again.
 
 Usage: python3 tools/local-shops/recheck.py [--force]
 """
-import concurrent.futures as cf, datetime, html, json, os, re, socket, sys, threading, time, unicodedata
+import concurrent.futures as cf, datetime, html, json, os, re, socket, sys, threading, time, unicodedata, zlib
 import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 
@@ -89,6 +89,24 @@ def polite(host):
         time.sleep(wait)
 
 
+def unpack(raw, encoding=''):
+    """A page a server sends compressed (gzip or deflate) even though we never ask for it is unpacked here, to at most
+    MAX_BYTES, so it is read as text. Left packed, its bytes read as garbage and the offer counted as gone (the three
+    One Hour Heating & Air Conditioning pages, Dec 29, 2026). Anything else is returned as it came."""
+    enc = (encoding or '').strip().lower()
+    try:
+        if raw[:2] == b'\x1f\x8b' or enc in ('gzip', 'x-gzip'):
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(raw, MAX_BYTES)
+        if enc == 'deflate':
+            try:
+                return zlib.decompressobj().decompress(raw, MAX_BYTES)
+            except zlib.error:
+                return zlib.decompressobj(-zlib.MAX_WBITS).decompress(raw, MAX_BYTES)
+    except zlib.error:
+        pass
+    return raw
+
+
 def get(url):
     host = urllib.parse.urlsplit(url).hostname or ''
     slow = slow_host(host)
@@ -100,7 +118,7 @@ def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,*/*;q=0.5', 'Accept-Language': 'en-US,en;q=0.8'})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            raw = r.read(MAX_BYTES)
+            raw = unpack(r.read(MAX_BYTES), r.headers.get('Content-Encoding'))
             return raw.decode(r.headers.get_content_charset() or 'utf-8', 'replace')
     except urllib.error.HTTPError as e:
         if slow and e.code in (403, 429):

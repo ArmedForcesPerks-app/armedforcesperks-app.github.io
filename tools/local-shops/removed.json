@@ -256,6 +256,158 @@
       "source": "https://wakezone.co/",
       "why": "Outdoor cable wakeboard park: its page shows only fall hours, so it could not be confirmed open now. Add it back in spring 2027 (delete its entry here).",
       "removed": "2026-12-27"
+    },
+    {
+      "id": "addr:yoga-box-chula-vista",
+      "name": "Yoga Box Chula Vista",
+      "label": "269 Third Avenue, Chula Vista, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w1283782902",
+      "name": "Yoga Box Encinitas",
+      "label": "425 1/2 Santa Fe Drive, Encinitas, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-la-jolla",
+      "name": "Yoga Box La Jolla",
+      "label": "7843 Girard Avenue, La Jolla, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-college-area",
+      "name": "Yoga Box College Area",
+      "label": "6161 El Cajon Boulevard, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-downtown",
+      "name": "Yoga Box Downtown",
+      "label": "1120 F Street, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-hillcrest",
+      "name": "Yoga Box Hillcrest",
+      "label": "430 West Washington Street, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n14221061950",
+      "name": "Yoga Box Normal Heights",
+      "label": "3342 Adams Avenue, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w31803931",
+      "name": "Yoga Box North Park",
+      "label": "3964 30th Street, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-ocean-beach",
+      "name": "Yoga Box Ocean Beach",
+      "label": "2204 Sunset Cliffs Boulevard, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-pacific-beach",
+      "name": "Yoga Box Pacific Beach",
+      "label": "909 Grand Avenue, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n6636260774",
+      "name": "Yoga Box Tierrasanta",
+      "label": "10615 Tierrasanta Boulevard, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n13605775518",
+      "name": "Dale Laboratories",
+      "label": "2960 Simms Street, Hollywood, FL",
+      "source": "https://www.bestfilmdeveloping.com/frequent-question.php",
+      "why": "Its FAQ and home pages no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n449094894",
+      "name": "Pups Pub",
+      "label": "2202 Kennedy Boulevard, Tampa, FL",
+      "source": "https://www.pupspub.com",
+      "why": "Its home page no longer mentions the veterans discount and its membership page is gone (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:new-braunfels-pool-pros-new-braunfels",
+      "name": "New Braunfels Pool Pros",
+      "label": "826 Pamplona Ln, New Braunfels, TX",
+      "source": "https://nbpoolpros.com/",
+      "why": "Its home page no longer mentions a military discount and its about page is gone (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:sintara-thai-wellness-alexandria",
+      "name": "Sintara Thai Wellness",
+      "label": "3145 Mount Vernon Avenue, Alexandria, VA",
+      "source": "https://www.sintarathaiwellness.com/",
+      "why": "Its home page no longer mentions a military discount and its services page is gone (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n8279191945",
+      "name": "Home Plate Bar & Grill",
+      "label": "2571 South Koke Mill Road, Springfield, IL",
+      "source": "https://www.homeplatespringfield.com/menu",
+      "why": "Its website now shows \"page not found\" (read twice on Dec 29), so the discount cannot be confirmed.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w121870308",
+      "name": "Caribbean Breeze",
+      "label": "233 Main Street, Nashua, NH",
+      "source": "https://caribbeanbreeze-restaurant.com/",
+      "why": "Its website now shows \"page not found\" (read twice on Dec 29), so the discount cannot be confirmed.",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:the-broadway-barbershop-carrollton",
+      "name": "The Broadway Barbershop",
+      "label": "1026 S Broadway St, Carrollton, TX",
+      "source": "https://www.thebroadwaybarbershop.com/service-page/1st-responders",
+      "why": "Its page for the discount is gone, and the home page price board now lists first responders and seniors only, not military (read on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n7671932482",
+      "name": "Valor Barber Shop",
+      "label": "2217 West 34th Street, Houston, TX",
+      "source": "https://www.valorbarbershop.com/blank-1",
+      "why": "Its page for the discount is gone, and the home page only says it honors veterans and first responders, with no discount (read on Dec 29).",
+      "removed": "2026-12-29"
     }
   ]
 }
