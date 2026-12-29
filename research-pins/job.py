@@ -73,6 +73,23 @@ MIL = re.compile(r"\b(military|veterans?|active[- ]duty|active military|service 
 OFFER = re.compile(r"(%|\$\s?\d|\bdiscounts?\b|\boff\b|\bsave\b|\bsavings?\b|\bfree\b|\bspecial\b|\bhalf\b|\brates?\b|\bwaive|\bcomplimentary|\bperks?\b|\bbenefits?\b|\breduced|\bprice|\bdeals?\b)", re.I)
 NEG = re.compile(r"\b(no longer|not currently|do not offer|don't offer|does not offer|doesn't offer|not offer|unable to offer|discontinued|have ended|has ended|expired|cannot offer|can't offer|sorry)\b", re.I)
 BOT = re.compile(r"(just a moment|checking your browser|access denied|enable javascript|verify you are human|attention required|request rejected|are you a robot|pardon our interruption)", re.I)
+
+AMT = re.compile(r'\$\s?\d[\d,]*(?:\.\d+)?|\d+(?:\.\d+)?\s?%|\b\d+\s?(?:percent|cents?)\b', re.I)
+
+
+def amt_norm(t):
+    return re.sub(r'\s+', '', t.lower()).replace('percent', '%').replace(',', '')
+
+
+def amts_missing(summary, raw):
+    """Dollar amounts and percents of the saved offer text that are not anywhere on the page text now (a changed price shows up here even when the saved quote still matches)."""
+    pg = amt_norm(raw)
+    out = []
+    for a in AMT.findall(summary or ''):
+        a = a.rstrip(',')
+        if amt_norm(a) not in pg and a not in out:
+            out.append(a)
+    return out
 NUM = re.compile(r"\d+(?:\.\d+)?\s?%|\$\s?\d+(?:\.\d{2})?")
 
 
@@ -639,7 +656,7 @@ def main():
                 negs = [m.group(0) for m in re.finditer(r"[^.!?|]{0,120}\b(?:military|veterans?)\b[^.!?|]{0,120}", raw, re.I) if NEG.search(m.group(0))][:2]
                 r['page'] = {'ok': True, 'len': len(raw), 'bot': bool(BOT.search(raw[:600])), 'mil': len(MIL.findall(raw)),
                              'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'risk': risk_scan(raw), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
-                             'city_on_page': R.norm(it['city']) in nt}
+                             'city_on_page': R.norm(it['city']) in nt, 'amts_missing': amts_missing(it['summary'], raw)}
                 if it.get('ld'):
                     r['page']['ld'] = LD.get(it.get('src'), [])
                 if it.get('links'):
