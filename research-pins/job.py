@@ -656,7 +656,7 @@ def main():
                 negs = [m.group(0) for m in re.finditer(r"[^.!?|]{0,120}\b(?:military|veterans?)\b[^.!?|]{0,120}", raw, re.I) if NEG.search(m.group(0))][:2]
                 r['page'] = {'ok': True, 'len': len(raw), 'bot': bool(BOT.search(raw[:600])), 'mil': len(MIL.findall(raw)),
                              'quote_hits': hits, 'cands': cands, 'wide': wide_windows(raw, it['summary']), 'risk': risk_scan(raw), 'neg': negs, 'street_on_page': street_on_page(it['street'], nt),
-                             'city_on_page': R.norm(it['city']) in nt, 'amts_missing': amts_missing(it['summary'], raw)}
+                             'city_on_page': R.norm(it['city']) in nt, 'amts_missing': amts_missing(it['summary'], raw), 'enc': list(getattr(R, 'ENC', {}).get(it.get('src'), []))}
                 if it.get('ld'):
                     r['page']['ld'] = LD.get(it.get('src'), [])
                 if it.get('links'):

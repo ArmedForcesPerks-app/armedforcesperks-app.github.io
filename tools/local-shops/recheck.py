@@ -17,6 +17,7 @@ side, not the shops'), nothing is recorded and the next run tries again.
 Usage: python3 tools/local-shops/recheck.py [--force]
 """
 import concurrent.futures as cf, datetime, html, json, os, re, socket, sys, threading, time, unicodedata
+import gzip, zlib
 import urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 
@@ -74,11 +75,26 @@ def polite(host):
         time.sleep(wait)
 
 
+ENC = {}  # url -> (Content-Encoding, first bytes, Content-Type) of the last read, for diagnosis
+
+
 def get(url):
     polite(urllib.parse.urlsplit(url).hostname or '')
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,*/*;q=0.5', 'Accept-Language': 'en-US,en;q=0.8'})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         raw = r.read(MAX_BYTES)
+        enc = (r.headers.get('Content-Encoding') or '').lower()
+        ENC[url] = (enc, raw[:4].hex(), r.headers.get('Content-Type'))
+        if raw[:2] == b'\x1f\x8b' or enc in ('gzip', 'x-gzip'):
+            try:
+                raw = zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(raw)
+            except zlib.error:
+                pass
+        elif enc == 'deflate':
+            try:
+                raw = zlib.decompressobj().decompress(raw)
+            except zlib.error:
+                pass
         return raw.decode(r.headers.get_content_charset() or 'utf-8', 'replace')
 
 
