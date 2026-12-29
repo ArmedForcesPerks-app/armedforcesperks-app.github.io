@@ -408,6 +408,54 @@
       "source": "https://www.valorbarbershop.com/blank-1",
       "why": "Its page for the discount is gone, and the home page only says it honors veterans and first responders, with no discount (read on Dec 29).",
       "removed": "2026-12-29"
+    },
+    {
+      "osm": "n10758945463",
+      "name": "Anderson Sobel Cosmetic Surgery",
+      "label": "626 120th Avenue Northeast, Bellevue, WA",
+      "source": "https://www.andersonsobelcosmetic.com/cosmetic-surgery-financing-seattle/cosmetic-surgery-specials/",
+      "why": "Medical treatment (cosmetic surgery). The app does not list medical treatments for now.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w547988354",
+      "name": "Renaissance Plastic Surgery",
+      "label": "145 Saint Peters Centre Boulevard, Saint Peters, MO",
+      "source": "https://www.rpsplasticsurgery.com/specials/",
+      "why": "Medical treatment (plastic surgery). The app does not list medical treatments for now.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n12255718002",
+      "name": "Arizona Reproduction Medicine Specialists",
+      "label": "1701 East Thomas Road, Phoenix, AZ",
+      "source": "https://arizonafertility.com/ivf-costs-pricing/",
+      "why": "Medical treatment (IVF, a fertility treatment that uses prescription drugs). The app does not list medical treatments for now.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n8940134215",
+      "name": "Fertility Centers of Illinois",
+      "label": "28373 Davis Parkway, Warrenville, IL",
+      "source": "https://www.fcionline.com/financial-guidance/fertility-treatment-discounts/",
+      "why": "Medical treatment (fertility treatment, which uses prescription drugs). The app does not list medical treatments for now.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w1335737045",
+      "name": "Stine",
+      "label": "29200 Walker South Road, Walker, LA",
+      "source": "https://www.stinehome.com/military_discount.html",
+      "why": "Hunting section: the store's own site lists a hunting department (deer feeders, stands, and scents), gun cases, and air guns and ammo. The app leaves out stores with a hunting or gun-rack section for now.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n2283292398",
+      "name": "Hilo Surplus Store",
+      "label": "148 Mamo Street, Hilo, HI",
+      "source": "https://www.hilosurplusstore.com/",
+      "why": "Hunting section: the store's own site lists a hunting and outdoors section with a wide selection of hunting gear. The app leaves out stores with a hunting or gun-rack section for now.",
+      "removed": "2026-12-29"
     }
   ]
 }
