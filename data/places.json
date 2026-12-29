@@ -294,7 +294,7 @@
    ]
   }
  ],
- "generated": "2026-12-29T22:17Z",
+ "generated": "2026-12-29T23:07Z",
  "scope": "Final file for the Dec 31, 2026 build. Installations (192), commissaries (177), Marine Corps Exchanges (17) and VA medical centers (170) are nationwide: coverage says, for each kind, how many rows are in, how many are expected and whether it is complete. Navy Exchange and Army & Air Force Exchange stores are not listed as places (their store pages can't be read by our tools): storeLinks holds their two official store-finder links. Coast Guard Exchange, VA clinics and Vet Centers are San Diego sample rows only. Rows marked recheck came from a saved copy of the official page (checked is the copy's date), not a same-day read. Store and hospital positions are made in the website's build step.",
  "coverage": {
   "installation": {
@@ -2787,6 +2787,8 @@
    "state": "AZ",
    "zip": "85307",
    "address": "7175 N. 138TH AVE BLDG #1550",
+   "lat": 33.5398,
+   "lon": -112.3565,
    "url": "https://corp.commissaries.com/shopping/store-locations/luke-afb",
    "phone": "623-337-8374",
    "on": "base-luke-afb",
@@ -2857,6 +2859,8 @@
    "state": "CA",
    "zip": "96107",
    "address": "1003 Champagne Ave",
+   "lat": 38.5876,
+   "lon": -119.5196,
    "url": "https://corp.commissaries.com/shopping/store-locations/bridgeport-mcmwtc",
    "phone": "530-539-9233",
    "on": "base-marine-corps-mountain-warfare-training-center-mwtc",
@@ -2990,6 +2994,8 @@
    "state": "CA",
    "zip": "92518",
    "address": "15150 6th Street",
+   "lat": 33.9035,
+   "lon": -117.2466,
    "url": "https://corp.commissaries.com/shopping/store-locations/march-arb",
    "phone": "951-419-6950 ext. 2999",
    "on": "base-march-arb",
@@ -3151,6 +3157,8 @@
    "state": "CO",
    "zip": "80840",
    "address": "5126 Community Center Dr.",
+   "lat": 38.9773,
+   "lon": -104.8752,
    "url": "https://corp.commissaries.com/shopping/store-locations/air-force-academy",
    "phone": "719-407-8290",
    "on": "base-usaf-academy",
@@ -3287,6 +3295,8 @@
    "state": "FL",
    "zip": "33040",
    "address": "811 Sigsbee Rd, Bldg. V4111",
+   "lat": 24.5788,
+   "lon": -81.776,
    "url": "https://corp.commissaries.com/shopping/store-locations/key-west-nas",
    "phone": "786-538-3541",
    "on": "base-naval-air-station-key-west",
@@ -3315,6 +3325,8 @@
    "state": "FL",
    "zip": "32233",
    "address": "2294 Mayport Road #51",
+   "lat": 30.3504,
+   "lon": -81.4139,
    "url": "https://corp.commissaries.com/shopping/store-locations/mayport-ns",
    "phone": "904-242-5700",
    "on": "base-naval-station-mayport",
@@ -3343,6 +3355,8 @@
    "state": "FL",
    "zip": "32507",
    "address": "5800 W Highway 98, BLDG 3961",
+   "lat": 30.3973,
+   "lon": -87.2887,
    "url": "https://corp.commissaries.com/shopping/store-locations/pensacola-nas",
    "phone": "850-806-0715",
    "on": "base-naval-air-station-pensacola",
@@ -3371,6 +3385,8 @@
    "state": "FL",
    "zip": "32570",
    "address": "7180 USS Wasp Street, BLDG 3060",
+   "lat": 30.7158,
+   "lon": -87.0174,
    "url": "https://corp.commissaries.com/shopping/store-locations/whiting-field-nas",
    "phone": "850-750-3140",
    "on": "base-naval-air-station-whiting-field",
@@ -3385,6 +3401,8 @@
    "state": "GA",
    "zip": "31704",
    "address": "814 Radford blvd #20327",
+   "lat": 31.55,
+   "lon": -84.065,
    "url": "https://corp.commissaries.com/shopping/store-locations/albany",
    "phone": "229-405-7910",
    "on": "base-marine-corps-logistics-base-albany",
@@ -3532,6 +3550,8 @@
    "state": "HI",
    "zip": "96860",
    "address": "4725 Bougainville Dr. Bldg 617",
+   "lat": 21.3491,
+   "lon": -157.933,
    "url": "https://corp.commissaries.com/shopping/store-locations/pearl-harbor",
    "phone": "808-458-7460 ext. 3012",
    "on": "base-joint-base-pearl-harbor-hickam",
@@ -3546,6 +3566,8 @@
    "state": "HI",
    "zip": "96786",
    "address": "698 Trimble Rd., BLDG 698",
+   "lat": 21.4921,
+   "lon": -158.0593,
    "url": "https://corp.commissaries.com/shopping/store-locations/schofield-barracks",
    "phone": "808-458-7410",
    "on": "base-schofield-barracks-fort-shafter",
@@ -3601,6 +3623,8 @@
    "state": "IL",
    "zip": "62225",
    "address": "203 West Winters Street BLDG.1980",
+   "lat": 38.5367,
+   "lon": -89.8669,
    "url": "https://corp.commissaries.com/shopping/store-locations/scott-afb",
    "phone": "618-212-7362",
    "on": "base-scott-air-force-base",
@@ -3615,6 +3639,8 @@
    "state": "IN",
    "zip": "46216",
    "address": "9702 East 59TH STREET, Suite A",
+   "lat": 39.8632,
+   "lon": -85.998,
    "url": "https://corp.commissaries.com/shopping/store-locations/harrison-village",
    "phone": "317-612-5610",
    "recheck": true,
@@ -3642,6 +3668,8 @@
    "state": "KS",
    "zip": "66027",
    "address": "310 Kansas Avenue, Bldg# 691",
+   "lat": 39.3386,
+   "lon": -94.9252,
    "url": "https://corp.commissaries.com/shopping/store-locations/fort-leavenworth-commissary",
    "phone": "913-565-9603",
    "on": "base-fort-leavenworth",
@@ -3762,6 +3790,8 @@
    "state": "MD",
    "zip": "21005",
    "address": "2409 Aberdeen Blvd., Bldg 3400",
+   "lat": 39.4876,
+   "lon": -76.1408,
    "url": "https://corp.commissaries.com/shopping/store-locations/aberdeen-pg",
    "phone": "443-360-9823",
    "phoneNote": "The page lists the number as 443.360.9823/9826.",
@@ -3833,6 +3863,8 @@
    "state": "MD",
    "zip": "20670",
    "address": "22155 Cuddihy Rd., BLDG 2173",
+   "lat": 38.2713,
+   "lon": -76.4555,
    "url": "https://corp.commissaries.com/shopping/store-locations/patuxent-river-nas",
    "phone": "240-237-4412",
    "on": "base-naval-air-station-patuxent-river",
@@ -3897,6 +3929,8 @@
    "state": "MO",
    "zip": "64147",
    "address": "15615 Kensington Ave.",
+   "lat": 38.8433,
+   "lon": -94.5449,
    "url": "https://corp.commissaries.com/shopping/store-locations/richards-gebaur",
    "phone": "816-441-6961",
    "recheck": true,
@@ -3910,6 +3944,8 @@
    "state": "MO",
    "zip": "65305",
    "address": "700 Arnold Ave, Bldg 411",
+   "lat": 38.7252,
+   "lon": -93.5629,
    "url": "https://corp.commissaries.com/shopping/store-locations/whiteman-afb",
    "phone": "636-547-7104",
    "on": "base-whiteman-afb",
@@ -3993,6 +4029,8 @@
    "state": "NC",
    "zip": "28547",
    "address": "1230 Holcomb Boulevard",
+   "lat": 34.6725,
+   "lon": -77.3364,
    "url": "https://corp.commissaries.com/shopping/store-locations/camp-lejeune-mcb",
    "phone": "910-467-0221",
    "on": "base-camp-lejeune",
@@ -4062,6 +4100,8 @@
    "state": "NC",
    "zip": "27534",
    "address": "1310 Edwards Street, Building 3722",
+   "lat": 35.3574,
+   "lon": -77.9599,
    "url": "https://corp.commissaries.com/shopping/store-locations/seymour-johnson-afb",
    "phone": "984-294-3001",
    "on": "base-seymour-johnson-afb",
@@ -4089,6 +4129,8 @@
    "state": "ND",
    "zip": "58705",
    "address": "360 Missile Ave., Bldg. 246",
+   "lat": 48.4249,
+   "lon": -101.3357,
    "url": "https://corp.commissaries.com/shopping/store-locations/minot-afb",
    "phone": "701-877-6888",
    "phoneNote": "The page also lists 804-720-3111 (CLICK2GO Pickup).",
@@ -4210,6 +4252,8 @@
    "state": "NV",
    "zip": "89496",
    "address": "4755 Pasture Road, Bldg 340",
+   "lat": 39.4022,
+   "lon": -118.7251,
    "url": "https://corp.commissaries.com/shopping/store-locations/fallon-nas",
    "phone": "775-294-0190",
    "on": "base-naval-air-station-fallon",
@@ -4289,6 +4333,8 @@
    "state": "NY",
    "zip": "10996",
    "address": "1200 Stony Lonesome Road",
+   "lat": 41.3826,
+   "lon": -73.9805,
    "url": "https://corp.commissaries.com/shopping/store-locations/west-point",
    "phone": "838-677-4037",
    "on": "base-united-states-military-academy-at-west-point",
@@ -4357,6 +4403,8 @@
    "state": "OK",
    "zip": "73705",
    "address": "216 Fields St., BLDG 410",
+   "lat": 36.3429,
+   "lon": -97.9021,
    "url": "https://corp.commissaries.com/shopping/store-locations/vance-afb",
    "phone": "580-599-5777",
    "on": "base-vance-afb",
@@ -4451,6 +4499,8 @@
    "state": "SC",
    "zip": "29404",
    "address": "103 Lawson Dr, Bldg 1991",
+   "lat": 32.8946,
+   "lon": -80.0685,
    "url": "https://corp.commissaries.com/shopping/store-locations/jblg-ab",
    "phone": "843-460-1871",
    "on": "base-joint-base-charleston",
@@ -4763,6 +4813,8 @@
    "state": "VA",
    "zip": "22060",
    "address": "6050 Gorgas Rd, Bldg. 2325",
+   "lat": 38.7195,
+   "lon": -77.1454,
    "url": "https://corp.commissaries.com/shopping/store-locations/fort-belvoir",
    "phone": "703-337-9430",
    "on": "base-fort-belvoir",
@@ -4790,6 +4842,8 @@
    "state": "VA",
    "zip": "23801",
    "address": "400 Shop Road, BLDG 1600",
+   "lat": 37.2518,
+   "lon": -77.3292,
    "url": "https://corp.commissaries.com/shopping/store-locations/fort-gregg-adams",
    "phone": "804-609-7410",
    "on": "base-fort-gregg-adams",
@@ -4817,6 +4871,8 @@
    "state": "VA",
    "zip": "23665",
    "address": "51 Spaatz Drive, Bldg 291",
+   "lat": 37.0747,
+   "lon": -76.3598,
    "url": "https://corp.commissaries.com/shopping/store-locations/langley-jb",
    "phone": "757-992-2040",
    "phoneNote": "The page also lists 757-992-2052.",
@@ -4859,6 +4915,8 @@
    "state": "VA",
    "zip": "23454",
    "address": "1300 Oceana Blvd.",
+   "lat": 36.7973,
+   "lon": -76.0009,
    "url": "https://corp.commissaries.com/shopping/store-locations/oceana-nas-commissary",
    "phone": "757-917-2805",
    "on": "base-naval-air-station-oceana",
@@ -4886,6 +4944,8 @@
    "state": "VA",
    "zip": "22134",
    "address": "3400 Russell Road",
+   "lat": 38.5113,
+   "lon": -77.3143,
    "url": "https://corp.commissaries.com/shopping/store-locations/quantico-mcb",
    "phone": "703-291-2750",
    "on": "base-marine-corps-base-quantico",
@@ -4970,6 +5030,8 @@
    "state": "WA",
    "zip": "98271",
    "address": "13900 45th Ave NE",
+   "lat": 48.118,
+   "lon": -122.1714,
    "url": "https://corp.commissaries.com/shopping/store-locations/smokey-point",
    "phone": "360-283-4540",
    "recheck": true,
@@ -4997,6 +5059,8 @@
    "state": "WI",
    "zip": "54656",
    "address": "1537 South J Street",
+   "lat": 44.0213,
+   "lon": -90.6865,
    "url": "https://corp.commissaries.com/shopping/store-locations/fort-mccoy",
    "phone": "414-977-5332",
    "on": "base-fort-mccoy",
@@ -5011,6 +5075,8 @@
    "state": "WY",
    "zip": "82005",
    "address": "6205 Missile Drive, Bldg #720",
+   "lat": 41.1429,
+   "lon": -104.8844,
    "url": "https://corp.commissaries.com/shopping/store-locations/fe-warren-afb",
    "phone": "307-829-3970",
    "on": "base-f-e-warren-afb",
@@ -5250,6 +5316,8 @@
    "url": "https://quantico.usmc-mccs.org/shopping/marine-corps-exchange",
    "on": "base-marine-corps-base-quantico",
    "address": "3500 Russell Road",
+   "lat": 38.5117,
+   "lon": -77.3185,
    "phone": "703-432-1656",
    "checked": "2026-12-26"
   },
@@ -5271,6 +5339,8 @@
    "state": "AK",
    "zip": "99503",
    "address": "3001 C Street",
+   "lat": 61.1934,
+   "lon": -149.8861,
    "url": "https://www.va.gov/alaska-health-care/locations/anchorage-midtown-va-medical-center/",
    "checked": "2026-12-25"
   },
@@ -5293,6 +5363,8 @@
    "state": "AK",
    "zip": "99506",
    "address": "5955 Zeamer Avenue, DoD/VA Joint Venture Hospital",
+   "lat": 61.2368,
+   "lon": -149.748,
    "url": "https://www.va.gov/alaska-health-care/locations/joint-base-elmendorf-richardson-va-medical-center/",
    "recheck": true,
    "checked": "2026-11-04"
@@ -5305,6 +5377,8 @@
    "state": "AL",
    "zip": "35233",
    "address": "700 South 19th Street",
+   "lat": 33.5051,
+   "lon": -86.8016,
    "url": "https://www.va.gov/birmingham-health-care/locations/birmingham-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -5317,6 +5391,8 @@
    "state": "AL",
    "zip": "36109",
    "address": "215 Perry Hill Road",
+   "lat": 32.3804,
+   "lon": -86.2464,
    "url": "https://www.va.gov/central-alabama-health-care/locations/central-alabama-va-medical-center-montgomery/",
    "checked": "2026-12-25"
   },
@@ -5328,6 +5404,8 @@
    "state": "AL",
    "zip": "36083",
    "address": "2400 Hospital Road",
+   "lat": 32.4468,
+   "lon": -85.7133,
    "url": "https://www.va.gov/central-alabama-health-care/locations/central-alabama-va-medical-center-tuskegee/",
    "checked": "2026-12-25"
   },
@@ -5351,6 +5429,8 @@
    "state": "AR",
    "zip": "72114",
    "address": "2200 Fort Roots Drive",
+   "lat": 34.7731,
+   "lon": -92.2893,
    "url": "https://www.va.gov/central-arkansas-health-care/locations/eugene-j-towbin-healthcare-center/",
    "recheck": true,
    "checked": "2026-11-10"
@@ -5375,6 +5455,8 @@
    "state": "AR",
    "zip": "72205",
    "address": "4300 West Seventh Street",
+   "lat": 34.7452,
+   "lon": -92.3212,
    "url": "https://www.va.gov/central-arkansas-health-care/locations/john-l-mcclellan-memorial-veterans-hospital/",
    "recheck": true,
    "checked": "2026-12-05"
@@ -5399,6 +5481,8 @@
    "state": "AZ",
    "zip": "85012",
    "address": "650 East Indian School Road",
+   "lat": 33.4951,
+   "lon": -112.0667,
    "url": "https://www.va.gov/phoenix-health-care/locations/carl-t-hayden-veterans-administration-medical-center/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -5411,6 +5495,8 @@
    "state": "AZ",
    "zip": "85723",
    "address": "3601 South Sixth Avenue",
+   "lat": 32.1821,
+   "lon": -110.9678,
    "url": "https://www.va.gov/southern-arizona-health-care/locations/tucson-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-24"
@@ -5423,6 +5509,8 @@
    "state": "CA",
    "zip": "93703",
    "address": "2615 East Clinton Avenue",
+   "lat": 36.7725,
+   "lon": -119.7803,
    "url": "https://www.va.gov/central-california-health-care/locations/fresno-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -5435,6 +5523,8 @@
    "state": "CA",
    "zip": "92161",
    "address": "3350 La Jolla Village Drive",
+   "lat": 32.8719,
+   "lon": -117.232,
    "url": "https://www.va.gov/san-diego-health-care/locations/jennifer-moreno-department-of-veterans-affairs-medical-center/",
    "checked": "2026-12-25"
   },
@@ -5446,6 +5536,8 @@
    "state": "CA",
    "zip": "92357",
    "address": "11201 Benton Street",
+   "lat": 34.0511,
+   "lon": -117.2521,
    "url": "https://www.va.gov/loma-linda-health-care/locations/jerry-l-pettis-memorial-veterans-hospital/",
    "recheck": true,
    "checked": "2026-12-27"
@@ -5469,6 +5561,8 @@
    "state": "CA",
    "zip": "94304",
    "address": "3801 Miranda Avenue",
+   "lat": 37.4031,
+   "lon": -122.1416,
    "url": "https://www.va.gov/palo-alto-health-care/locations/palo-alto-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -5480,6 +5574,8 @@
    "state": "CA",
    "zip": "94550",
    "address": "4951 Arroyo Road",
+   "lat": 37.6201,
+   "lon": -121.7591,
    "url": "https://www.va.gov/palo-alto-health-care/locations/palo-alto-va-medical-center-livermore/",
    "checked": "2026-12-26"
   },
@@ -5491,6 +5587,8 @@
    "state": "CA",
    "zip": "94025",
    "address": "795 Willow Road",
+   "lat": 37.4637,
+   "lon": -122.1583,
    "url": "https://www.va.gov/palo-alto-health-care/locations/palo-alto-va-medical-center-menlo-park/",
    "checked": "2026-12-26"
   },
@@ -5502,6 +5600,8 @@
    "state": "CA",
    "zip": "95655",
    "address": "10535 Hospital Way",
+   "lat": 38.5716,
+   "lon": -121.2972,
    "url": "https://www.va.gov/northern-california-health-care/locations/sacramento-va-medical-center/",
    "checked": "2026-12-28"
   },
@@ -5513,6 +5613,8 @@
    "state": "CA",
    "zip": "94121",
    "address": "4150 Clement Street",
+   "lat": 37.7814,
+   "lon": -122.5042,
    "url": "https://www.va.gov/san-francisco-health-care/locations/san-francisco-va-medical-center/",
    "checked": "2026-12-28"
   },
@@ -5524,6 +5626,8 @@
    "state": "CA",
    "zip": "91343",
    "address": "16111 Plummer Street, Sepulveda Ambulatory Care Center",
+   "lat": 34.2432,
+   "lon": -118.4834,
    "url": "https://www.va.gov/greater-los-angeles-health-care/locations/sepulveda-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-20"
@@ -5536,6 +5640,8 @@
    "state": "CA",
    "zip": "90822",
    "address": "5901 East Seventh Street",
+   "lat": 33.7756,
+   "lon": -118.1189,
    "url": "https://www.va.gov/long-beach-health-care/locations/tibor-rubin-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -5559,6 +5665,8 @@
    "state": "CO",
    "zip": "81501",
    "address": "2121 North Avenue",
+   "lat": 39.0771,
+   "lon": -108.5405,
    "url": "https://www.va.gov/western-colorado-health-care/locations/grand-junction-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-18"
@@ -5571,6 +5679,8 @@
    "state": "CO",
    "zip": "80045",
    "address": "1700 North Wheeling Street",
+   "lat": 39.7414,
+   "lon": -104.8306,
    "url": "https://www.va.gov/eastern-colorado-health-care/locations/rocky-mountain-regional-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -5583,6 +5693,8 @@
    "state": "CT",
    "zip": "06516",
    "address": "950 Campbell Avenue",
+   "lat": 41.2846,
+   "lon": -72.9577,
    "url": "https://www.va.gov/connecticut-health-care/locations/west-haven-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-10"
@@ -5595,6 +5707,8 @@
    "state": "DC",
    "zip": "20422",
    "address": "50 Irving Street, Northwest",
+   "lat": 38.9309,
+   "lon": -77.0109,
    "url": "https://www.va.gov/washington-dc-health-care/locations/washington-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -5607,6 +5721,8 @@
    "state": "DE",
    "zip": "19805",
    "address": "1601 Kirkwood Highway",
+   "lat": 39.7391,
+   "lon": -75.6052,
    "url": "https://www.va.gov/wilmington-health-care/locations/wilmington-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -5619,6 +5735,8 @@
    "state": "FL",
    "zip": "33125",
    "address": "1201 Northwest 16th Street",
+   "lat": 25.7907,
+   "lon": -80.2151,
    "url": "https://www.va.gov/miami-health-care/locations/bruce-w-carter-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -5631,6 +5749,8 @@
    "state": "FL",
    "zip": "33744",
    "address": "10000 Bay Pines Boulevard",
+   "lat": 27.8134,
+   "lon": -82.7679,
    "url": "https://www.va.gov/bay-pines-health-care/locations/cw-bill-young-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -5643,6 +5763,8 @@
    "state": "FL",
    "zip": "33612",
    "address": "13000 Bruce B. Downs Boulevard",
+   "lat": 28.0647,
+   "lon": -82.4264,
    "url": "https://www.va.gov/tampa-health-care/locations/james-a-haley-veterans-hospital/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -5679,6 +5801,8 @@
    "state": "FL",
    "zip": "32827",
    "address": "13800 Veterans Way",
+   "lat": 28.3659,
+   "lon": -81.2732,
    "url": "https://www.va.gov/orlando-health-care/locations/orlando-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-27"
@@ -5691,6 +5815,8 @@
    "state": "FL",
    "zip": "33410",
    "address": "7305 North Military Trail",
+   "lat": 26.7843,
+   "lon": -80.1077,
    "url": "https://www.va.gov/west-palm-beach-health-care/locations/thomas-h-corey-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-11"
@@ -5703,6 +5829,8 @@
    "state": "GA",
    "zip": "30904",
    "address": "One Freedom Way",
+   "lat": 33.4685,
+   "lon": -82.0256,
    "url": "https://www.va.gov/augusta-health-care/locations/augusta-va-medical-center-uptown/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -5715,6 +5843,8 @@
    "state": "GA",
    "zip": "31021",
    "address": "1826 Veterans Boulevard",
+   "lat": 32.5405,
+   "lon": -82.947,
    "url": "https://www.va.gov/dublin-health-care/locations/carl-vinson-veterans-administration-medical-center/",
    "recheck": true,
    "checked": "2026-12-24"
@@ -5727,6 +5857,8 @@
    "state": "GA",
    "zip": "30904",
    "address": "950 15th Street",
+   "lat": 33.4739,
+   "lon": -81.9884,
    "url": "https://www.va.gov/augusta-health-care/locations/charlie-norwood-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -5739,6 +5871,8 @@
    "state": "GA",
    "zip": "30033",
    "address": "1670 Clairmont Road",
+   "lat": 33.8027,
+   "lon": -84.3107,
    "url": "https://www.va.gov/atlanta-health-care/locations/joseph-maxwell-cleland-atlanta-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-24"
@@ -5751,6 +5885,8 @@
    "state": "HI",
    "zip": "96819",
    "address": "459 Patterson Road",
+   "lat": 21.3621,
+   "lon": -157.8901,
    "url": "https://www.va.gov/pacific-islands-health-care/locations/spark-m-matsunaga-department-of-veterans-affairs-medical-center/",
    "checked": "2026-12-28"
   },
@@ -5762,6 +5898,8 @@
    "state": "IA",
    "zip": "50310",
    "address": "3600 30th Street",
+   "lat": 41.6281,
+   "lon": -93.6591,
    "url": "https://www.va.gov/central-iowa-health-care/locations/des-moines-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -5784,6 +5922,8 @@
    "state": "ID",
    "zip": "83702",
    "address": "500 West Fort Street",
+   "lat": 43.6195,
+   "lon": -116.1946,
    "url": "https://www.va.gov/boise-health-care/locations/boise-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -5796,6 +5936,8 @@
    "state": "IL",
    "zip": "60064",
    "address": "3001 Green Bay Road",
+   "lat": 42.3086,
+   "lon": -87.8622,
    "url": "https://www.va.gov/lovell-federal-health-care-va/locations/captain-james-a-lovell-federal-health-care-center/",
    "recheck": true,
    "checked": "2026-12-06"
@@ -5808,6 +5950,8 @@
    "state": "IL",
    "zip": "61832",
    "address": "1900 East Main Street",
+   "lat": 40.1315,
+   "lon": -87.5932,
    "url": "https://www.va.gov/illiana-health-care/locations/danville-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-04"
@@ -5832,6 +5976,8 @@
    "state": "IL",
    "zip": "60612",
    "address": "820 South Damen Avenue",
+   "lat": 41.8712,
+   "lon": -87.6767,
    "url": "https://www.va.gov/chicago-health-care/locations/jesse-brown-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -5844,6 +5990,8 @@
    "state": "IL",
    "zip": "62959",
    "address": "2401 West Main Street",
+   "lat": 37.7299,
+   "lon": -88.954,
    "url": "https://www.va.gov/marion-health-care/locations/marion-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -5855,6 +6003,8 @@
    "state": "IN",
    "zip": "46805",
    "address": "2121 Lake Avenue",
+   "lat": 41.09,
+   "lon": -85.1107,
    "url": "https://www.va.gov/northern-indiana-health-care/locations/fort-wayne-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-28"
@@ -5867,6 +6017,8 @@
    "state": "IN",
    "zip": "46953",
    "address": "1700 East 38th Street",
+   "lat": 40.5235,
+   "lon": -85.6373,
    "url": "https://www.va.gov/northern-indiana-health-care/locations/marion-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-28"
@@ -5879,6 +6031,8 @@
    "state": "IN",
    "zip": "46202",
    "address": "1481 West Tenth Street",
+   "lat": 39.7795,
+   "lon": -86.1877,
    "url": "https://www.va.gov/indiana-health-care/locations/richard-l-roudebush-veterans-administration-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -5891,6 +6045,8 @@
    "state": "KS",
    "zip": "66622",
    "address": "2200 Southwest Gage Boulevard",
+   "lat": 39.0274,
+   "lon": -95.7246,
    "url": "https://www.va.gov/eastern-kansas-health-care/locations/colmery-oneil-veterans-administration-medical-center/",
    "recheck": true,
    "checked": "2026-11-08"
@@ -5926,6 +6082,8 @@
    "state": "KY",
    "zip": "41075",
    "address": "1000 South Fort Thomas Avenue",
+   "lat": 39.0653,
+   "lon": -84.4459,
    "url": "https://www.va.gov/cincinnati-health-care/locations/cincinnati-va-medical-center-fort-thomas/",
    "recheck": true,
    "checked": "2026-12-19"
@@ -5938,6 +6096,8 @@
    "state": "KY",
    "zip": "40511",
    "address": "2250 Leestown Road",
+   "lat": 38.0775,
+   "lon": -84.542,
    "url": "https://www.va.gov/lexington-health-care/locations/franklin-r-sousley-campus/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -5950,6 +6110,8 @@
    "state": "KY",
    "zip": "40206",
    "address": "800 Zorn Avenue",
+   "lat": 38.2706,
+   "lon": -85.6943,
    "url": "https://www.va.gov/louisville-health-care/locations/robley-rex-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -5962,6 +6124,8 @@
    "state": "KY",
    "zip": "40502",
    "address": "1101 Veterans Drive",
+   "lat": 38.0288,
+   "lon": -84.5067,
    "url": "https://www.va.gov/lexington-health-care/locations/troy-bowling-campus/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -5974,6 +6138,8 @@
    "state": "LA",
    "zip": "71360",
    "address": "2495 Shreveport Highway",
+   "lat": 31.3542,
+   "lon": -92.4343,
    "url": "https://www.va.gov/alexandria-health-care/locations/alexandria-va-medical-center/",
    "checked": "2026-12-28"
   },
@@ -5985,6 +6151,8 @@
    "state": "LA",
    "zip": "70119",
    "address": "2400 Canal Street",
+   "lat": 29.963,
+   "lon": -90.0842,
    "url": "https://www.va.gov/southeast-louisiana-health-care/locations/new-orleans-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-15"
@@ -5997,6 +6165,8 @@
    "state": "LA",
    "zip": "71101",
    "address": "510 East Stoner Avenue",
+   "lat": 32.5003,
+   "lon": -93.722,
    "url": "https://www.va.gov/shreveport-health-care/locations/overton-brooks-veterans-administration-medical-center/",
    "checked": "2026-12-28"
   },
@@ -6008,6 +6178,8 @@
    "state": "MA",
    "zip": "02301",
    "address": "940 Belmont Street",
+   "lat": 42.0652,
+   "lon": -71.0543,
    "url": "https://www.va.gov/boston-health-care/locations/brockton-va-medical-center/",
    "recheck": true,
    "checked": "2026-11-19"
@@ -6031,6 +6203,8 @@
    "state": "MA",
    "zip": "01053",
    "address": "421 North Main Street",
+   "lat": 42.3462,
+   "lon": -72.6836,
    "url": "https://www.va.gov/central-western-massachusetts-health-care/locations/edward-p-boland-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-11-12"
@@ -6043,6 +6217,8 @@
    "state": "MA",
    "zip": "02130",
    "address": "150 South Huntington Avenue",
+   "lat": 42.3274,
+   "lon": -71.1106,
    "url": "https://www.va.gov/boston-health-care/locations/jamaica-plain-va-medical-center/",
    "recheck": true,
    "checked": "2026-11-19"
@@ -6055,6 +6231,8 @@
    "state": "MA",
    "zip": "02132",
    "address": "1400 VFW Parkway",
+   "lat": 42.2722,
+   "lon": -71.1727,
    "url": "https://www.va.gov/boston-health-care/locations/west-roxbury-va-medical-center/",
    "recheck": true,
    "checked": "2026-11-19"
@@ -6067,6 +6245,8 @@
    "state": "MD",
    "zip": "21201",
    "address": "10 North Greene Street",
+   "lat": 39.2893,
+   "lon": -76.624,
    "url": "https://www.va.gov/maryland-health-care/locations/baltimore-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-11"
@@ -6079,6 +6259,8 @@
    "state": "MD",
    "zip": "21218",
    "address": "3901 The Alameda",
+   "lat": 39.3355,
+   "lon": -76.5962,
    "url": "https://www.va.gov/maryland-health-care/locations/loch-raven-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-11"
@@ -6103,6 +6285,8 @@
    "state": "ME",
    "zip": "04330",
    "address": "1 VA Center",
+   "lat": 44.274,
+   "lon": -69.7018,
    "url": "https://www.va.gov/maine-health-care/locations/togus-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -6114,6 +6298,8 @@
    "state": "MI",
    "zip": "48602",
    "address": "1500 Weiss Street",
+   "lat": 43.4439,
+   "lon": -83.9627,
    "url": "https://www.va.gov/saginaw-health-care/locations/aleda-e-lutz-department-of-veterans-affairs-medical-center/",
    "checked": "2026-12-26"
   },
@@ -6125,6 +6311,8 @@
    "state": "MI",
    "zip": "49037",
    "address": "5500 Armstrong Road",
+   "lat": 42.3425,
+   "lon": -85.2976,
    "url": "https://www.va.gov/battle-creek-health-care/locations/battle-creek-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-08"
@@ -6137,6 +6325,8 @@
    "state": "MI",
    "zip": "48201",
    "address": "4646 John R Street",
+   "lat": 42.3552,
+   "lon": -83.0601,
    "url": "https://www.va.gov/detroit-health-care/locations/john-d-dingell-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-15"
@@ -6149,6 +6339,8 @@
    "state": "MI",
    "zip": "48105",
    "address": "2215 Fuller Road",
+   "lat": 42.2878,
+   "lon": -83.7147,
    "url": "https://www.va.gov/ann-arbor-health-care/locations/lieutenant-colonel-charles-s-kettles-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-10"
@@ -6161,6 +6353,8 @@
    "state": "MI",
    "zip": "49801",
    "address": "325 East H Street",
+   "lat": 45.8117,
+   "lon": -88.0635,
    "url": "https://www.va.gov/iron-mountain-health-care/locations/oscar-g-johnson-department-of-veterans-affairs-medical-facility/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -6173,6 +6367,8 @@
    "state": "MN",
    "zip": "55417",
    "address": "One Veterans Drive",
+   "lat": 44.9017,
+   "lon": -93.204,
    "url": "https://www.va.gov/minneapolis-health-care/locations/minneapolis-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-15"
@@ -6196,6 +6392,8 @@
    "state": "MO",
    "zip": "65201",
    "address": "800 Hospital Drive",
+   "lat": 38.9373,
+   "lon": -92.3286,
    "url": "https://www.va.gov/columbia-missouri-health-care/locations/harry-s-truman-memorial-veterans-hospital/",
    "recheck": true,
    "checked": "2026-12-09"
@@ -6208,6 +6406,8 @@
    "state": "MO",
    "zip": "63106",
    "address": "915 North Grand Boulevard",
+   "lat": 38.6415,
+   "lon": -90.2302,
    "url": "https://www.va.gov/st-louis-health-care/locations/john-j-cochran-veterans-hospital/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -6220,6 +6420,8 @@
    "state": "MO",
    "zip": "63901",
    "address": "1500 North Westwood Boulevard",
+   "lat": 36.7716,
+   "lon": -90.4177,
    "url": "https://www.va.gov/poplar-bluff-health-care/locations/john-j-pershing-veterans-administration-medical-center/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -6244,6 +6446,8 @@
    "state": "MO",
    "zip": "63125",
    "address": "1 Jefferson Barracks Drive",
+   "lat": 38.5094,
+   "lon": -90.2892,
    "url": "https://www.va.gov/st-louis-health-care/locations/st-louis-va-medical-center-jefferson-barracks/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -6256,6 +6460,8 @@
    "state": "MS",
    "zip": "39531",
    "address": "400 Veterans Avenue",
+   "lat": 30.4127,
+   "lon": -88.9459,
    "url": "https://www.va.gov/gulf-coast-health-care/locations/biloxi-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -6292,6 +6498,8 @@
    "state": "NC",
    "zip": "28805",
    "address": "1100 Tunnel Road",
+   "lat": 35.5875,
+   "lon": -82.4855,
    "url": "https://www.va.gov/asheville-health-care/locations/charles-george-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -6304,6 +6512,8 @@
    "state": "NC",
    "zip": "27705",
    "address": "508 Fulton Street",
+   "lat": 36.009,
+   "lon": -78.9376,
    "url": "https://www.va.gov/durham-health-care/locations/durham-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-29"
@@ -6316,6 +6526,8 @@
    "state": "NC",
    "zip": "28301",
    "address": "2300 Ramsey Street",
+   "lat": 35.0886,
+   "lon": -78.8783,
    "url": "https://www.va.gov/fayetteville-coastal-health-care/locations/fayetteville-va-medical-center/",
    "checked": "2026-12-28"
   },
@@ -6327,6 +6539,8 @@
    "state": "NC",
    "zip": "28144",
    "address": "1601 Brenner Avenue",
+   "lat": 35.6805,
+   "lon": -80.4878,
    "url": "https://www.va.gov/salisbury-health-care/locations/wg-bill-hefner-salisbury-department-of-veterans-affairs-medical/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -6339,6 +6553,8 @@
    "state": "ND",
    "zip": "58102",
    "address": "2101 Elm Street North",
+   "lat": 46.9062,
+   "lon": -96.7765,
    "url": "https://www.va.gov/fargo-health-care/locations/fargo-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-26"
@@ -6351,6 +6567,8 @@
    "state": "NE",
    "zip": "68803",
    "address": "2201 North Broadwell Avenue",
+   "lat": 40.9424,
+   "lon": -98.3585,
    "url": "https://www.va.gov/nebraska-western-iowa-health-care/locations/grand-island-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -6362,6 +6580,8 @@
    "state": "NE",
    "zip": "68105",
    "address": "4101 Woolworth Avenue",
+   "lat": 41.2449,
+   "lon": -95.9747,
    "url": "https://www.va.gov/nebraska-western-iowa-health-care/locations/omaha-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -6373,6 +6593,8 @@
    "state": "NH",
    "zip": "03104",
    "address": "718 Smyth Road",
+   "lat": 43.0121,
+   "lon": -71.4396,
    "url": "https://www.va.gov/manchester-health-care/locations/manchester-va-medical-center/",
    "checked": "2026-12-28"
   },
@@ -6406,6 +6628,8 @@
    "state": "NM",
    "zip": "87108",
    "address": "1501 San Pedro Drive, Southeast",
+   "lat": 35.0541,
+   "lon": -106.578,
    "url": "https://www.va.gov/new-mexico-health-care/locations/raymond-g-murphy-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -6418,6 +6642,8 @@
    "state": "NV",
    "zip": "89502",
    "address": "975 Kirman Avenue",
+   "lat": 39.5157,
+   "lon": -119.7988,
    "url": "https://www.va.gov/sierra-nevada-health-care/locations/ioannis-a-lougaris-veterans-administration-medical-center/",
    "recheck": true,
    "checked": "2026-12-26"
@@ -6430,6 +6656,8 @@
    "state": "NV",
    "zip": "89086",
    "address": "6900 North Pecos Road",
+   "lat": 36.2886,
+   "lon": -115.0982,
    "url": "https://www.va.gov/southern-nevada-health-care/locations/north-las-vegas-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-18"
@@ -6442,6 +6670,8 @@
    "state": "NY",
    "zip": "14020",
    "address": "222 Richmond Avenue",
+   "lat": 43.0093,
+   "lon": -78.1983,
    "url": "https://www.va.gov/western-new-york-health-care/locations/batavia-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-10"
@@ -6454,6 +6684,8 @@
    "state": "NY",
    "zip": "14810",
    "address": "76 Veterans Avenue",
+   "lat": 42.3437,
+   "lon": -77.346,
    "url": "https://www.va.gov/finger-lakes-health-care/locations/bath-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -6466,6 +6698,8 @@
    "state": "NY",
    "zip": "11209",
    "address": "800 Poly Place",
+   "lat": 40.6105,
+   "lon": -74.027,
    "url": "https://www.va.gov/new-york-harbor-health-care/locations/brooklyn-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -6478,6 +6712,8 @@
    "state": "NY",
    "zip": "14215",
    "address": "3495 Bailey Avenue",
+   "lat": 42.9535,
+   "lon": -78.8134,
    "url": "https://www.va.gov/western-new-york-health-care/locations/buffalo-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-10"
@@ -6490,6 +6726,8 @@
    "state": "NY",
    "zip": "14424",
    "address": "400 Fort Hill Avenue",
+   "lat": 42.9011,
+   "lon": -77.2706,
    "url": "https://www.va.gov/finger-lakes-health-care/locations/canandaigua-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -6502,6 +6740,8 @@
    "state": "NY",
    "zip": "12590",
    "address": "41 Castle Point Road",
+   "lat": 41.5402,
+   "lon": -73.9624,
    "url": "https://www.va.gov/hudson-valley-health-care/locations/castle-point-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -6514,6 +6754,8 @@
    "state": "NY",
    "zip": "10548",
    "address": "2094 Albany Post Road",
+   "lat": 41.245,
+   "lon": -73.9267,
    "url": "https://www.va.gov/hudson-valley-health-care/locations/franklin-delano-roosevelt-hospital/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -6526,6 +6768,8 @@
    "state": "NY",
    "zip": "10468",
    "address": "130 West Kingsbridge Road",
+   "lat": 40.869,
+   "lon": -73.9033,
    "url": "https://www.va.gov/bronx-health-care/locations/james-j-peters-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -6538,6 +6782,8 @@
    "state": "NY",
    "zip": "10010",
    "address": "423 East 23rd Street",
+   "lat": 40.7367,
+   "lon": -73.9777,
    "url": "https://www.va.gov/new-york-harbor-health-care/locations/margaret-cochran-corbin-va-campus/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -6562,6 +6808,8 @@
    "state": "NY",
    "zip": "12208",
    "address": "113 Holland Avenue",
+   "lat": 42.6487,
+   "lon": -73.7734,
    "url": "https://www.va.gov/albany-health-care/locations/samuel-s-stratton-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -6574,6 +6822,8 @@
    "state": "NY",
    "zip": "13210",
    "address": "800 Irving Avenue",
+   "lat": 43.0395,
+   "lon": -76.1384,
    "url": "https://www.va.gov/syracuse-health-care/locations/syracuse-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-16"
@@ -6586,6 +6836,8 @@
    "state": "OH",
    "zip": "45601",
    "address": "17273 State Route 104",
+   "lat": 39.3893,
+   "lon": -83.0126,
    "url": "https://www.va.gov/chillicothe-health-care/locations/chillicothe-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -6621,6 +6873,8 @@
    "state": "OH",
    "zip": "44106",
    "address": "10701 East Boulevard",
+   "lat": 41.5128,
+   "lon": -81.6135,
    "url": "https://www.va.gov/northeast-ohio-health-care/locations/louis-stokes-cleveland-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-16"
@@ -6633,6 +6887,8 @@
    "state": "OK",
    "zip": "74401",
    "address": "1011 Honor Heights Drive",
+   "lat": 35.7635,
+   "lon": -95.4135,
    "url": "https://www.va.gov/eastern-oklahoma-health-care/locations/jack-c-montgomery-department-of-veterans-affairs-medical/",
    "checked": "2026-12-29"
   },
@@ -6644,6 +6900,8 @@
    "state": "OK",
    "zip": "73104",
    "address": "921 Northeast 13th Street",
+   "lat": 35.4827,
+   "lon": -97.4965,
    "url": "https://www.va.gov/oklahoma-city-health-care/locations/oklahoma-city-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -6656,6 +6914,8 @@
    "state": "OR",
    "zip": "97239",
    "address": "3710 Southwest US Veterans Hospital Road",
+   "lat": 45.4965,
+   "lon": -122.6842,
    "url": "https://www.va.gov/portland-health-care/locations/portland-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-16"
@@ -6668,6 +6928,8 @@
    "state": "OR",
    "zip": "97471",
    "address": "913 Northwest Garden Valley Boulevard",
+   "lat": 43.229,
+   "lon": -123.369,
    "url": "https://www.va.gov/roseburg-health-care/locations/roseburg-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -6680,6 +6942,8 @@
    "state": "OR",
    "zip": "97503",
    "address": "8495 Crater Lake Highway",
+   "lat": 42.4391,
+   "lon": -122.8378,
    "url": "https://www.va.gov/southern-oregon-health-care/locations/white-city-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -6692,6 +6956,8 @@
    "state": "PA",
    "zip": "16001",
    "address": "353 North Duffy Road",
+   "lat": 40.8887,
+   "lon": -79.9415,
    "url": "https://www.va.gov/butler-health-care/locations/butler-va-medical-center/",
    "recheck": true,
    "checked": "2026-10-06"
@@ -6715,6 +6981,8 @@
    "state": "PA",
    "zip": "19104",
    "address": "3900 Woodland Avenue",
+   "lat": 39.9495,
+   "lon": -75.2013,
    "url": "https://www.va.gov/philadelphia-health-care/locations/corporal-michael-j-crescenz-department-of-veterans-affairs/",
    "recheck": true,
    "checked": "2026-12-24"
@@ -6727,6 +6995,8 @@
    "state": "PA",
    "zip": "16504",
    "address": "135 East 38th Street",
+   "lat": 42.1027,
+   "lon": -80.0647,
    "url": "https://www.va.gov/erie-health-care/locations/erie-va-medical-center/",
    "recheck": true,
    "checked": "2025-11-25"
@@ -6751,6 +7021,8 @@
    "state": "PA",
    "zip": "16602",
    "address": "2907 Pleasant Valley Boulevard",
+   "lat": 40.4902,
+   "lon": -78.3974,
    "url": "https://www.va.gov/altoona-health-care/locations/james-e-van-zandt-veterans-administration-medical-center/",
    "recheck": true,
    "checked": "2026-12-11"
@@ -6763,6 +7035,8 @@
    "state": "PA",
    "zip": "17042",
    "address": "1700 South Lincoln Avenue",
+   "lat": 40.3132,
+   "lon": -76.4071,
    "url": "https://www.va.gov/lebanon-health-care/locations/lebanon-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -6787,6 +7061,8 @@
    "state": "PA",
    "zip": "18711",
    "address": "1111 East End Boulevard",
+   "lat": 41.2491,
+   "lon": -75.836,
    "url": "https://www.va.gov/wilkes-barre-health-care/locations/wilkes-barre-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-14"
@@ -6811,6 +7087,8 @@
    "state": "RI",
    "zip": "02908",
    "address": "830 Chalkstone Avenue",
+   "lat": 41.8334,
+   "lon": -71.4355,
    "url": "https://www.va.gov/providence-health-care/locations/providence-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -6823,6 +7101,8 @@
    "state": "SC",
    "zip": "29401",
    "address": "109 Bee Street",
+   "lat": 32.7849,
+   "lon": -79.9537,
    "url": "https://www.va.gov/charleston-health-care/locations/ralph-h-johnson-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-25"
@@ -6835,6 +7115,8 @@
    "state": "SC",
    "zip": "29209",
    "address": "6439 Garners Ferry Road",
+   "lat": 33.9799,
+   "lon": -80.9621,
    "url": "https://www.va.gov/columbia-south-carolina-health-care/locations/wm-jennings-bryan-dorn-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-27"
@@ -6847,6 +7129,8 @@
    "state": "SD",
    "zip": "57741",
    "address": "113 Comanche Road",
+   "lat": 44.4123,
+   "lon": -103.4676,
    "url": "https://www.va.gov/black-hills-health-care/locations/fort-meade-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-27"
@@ -6871,6 +7155,8 @@
    "state": "SD",
    "zip": "57105",
    "address": "2501 West 22nd Street",
+   "lat": 43.5328,
+   "lon": -96.7576,
    "url": "https://www.va.gov/sioux-falls-health-care/locations/royal-c-johnson-veterans-memorial-hospital/",
    "recheck": true,
    "checked": "2026-12-27"
@@ -6906,6 +7192,8 @@
    "state": "TN",
    "zip": "38104",
    "address": "116 North Pauline Street",
+   "lat": 35.1442,
+   "lon": -90.0285,
    "url": "https://www.va.gov/memphis-health-care/locations/lt-col-luke-weathers-jr-va-medical-center/",
    "checked": "2026-12-26"
   },
@@ -6917,6 +7205,8 @@
    "state": "TN",
    "zip": "37212",
    "address": "1310 24th Avenue South",
+   "lat": 36.1424,
+   "lon": -86.8045,
    "url": "https://www.va.gov/tennessee-valley-health-care/locations/nashville-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -6941,6 +7231,8 @@
    "state": "TX",
    "zip": "75216",
    "address": "4500 South Lancaster Road",
+   "lat": 32.6918,
+   "lon": -96.7917,
    "url": "https://www.va.gov/north-texas-health-care/locations/dallas-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-29"
@@ -6953,6 +7245,8 @@
    "state": "TX",
    "zip": "76711",
    "address": "4800 Memorial Drive",
+   "lat": 31.5139,
+   "lon": -97.1622,
    "url": "https://www.va.gov/central-texas-health-care/locations/doris-miller-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -7001,6 +7295,8 @@
    "state": "TX",
    "zip": "77030",
    "address": "2002 Holcombe Boulevard",
+   "lat": 29.7057,
+   "lon": -95.39,
    "url": "https://www.va.gov/houston-health-care/locations/michael-e-debakey-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-29"
@@ -7025,6 +7321,8 @@
    "state": "TX",
    "zip": "75418",
    "address": "1201 East 9th Street",
+   "lat": 33.5818,
+   "lon": -96.1652,
    "url": "https://www.va.gov/north-texas-health-care/locations/sam-rayburn-memorial-veterans-center/",
    "recheck": true,
    "checked": "2026-12-29"
@@ -7037,6 +7335,8 @@
    "state": "TX",
    "zip": "79106",
    "address": "6010 Amarillo Boulevard, West",
+   "lat": 35.203,
+   "lon": -101.9059,
    "url": "https://www.va.gov/amarillo-health-care/locations/thomas-e-creek-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -7060,6 +7360,8 @@
    "state": "VA",
    "zip": "23667",
    "address": "100 Emancipation Drive",
+   "lat": 37.0226,
+   "lon": -76.3305,
    "url": "https://www.va.gov/hampton-health-care/locations/hampton-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-29"
@@ -7084,6 +7386,8 @@
    "state": "VA",
    "zip": "24153",
    "address": "1970 Roanoke Boulevard",
+   "lat": 37.2759,
+   "lon": -80.0248,
    "url": "https://www.va.gov/salem-health-care/locations/salem-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -7096,6 +7400,8 @@
    "state": "VT",
    "zip": "05001",
    "address": "163 Veterans Drive",
+   "lat": 43.6482,
+   "lon": -72.3426,
    "url": "https://www.va.gov/white-river-junction-health-care/locations/white-river-junction-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -7131,6 +7437,8 @@
    "state": "WA",
    "zip": "99205",
    "address": "4815 North Assembly Street",
+   "lat": 47.7015,
+   "lon": -117.476,
    "url": "https://www.va.gov/spokane-health-care/locations/mann-grandstaff-department-of-veterans-affairs-medical-center/",
    "recheck": true,
    "checked": "2026-12-12"
@@ -7143,6 +7451,8 @@
    "state": "WA",
    "zip": "98108",
    "address": "1660 South Columbian Way",
+   "lat": 47.5623,
+   "lon": -122.3109,
    "url": "https://www.va.gov/puget-sound-health-care/locations/seattle-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-24"
@@ -7155,6 +7465,8 @@
    "state": "WA",
    "zip": "98661",
    "address": "1601 East 4th Plain Boulevard",
+   "lat": 45.6395,
+   "lon": -122.6566,
    "url": "https://www.va.gov/portland-health-care/locations/vancouver-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-16"
@@ -7167,6 +7479,8 @@
    "state": "WI",
    "zip": "53295",
    "address": "5000 West National Avenue",
+   "lat": 43.0205,
+   "lon": -87.9723,
    "url": "https://www.va.gov/milwaukee-health-care/locations/clement-j-zablocki-veterans-administration-medical-center/",
    "checked": "2026-12-26"
   },
@@ -7190,6 +7504,8 @@
    "state": "WI",
    "zip": "53705",
    "address": "2500 Overlook Terrace",
+   "lat": 43.0742,
+   "lon": -89.4289,
    "url": "https://www.va.gov/madison-health-care/locations/william-s-middleton-memorial-veterans-hospital/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -7202,6 +7518,8 @@
    "state": "WV",
    "zip": "25801",
    "address": "200 Veterans Avenue",
+   "lat": 37.7659,
+   "lon": -81.1926,
    "url": "https://www.va.gov/beckley-health-care/locations/beckley-va-medical-center/",
    "recheck": true,
    "checked": "2026-11-17"
@@ -7214,6 +7532,8 @@
    "state": "WV",
    "zip": "25704",
    "address": "1540 Spring Valley Drive",
+   "lat": 38.3838,
+   "lon": -82.518,
    "url": "https://www.va.gov/huntington-health-care/locations/hershel-woody-williams-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-23"
@@ -7237,6 +7557,8 @@
    "state": "WV",
    "zip": "25405",
    "address": "510 Butler Avenue",
+   "lat": 39.4137,
+   "lon": -77.9137,
    "url": "https://www.va.gov/martinsburg-health-care/locations/martinsburg-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -7249,6 +7571,8 @@
    "state": "WY",
    "zip": "82001",
    "address": "2360 East Pershing Boulevard",
+   "lat": 41.146,
+   "lon": -104.7875,
    "url": "https://www.va.gov/cheyenne-health-care/locations/cheyenne-va-medical-center/",
    "recheck": true,
    "checked": "2026-12-22"
@@ -7272,6 +7596,8 @@
    "state": "CA",
    "zip": "91910",
    "address": "353 H Street",
+   "lat": 32.634,
+   "lon": -117.0797,
    "url": "https://www.va.gov/san-diego-health-care/locations/chula-vista-va-clinic/",
    "checked": "2026-12-25"
   },
@@ -7283,6 +7609,8 @@
    "state": "CA",
    "zip": "92027",
    "address": "2010 East Valley Parkway",
+   "lat": 33.1378,
+   "lon": -117.0518,
    "url": "https://www.va.gov/san-diego-health-care/locations/escondido-va-clinic/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -7295,6 +7623,8 @@
    "state": "CA",
    "zip": "92243",
    "address": "1501 West Main Street",
+   "lat": 32.7926,
+   "lon": -115.5712,
    "url": "https://www.va.gov/san-diego-health-care/locations/imperial-valley-va-clinic/",
    "recheck": true,
    "checked": "2026-12-17"
@@ -7307,6 +7637,8 @@
    "state": "CA",
    "zip": "92123",
    "address": "8875 Aero Drive",
+   "lat": 32.8095,
+   "lon": -117.1373,
    "url": "https://www.va.gov/san-diego-health-care/locations/kearny-mesa-va-clinic/",
    "recheck": true,
    "checked": "2026-12-21"
@@ -7319,6 +7651,8 @@
    "state": "CA",
    "zip": "92056",
    "address": "1300 Rancho del Oro Drive",
+   "lat": 33.2097,
+   "lon": -117.3126,
    "url": "https://www.va.gov/san-diego-health-care/locations/oceanside-va-clinic/",
    "checked": "2026-12-25"
   },
@@ -7330,6 +7664,8 @@
    "state": "CA",
    "zip": "92108",
    "address": "8989 Rio San Diego Drive, Suite 350",
+   "lat": 32.7755,
+   "lon": -117.1366,
    "url": "https://www.va.gov/san-diego-health-care/locations/rio-va-clinic/",
    "checked": "2026-12-25"
   },
@@ -7341,6 +7677,8 @@
    "state": "CA",
    "zip": "92121",
    "address": "10455 Sorrento Valley Road, Suite 210",
+   "lat": 32.8942,
+   "lon": -117.2161,
    "url": "https://www.va.gov/san-diego-health-care/locations/sorrento-valley-va-clinic/",
    "checked": "2026-12-25"
   },
@@ -7352,6 +7690,8 @@
    "state": "CA",
    "zip": "91902",
    "address": "180 Otay Lakes Road, Suites 107-108",
+   "lat": 32.6591,
+   "lon": -117.0307,
    "phone": "877-927-8387",
    "phoneNote": "Vet Center call center, answered 24/7",
    "url": "https://www.va.gov/chula-vista-vet-center/",
@@ -7365,6 +7705,8 @@
    "state": "CA",
    "zip": "92106",
    "address": "2790 Truxtun Road, Suite 130",
+   "lat": 32.7404,
+   "lon": -117.2135,
    "phone": "877-927-8387",
    "phoneNote": "Vet Center call center, answered 24/7",
    "url": "https://www.va.gov/san-diego-vet-center/",
