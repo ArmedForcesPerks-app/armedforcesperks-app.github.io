@@ -362,7 +362,7 @@ function updateEmpty(search, total) {
       el('h3', { class: 'empty-title', text: total ? 'None of these include the groups you picked' : 'No deals here yet' }),
       el('p', {
         class: 'empty-body',
-        text: total ? 'There are perks for this moment, but not for the groups you picked.' : 'We only list what we’ve checked with the business or agency, so we won’t guess.',
+        text: total ? 'There are perks for this moment, but not for the groups you picked.' : 'I only list what I’ve checked with the business or agency, so I won’t guess.',
       }),
       total ? el('button', { type: 'button', class: 'btn btn-primary', 'data-action': 'every-group' }, 'Show every group') : null,
     );
@@ -375,7 +375,7 @@ function updateEmpty(search, total) {
       el('h3', { class: 'empty-title', text: `No verified deal yet for “${q}”` }),
       el('p', {
         class: 'empty-body',
-        text: 'We only list deals we’ve checked with the business, so we won’t guess. Know one we’re missing? Tell us and we’ll look into it.',
+        text: 'I only list deals I’ve checked with the business, so I won’t guess. Know one I’m missing? Tell me and I’ll look into it.',
       }),
       el('a', { class: 'btn btn-primary', href: suggestMailto(q) }, 'Suggest a deal', icon('idea')),
       el('p', { class: 'sec-title', text: search.suggestions.length ? 'Try browsing' : 'Browse a category' }),

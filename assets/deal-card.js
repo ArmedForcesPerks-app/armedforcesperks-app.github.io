@@ -327,7 +327,7 @@ function dealDetails(deal, level, opts) {
             'div',
             { class: 'remind' },
             el('button', { type: 'button', class: 'btn btn-secondary btn-block', 'data-remind': deal.id, 'aria-describedby': `${deal.id}-remind-hint` }, icon('calendar'), 'Remind me'),
-            el('p', { class: 'small muted', id: `${deal.id}-remind-hint`, text: 'Downloads a small calendar file with the last day of this deal, so you can add it to your phone or computer’s calendar. Nothing is sent to us.' }),
+            el('p', { class: 'small muted', id: `${deal.id}-remind-hint`, text: 'Downloads a small calendar file with the last day of this deal, so you can add it to your phone or computer’s calendar. Nothing is sent anywhere.' }),
           )
         : null,
     ),

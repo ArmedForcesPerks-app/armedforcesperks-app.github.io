@@ -91,14 +91,14 @@ const PLACE_TEXT = {
   empty: 'Type a city, a 5-digit ZIP code, or a state.',
   short: 'Type the full name of a city, town, or state, or a 5-digit ZIP code.',
   badzip: 'A ZIP code has 5 digits. Check what you typed, or type a city name instead.',
-  noneZip: 'We couldn’t find that ZIP code. Check the 5 digits, or type the city name instead.',
-  nonePlace: 'We couldn’t find that place. Check the spelling, add the state (like Norfolk, VA), or try a ZIP code.',
+  noneZip: 'Couldn’t find that ZIP code. Check the 5 digits, or type the city name instead.',
+  nonePlace: 'Couldn’t find that place. Check the spelling, add the state (like Norfolk, VA), or try a ZIP code.',
   military:
     'ZIP codes that start with 09, 340, or 962 to 966 are for APO, FPO, and DPO military mail, so they don’t point to one place. Type the city or town instead.',
   // Guam's ZIP codes are on the map and so are a few of its stores, so this says "by name" (the app's draft says it doesn't have Guam).
   overseas:
     'Near Me finds places by name in the 50 states, Washington, DC, and Puerto Rico. It can’t look up Guam, other U.S. territories, or bases overseas by name. For a territory, try a ZIP code.',
-  failed: 'We couldn’t look that up just now. Check your connection and try again.',
+  failed: 'Couldn’t look that up just now. Check your connection and try again.',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -197,7 +197,7 @@ let mapStores = [];
 let selectedId = null;
 /**
  * True after a search that found no place. The map stays where it was, but what sits under it (the store list, the picked
- * store's card, the Military places box) is hidden: next to "We couldn’t find that place" it would read as the answer for
+ * store's card, the Military places box) is hidden: next to "Couldn’t find that place" it would read as the answer for
  * the place just typed. It ends when a place is found, "Use my location" works, the box is emptied, or the map is used.
  */
 let noMatch = false;
@@ -764,7 +764,7 @@ function renderSelected() {
       el('p', { class: 'sel-deal', text: local.offer }),
       el('p', {
         class: 'sel-line',
-        text: `Local business. We read this offer on its own website on ${formatDate(local.checked)}; ask when you order or pay.`,
+        text: `Local business. I read this offer on its own website on ${formatDate(local.checked)}; ask when you order or pay.`,
       }),
       el(
         'a',
@@ -1008,7 +1008,7 @@ async function searchPlace(text) {
     case 'other-state':
       found = { picks: result.picks, at: -1 };
       renderAlts('Places with that name in other states:');
-      return placeMiss(`We couldn’t find that place in ${STATES[result.state] ?? 'that state'}.`);
+      return placeMiss(`Couldn’t find that place in ${STATES[result.state] ?? 'that state'}.`);
     case 'military-zip':
       return placeMiss(PLACE_TEXT.military);
     case 'none':

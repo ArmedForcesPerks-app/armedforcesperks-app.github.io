@@ -24,7 +24,7 @@ export const TOPICS = [
     subject: '[AFP Suggestion] Missing deal',
     type: 'Missing deal',
     fields: ['business', 'website'],
-    messageLabel: 'Tell us about the business or deal',
+    messageLabel: 'Tell me about the business or deal',
     hint: 'The offer, who qualifies (active duty, guard and reserve, veterans, retirees, spouses, or family), how to claim it, and a link to where it is published.',
   },
   {
@@ -35,7 +35,7 @@ export const TOPICS = [
     type: "Fix a deal, or a deal wasn't honored",
     fields: ['deal'],
     messageLabel: 'What went wrong?',
-    hint: 'Ended, a different amount, a broken link, or a business that would not give it to you? Tell us which store or website and when. A link to the business’s current page helps a lot.',
+    hint: 'Ended, a different amount, a broken link, or a business that would not give it to you? Tell me which store or website and when. A link to the business’s current page helps a lot.',
   },
   {
     key: 'problem',
@@ -45,7 +45,7 @@ export const TOPICS = [
     type: 'Website or app problem',
     fields: ['device'],
     messageLabel: 'What happened?',
-    hint: 'What were you trying to do, and what did you see instead? Your phone or computer and browser or app version help us find it.',
+    hint: 'What were you trying to do, and what did you see instead? Your phone or computer and browser or app version help me find it.',
   },
   {
     key: 'owner',
@@ -54,7 +54,7 @@ export const TOPICS = [
     subject: 'Business listing',
     type: 'Business owner',
     fields: ['business', 'website'],
-    messageLabel: 'Tell us about your military offer',
+    messageLabel: 'Tell me about your military offer',
     hint: 'Listing is free. Send the offer, who qualifies, how to claim it, and a link to where it is published.',
   },
   {
@@ -75,7 +75,7 @@ export const TOPICS = [
     type: 'Something else',
     fields: [],
     messageLabel: 'Your message',
-    hint: 'Tell us anything.',
+    hint: 'Tell me anything.',
   },
 ];
 

@@ -517,7 +517,7 @@ test('a search that finds no place hides the stores of the place before it, and 
   const near = read('assets/near.js');
   const css = read('assets/style.css');
   // The three answers that are a miss end in placeMiss; a half-typed or empty search is not a miss and leaves the list alone.
-  assert.match(near, /case 'other-state':[\s\S]*?return placeMiss\(`We couldn’t find that place in/);
+  assert.match(near, /case 'other-state':[\s\S]*?return placeMiss\(`Couldn’t find that place in/);
   assert.match(near, /case 'military-zip':\s*return placeMiss\(PLACE_TEXT\.military\);/);
   assert.match(near, /case 'none':\s*return placeMiss\(/);
   assert.match(near, /case 'overseas':\s*return placeMiss\(PLACE_TEXT\.overseas\);/);
@@ -1192,7 +1192,8 @@ test('the legal and privacy wording: commas in lists, "state" beside city and ZI
     ['near.html', 'Some stores may be missing, closed, or in the wrong spot, and some businesses don’t offer the discount at every location.'],
     ['assets/register-dialog.js', 'It is not a coupon, a code, or proof of anything, and the business decides who qualifies. Offers can change, so the cashier’s answer wins.'],
     // Chris (Dec 26): "never" is a promise about the future, so the line says what is true today, on the website and in the app.
-    ['index.html', 'No ads. No subscription. No account needed. We don&rsquo;t sell your data.'],
+    // Chris (Dec 29): it is just him, so "We don't sell your data" became "No data sold".
+    ['index.html', 'No ads. No subscription. No account needed. No data sold.'],
   ];
   for (const [file, text] of shared) assert.ok(read(file).includes(text), `${file} should say: ${text}`);
   for (const page of pages) assert.equal(/never sell|never sold|not ever sell/i.test(plain(page)), false, `${page} still promises "never sell"`);
@@ -1743,9 +1744,9 @@ test('the email notice keeps the link out of the page markup and only ever opens
   assert.ok(/function mailtoOnly\(/.test(code) && /\/\^mailto:\/i\.test\(/.test(code), 'the mailto: check is gone');
 });
 
-test('every page that has a way to email us shows the "before you email us" notice', () => {
+test('every page that has a way to email me shows the "before you email me" notice', () => {
   const site = read('assets/site.js');
-  assert.match(site, /Before you email us/);
+  assert.match(site, /Before you email me/);
   assert.match(site, /mailto:/);
   for (const file of readdirSync(root).filter((f) => f.endsWith('.html'))) {
     assert.match(read(file), /<script src="\/assets\/site\.js" defer><\/script>/, `${file} loads site.js`);
@@ -1781,7 +1782,7 @@ test('the About section on Home is laid out like the app: Contact first, four pl
   assert.equal(html.split('href="/contact.html#suggestion-box"').length - 1, 1, 'the Suggestion Box row is on the page once, under Contact');
   // The words. The privacy paragraph and the "who runs it" sentence match the app; the government clause lives in its dropdown.
   assert.ok(about.includes('It&rsquo;s free to use, and it isn&rsquo;t run by any business listed in it.'));
-  assert.ok(about.includes('This website has no ads, no cookies, and no analytics. We don&rsquo;t sell your data. We will never ask for your DoD ID, Social Security number, military ID, or service records.'));
+  assert.ok(about.includes('This website has no ads, no cookies, and no analytics. No data sold. I will never ask for your DoD ID, Social Security number, military ID, or service records.'));
   const notGov = about.slice(about.indexOf('id="not-government"'), about.indexOf('id="va-claims"'));
   assert.ok(notGov.includes('No government endorsement is stated or implied. Armed Forces Perks is not a government app and does not represent any government agency.</p>'));
   assert.ok(notGov.includes('<p>It isn&rsquo;t run by the government.</p>'));

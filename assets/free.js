@@ -102,7 +102,7 @@ function render() {
   if (!list.length) {
     els.empty.append(
       el('h3', { class: 'empty-title', text: 'No free perks for those groups yet' }),
-      el('p', { class: 'empty-body', text: 'We only list what a business or agency says in writing. Pick “All” to see every free perk.' }),
+      el('p', { class: 'empty-body', text: 'I only list what a business or agency says in writing. Pick “All” to see every free perk.' }),
       el('button', { type: 'button', class: 'btn btn-primary', 'data-action': 'all' }, 'Show every free perk'),
     );
   }
