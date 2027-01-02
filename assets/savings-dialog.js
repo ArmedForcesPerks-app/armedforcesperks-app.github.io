@@ -59,7 +59,7 @@ function build() {
       ui_.title,
       ui_.subtitle,
       form,
-      el('p', { class: 'sheet-small sheet-privacy' }, icon('policy'), 'Saved in this browser only. Never sent to us.'),
+      el('p', { class: 'sheet-small sheet-privacy' }, icon('policy'), 'Saved in this browser only. Never sent anywhere.'),
     ),
   );
 

@@ -2,7 +2,7 @@
 //   1. The Appearance box: pick a color scheme (Colorful, Navy and gold, Bright blue) and Light, Dark or
 //      Match my device. The choice is kept only in this browser (localStorage), never sent anywhere.
 //      assets/look.js has already applied a saved choice before the page was drawn.
-//   2. The "Before you email us" box: shown before any email link opens the visitor's own email app,
+//   2. The "Before you email me" box: shown before any email link opens the visitor's own email app,
 //      so nobody sends a Social Security number or an ID by mistake.
 //   3. The menu bar at big text: it follows the visitor down the page, but once it would cover more than a
 //      quarter of the window (big text on a small phone) it scrolls away with the page instead.
@@ -207,7 +207,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // "Before you email us"
+  // "Before you email me"
   // ---------------------------------------------------------------------------
 
   var mailDialog = null;
@@ -243,10 +243,10 @@
       h(
         'div',
         { class: 'sheet-body' },
-        h('h2', { class: 'sheet-title', id: 'mail-title', text: 'Before you email us' }),
+        h('h2', { class: 'sheet-title', id: 'mail-title', text: 'Before you email me' }),
         h('p', { class: 'sheet-sub', text: 'Please do not put any of these in your email:' }),
         list,
-        h('p', { class: 'sheet-small', text: 'We will never ask for them. Your email app opens next, and nothing is sent until you press Send there.' }),
+        h('p', { class: 'sheet-small', text: 'I will never ask for them. Your email app opens next, and nothing is sent until you press Send there.' }),
         h('div', { class: 'sheet-buttons' }, go, back)
       )
     );

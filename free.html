@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Free Military Perks and Benefits | Armed Forces Perks</title>
   <meta name="description" content="Free items, services, admission, and benefits for active duty, guard and reserve, veterans, retirees, and spouses and families. Each one links to its source page and shows when it was last checked. Free, no account, no ads.">
@@ -60,6 +60,13 @@
         </div>
 
         <div class="filters" id="filters" hidden>
+          <div class="search" id="search-box" role="search">
+            <span data-icon="search"></span>
+            <label for="q" class="visually-hidden">Search free perks</label>
+            <input id="q" type="search" placeholder="Search free perks, like museum" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" enterkeyhint="search">
+            <button type="button" class="search-clear" id="q-clear" aria-label="Clear search" hidden><span data-icon="close"></span></button>
+          </div>
+
           <div id="status-slot"></div>
         </div>
 
@@ -67,12 +74,13 @@
           <p id="count" class="count" role="status" aria-live="polite">Loading free perks&hellip;</p>
         </div>
         <p id="updated" class="updated"></p>
+        <p id="search-note" class="search-note" hidden></p>
 
         <noscript>
-          <div class="box"><p>The list of free perks needs JavaScript, which looks turned off in your browser. Turn it on and reload this page, or <a href="/contact.html">email us</a> if you need help.</p></div>
+          <div class="box"><p>The list of free perks needs JavaScript, which looks turned off in your browser. Turn it on and reload this page, or <a href="/contact.html">email me</a> if you need help.</p></div>
         </noscript>
         <div class="box" id="load-error" hidden>
-          <p><strong>We couldn’t load the list.</strong> Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let us know</a>.</p>
+          <p><strong>The list didn’t load.</strong> Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let me know</a>.</p>
         </div>
 
         <div class="list-bar" id="list-bar" hidden></div>
@@ -83,8 +91,8 @@
 
         <div class="deals-foot">
           <h2>Before you go</h2>
-          <p>Businesses can change or end offers at any time, and terms can vary by location. Each business decides who qualifies and how it checks. Always confirm the details with the business first. Every perk shows when we last checked it against the business’s own page.</p>
-          <p>Something wrong, ended, or missing? <a href="/contact.html">Tell us</a> and we will fix it. <a href="/deals.html">See every deal</a>, free or not.</p>
+          <p>Businesses can change or end offers at any time, and terms can vary by location. Each business decides who qualifies and how it checks. Always confirm the details with the business first. Every perk shows when I last checked it against the business’s own page.</p>
+          <p>Something wrong, ended, or missing? <a href="/contact.html">Tell me</a> and I will fix it. <a href="/deals.html">See every deal</a>, free or not.</p>
         </div>
     </div>
   </main>
