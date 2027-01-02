@@ -24278,18 +24278,6 @@
       "label": "1149 Hilton Rd, Ferndale, MI"
     },
     {
-      "id": "addr:champion-wellness-and-massage-ferndale",
-      "name": "Champion Wellness and Massage",
-      "category": "Personal Care",
-      "offer": "20% off for veterans (also seniors and public servants)",
-      "source": "https://championwellness.massagetherapy.com/",
-      "quote": "Rate: $100 *20% discount rates are available for seniors, veterans, public servants and Champion members (inquire within).",
-      "checked": "2026-12-27",
-      "lat": 42.44986,
-      "lon": -83.14237,
-      "label": "530 Livernois St, Ferndale, MI"
-    },
-    {
       "osm": "w664479554",
       "name": "Go! Comedy",
       "category": "Entertainment",
@@ -31154,18 +31142,6 @@
       "label": "1208 N Norris Street, Clovis, NM"
     },
     {
-      "id": "addr:corrales-kennel-corrales",
-      "name": "Corrales Kennel",
-      "category": "Pets",
-      "offer": "5% off the total boarding fee for active and retired military and first responders",
-      "source": "https://corraleskennel.com/",
-      "quote": "Military and First Responders Discount 5% of the total boarding fee for Military (active/retired) and First Responders.",
-      "checked": "2027-01-02",
-      "lat": 35.23179,
-      "lon": -106.60225,
-      "label": "490 East Valverde Road, Corrales, NM"
-    },
-    {
       "osm": "w737452069",
       "name": "Village Mercantile Home and Farm Store",
       "category": "Retail",
@@ -36648,18 +36624,6 @@
       "lat": 40.15797,
       "lon": -76.59304,
       "label": "601 East High Street, Elizabethtown, PA"
-    },
-    {
-      "id": "addr:fergusons-therapeutic-massage-elizabethtown",
-      "name": "Ferguson's Therapeutic Massage",
-      "category": "Personal Care",
-      "offer": "Free therapeutic bodywork for veterans through Hands for Heroes, a set number of sessions each month",
-      "source": "https://fergusonstherapeuticmassage.abmp.com/home",
-      "quote": "Ferguson's Therapeutic Massage has joined with Hands for Heroes to provide therapeutic bodywork at no charge to our Veterans.",
-      "checked": "2026-12-26",
-      "lat": 40.15066,
-      "lon": -76.6083,
-      "label": "133 W High Street, Elizabethtown, PA"
     },
     {
       "id": "addr:fashion-cents-consignment-ephrata",

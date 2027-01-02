@@ -424,6 +424,14 @@
       "source": "https://www.rpsplasticsurgery.com/specials/",
       "why": "Medical treatment (a plastic surgery practice with a medical spa: its pages list Botox, fillers, and other injectables). The app does not list medical treatments for now.",
       "removed": "2026-12-29"
+    },
+    {
+      "osm": "w1381472814",
+      "name": "Auto Star Garage",
+      "label": "28801 Meridian East, Graham, WA",
+      "source": "https://autostargarage.com",
+      "why": "Closed: the shop's own website says Auto Star Garage has closed and is no longer taking appointments or repairs (read on Jan 2, 2027).",
+      "removed": "2027-01-02"
     }
   ]
 }
