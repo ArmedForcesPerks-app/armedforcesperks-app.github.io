@@ -1,4 +1,4 @@
-// Shared by the Deals and Free pages: loading the deal list, the "Showing: ... Change" box (the app's
+// Shared by the Home (deal list) and Free pages: loading the deal list, the "Showing: ... Change" box (the app's
 // "Your status"), the "who is it for" choices in the page address, and showing a long list a page
 // at a time. Everything runs in the browser: nothing is sent anywhere. The choices live only in
 // the page address, so a link carries them and closing the page forgets them.
@@ -82,11 +82,11 @@ export function pageLink(path, who, extra = {}) {
   return qs ? `${path}?${qs}` : path;
 }
 
-/** The menu and footer pages that read "who is it for" from their address: Home, Deals and Free. */
-const WHO_PAGES = ['/', '/deals.html', '/free.html'];
+/** The menu and footer pages that read "who is it for" from their address: Home and Free. */
+const WHO_PAGES = ['/', '/free.html'];
 
 /**
- * Makes the menu and footer links to Home, Deals and Free carry the choices, so picking "Veterans"
+ * Makes the menu and footer links to Home and Free carry the choices, so picking "Veterans"
  * once is enough when moving between those pages. The choices are never stored: they travel in the link.
  */
 export function carryWho(who) {

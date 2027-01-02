@@ -492,7 +492,7 @@ test('Near me measures from a city or ZIP code but not from a whole state, and t
   // The "N stores within 25 miles" title is for screen readers only; a note shows under a full list.
   const html = read('near.html');
   assert.match(html, /<h2 class="list-title visually-hidden" id="list-title"/);
-  assert.match(html, /<p class="near-hint list-cap" id="list-cap" hidden>Showing the 60 stores closest to the middle of the map\. Move the map or pick a category to see others\.<\/p>/);
+  assert.match(html, /<p class="near-hint list-cap" id="list-cap" hidden>Showing the 60 stores closest to the middle of the map\. Move the map or turn some categories off to see others\.<\/p>/);
   assert.match(near, /els\.listCap\.hidden = !\(showList && list\.length >= LIST_LIMIT\)/);
   assert.match(html, /<label class="place-label" id="place-label" for="place-input">City, ZIP code, or state<\/label>/);
 });
@@ -517,14 +517,14 @@ test('a search that finds no place hides the stores of the place before it, and 
   const near = read('assets/near.js');
   const css = read('assets/style.css');
   // The three answers that are a miss end in placeMiss; a half-typed or empty search is not a miss and leaves the list alone.
-  assert.match(near, /case 'other-state':[\s\S]*?return placeMiss\(`We couldn’t find that place in/);
+  assert.match(near, /case 'other-state':[\s\S]*?return placeMiss\(`Couldn’t find that place in/);
   assert.match(near, /case 'military-zip':\s*return placeMiss\(PLACE_TEXT\.military\);/);
   assert.match(near, /case 'none':\s*return placeMiss\(/);
   assert.match(near, /case 'overseas':\s*return placeMiss\(PLACE_TEXT\.overseas\);/);
   assert.match(near, /overseas:\s*'Near Me finds places by name in the 50 states, Washington, DC, and Puerto Rico\. It can’t look up Guam, other U\.S\. territories, or bases overseas by name\. For a territory, try a ZIP code\.'/);
   assert.match(near, /default:[\s\S]*?return placeProblem\(PLACE_TEXT\[result\.status\]/);
   // A miss hides the list (and the picked store, and the Military places box through the style sheet); the map stays.
-  assert.match(near, /const showList = ready && !!listCenter && !noMatch;/);
+  assert.match(near, /const showList = ready && !!listCenter && !noMatch && !none;/);
   assert.match(near, /els\.app\.toggleAttribute\('data-nomatch', noMatch\)/);
   assert.match(css, /\.near-app\[data-nomatch\] \.places-slot\{display:none\}/);
   // It only starts while the map is open, and it ends when a place is found, the location works, the box is emptied, or the map is used.
@@ -1029,7 +1029,7 @@ test('Deals: Nationwide first is the default, A to Z is its own choice, a search
   assert.ok(compute.includes('sortDeals(') && compute.includes("view.kind === 'ending'"), 'found the moment and ending branches');
   assert.doesNotMatch(compute, /byReach|sortByReach|reachTitles/);
   // The page: the four choices in this order, with the words and the hints of the app.
-  const html = read('deals.html');
+  const html = read('index.html');
   const values = [...html.matchAll(/<input type="radio" name="sort" value="([a-z]+)"/g)].map((m) => m[1]);
   assert.deepEqual(values, ['standard', 'az', 'percent', 'dollars']);
   assert.match(html, /<span id="sort-standard">Nationwide first<\/span>/);
@@ -1040,9 +1040,13 @@ test('Deals: Nationwide first is the default, A to Z is its own choice, a search
 
 test('Free uses the same order and titles; Saved stays A to Z; the group words match the app', () => {
   const free = read('assets/free.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-  assert.match(free, /sortByReach\(filterDeals\(/);
+  assert.match(free, /filterDeals\(deals, \{ \.\.\.EMPTY_FILTERS, statuses: who\.statuses, freeOnly: true/);
+  assert.match(free, /sortByReach\(free, today\)/);
   assert.match(free, /groupStarts = reachTitles\(list\);/);
-  assert.match(free, /level: groupStarts \? 4 : 3,/);
+  assert.match(free, /level: titledAbove \? 4 : 3,/);
+  assert.match(read('assets/deals.js'), /const level = titledAbove \? 4 : 3;/);
+  // A page that opens partway through a group has no title above its first deals, so those sit right under the list's h2, not an h4 below it.
+  for (const file of ['assets/deals.js', 'assets/free.js']) assert.match(read(file), /if \(index === 0\) titledAbove = false;\s*if \(title\) titledAbove = true;/, file);
   const saved = read('assets/saved.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   assert.match(saved, /sortDeals\(/);
   assert.doesNotMatch(saved, /byReach|sortByReach|reachTitles/);
@@ -1054,39 +1058,89 @@ test('Free uses the same order and titles; Saved stays A to Z; the group words m
   assert.match(read('assets/style.css'), /\.group-title[^{}]*\{[^}]*text-transform:uppercase/);
 });
 
-test('the life moment buttons on the home page say what the rules file says', () => {
-  // The home page's buttons are plain HTML (so they show before any script runs); the rules file is generated from the
-  // app. If the two drift apart, a person sees one name on the home page and another on the Deals page.
-  const html = read('index.html');
-  const buttons = [...html.matchAll(/<a class="moment"[^>]*data-moment="([a-z]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  // One pass, so a text like "&amp;quot;" is read once (as "&quot;") and never twice.
-  const entities = { rsquo: '’', amp: '&', quot: '"' };
-  const decode = (t) => t.replace(/&(rsquo|amp|quot);/g, (_, name) => entities[name]);
-  assert.deepEqual(buttons.map((b) => b[1]), MOMENTS.map((m) => m.key), 'same buttons in the same order');
-  for (const [tag, key, inner] of buttons) {
-    const moment = MOMENTS.find((m) => m.key === key);
-    const title = tag.match(/title="([^"]*)"/);
-    assert.ok(title, `${key} has a hint`);
-    assert.equal(decode(title[1]), moment.hint, `${key} hint`);
-    const label = inner.match(/<span>([^<]*)<\/span>/);
-    assert.equal(decode(label[1]), moment.label, `${key} label`);
+test('the Free page has a search box like Home\u2019s that searches only free perks and shows nothing loose', () => {
+  const html = read('free.html');
+  // At the top, above "Showing": the same box as Home's.
+  assert.ok(html.indexOf('id="search-box"') > 0 && html.indexOf('id="search-box"') < html.indexOf('id="status-slot"'), 'the search box comes before "Showing"');
+  assert.match(html, /<div class="search" id="search-box" role="search">/);
+  assert.match(html, /<label for="q" class="visually-hidden">Search free perks<\/label>/);
+  assert.match(html, /placeholder="Search free perks, like museum"/);
+  // The search runs in the same worker Home uses, so the page's policy has to allow workers like Home's does.
+  assert.match(html, /worker-src 'self';/);
+  const free = read('assets/free.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  // The big search file loads only when the box is first used, so people who just browse never download it.
+  assert.match(free, /import\('\.\/search-client\.js'\)/);
+  assert.doesNotMatch(free, /^import [^\n]*search-client/m);
+  // The search only puts deals in order: its answer is matched against the free list, so nothing that is not free can show.
+  assert.match(free, /const ok = new Map\(free\.map\(\(d\) => \[d\.id, d\]\)\);/);
+  assert.match(free, /list = found\.ids\.map\(\(id\) => ok\.get\(id\)\)\.filter\(Boolean\);/);
+  // Nothing close: no deals and no suggestions, one line and a link that searches every deal for the same words and groups.
+  assert.match(free, /'No free perks match that\. ', el\('a', \{ href: pageLink\('\/', who, \{ q \}\) \}, 'Search all deals'\)/);
+  // The words live in the page address, like Home's.
+  assert.match(free, /if \(query\.trim\(\)\) p\.set\('q', query\.trim\(\)\);/);
+});
+
+test('Near Me: every category button is an on/off switch, none on is an empty map with one line, and narrow screens get a Military Places button', () => {
+  const html = read('near.html');
+  const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const near = strip(read('assets/near.js'));
+  const box = strip(read('assets/places-box.js'));
+  const css = read('assets/style.css');
+  // The row: "All" then the categories A to Z, each one a switch, and they all start on (once, when the store list arrives).
+  assert.match(html, /<p class="near-pick-title" id="cats-title">Show on the map<\/p>/);
+  assert.match(near, /if \(!switchesStarted\) \{\s*switchesStarted = true;\s*for \(const g of shownGroups\) on\.add\(g\.key\);/);
+  assert.match(near, /else if \(on\.has\(group\)\) on\.delete\(group\);\s*else on\.add\(group\);/);
+  // "All" is on while every one is; pressing it turns them all on, or all off when they already are.
+  assert.match(near, /const allOn = \(\) => shownGroups\.length > 0 && shownGroups\.every\(\(g\) => on\.has\(g\.key\)\);/);
+  assert.match(near, /if \(allOn\(\)\) on\.clear\(\);\s*else for \(const g of shownGroups\) on\.add\(g\.key\);/);
+  // A chain with no category group has no button: it shows while every button is on. Nothing else shows for a button that is off.
+  assert.match(near, /return brandGroup\[b\] === null \? allOn\(\) : on\.has\(brandGroup\[b\]\);/);
+  // With none on: no stores on the map, no list or count, and one line.
+  assert.match(html, /<p class="near-hint" id="pick-hint" hidden>Pick a category to see places\.<\/p>/);
+  assert.match(near, /const none = !on\.size;/);
+  assert.match(near, /els\.pickHint\.hidden = !\(loadState === 'done' && !noMatch && !on\.size && !places\.isOpen\(\)\);/);
+  // Below 960 px (where the page goes to two columns) the box has no header, and a "Military Places" button in the row opens it
+  // with every group on; on a wide screen the box sits beside the map with its own header, as before.
+  assert.match(near, /const military = places\.isAvailable\(\) && !twoColumns\.matches;/);
+  assert.match(near, /tile\(\{ 'data-mil': '' \}, icon\('gov', 'pic'\), 'Military Places'\)/);
+  assert.match(near, /places\.setOpen\(!places\.isOpen\(\), true\);/);
+  assert.match(near, /matchMedia\('\(min-width: 960px\)'\)/);
+  assert.match(css, /@media \(min-width:960px\)\{\s*\.near-grid\{display:grid/);
+  assert.match(css, /@media \(max-width:959\.98px\)\{\s*\.pl-h\{display:none\}\s*\.pl-closed\{display:none\}\s*\}/);
+  assert.match(box, /function setOpen\(next, allGroups = false\)/);
+  assert.match(box, /else if \(allGroups && !picked\.length\) \{\s*if \(data\) picked = groups\(\)\.map\(\(g\) => g\.key\);\s*else pickAllOnLoad = true;/);
+  // The header toggle still opens it with no group on, as before.
+  assert.match(box, /case 'toggle':\s*setOpen\(!open\);/);
+});
+
+test('the life moment buttons on the home page are drawn from the rules file, each with a hint and a picture', () => {
+  // The home page used to carry the buttons as plain HTML; now the page's script draws them from the rules file (generated from the
+  // app), the same list the app and the tests use, so the page cannot say one name while the rules say another.
+  assert.ok(read('index.html').includes('<div class="moments" id="moments"></div>'), 'the page has only the empty row');
+  const code = codeOf('assets/deals.js');
+  assert.match(code, /moments\.map\(\(m\) => el\('a', \{ class: 'moment', 'data-moment': m\.key, href: '#', title: m\.hint \}, momentIcon\(m\.key\), el\('span', \{ text: m\.label \}\)\)\)/);
+  const icons = read('assets/phosphor.js');
+  for (const m of MOMENTS) {
+    assert.ok(m.hint && m.label, `${m.key} has a hint and a label`);
+    assert.match(icons, new RegExp(`\\n  ${m.key}: \\[`), `${m.key} has a picture`);
   }
 });
 
-test('the eight category buttons on the home page say what the rules file says, and the money group is "Benefits & Aid"', () => {
+test('the eight category buttons on the home page say what the rules file says, in A to Z order, and the money group is "Benefits & Aid"', async () => {
   // Same reason as the life moment buttons: the home page's tiles are plain HTML, the Deals page and Near Me build theirs from the
   // rules file (generated from the app). Chris picked "Benefits & Aid" on Dec 26 (it was "Money & Benefits"); the group's key stays
   // 'money', so a shared link like deals.html?group=money keeps working.
-  const html = read('index.html');
-  const tiles = [...html.matchAll(/<a class="tile" href="\/deals\.html\?group=([A-Za-z]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  // One pass, the same way as the life moment test above.
-  const entities = { rsquo: '’', amp: '&', quot: '"' };
-  const decode = (t) => t.replace(/&(rsquo|amp|quot);/g, (_, name) => entities[name]);
-  assert.deepEqual(tiles.map((t) => t[1]), CATEGORY_GROUPS.map((g) => g.key), 'same tiles in the same order');
-  for (const [, key, inner] of tiles) {
-    const label = inner.match(/<span>([^<]*)<\/span>/);
-    assert.equal(decode(label[1]), CATEGORY_GROUPS.find((g) => g.key === key).label, `${key} label`);
-  }
+  assert.ok(read('index.html').includes('<div class="tiles" id="tiles"></div>'), 'the page has only the empty grid; its script draws the buttons');
+  // Chris (Dec 29): "alphabetize the categories". The rules file keeps the app's order; every button row on the site uses assets/category-order.js.
+  const { CATEGORIES_A_TO_Z } = await import('../../assets/category-order.js');
+  assert.deepEqual(
+    CATEGORIES_A_TO_Z.map((g) => g.label),
+    ['Benefits & Aid', 'Family, School & Work', 'Food', 'Fun', 'Health & Fitness', 'Home & Auto', 'Shopping', 'Travel'],
+  );
+  assert.deepEqual([...CATEGORIES_A_TO_Z.map((g) => g.key)].sort(), CATEGORY_GROUPS.map((g) => g.key).sort(), 'the same eight groups, only the order differs');
+  assert.ok(read('assets/deals.js').includes('for (const g of CATEGORIES_A_TO_Z)'), 'the Home page builds its buttons from the A to Z list');
+  assert.ok(read('assets/near.js').includes('CATEGORIES_A_TO_Z.filter'), 'Near Me builds its buttons from the A to Z list');
+  assert.match(codeOf('assets/deals.js'), /el\('button', \{ type: 'button', class: 'tile', 'aria-pressed': 'false', 'data-group': g\.key \}, groupIcon\(g\.key\), el\('span', \{ text: g\.label \}\)/);
   // The names, in the order the app shows them (the app's own test pins the same list).
   assert.deepEqual(
     CATEGORY_GROUPS.map((g) => g.label),
@@ -1118,9 +1172,7 @@ test('the lists in plain screen text keep their commas, and plain text uses the 
     ['index.html', 'plus education, travel, and family support.'],
     ['index.html', 'Ideas, missing deals, and fixes, straight to the creator'],
     ['index.html', 'Affiliate, ambassador, and other disclosures'],
-    ['deals.html', 'Every deal, freebie, and perk'],
-    ['deals.html', 'Every deal, freebie, and perk in the app, with source links and last-checked dates.'],
-    ['deals.html', 'then grants, aid, and payments, then everything else'],
+    ['index.html', 'then grants, aid, and payments, then everything else'],
     ['assets/deals.js', "dollarsPaid: 'Grants, aid, and payments'"],
     ['free.html', 'Free items, services, admission, and benefits for every group on this site.'],
     ['assets/free.js', 'Free items, services, admission, and benefits'],
@@ -1192,7 +1244,8 @@ test('the legal and privacy wording: commas in lists, "state" beside city and ZI
     ['near.html', 'Some stores may be missing, closed, or in the wrong spot, and some businesses don’t offer the discount at every location.'],
     ['assets/register-dialog.js', 'It is not a coupon, a code, or proof of anything, and the business decides who qualifies. Offers can change, so the cashier’s answer wins.'],
     // Chris (Dec 26): "never" is a promise about the future, so the line says what is true today, on the website and in the app.
-    ['index.html', 'No ads. No subscription. No account needed. We don&rsquo;t sell your data.'],
+    // Chris (Dec 29): it is just him, so "We don't sell your data" became "No data sold".
+    ['index.html', 'No ads. No subscription. No account needed. No data sold.'],
   ];
   for (const [file, text] of shared) assert.ok(read(file).includes(text), `${file} should say: ${text}`);
   for (const page of pages) assert.equal(/never sell|never sold|not ever sell/i.test(plain(page)), false, `${page} still promises "never sell"`);
@@ -1549,7 +1602,7 @@ test('the box puts the list\u2019s words on the page as plain text, never as HTM
   assert.doesNotMatch(box, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|createContextualFragment/);
   // Every link in a card comes from the checked row (https only, see the parse tests), the number's digits, the website's own deal
   // page, or the directions helper that takes the place's own position.
-  const hrefs = ['href: url,', 'href: `tel:${telNumber(place.phone)}`', 'href: place.url,', 'href: directionsLinks({ lat: place.lat, lon: place.lon, label: cityLine(place) }, place.name).web,', 'href: l.url,', 'href: `/deals.html#${d.id}`'];
+  const hrefs = ['href: url,', 'href: `tel:${telNumber(place.phone)}`', 'href: place.url,', 'href: directionsLinks({ lat: place.lat, lon: place.lon, label: cityLine(place) }, place.name).web,', 'href: l.url,', 'href: `/#${d.id}`'];
   assert.equal([...box.matchAll(/href:/g)].length, hrefs.length, 'no other kind of link in the box');
   for (const h of hrefs) assert.ok(box.includes(h), h);
   // Links that leave the site open in a new tab without handing over the page.
@@ -1638,7 +1691,7 @@ test('Remind me is offered only for a deal that has not ended', () => {
 test('every page that shows deal cards can tell a screen reader what Remind me and Copy did', () => {
   // Remind me and Copy speak their result through <p id="announce"> (announce() in ui.js does nothing without it). The Deals and Free
   // pages had no such place, so a screen reader heard nothing there after tapping Remind me.
-  for (const page of ['deals.html', 'free.html', 'saved.html', 'near.html']) {
+  for (const page of ['index.html', 'free.html', 'saved.html', 'near.html']) {
     assert.ok(read(page).includes('<p class="visually-hidden" id="announce" aria-live="polite"></p>'), `${page} needs the announcement area`);
   }
 });
@@ -1696,9 +1749,9 @@ test('the calendar file is named after the business', () => {
 
 test('Copy puts the business, the deal and its address on the clipboard', () => {
   const origin = 'https://armedforcesperks.com';
-  assert.equal(dealPageUrl(wild, origin), 'https://armedforcesperks.com/deals.html#AFP-1099');
-  assert.equal(dealShareText(wild, origin), `Wild Adventures\n${wild.summary}\nhttps://armedforcesperks.com/deals.html#AFP-1099`);
-  assert.equal(dealShareText({ ...wild, name: '  Wild\n  Adventures ', summary: ' a\n b ' }, origin), 'Wild Adventures\na b\nhttps://armedforcesperks.com/deals.html#AFP-1099');
+  assert.equal(dealPageUrl(wild, origin), 'https://armedforcesperks.com/#AFP-1099');
+  assert.equal(dealShareText(wild, origin), `Wild Adventures\n${wild.summary}\nhttps://armedforcesperks.com/#AFP-1099`);
+  assert.equal(dealShareText({ ...wild, name: '  Wild\n  Adventures ', summary: ' a\n b ' }, origin), 'Wild Adventures\na b\nhttps://armedforcesperks.com/#AFP-1099');
 });
 
 test('Report a problem opens the form set to "wrong", with the deal filled in', () => {
@@ -1743,9 +1796,9 @@ test('the email notice keeps the link out of the page markup and only ever opens
   assert.ok(/function mailtoOnly\(/.test(code) && /\/\^mailto:\/i\.test\(/.test(code), 'the mailto: check is gone');
 });
 
-test('every page that has a way to email us shows the "before you email us" notice', () => {
+test('every page that has a way to email me shows the "before you email me" notice', () => {
   const site = read('assets/site.js');
-  assert.match(site, /Before you email us/);
+  assert.match(site, /Before you email me/);
   assert.match(site, /mailto:/);
   for (const file of readdirSync(root).filter((f) => f.endsWith('.html'))) {
     assert.match(read(file), /<script src="\/assets\/site\.js" defer><\/script>/, `${file} loads site.js`);
@@ -1781,7 +1834,7 @@ test('the About section on Home is laid out like the app: Contact first, four pl
   assert.equal(html.split('href="/contact.html#suggestion-box"').length - 1, 1, 'the Suggestion Box row is on the page once, under Contact');
   // The words. The privacy paragraph and the "who runs it" sentence match the app; the government clause lives in its dropdown.
   assert.ok(about.includes('It&rsquo;s free to use, and it isn&rsquo;t run by any business listed in it.'));
-  assert.ok(about.includes('This website has no ads, no cookies, and no analytics. We don&rsquo;t sell your data. We will never ask for your DoD ID, Social Security number, military ID, or service records.'));
+  assert.ok(about.includes('This website has no ads, no cookies, and no analytics. No data sold. I will never ask for your DoD ID, Social Security number, military ID, or service records.'));
   const notGov = about.slice(about.indexOf('id="not-government"'), about.indexOf('id="va-claims"'));
   assert.ok(notGov.includes('No government endorsement is stated or implied. Armed Forces Perks is not a government app and does not represent any government agency.</p>'));
   assert.ok(notGov.includes('<p>It isn&rsquo;t run by the government.</p>'));
@@ -1797,10 +1850,11 @@ test('the About section on Home is laid out like the app: Contact first, four pl
   assert.equal(/government/i.test(plain), false, 'the plain part of About does not mention the government');
 });
 
-test('the Deals page folds its two legal notes into one closed row, word for word, and every footer still carries them', () => {
-  // Chris (Dec 26): fold both notes into one row people tap to open, and shorten the headline, so the search box and the first
-  // deals are not two screens down on a phone. The wording inside the row did not change; the footer of every page has the notices too.
-  const html = read('deals.html');
+test('the Home page folds its two legal notes into one closed row above the list, word for word, and every footer still carries them', () => {
+  // Chris (Dec 26): fold both notes into one row people tap to open, so the search box and the first deals are not two screens down
+  // on a phone. The row was on the Deals page; with Home and Deals one page (Jan 2) it sits right above the count and the list, below
+  // the search, categories and Ending soon. The wording inside the row did not change; the footer of every page has the notices too.
+  const html = read('index.html');
   const fold = html.match(/<details class="fold notes-fold" id="disclosure">([\s\S]*?)<\/details>/);
   assert.ok(fold, 'the two notes are one <details> row');
   assert.equal(/\sopen[\s>=]/.test(fold[0].slice(0, fold[0].indexOf('>') + 1)), false, 'the row is closed until someone taps it');
@@ -1810,10 +1864,8 @@ test('the Deals page folds its two legal notes into one closed row, word for wor
   assert.ok(body.includes('<p><strong>Independent, not official.</strong> Armed Forces Perks is not affiliated with or endorsed by the Department of Defense, the VA, any branch of service, or any government agency.</p>'));
   assert.ok(body.includes('<p><strong>Ads and paid links.</strong> Some deal links, in our app and on this website, may be affiliate or ambassador links, marked <strong>"Paid link"</strong>. If you buy after using one, we may earn a commission or other compensation from the business or its affiliate network, at no extra cost to you. What we earn never decides which deals we list or where they appear. <a href="/disclosures.html">Affiliate and ambassador disclosure</a>.</p>'));
   assert.equal(html.includes('class="note disclose"'), false, 'no open copy of the notes is left above the list');
-  // The headline stays short: a promise, the heading, one sentence, and the no-catch line.
-  const hero = html.match(/<div class="hero-card">([\s\S]*?)<\/div>/)[1];
-  assert.equal((hero.match(/<p /g) ?? []).length, 3);
-  assert.ok(hero.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').length < 230, 'the headline box grew long again');
+  // Above the list, not above the search: the row comes after Ending soon and before the count.
+  assert.ok(html.indexOf('id="status-slot"') < html.indexOf('id="ending-block"') && html.indexOf('id="ending-block"') < html.indexOf('id="disclosure"') && html.indexOf('id="disclosure"') < html.indexOf('id="count"'), 'the row sits between Ending soon and the count');
   for (const page of readdirSync(root).filter((f) => f.endsWith('.html'))) {
     const footer = read(page).split('<footer')[1] ?? '';
     assert.ok(footer.includes('is not affiliated with, endorsed by, or sponsored by'), `${page}: the independent notice is in the footer`);
@@ -1851,7 +1903,6 @@ test('the "free to use" and "no ads" lines say what is true now, with no "today"
   const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
   assert.equal(pages.length, 12);
   assert.ok(read('index.html').includes('<p class="promise">Free to use.</p>'));
-  assert.ok(read('deals.html').includes('<p class="promise">Free to use.</p>'));
   assert.ok(read('index.html').includes('Armed Forces Perks is free to use and has no banner or video ads. Some deal links, in the app and on this website, may be affiliate or ambassador links'));
   assert.ok(read('disclosures.html').includes('The app and this website are free to use and have no banner or video ads. Some deal links'));
   assert.ok(read('index.html').includes('Armed Forces Perks is free to use. Tips help cover'));

@@ -1,9 +1,9 @@
 // The words and addresses behind a deal's "Copy" and "Report a problem" buttons. Plain functions with no
 // page code in them, so tests can run them (tools/site-logic/test.mjs).
 
-/** The address of one deal on this website: the Deals page, opened at that deal. */
+/** The address of one deal on this website: the Home page, opened at that deal. (Old links to /deals.html#AFP-0001 still work: that page forwards here.) */
 export function dealPageUrl(deal, origin) {
-  return `${origin}/deals.html#${deal.id}`;
+  return `${origin}/#${deal.id}`;
 }
 
 /** What "Copy" puts on the clipboard: the business, the deal and a link to it on this website. */

@@ -1,4 +1,5 @@
-// Deals page for armedforcesperks.com.
+// Home page for armedforcesperks.com: the deal list, search and everything around it, in one page.
+// (The website used to have a separate Deals page. /deals.html now forwards here, see deals-redirect.js.)
 //
 // Reads the same public deal list the app downloads (/data/deals.json, refreshed from the master
 // sheet) and uses the app's own rules to check, filter, search, sort and label deals (deals-lib.js,
@@ -6,7 +7,8 @@
 // tab: search, "Showing: ... Change" for who the deals are for, the eight Categories, Life moments,
 // Ending soon, the sort buttons and the same deal cards (deal-card.js), with Save and "I used this".
 // Two more views of the same page, like the app's own screens: a life moment (?moment=pcs) and the
-// whole Ending soon list (?ending=1).
+// whole Ending soon list (?ending=1). The intro and About sections of the old Home page are static
+// HTML below the list.
 //
 // Everything runs in the browser: no cookies, no trackers, nothing sent anywhere. Filter choices
 // live only in the page address, so a filtered list or a single deal can be shared as a link. Saved
@@ -31,6 +33,7 @@ import {
   whoFilters,
 } from './deals-lib.js';
 import { carryWho, loadDeals, pageLink, pager, reachTitles, readWho, statusBlock, writeWho } from './browse.js';
+import { CATEGORIES_A_TO_Z } from './category-order.js';
 import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, SUGGESTIONS_EMAIL, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { categoryIcon, icon } from './icons.js';
@@ -82,8 +85,11 @@ const DEAL_HASH = /^#(AFP-\d{4,})$/;
 const ENDING_SHOWN = 8;
 
 const $ = (id) => document.getElementById(id);
+const HOME = '/';
 const els = {
-  intro: $('intro'),
+  pageTitle: $('page-title'),
+  disclosure: $('disclosure'),
+  below: $('below-list'),
   head: $('view-head'),
   title: $('view-title'),
   sub: $('view-sub'),
@@ -156,11 +162,17 @@ function suggestMailto(query) {
   return `mailto:${SUGGESTIONS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// True once a group title has been drawn above the deals of the page being drawn.
+let titledAbove = false;
+
 /** One list item: the deal card, with its group's title above it when the list is sorted by discount. */
-function dealItem(deal) {
+function dealItem(deal, index) {
   const title = groupStarts?.get(deal.id);
-  // Deal names sit one heading level below the group titles.
-  const level = groupStarts ? 4 : 3;
+  // Each page of the list starts over: a page that opens partway through a group has no title above its first deals.
+  if (index === 0) titledAbove = false;
+  if (title) titledAbove = true;
+  // Deal names sit one heading level below a group title, or right under the list's own heading when no title is above them yet.
+  const level = titledAbove ? 4 : 3;
   return el(
     'li',
     { class: 'deal-item' },
@@ -255,7 +267,7 @@ function renderRows() {
       ...moments.map((m) => el('a', { class: 'moment', 'data-moment': m.key, href: '#', title: m.hint }, momentIcon(m.key), el('span', { text: m.label }))),
     );
   }
-  for (const a of els.moments.children) a.setAttribute('href', pageLink('/deals.html', who(), { moment: a.dataset.moment }));
+  for (const a of els.moments.children) a.setAttribute('href', pageLink(HOME, who(), { moment: a.dataset.moment }));
 
   // Ending soon also needs something to be ending, so the row never says "nothing".
   const ending = browsing ? endingSoonFor(deals, filters, today) : [];
@@ -265,7 +277,7 @@ function renderRows() {
       ...ending.slice(0, ENDING_SHOWN).map(endingCard),
       el(
         'a',
-        { class: 'end-card end-all', href: pageLink('/deals.html', who(), { ending: '1' }) },
+        { class: 'end-card end-all', href: pageLink(HOME, who(), { ending: '1' }) },
         el('span', { class: 'end-all-title', text: 'See all' }),
         el('span', { class: 'end-all-count', text: `${ending.length} ending soon` }),
         icon('chevron'),
@@ -362,7 +374,7 @@ function updateEmpty(search, total) {
       el('h3', { class: 'empty-title', text: total ? 'None of these include the groups you picked' : 'No deals here yet' }),
       el('p', {
         class: 'empty-body',
-        text: total ? 'There are perks for this moment, but not for the groups you picked.' : 'We only list what we’ve checked with the business or agency, so we won’t guess.',
+        text: total ? 'There are perks for this moment, but not for the groups you picked.' : 'I only list what I’ve checked with the business or agency, so I won’t guess.',
       }),
       total ? el('button', { type: 'button', class: 'btn btn-primary', 'data-action': 'every-group' }, 'Show every group') : null,
     );
@@ -375,7 +387,7 @@ function updateEmpty(search, total) {
       el('h3', { class: 'empty-title', text: `No verified deal yet for “${q}”` }),
       el('p', {
         class: 'empty-body',
-        text: 'We only list deals we’ve checked with the business, so we won’t guess. Know one we’re missing? Tell us and we’ll look into it.',
+        text: 'I only list deals I’ve checked with the business, so I won’t guess. Know one I’m missing? Tell me and I’ll look into it.',
       }),
       el('a', { class: 'btn btn-primary', href: suggestMailto(q) }, 'Suggest a deal', icon('idea')),
       el('p', { class: 'sec-title', text: search.suggestions.length ? 'Try browsing' : 'Browse a category' }),
@@ -487,8 +499,8 @@ function syncControls() {
   els.sortAz.hidden = searching;
   status.update(who());
   carryWho(who());
-  els.back.setAttribute('href', pageLink('/deals.html', who()));
-  els.foot.querySelector('a')?.setAttribute('href', pageLink('/deals.html', who()));
+  els.back.setAttribute('href', pageLink(HOME, who()));
+  els.foot.querySelector('a')?.setAttribute('href', pageLink(HOME, who()));
 }
 
 function changed() {
@@ -512,7 +524,10 @@ function onPopState() {
 /** Which page is this? Shows only what belongs to it, and gives a life moment or Ending soon its own heading. */
 function showView() {
   const home = view.kind === 'home';
-  els.intro.hidden = !home;
+  // Only the main view has the legal note row, the intro and the About sections; a moment or Ending soon is a screen of its own.
+  els.pageTitle.hidden = !home;
+  els.disclosure.hidden = !home;
+  els.below.hidden = !home;
   els.head.hidden = home;
   els.searchBox.hidden = !home;
   els.catBlock.hidden = !home;
@@ -520,7 +535,7 @@ function showView() {
   if (view.kind === 'moment') {
     els.title.textContent = view.moment.label;
     els.sub.textContent = view.moment.about;
-    els.foot.replaceChildren('Perks for one state or city aren’t mixed in here. Search a state or city name on the ', el('a', { href: pageLink('/deals.html', who()) }, 'Deals page'), ' to find them.');
+    els.foot.replaceChildren('Perks for one state or city aren’t mixed in here. Search a state or city name on ', el('a', { href: pageLink(HOME, who()) }, 'Home'), ' to find them.');
     document.title = `${view.moment.label} | Armed Forces Perks`;
   } else if (view.kind === 'ending') {
     els.title.textContent = 'Ending soon';
@@ -529,7 +544,7 @@ function showView() {
   }
 }
 
-/** Opens a deal from a link like /deals.html#AFP-0001, clearing filters if they hide it. */
+/** Opens a deal from a link like /#AFP-0001 (or the old /deals.html#AFP-0001), clearing filters if they hide it. */
 function openFromHash() {
   const m = DEAL_HASH.exec(location.hash);
   if (!m || !byId.has(m[1])) return;
@@ -559,8 +574,8 @@ function openFromHash() {
 
 function buildControls() {
   fillIcons(document);
-  // The eight category groups, as pictures with their words. Tap one to see only those deals.
-  for (const g of CATEGORY_GROUPS) {
+  // The eight category groups, as pictures with their words, A to Z. Tap one to see only those deals.
+  for (const g of CATEGORIES_A_TO_Z) {
     els.tiles.append(
       el('button', { type: 'button', class: 'tile', 'aria-pressed': 'false', 'data-group': g.key }, groupIcon(g.key), el('span', { text: g.label }), icon('check', 'tile-check')),
     );
@@ -577,7 +592,7 @@ function buildControls() {
       changed();
     },
   });
-  els.statusSlot.append(status.root);
+  els.statusSlot.replaceChildren(status.root);
 }
 
 let timer = 0;
@@ -710,11 +725,27 @@ async function start() {
   showView();
   syncControls();
   wire();
-  els.filters.hidden = false;
+  els.q.disabled = false;
   render();
-  // The list is drawn: the footer and the "Before you buy" box can show without jumping.
+  // The list is drawn: the footer, the "Before you buy" box and the About sections can show without jumping.
   pageReady();
   openFromHash();
+  openAnchor();
+}
+
+/**
+ * A link to a part of the page below the list (/#business, /#tips) can only land in the right place once the list
+ * above it is drawn. The deals' own #AFP-0001 links are handled by openFromHash.
+ */
+function openAnchor() {
+  if (DEAL_HASH.test(location.hash)) return;
+  let id = '';
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  document.getElementById(id)?.scrollIntoView({ block: 'start' });
 }
 
 if (!toFree) start();

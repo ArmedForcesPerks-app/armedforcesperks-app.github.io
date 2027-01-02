@@ -1,5 +1,7 @@
 // "Military places near me" on the Near me page: the website's copy of the app's box (src/components/military-places.tsx).
-// One folded box with four tiles (Bases, Base stores, VA, Veteran groups). Each tile that is on adds its places to the map
+// One folded box with four tiles (Bases, Base stores, VA, Veteran groups). On a wide screen it sits beside the map and its own
+// header opens and closes it; below 960 px the header is hidden and the "Military Places" button in the page's category row
+// (assets/near.js, setOpen below) does that instead, with every group on the first time. Each tile that is on adds its places to the map
 // (rings with a dot, drawn by near.js) and to this list, closest first. A place with no spot on the map is listed without a
 // distance. Every card says who can shop (stores), has the phone and the official page, directions when the place has a
 // position, the date we checked, and links to the deals on this website that go with it.
@@ -86,6 +88,8 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
   let data = null;
   /** The picked groups' keys, in the file's order. */
   let picked = [];
+  /** The button opened the box before the list arrived: every group goes on as soon as it does. */
+  let pickAllOnLoad = false;
   let selectedId = null;
   /** How many more places each group has been asked to show (steps of STEP), and the same for the unplaced ones. */
   const more = new Map();
@@ -112,6 +116,8 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
       if (res.ok) {
         available = true;
         draw();
+        // The page's "Military Places" button only shows once the list is known to exist.
+        onChange();
       }
     } catch {
       // No answer: no box this time.
@@ -138,6 +144,8 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
       const parsed = parseMilitaryPlaces(JSON.parse(body));
       data = parsed;
       load = parsed ? 'done' : 'unusable';
+      if (parsed && pickAllOnLoad && !picked.length) picked = groups().map((g) => g.key);
+      pickAllOnLoad = false;
     } catch (err) {
       console.error('Near me: military places', err);
       load = 'failed';
@@ -160,6 +168,24 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
   function pins() {
     if (!open || !data) return [];
     return pinsFor(data, picked).map((p) => ({ id: p.id, lat: p.lat, lon: p.lon }));
+  }
+
+  /**
+   * Opens or closes the box. The header on a wide screen calls this as it is; the page's "Military Places" button (on a
+   * narrow screen, where the header is hidden) passes `allGroups`, so the first time it shows every group, not none.
+   */
+  function setOpen(next, allGroups = false) {
+    if (!available || next === open) return;
+    open = next;
+    // Closing the box takes its pins off the map and clears the place that was picked (the groups stay picked).
+    if (!open) selectedId = null;
+    else if (allGroups && !picked.length) {
+      if (data) picked = groups().map((g) => g.key);
+      else pickAllOnLoad = true;
+    }
+    draw();
+    onChange();
+    if (open && load === 'idle') void download();
   }
 
   /** The place that was tapped, while the box is open and its group is still picked. */
@@ -212,7 +238,8 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
   function build() {
     return el(
       'section',
-      { class: 'pl', 'aria-labelledby': 'pl-title' },
+      // "pl-closed" lets a narrow screen hide the empty shell while the box is closed (its header is hidden there).
+      { class: open ? 'pl' : 'pl pl-closed', 'aria-labelledby': 'pl-title' },
       el(
         'h2',
         { class: 'pl-h' },
@@ -266,6 +293,9 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
       .filter(Boolean)
       .join(' ');
     return [
+      // Below 960 px the box has no header (the page's "Military Places" button opens it), so its title sits at the top of the body,
+      // and the headings stay in order (page title, this, each group). A wide screen has the header and hides this (style.css).
+      el('h2', { class: 'pl-title-narrow', text: 'Military places near me' }),
       el('p', { class: 'visually-hidden', id: 'pl-hint-show', text: 'Shows this place on the map.' }),
       selectedPlace ? el('div', { class: 'pl-selected', id: 'pl-selected' }, placeCard(selectedPlace, milesTo(w.from, selectedPlace), true)) : null,
       el(
@@ -442,7 +472,7 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
       'div',
       { class: 'pl-deals' },
       el('p', { class: 'pl-small', text: 'Related deals' }),
-      el('div', { class: 'wrap-chips' }, ...list.map((d) => el('a', { class: 'tag', href: `/deals.html#${d.id}` }, icon('deals'), el('span', { text: d.name })))),
+      el('div', { class: 'wrap-chips' }, ...list.map((d) => el('a', { class: 'tag', href: `/#${d.id}` }, icon('deals'), el('span', { text: d.name })))),
     );
   }
 
@@ -542,12 +572,7 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
     if (!t || !host.contains(t)) return;
     switch (t.dataset.act) {
       case 'toggle':
-        open = !open;
-        // Closing the box takes its pins off the map and clears the place that was picked (the groups stay picked).
-        if (!open) selectedId = null;
-        draw();
-        onChange();
-        if (open && load === 'idle') void download();
+        setOpen(!open);
         break;
       case 'retry':
         load = 'idle';
@@ -599,5 +624,15 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
     true,
   );
 
-  return { probe, refresh, pins, selected, select, get: (id) => data?.byId.get(id) ?? null, isOpen: () => open };
+  return {
+    probe,
+    refresh,
+    pins,
+    selected,
+    select,
+    setOpen,
+    get: (id) => data?.byId.get(id) ?? null,
+    isOpen: () => open,
+    isAvailable: () => available,
+  };
 }

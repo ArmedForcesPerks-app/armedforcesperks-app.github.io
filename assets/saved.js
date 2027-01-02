@@ -94,7 +94,7 @@ function cardItem(deal) {
   return el(
     'li',
     { class: 'deal-item', 'data-id': deal.id },
-    dealCard(deal, { level: 3, statuses: [], today, saved: true, dealLink: `/deals.html#${deal.id}` }),
+    dealCard(deal, { level: 3, statuses: [], today, saved: true, dealLink: `/#${deal.id}` }),
   );
 }
 
@@ -175,10 +175,10 @@ function entryItem(entry) {
       el('span', { class: 'entry-date', text: date }),
     ),
   ];
-  // Opens the deal on the Deals page, when it's still listed.
+  // Opens the deal on the Home page, when it's still listed.
   const listed = !byId || byId.has(entry.dealId);
   const main = listed
-    ? el('a', { class: 'entry-main', href: `/deals.html#${entry.dealId}` }, ...words)
+    ? el('a', { class: 'entry-main', href: `/#${entry.dealId}` }, ...words)
     : el('span', { class: 'entry-main' }, ...words);
   return el(
     'li',

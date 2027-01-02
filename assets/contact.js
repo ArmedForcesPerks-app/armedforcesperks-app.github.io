@@ -77,7 +77,7 @@ function checkRoom(changed) {
     v = values();
     room = messageRoom(v);
     note =
-      "That’s the most an email link can hold, so your whole message arrives. Need more room? Email us directly (the address is below) and write as much as you like.";
+      "That’s the most an email link can hold, so your whole message arrives. Need more room? Email me directly (the address is below) and write as much as you like.";
   } else if (room.left === 0) {
     note = "That’s the most an email link can hold.";
   }
@@ -148,7 +148,7 @@ form.addEventListener('submit', (e) => {
   if (!mail) return;
   sent = mail;
   formStatus.textContent = '';
-  // An email link is opened through a click on a real link, so the "Before you email us" box
+  // An email link is opened through a click on a real link, so the "Before you email me" box
   // (site.js) gets its turn first. Without that script the link just opens.
   const link = document.createElement('a');
   link.href = mail.tooLong ? mail.plainHref : mail.href;
