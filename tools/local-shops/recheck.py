@@ -17,8 +17,8 @@ side, not the shops'), nothing is recorded and the next run tries again.
 
 Usage: python3 tools/local-shops/recheck.py [--force]
 """
-import concurrent.futures as cf, datetime, html, json, os, re, socket, sys, threading, time, unicodedata
-import urllib.parse, urllib.request, urllib.robotparser
+import concurrent.futures as cf, datetime, html, json, os, re, socket, sys, threading, time, unicodedata, zlib
+import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,6 +28,12 @@ STATUS = os.path.join(HERE, '..', '..', 'data', 'local-shops-status.json')
 UA = 'ArmedForcesPerks-discount-check/1.0 (+https://armedforcesperks.com/contact.html)'
 TIMEOUT = 20
 PAUSE = 1.5
+# A site that rate-limits us gets a slower pace and its pages are read on a thread of their own, so the long wait
+# doesn't hold up the other sites. After its first 403 or 429 in a run its remaining pages are left unread (they
+# count as unreadable, like any page that can't be read) instead of asking again. Booksy refused 340 pages read
+# 1.5 seconds apart on 12 threads (Dec 27, 2026). Read 8 seconds apart on one thread it answered all 363 pages in
+# one run, then refused the first page of a later run. About 340 Booksy pages at 8 seconds take 45 to 50 minutes.
+SLOW_PAUSE = {'booksy.com': 8.0}
 MAX_BYTES = 3_000_000
 MIN_DAYS = 20
 socket.setdefaulttimeout(TIMEOUT)
@@ -64,24 +70,60 @@ def norm(s):
     return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9%$]+', ' ', s)).strip()
 
 
-_lock, _next = threading.Lock(), {}
+_lock, _next, _refused = threading.Lock(), {}, set()
+
+
+def slow_host(host):
+    """The SLOW_PAUSE site this host belongs to, or None."""
+    host = (host or '').lower()
+    return next((h for h in SLOW_PAUSE if host == h or host.endswith('.' + h)), None)
 
 
 def polite(host):
+    key = slow_host(host) or host
     with _lock:
         now = time.time()
-        wait = max(0.0, _next.get(host, 0) - now)
-        _next[host] = max(now, _next.get(host, 0)) + PAUSE
+        wait = max(0.0, _next.get(key, 0) - now)
+        _next[key] = max(now, _next.get(key, 0)) + SLOW_PAUSE.get(key, PAUSE)
     if wait:
         time.sleep(wait)
 
 
+def unpack(raw, encoding=''):
+    """A page a server sends compressed (gzip or deflate) even though we never ask for it is unpacked here, to at most
+    MAX_BYTES, so it is read as text. Left packed, its bytes read as garbage and the offer counted as gone (the three
+    One Hour Heating & Air Conditioning pages, Dec 29, 2026). Anything else is returned as it came."""
+    enc = (encoding or '').strip().lower()
+    try:
+        if raw[:2] == b'\x1f\x8b' or enc in ('gzip', 'x-gzip'):
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(raw, MAX_BYTES)
+        if enc == 'deflate':
+            try:
+                return zlib.decompressobj().decompress(raw, MAX_BYTES)
+            except zlib.error:
+                return zlib.decompressobj(-zlib.MAX_WBITS).decompress(raw, MAX_BYTES)
+    except zlib.error:
+        pass
+    return raw
+
+
 def get(url):
-    polite(urllib.parse.urlsplit(url).hostname or '')
+    host = urllib.parse.urlsplit(url).hostname or ''
+    slow = slow_host(host)
+    if slow in _refused:
+        raise RuntimeError(f'{slow} refused an earlier request in this run')
+    polite(host)
+    if slow in _refused:  # refused while this page waited its turn
+        raise RuntimeError(f'{slow} refused an earlier request in this run')
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,*/*;q=0.5', 'Accept-Language': 'en-US,en;q=0.8'})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        raw = r.read(MAX_BYTES)
-        return raw.decode(r.headers.get_content_charset() or 'utf-8', 'replace')
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            raw = unpack(r.read(MAX_BYTES), r.headers.get('Content-Encoding'))
+            return raw.decode(r.headers.get_content_charset() or 'utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        if slow and e.code in (403, 429):
+            _refused.add(slow)
+        raise
 
 
 _robots = {}
@@ -149,8 +191,12 @@ def main():
         return
     today = today.isoformat()
     urls = sorted({s['source'] for s in shops})
-    with cf.ThreadPoolExecutor(12) as ex:
-        texts = dict(zip(urls, ex.map(page_text, urls)))
+    slow_urls = [u for u in urls if slow_host(urllib.parse.urlsplit(u).hostname)]
+    other_urls = [u for u in urls if u not in set(slow_urls)]
+    with cf.ThreadPoolExecutor(12) as ex, cf.ThreadPoolExecutor(1) as slow_ex:
+        slow_futs = {u: slow_ex.submit(page_text, u) for u in slow_urls}
+        texts = dict(zip(other_urls, ex.map(page_text, other_urls)))
+        texts.update({u: f.result() for u, f in slow_futs.items()})
     unreadable = sum(1 for u in urls if texts[u] is None)
     if urls and unreadable * 2 > len(urls):
         print(f'{unreadable} of {len(urls)} offer pages could not be read at all; that looks like a network problem here, '

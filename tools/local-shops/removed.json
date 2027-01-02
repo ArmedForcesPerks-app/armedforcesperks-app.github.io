@@ -136,6 +136,302 @@
       "source": "https://www.spoiledlaser.com/",
       "why": "Medical treatment (med spa injections). The app does not list injectable treatments such as Botox or fillers for now.",
       "removed": "2026-12-26"
+    },
+    {
+      "osm": "n14118320501",
+      "name": "Carolina Functional Neurology Center",
+      "label": "8816 Six Forks Road, Raleigh, NC",
+      "source": "https://www.carolinafnc.com/military",
+      "why": "Medical treatment (a functional neurology clinic). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n13956064856",
+      "name": "Community Care Pharmacy",
+      "label": "Wappingers Falls, NY",
+      "source": "https://communitycare-pharmacy.com/",
+      "why": "Pharmacy (prescription medications). The app does not list prescription treatments for now. A borderline call: the offer is 10% off purchases of $25 or more.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n5483048438",
+      "name": "La Jolla Cosmetic Surgery Centre",
+      "label": "9850 Genesee Avenue, La Jolla, CA",
+      "source": "https://www.ljcsc.com/pricing-promotions/",
+      "why": "Medical treatment (surgical and nonsurgical cosmetic procedures). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n8908045323",
+      "name": "The Bistro at LaBelle Winery",
+      "label": "345 Route 101, Amherst, NH",
+      "source": "https://labellewinery.com/labelle-winery-amherst/the-bistro/",
+      "why": "Borderline under the no-alcohol rule: the restaurant is part of a winery that makes and sells wine. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n10762156286",
+      "name": "COVA Brewing Company",
+      "label": "9529 Shore Drive, Norfolk, VA",
+      "source": "https://covabrewco.com/",
+      "why": "Alcohol seller. The app does not list wineries, breweries, distilleries, liquor or homebrew sellers for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n2613796985",
+      "name": "Cosmetic Surgery Center: Rhys L. Branman, MD",
+      "label": "10809 Executive Center Drive, Little Rock, AR",
+      "source": "https://www.littlerockcosmeticsurgery.com/cosmetic-surgery-specials/",
+      "why": "Medical treatment (a cosmetic surgery practice that advertises Botox and fillers). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n10113857462",
+      "name": "Restore SD Plastic Surgery",
+      "label": "8899 University Center Lane, San Diego, CA",
+      "source": "https://restoresdplasticsurgery.com/about-the-practice/",
+      "why": "Medical treatment (a plastic surgery practice whose page lists Botox and other injectables). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "n11998478835",
+      "name": "Affinity Med Spa",
+      "label": "779 N Alafaya Trail, Orlando, FL",
+      "source": "https://myaffinitymedspa.com/",
+      "why": "Medical treatment (a medical spa: its treatments are medical procedures). The app does not list medical treatments for now.",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w86971605",
+      "name": "Great Escape",
+      "label": "1172 U.S. Route 9, Queensbury, NY",
+      "source": "https://greatescapeparks.enchantedparks.com/passes-and-tickets/park-admission/military-and-first-responder-tickets/",
+      "why": "Theme park closed for the season: its page shows the park and the waterpark closed. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w332713807",
+      "name": "Summer Waves Waterpark",
+      "label": "210 South Riverview Drive, Jekyll Island, GA",
+      "source": "https://www.jekyllisland.com/activities/summer-waves-water-park/",
+      "why": "Waterpark closed for the season: its page says closed until May 2027. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w35061614",
+      "name": "Roaring Springs Waterpark",
+      "label": "400 West Overland Road, Meridian, ID",
+      "source": "https://www.roaringsprings.com/plan/general-info/faq/",
+      "why": "Waterpark closed for the season: its page shows today's hours as closed. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w1028767898",
+      "name": "Keller's Farmstand",
+      "label": "516 Knoch Knolls Road, Naperville, IL",
+      "source": "https://kellersfarmstand.com/faqcontact/",
+      "why": "Farm stand closed for the season: its page says the 2026 season has ended and the Naperville stand is closed for the season. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w558667784",
+      "name": "Parrot Island Waterpark",
+      "label": "7300 Zero Street, Fort Smith, AR",
+      "source": "https://parrotislandwaterpark.com/faq/",
+      "why": "Outdoor summer waterpark: its pages show a season calendar and no winter opening. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w439092788",
+      "name": "Cape Cod Inflatable Park",
+      "label": "518 Main Street, West Yarmouth, MA",
+      "source": "https://www.wickedwavescapecod.com/military-discount",
+      "why": "Outdoor summer waterpark (Wicked Waves): its pages show no winter opening. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "osm": "w494951173",
+      "name": "Wake Zone Cable Wakeboard Park",
+      "label": "3501 Northeast 10th Street, Oklahoma City, OK",
+      "source": "https://wakezone.co/",
+      "why": "Outdoor cable wakeboard park: its page shows only fall hours, so it could not be confirmed open now. Add it back in spring 2027 (delete its entry here).",
+      "removed": "2026-12-27"
+    },
+    {
+      "id": "addr:yoga-box-chula-vista",
+      "name": "Yoga Box Chula Vista",
+      "label": "269 Third Avenue, Chula Vista, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w1283782902",
+      "name": "Yoga Box Encinitas",
+      "label": "425 1/2 Santa Fe Drive, Encinitas, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-la-jolla",
+      "name": "Yoga Box La Jolla",
+      "label": "7843 Girard Avenue, La Jolla, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-college-area",
+      "name": "Yoga Box College Area",
+      "label": "6161 El Cajon Boulevard, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-downtown",
+      "name": "Yoga Box Downtown",
+      "label": "1120 F Street, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-hillcrest",
+      "name": "Yoga Box Hillcrest",
+      "label": "430 West Washington Street, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n14221061950",
+      "name": "Yoga Box Normal Heights",
+      "label": "3342 Adams Avenue, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w31803931",
+      "name": "Yoga Box North Park",
+      "label": "3964 30th Street, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-ocean-beach",
+      "name": "Yoga Box Ocean Beach",
+      "label": "2204 Sunset Cliffs Boulevard, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:yoga-box-pacific-beach",
+      "name": "Yoga Box Pacific Beach",
+      "label": "909 Grand Avenue, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n6636260774",
+      "name": "Yoga Box Tierrasanta",
+      "label": "10615 Tierrasanta Boulevard, San Diego, CA",
+      "source": "https://www.yogabox.com/faq/",
+      "why": "Its own pages (FAQ, home, and pricing) no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n13605775518",
+      "name": "Dale Laboratories",
+      "label": "2960 Simms Street, Hollywood, FL",
+      "source": "https://www.bestfilmdeveloping.com/frequent-question.php",
+      "why": "Its FAQ and home pages no longer mention a military discount (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n449094894",
+      "name": "Pups Pub",
+      "label": "2202 Kennedy Boulevard, Tampa, FL",
+      "source": "https://www.pupspub.com",
+      "why": "Its home page no longer mentions the veterans discount and its membership page is gone (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:new-braunfels-pool-pros-new-braunfels",
+      "name": "New Braunfels Pool Pros",
+      "label": "826 Pamplona Ln, New Braunfels, TX",
+      "source": "https://nbpoolpros.com/",
+      "why": "Its home page no longer mentions a military discount and its about page is gone (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:sintara-thai-wellness-alexandria",
+      "name": "Sintara Thai Wellness",
+      "label": "3145 Mount Vernon Avenue, Alexandria, VA",
+      "source": "https://www.sintarathaiwellness.com/",
+      "why": "Its home page no longer mentions a military discount and its services page is gone (read twice on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n8279191945",
+      "name": "Home Plate Bar & Grill",
+      "label": "2571 South Koke Mill Road, Springfield, IL",
+      "source": "https://www.homeplatespringfield.com/menu",
+      "why": "Its website now shows \"page not found\" (read twice on Dec 29), so the discount cannot be confirmed.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w121870308",
+      "name": "Caribbean Breeze",
+      "label": "233 Main Street, Nashua, NH",
+      "source": "https://caribbeanbreeze-restaurant.com/",
+      "why": "Its website now shows \"page not found\" (read twice on Dec 29), so the discount cannot be confirmed.",
+      "removed": "2026-12-29"
+    },
+    {
+      "id": "addr:the-broadway-barbershop-carrollton",
+      "name": "The Broadway Barbershop",
+      "label": "1026 S Broadway St, Carrollton, TX",
+      "source": "https://www.thebroadwaybarbershop.com/service-page/1st-responders",
+      "why": "Its page for the discount is gone, and the home page price board now lists first responders and seniors only, not military (read on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n7671932482",
+      "name": "Valor Barber Shop",
+      "label": "2217 West 34th Street, Houston, TX",
+      "source": "https://www.valorbarbershop.com/blank-1",
+      "why": "Its page for the discount is gone, and the home page only says it honors veterans and first responders, with no discount (read on Dec 29).",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "n10758945463",
+      "name": "Anderson Sobel Cosmetic Surgery",
+      "label": "626 120th Avenue Northeast, Bellevue, WA",
+      "source": "https://www.andersonsobelcosmetic.com/cosmetic-surgery-financing-seattle/cosmetic-surgery-specials/",
+      "why": "Medical treatment (a cosmetic surgery practice whose pages list Botox, fillers, and other injectable treatments). The app does not list medical treatments for now.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w547988354",
+      "name": "Renaissance Plastic Surgery",
+      "label": "145 Saint Peters Centre Boulevard, Saint Peters, MO",
+      "source": "https://www.rpsplasticsurgery.com/specials/",
+      "why": "Medical treatment (a plastic surgery practice with a medical spa: its pages list Botox, fillers, and other injectables). The app does not list medical treatments for now.",
+      "removed": "2026-12-29"
+    },
+    {
+      "osm": "w1381472814",
+      "name": "Auto Star Garage",
+      "label": "28801 Meridian East, Graham, WA",
+      "source": "https://autostargarage.com",
+      "why": "Closed: the shop's own website says Auto Star Garage has closed and is no longer taking appointments or repairs (read on Jan 2, 2027).",
+      "removed": "2027-01-02"
     }
   ]
 }
