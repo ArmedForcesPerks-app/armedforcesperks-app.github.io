@@ -139,6 +139,7 @@ const els = {
   zoomHint: $('zoom-hint'),
   listTitle: $('list-title'),
   listCap: $('list-cap'),
+  pickHint: $('pick-hint'),
   listEmpty: $('list-empty'),
   listEmptyHint: $('list-empty-hint'),
   showAll: $('show-all'),
@@ -191,9 +192,14 @@ let brandDeals = [];
 let brandGroup = [];
 /** The category groups that have at least one store on the list, A to Z. */
 let shownGroups = [];
-/** The category groups that are on. None on means All. */
-const picked = new Set();
-/** Every store that matches the picked categories (the map groups them into numbered circles). */
+/**
+ * The category groups that are on. Every button is an on/off switch: they all start on, any number can be on, "All" turns
+ * them all on (or, when they already are, all off), and with none on the map has no stores and the page says so.
+ */
+const on = new Set();
+/** The switches start on once, when the store list first arrives; after that the visitor's choices stay. */
+let switchesStarted = false;
+/** Every store that matches the categories that are on (the map groups them into numbered circles). */
 let mapStores = [];
 let selectedId = null;
 /**
@@ -298,12 +304,20 @@ function pickDeals() {
     if (g && (data.stores.brands[s.brand].local || brandDeals[s.brand])) used.add(g);
   }
   shownGroups = CATEGORIES_A_TO_Z.filter((g) => used.has(g.key));
+  if (!switchesStarted) {
+    switchesStarted = true;
+    for (const g of shownGroups) on.add(g.key);
+  }
 }
 
-/** Does this brand's store show, with the picked category groups? (None picked is All.) */
+/** Is every category button on? (What "All" shows.) */
+const allOn = () => shownGroups.length > 0 && shownGroups.every((g) => on.has(g.key));
+
+/** Does this brand's store show, with the category buttons that are on? */
 function include(b) {
   if (!data.stores.brands[b]?.local && !brandDeals[b]) return false;
-  return !picked.size || (brandGroup[b] !== null && picked.has(brandGroup[b]));
+  // A chain whose category is in no group has no button of its own: it shows while every button is on.
+  return brandGroup[b] === null ? allOn() : on.has(brandGroup[b]);
 }
 
 /** Works out which stores go on the map, then hands them to the map. */
@@ -569,6 +583,11 @@ function selectedFeatures() {
 
 /** The box changed what is on the map (its picks, its open or closed state, the place picked in it): draw the military pins again. */
 function updateMilitary() {
+  // The box opened or closed (from its header or from the "Military Places" button), or its list was found: the button follows.
+  if (phase === 'map') {
+    renderTiles();
+    updatePickHint();
+  }
   milPins = places.pins();
   map?.getSource('military')?.setData(militaryFeatures());
   map?.getSource('selected')?.setData(selectedFeatures());
@@ -718,24 +737,34 @@ function render() {
   if (data) els.updated.textContent = ` Store list updated ${formatDate(data.stores.osmDate ?? data.stores.generated)}.`;
 }
 
-/** The labels of the picked groups, in the Deals page's order ("Food, Fun"). */
-const pickedLabels = () => shownGroups.filter((g) => picked.has(g.key)).map((g) => g.label).join(', ');
+/** What a screen reader hears after a button is pressed ("Showing Food, Fun"; the labels go in the Deals page's order). */
+function categoriesText() {
+  if (!on.size) return 'No categories on. Pick a category to see places.';
+  if (allOn()) return 'Showing all categories';
+  return `Showing ${shownGroups.filter((g) => on.has(g.key)).map((g) => g.label).join(', ')}`;
+}
 
 /**
- * "All" and one tile for each category group that has stores, like the Deals page. Pick one or
- * more; "All" is on when none of the others are.
+ * "All" and one button for each category group that has stores, A to Z, like the Deals page. Each one is an on/off switch (a
+ * filled button with a check mark is on); "All" is on while every other one is. Below 960 px, where the Military places box
+ * has no header of its own, one more button, "Military Places", opens and closes that box.
  */
 function renderTiles() {
-  const show = !!data && shownGroups.length > 0;
-  els.catsBox.hidden = !show;
-  if (!show) return;
-  if (!els.cats.childElementCount) {
-    const tile = (attrs, pic, label) =>
-      el('button', { type: 'button', class: 'tile', 'aria-pressed': 'false', ...attrs }, pic, el('span', { text: label }), icon('check', 'tile-check'));
-    els.cats.append(tile({ 'data-all': '' }, allIcon(), 'All'), ...shownGroups.map((g) => tile({ 'data-group': g.key }, groupIcon(g.key), g.label)));
+  const stores = !!data && shownGroups.length > 0;
+  const military = places.isAvailable() && !twoColumns.matches;
+  els.catsBox.hidden = !(stores || military);
+  if (!(stores || military)) return;
+  const tile = (attrs, pic, label) =>
+    el('button', { type: 'button', class: 'tile', 'aria-pressed': 'false', ...attrs }, pic, el('span', { text: label }), icon('check', 'tile-check'));
+  if (stores && !els.cats.querySelector('[data-all]')) {
+    els.cats.prepend(tile({ 'data-all': '' }, allIcon(), 'All'), ...shownGroups.map((g) => tile({ 'data-group': g.key }, groupIcon(g.key), g.label)));
   }
+  const milTile = els.cats.querySelector('[data-mil]');
+  if (military && !milTile) els.cats.append(tile({ 'data-mil': '' }, icon('gov', 'pic'), 'Military Places'));
+  else if (!military && milTile) milTile.remove();
   for (const b of els.cats.querySelectorAll('button')) {
-    b.setAttribute('aria-pressed', String(b.dataset.group ? picked.has(b.dataset.group) : picked.size === 0));
+    const isOn = b.dataset.group ? on.has(b.dataset.group) : b.hasAttribute('data-mil') ? places.isOpen() : allOn();
+    b.setAttribute('aria-pressed', String(isOn));
   }
 }
 
@@ -832,15 +861,23 @@ function nearList() {
   return { listCenter, list };
 }
 
+/** Every category button is off and no military places are showing: an empty map, and one line saying what to do. */
+function updatePickHint() {
+  els.pickHint.hidden = !(loadState === 'done' && !noMatch && !on.size && !places.isOpen());
+}
+
 function renderList() {
   if (phase !== 'map') return;
   const { listCenter, list } = nearList();
   const ready = loadState === 'done';
-  els.zoomHint.hidden = !(ready && !listCenter);
-  if (ready && !listCenter) {
+  // With every category off there are no stores: no list and no count of stores on the map.
+  const none = !on.size;
+  updatePickHint();
+  els.zoomHint.hidden = !(ready && !listCenter && !none);
+  if (ready && !listCenter && !none) {
     els.zoomHint.textContent = `${plural(mapStores.length, 'store', 'stores')} on the map. Tap or click a numbered circle, or zoom in to your area, to see a list of stores near you.`;
   }
-  const showList = ready && !!listCenter && !noMatch;
+  const showList = ready && !!listCenter && !noMatch && !none;
   els.listTitle.hidden = !(showList && list.length);
   els.listCap.hidden = !(showList && list.length >= LIST_LIMIT);
   els.listEmpty.hidden = !(showList && !list.length);
@@ -850,10 +887,10 @@ function renderList() {
     els.listTitle.textContent = `${n} ${list.length === 1 ? 'store' : 'stores'} within ${LIST_RADIUS_MILES} miles${where}`;
   }
   if (showList && !list.length) {
-    els.listEmptyHint.textContent = picked.size
-      ? 'Try “All” above, or zoom out on the map to find the closest ones.'
-      : 'Zoom out on the map to find the closest ones.';
-    els.showAll.hidden = !picked.size;
+    els.listEmptyHint.textContent = allOn()
+      ? 'Zoom out on the map to find the closest ones.'
+      : 'Try turning more categories on above, or zoom out on the map to find the closest ones.';
+    els.showAll.hidden = allOn();
   }
   // Keep keyboard focus on the same store when the list is drawn again.
   const focusedId = document.activeElement?.closest?.('.store-row')?.dataset.id;
@@ -1111,20 +1148,33 @@ function wire() {
     const at = anchor();
     if (at) flyTo(at, NEAR_ZOOM);
   });
-  // Pick one or more category groups; "All" turns the others off.
+  // Every category button is an on/off switch, so any number can be on. "All" turns them all on, or all off when they already are.
+  // "Military Places" (narrow screens) opens and closes the box of bases, base stores, VA places, and veteran groups.
   els.cats.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || !els.cats.contains(b)) return;
+    if (b.hasAttribute('data-mil')) {
+      // Its box is under the map: the button, the map, and the list all change together (places calls onChange).
+      places.setOpen(!places.isOpen(), true);
+      render();
+      return;
+    }
     const group = b.dataset.group;
-    if (!group) picked.clear();
-    else if (picked.has(group)) picked.delete(group);
-    else picked.add(group);
+    if (!group) {
+      if (allOn()) on.clear();
+      else for (const g of shownGroups) on.add(g.key);
+    } else if (on.has(group)) on.delete(group);
+    else on.add(group);
     updateStores();
     render();
-    announce(picked.size ? `Showing ${pickedLabels()}` : 'Showing all categories');
+    announce(categoriesText());
+  });
+  // Crossing the width where the box's own header comes and goes: the "Military Places" button comes and goes with it.
+  twoColumns.addEventListener('change', () => {
+    if (phase === 'map') renderTiles();
   });
   els.showAll.addEventListener('click', () => {
-    picked.clear();
+    for (const g of shownGroups) on.add(g.key);
     updateStores();
     render();
     (els.listTitle.hidden ? els.listEmpty : els.listTitle).focus();

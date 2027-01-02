@@ -854,6 +854,16 @@ a.entry-main:hover .entry-name{text-decoration:underline}
 .pl-body[hidden]{display:none}
 .pl-body .near-status{margin:0}
 .pl-pick .near-pick-title{margin:0 0 6px}
+/* Below 960 px the box has no header of its own: the "Military Places" button in the category row (assets/near.js) opens and closes it, and
+   while it is closed it takes no room. On a wide screen the box sits beside the map with its header, as before. */
+.pl-title-narrow{margin:0;font-size:1.06rem;font-weight:800;line-height:1.3}
+@media (min-width:960px){
+  .pl-title-narrow{display:none}
+}
+@media (max-width:959.98px){
+  .pl-h{display:none}
+  .pl-closed{display:none}
+}
 .pl-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pl-tiles .tile{min-height:80px;font-size:.78rem}
 .pl-tiles .tile .pic{width:30px;height:30px}

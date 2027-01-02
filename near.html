@@ -89,7 +89,7 @@
 
       <div class="near-app" id="near-app" hidden>
         <div class="near-pick" id="cats-box" hidden>
-          <p class="near-pick-title" id="cats-title">Pick one or more</p>
+          <p class="near-pick-title" id="cats-title">Show on the map</p>
           <div class="tiles near-tiles" id="cats" role="group" aria-labelledby="cats-title"></div>
         </div>
         <div class="near-grid">
@@ -123,6 +123,7 @@
               <p>Couldn’t load the store list. Check your internet connection.</p>
               <button type="button" class="btn btn-secondary" id="list-retry"><span data-icon="reset"></span>Try again</button>
             </div>
+            <p class="near-hint" id="pick-hint" hidden>Pick a category to see places.</p>
             <p class="near-hint" id="zoom-hint" hidden></p>
             <h2 class="list-title visually-hidden" id="list-title" tabindex="-1" hidden></h2>
             <div class="notice" id="list-empty" tabindex="-1" hidden>
@@ -131,7 +132,7 @@
               <button type="button" class="text-btn" id="show-all">Show all categories</button>
             </div>
             <ul class="store-list" id="stores"></ul>
-            <p class="near-hint list-cap" id="list-cap" hidden>Showing the 60 stores closest to the middle of the map. Move the map or pick a category to see others.</p>
+            <p class="near-hint list-cap" id="list-cap" hidden>Showing the 60 stores closest to the middle of the map. Move the map or turn some categories off to see others.</p>
             <div class="near-foot">
               <p>Store locations come from OpenStreetMap, a free map anyone can edit, and from the businesses’ own store locators (via All the Places). Some stores may be missing, closed, or in the wrong spot, and some businesses don’t offer the discount at every location. Local businesses’ offers were read on each business’s own website on the date shown. City, ZIP code, and state search uses public U.S. Census Bureau data, so it finds the middle of the place you type, not an exact address. Check with the store before you go.<span id="updated"></span></p>
               <p><a class="icon-link" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener"><span data-icon="edit"></span>Fix a store on OpenStreetMap<span class="visually-hidden"> (opens in a new tab)</span></a></p>

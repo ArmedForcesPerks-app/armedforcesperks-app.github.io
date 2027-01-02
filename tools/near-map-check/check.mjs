@@ -290,22 +290,38 @@ async function pickStore(page, log, label) {
  * the list exists once the map opened (and downloaded nothing), the box is there and closed, opening it downloads the
  * list, the picked groups draw on the real map as rings, and picking a place marks it on the map and in the box.
  */
-async function placesBox(page, log, label, outDir, prefix) {
+async function placesBox(page, log, label, outDir, prefix, { phone = false } = {}) {
   const asks = () => log.requests.filter((r) => r.includes('/data/places.json'));
-  await page.waitForSelector('#places-slot #pl-toggle', { timeout: 20_000 });
+  // On a wide screen the box has its own header. Below 960 px the header is hidden and the "Military Places" button in the category
+  // row opens and closes the box instead (with every group on the first time).
+  await page.waitForSelector('#places-slot #pl-toggle', { state: 'attached', timeout: 20_000 });
+  if (phone) await page.waitForSelector('#cats button[data-mil]', { timeout: 20_000 });
   ok(asks().join() === 'HEAD /data/places.json', `${label}: the page asked whether the list exists once, without downloading it`, few(asks()));
   ok((await page.getAttribute('#pl-toggle', 'aria-expanded')) === 'false', `${label}: the box starts closed`);
-  // WCAG 2.5.3: the button's name has every word it shows (its title and the line under it), or voice control can't say it.
-  const wordsOnButton = (await page.locator('#pl-toggle').innerText()).replace(/\s+/g, ' ').trim();
-  ok((await page.getByRole('button', { name: wordsOnButton }).count()) === 1, `${label}: the closed box's button is named by all the words on it`, `shows "${wordsOnButton}"`);
+  if (phone) {
+    ok(!(await page.isVisible('#pl-toggle')) && !(await page.isVisible('.pl')), `${label}: no box under the map while it is closed, and its own header is hidden`);
+    ok((await page.getAttribute('#cats button[data-mil]', 'aria-pressed')) === 'false', `${label}: the Military Places button starts off`);
+    ok((await page.getByRole('button', { name: 'Military Places', exact: true }).count()) === 1, `${label}: the button is named "Military Places"`);
+  } else {
+    ok((await page.locator('#cats button[data-mil]').count()) === 0, `${label}: no Military Places button on a wide screen (the box has its own header)`);
+    // WCAG 2.5.3: the button's name has every word it shows (its title and the line under it), or voice control can't say it.
+    const wordsOnButton = (await page.locator('#pl-toggle').innerText()).replace(/\s+/g, ' ').trim();
+    ok((await page.getByRole('button', { name: wordsOnButton }).count()) === 1, `${label}: the closed box's button is named by all the words on it`, `shows "${wordsOnButton}"`);
+  }
   if (!(await mapDrawn(page, log, `${label}, box closed`))) return;
   drawn(log, (await look(page)).military === 0, `${label}: no military places on the map while the box is closed`);
-  await page.click('#pl-toggle');
+  await page.click(phone ? '#cats button[data-mil]' : '#pl-toggle');
   await page.waitForSelector('#pl-body .pl-tiles .tile');
   ok(asks().join() === 'HEAD /data/places.json,GET /data/places.json', `${label}: the list downloads when the box is opened, and not before`, few(asks()));
   ok(asks().every((r) => !r.includes('?')), `${label}: nothing is added to the list's address`, few(asks()));
-  await page.click('#pl-body .tile[data-key="base"]');
-  await page.click('#pl-body .tile[data-key="va"]');
+  if (phone) {
+    ok((await page.getAttribute('#cats button[data-mil]', 'aria-pressed')) === 'true', `${label}: the button is on once the box is open`);
+    const offTiles = await page.locator('#pl-body .pl-tiles .tile[aria-pressed="false"]').count();
+    ok(offTiles === 0, `${label}: opened with the button, every group of places is on`, `${offTiles} off`);
+  } else {
+    await page.click('#pl-body .tile[data-key="base"]');
+    await page.click('#pl-body .tile[data-key="va"]');
+  }
   if (!(await mapDrawn(page, log, `${label}, groups picked`))) return;
   const now = await look(page);
   drawn(log, now.military > 0, `${label}: the picked groups draw as rings on the real map`);
@@ -424,14 +440,28 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
         drawn(log, now.clusters === 0 || now.numbers > 0, `${label}: the numbers on the circles draw`);
         ok(now.me === 0, `${label}: no "you are here" dot, because no location was shared`);
         ok(now.rows > 0, `${label}: the store list shows stores near Norfolk`, `${now.rows} stores`);
-        // Pick one category, then a second: both stay on, and "All" turns off. All clears them.
+        // Every button is an on/off switch: they all start on, one turns off on its own, "All" turns every one off (and back on),
+        // and with none on the map has no stores and the page says what to do.
         const pressed = () => page.$$eval('#cats button[aria-pressed="true"]', (b) => b.map((x) => x.textContent.trim()));
-        ok((await pressed()).join() === 'All', `${label}: "All" is on to start`, (await pressed()).join());
+        const start = await pressed();
+        ok(start[0] === 'All' && start.length > 2, `${label}: "All" and every category start on`, start.join());
+        await page.click('#cats button[data-group="food"]');
+        const noFood = await pressed();
+        ok(!noFood.includes('Food') && !noFood.includes('All') && noFood.length === start.length - 2, `${label}: tapping Food turns Food (and so All) off, the rest stay on`, noFood.join());
+        await page.click('#cats button[data-all]');
+        ok((await pressed()).length === start.length, `${label}: "All" turns every category back on`, (await pressed()).join());
+        await page.click('#cats button[data-all]');
+        ok((await pressed()).length === 0, `${label}: "All" turns every category off when they are all on`, (await pressed()).join());
+        ok(
+          (await page.isVisible('#pick-hint')) && ((await page.textContent('#pick-hint')) || '').trim() === 'Pick a category to see places.',
+          `${label}: with none on, the page says "Pick a category to see places."`,
+        );
+        ok((await look(page)).rows === 0, `${label}: and the store list is empty`);
         await page.click('#cats button[data-group="food"]');
         await page.click('#cats button[data-group="fun"]');
-        ok((await pressed()).join() === 'Food,Fun', `${label}: two tiles can be picked at once`, (await pressed()).join());
+        ok((await pressed()).join() === 'Food,Fun', `${label}: from none, two can be turned on`, (await pressed()).join());
         await page.click('#cats button[data-all]');
-        ok((await pressed()).join() === 'All', `${label}: "All" clears the other picks`, (await pressed()).join());
+        ok((await pressed()).length === start.length, `${label}: "All" turns every category on again`, (await pressed()).join());
         await picture(page, outDir, 'phone-light-6-city-search');
       }
       await common(page, log, label, { dark: false });
@@ -551,7 +581,7 @@ export async function run({ outDir, site = '', chromePath = '', prepare } = {}) 
       const { ctx, log } = await screen(browser, base, prepare, { phone: true, dark: true, allowed: true, places: true, here: SAN_DIEGO });
       const page = await open(ctx, log, `${base}/near.html`);
       await page.waitForFunction(() => !!window.__near?.me, null, { timeout: 20_000 });
-      await placesBox(page, log, label, outDir, 'phone-dark-3');
+      await placesBox(page, log, label, outDir, 'phone-dark-3', { phone: true });
       await common(page, log, label, { dark: true });
       await ctx.close();
     }
