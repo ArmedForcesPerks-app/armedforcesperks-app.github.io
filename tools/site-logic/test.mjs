@@ -1073,7 +1073,7 @@ test('the life moment buttons on the home page say what the rules file says', ()
   }
 });
 
-test('the eight category buttons on the home page say what the rules file says, and the money group is "Benefits & Aid"', () => {
+test('the eight category buttons on the home page say what the rules file says, in A to Z order, and the money group is "Benefits & Aid"', async () => {
   // Same reason as the life moment buttons: the home page's tiles are plain HTML, the Deals page and Near Me build theirs from the
   // rules file (generated from the app). Chris picked "Benefits & Aid" on Dec 26 (it was "Money & Benefits"); the group's key stays
   // 'money', so a shared link like deals.html?group=money keeps working.
@@ -1082,7 +1082,16 @@ test('the eight category buttons on the home page say what the rules file says, 
   // One pass, the same way as the life moment test above.
   const entities = { rsquo: '’', amp: '&', quot: '"' };
   const decode = (t) => t.replace(/&(rsquo|amp|quot);/g, (_, name) => entities[name]);
-  assert.deepEqual(tiles.map((t) => t[1]), CATEGORY_GROUPS.map((g) => g.key), 'same tiles in the same order');
+  // Chris (Dec 29): "alphabetize the categories". The rules file keeps the app's order; every button row on the site uses assets/category-order.js.
+  const { CATEGORIES_A_TO_Z } = await import('../../assets/category-order.js');
+  assert.deepEqual(tiles.map((t) => t[1]), CATEGORIES_A_TO_Z.map((g) => g.key), 'same tiles in the same order');
+  assert.deepEqual(
+    CATEGORIES_A_TO_Z.map((g) => g.label),
+    ['Benefits & Aid', 'Family, School & Work', 'Food', 'Fun', 'Health & Fitness', 'Home & Auto', 'Shopping', 'Travel'],
+  );
+  assert.deepEqual([...CATEGORIES_A_TO_Z.map((g) => g.key)].sort(), CATEGORY_GROUPS.map((g) => g.key).sort(), 'the same eight groups, only the order differs');
+  assert.ok(read('assets/deals.js').includes('for (const g of CATEGORIES_A_TO_Z)'), 'the Deals page builds its buttons from the A to Z list');
+  assert.ok(read('assets/near.js').includes('CATEGORIES_A_TO_Z.filter'), 'Near Me builds its buttons from the A to Z list');
   for (const [, key, inner] of tiles) {
     const label = inner.match(/<span>([^<]*)<\/span>/);
     assert.equal(decode(label[1]), CATEGORY_GROUPS.find((g) => g.key === key).label, `${key} label`);

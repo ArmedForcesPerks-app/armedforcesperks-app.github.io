@@ -31,6 +31,7 @@ import {
   whoFilters,
 } from './deals-lib.js';
 import { carryWho, loadDeals, pageLink, pager, reachTitles, readWho, statusBlock, writeWho } from './browse.js';
+import { CATEGORIES_A_TO_Z } from './category-order.js';
 import { pageFromParam, sizeFromParam } from './page-window.js';
 import { dealCard, SUGGESTIONS_EMAIL, syncSaveButtons, wireDealActions } from './deal-card.js';
 import { categoryIcon, icon } from './icons.js';
@@ -559,8 +560,8 @@ function openFromHash() {
 
 function buildControls() {
   fillIcons(document);
-  // The eight category groups, as pictures with their words. Tap one to see only those deals.
-  for (const g of CATEGORY_GROUPS) {
+  // The eight category groups, as pictures with their words, A to Z. Tap one to see only those deals.
+  for (const g of CATEGORIES_A_TO_Z) {
     els.tiles.append(
       el('button', { type: 'button', class: 'tile', 'aria-pressed': 'false', 'data-group': g.key }, groupIcon(g.key), el('span', { text: g.label }), icon('check', 'tile-check')),
     );

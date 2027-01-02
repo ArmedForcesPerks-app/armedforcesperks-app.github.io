@@ -25,7 +25,8 @@
 //
 // Every value from the store and deal lists is put on the page as plain text, never as HTML.
 
-import { CATEGORY_GROUPS, checkDealsFile, formatDate, groupOfCategory, headlineOf, isExpired, todayIso } from './deals-lib.js';
+import { CATEGORIES_A_TO_Z } from './category-order.js';
+import { checkDealsFile, formatDate, groupOfCategory, headlineOf, isExpired, todayIso } from './deals-lib.js';
 import { icon } from './icons.js';
 import {
   businessKey,
@@ -186,9 +187,9 @@ let data = null;
 let loadState = 'idle'; // 'idle' | 'loading' | 'failed' | 'done'
 /** For each chain on the store list: the deal to show, or null. */
 let brandDeals = [];
-/** For each chain: its category group (a key of CATEGORY_GROUPS), or null when its category is in none. */
+/** For each chain: its category group (a key of CATEGORY_GROUPS in deals-lib.js), or null when its category is in none. */
 let brandGroup = [];
-/** The category groups that have at least one store on the list, in the Deals page's order. */
+/** The category groups that have at least one store on the list, A to Z. */
 let shownGroups = [];
 /** The category groups that are on. None on means All. */
 const picked = new Set();
@@ -296,7 +297,7 @@ function pickDeals() {
     const g = brandGroup[s.brand];
     if (g && (data.stores.brands[s.brand].local || brandDeals[s.brand])) used.add(g);
   }
-  shownGroups = CATEGORY_GROUPS.filter((g) => used.has(g.key));
+  shownGroups = CATEGORIES_A_TO_Z.filter((g) => used.has(g.key));
 }
 
 /** Does this brand's store show, with the picked category groups? (None picked is All.) */
