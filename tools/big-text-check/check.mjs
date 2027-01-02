@@ -263,7 +263,8 @@ async function checkMenuBar(browser, origin) {
 }
 
 async function main() {
-  const pages = (await readdir(ROOT)).filter((file) => file.endsWith('.html')).sort();
+  // deals.html is only a forwarding page now (it sends every old link on to Home), so there is nothing on it to measure.
+  const pages = (await readdir(ROOT)).filter((file) => file.endsWith('.html') && file !== 'deals.html').sort();
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
   const chromePath = process.env.CHROME_PATH;
@@ -337,8 +338,8 @@ async function main() {
       };
       await opened('index.html', 'the Appearance box', () => page.locator('.look-btn').evaluate((button) => button.click()));
       await opened('contact.html', 'the "Before you email us" box', () => page.locator('a[href^="mailto:"]').first().evaluate((link) => link.click()));
-      await opened('deals.html#AFP-0001', 'the "Show at the register" box', () => page.locator('[data-register]').first().evaluate((button) => button.click()));
-      await opened('deals.html#AFP-0001', 'the "I used this" box', () => page.getByRole('button', { name: 'I used this' }).first().evaluate((button) => button.click()));
+      await opened('index.html#AFP-0001', 'the "Show at the register" box', () => page.locator('[data-register]').first().evaluate((button) => button.click()));
+      await opened('index.html#AFP-0001', 'the "I used this" box', () => page.getByRole('button', { name: 'I used this' }).first().evaluate((button) => button.click()));
 
       if (errors.length) problems.push(`script errors at ${width}px wide: ${[...new Set(errors)].slice(0, 3).join(' | ')}`);
       await context.close();

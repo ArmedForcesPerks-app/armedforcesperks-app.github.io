@@ -76,20 +76,26 @@ let saved = canSave ? savedIds() : new Set();
 /** The small title above the first deal of each group (Nationwide, Regional, Local), when there is more than one group. */
 let groupStarts = null;
 
-function dealItem(deal) {
+// True once a group title has been drawn above the deals of the page being drawn.
+let titledAbove = false;
+
+function dealItem(deal, index) {
   const title = groupStarts?.get(deal.id);
+  // Each page of the list starts over: a page that opens partway through a group has no title above its first deals.
+  if (index === 0) titledAbove = false;
+  if (title) titledAbove = true;
   return el(
     'li',
     { class: 'deal-item' },
     title ? el('h3', { class: 'group-title', text: title }) : null,
     dealCard(deal, {
-      // Deal names sit one heading level below the group titles.
-      level: groupStarts ? 4 : 3,
+      // Deal names sit one heading level below a group title, or right under the list's own heading when no title is above them yet.
+      level: titledAbove ? 4 : 3,
       statuses: who.statuses,
       today,
       saved: canSave ? saved.has(deal.id) : undefined,
-      // Deal links point to the Deals page, where every deal can be opened.
-      dealLink: `/deals.html#${deal.id}`,
+      // Deal links point to the Home page, where every deal can be opened.
+      dealLink: `/#${deal.id}`,
     }),
   );
 }
@@ -188,7 +194,7 @@ function paint(found, searchFailed = false) {
   if (!list.length && found) {
     // Nothing is close to the words: no deals, no loose guesses, only this line and a way to search everything.
     els.empty.append(
-      el('p', { class: 'empty-body' }, 'No free perks match that. ', el('a', { href: pageLink('/deals.html', who, { q }) }, 'Search all deals')),
+      el('p', { class: 'empty-body' }, 'No free perks match that. ', el('a', { href: pageLink('/', who, { q }) }, 'Search all deals')),
     );
   } else if (!list.length) {
     els.empty.append(

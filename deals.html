@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Military Discounts and Benefits | Armed Forces Perks</title>
-  <meta name="description" content="Browse military discounts and benefits for active duty, guard and reserve, veterans, retirees, and spouses and families. Each deal links to its source page and shows when it was last checked. Free, no account, no ads.">
-  <link rel="canonical" href="https://armedforcesperks.com/deals.html">
-  <meta property="og:title" content="Military Discounts and Benefits | Armed Forces Perks">
-  <meta property="og:description" content="Browse military discounts and benefits for active duty, guard and reserve, veterans, retirees, and spouses and families. Free, no account, no ads.">
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+  <title>Armed Forces Perks: Military Discounts and Veteran Benefits</title>
+  <meta name="description" content="Free, independent app with military discounts and veteran benefits in one place, plus education, travel, and family support. No ads, no account.">
+  <link rel="canonical" href="https://armedforcesperks.com/">
+  <meta property="og:title" content="Armed Forces Perks: Military Discounts and Veteran Benefits">
+  <meta property="og:description" content="Free, independent app with military discounts and veteran benefits in one place, plus education, travel, and family support. No ads, no account.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://armedforcesperks.com/deals.html">
+  <meta property="og:url" content="https://armedforcesperks.com/">
   <meta property="og:site_name" content="Armed Forces Perks">
   <meta property="og:image" content="https://armedforcesperks.com/assets/share-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -24,14 +25,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0a1f4d" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#060d1f" media="(prefers-color-scheme: dark)">
+  <script src="/assets/deals-redirect.js"></script>
   <link rel="preload" href="/assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Graduate.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/look.js"></script>
   <script src="/assets/site.js" defer></script>
-  <link rel="preload" href="/data/deals.json" as="fetch" crossorigin="anonymous">
-  <script src="/assets/deals-check.js" defer></script>
-  <script type="module" src="/assets/deals.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +41,6 @@
       </a>
       <nav class="nav" aria-label="Main">
         <a href="/">Home</a>
-        <a href="/deals.html" aria-current="page">Deals</a>
         <a href="/free.html">Free</a>
         <a href="/near.html">Near Me</a>
         <a href="/saved.html">Saved</a>
@@ -51,105 +49,16 @@
     </div>
     <div class="stripe"></div>
   </header>
-  <main id="main" data-building>
+  <main id="main">
     <div class="wrap deals-wrap">
-      <p class="visually-hidden" id="announce" aria-live="polite"></p>
-        <div id="intro">
-          <div class="hero-card">
-            <p class="promise">Free to use.</p>
-            <h1>Military discounts and benefits</h1>
-            <p class="tagline">Every deal, freebie, and perk in the app, with source links and last-checked dates.</p>
-            <p class="no-catch">No ads. No subscription. No account needed.</p>
-          </div>
-
-          <details class="fold notes-fold" id="disclosure">
-            <summary><span class="fold-title"><span class="nowrap">Independent, not official.</span> <span class="nowrap">Ads and paid links.</span></span><svg class="ic fold-chev" viewBox="0 0 960 960" aria-hidden="true" focusable="false"><path d="M480 615 240 375 296 319 480 503 664 319 720 375Z"/></svg></summary>
-            <div class="fold-body">
-              <p><strong>Independent, not official.</strong> Armed Forces Perks is not affiliated with or endorsed by the Department of Defense, the VA, any branch of service, or any government agency.</p>
-              <p><strong>Ads and paid links.</strong> Some deal links, in our app and on this website, may be affiliate or ambassador links, marked <strong>"Paid link"</strong>. If you buy after using one, we may earn a commission or other compensation from the business or its affiliate network, at no extra cost to you. What we earn never decides which deals we list or where they appear. <a href="/disclosures.html">Affiliate and ambassador disclosure</a>.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="view-head" id="view-head" hidden>
-          <a class="back-link" id="back-link" href="/deals.html"><span data-icon="chevron"></span>All deals</a>
-          <h1 class="screen-title" id="view-title" tabindex="-1"></h1>
-          <p class="view-sub" id="view-sub"></p>
-        </div>
-
-        <div class="filters" id="filters" hidden>
-          <div class="search" id="search-box">
-            <span data-icon="search"></span>
-            <label for="q" class="visually-hidden">Search deals</label>
-            <input id="q" type="search" placeholder="Search stores or things, like boots" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" enterkeyhint="search">
-            <button type="button" class="search-clear" id="q-clear" aria-label="Clear search" hidden><span data-icon="close"></span></button>
-          </div>
-
-          <div id="status-slot"></div>
-
-          <div class="group" id="cat-block" role="group" aria-labelledby="cat-title">
-            <h2 class="sec-title" id="cat-title">Categories</h2>
-            <div class="tiles" id="tiles"></div>
-            <div class="wrap-chips" id="cat-picked"></div>
-          </div>
-
-          <div class="group" id="moments-block" role="group" aria-labelledby="moments-title" hidden>
-            <h2 class="sec-title" id="moments-title">Life moments</h2>
-            <div class="moments" id="moments"></div>
-          </div>
-
-          <div class="group" id="ending-block" role="group" aria-labelledby="ending-title" hidden>
-            <h2 class="sec-title ending-title" id="ending-title"><span class="ending-mark" aria-hidden="true">!</span><span>Ending soon</span></h2>
-            <div class="end-row" id="ending"></div>
-          </div>
-        </div>
-
-        <div class="count-row">
-          <p id="count" class="count" role="status" aria-live="polite">Loading deals&hellip;</p>
-          <button type="button" class="clear-btn" id="clear" hidden>Clear filters</button>
-        </div>
-        <p id="updated" class="updated"></p>
-        <p id="search-note" class="search-note" hidden></p>
-
-        <fieldset class="group" id="sort-box" hidden>
-          <legend class="visually-hidden">Sort deals</legend>
-          <div class="wrap-chips" id="sort">
-            <label class="tag-radio"><input type="radio" name="sort" value="standard" id="sort-standard-input" aria-describedby="sort-standard-hint" checked><span class="tag"><span data-icon="check" class="ic-on"></span><span id="sort-standard">Nationwide first</span></span></label>
-            <label class="tag-radio" id="sort-az"><input type="radio" name="sort" value="az" aria-describedby="sort-az-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span>A to Z</span></span></label>
-            <label class="tag-radio"><input type="radio" name="sort" value="percent" aria-describedby="sort-percent-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span aria-hidden="true">Most % off</span><span class="visually-hidden">Most percent off</span></span></label>
-            <label class="tag-radio"><input type="radio" name="sort" value="dollars" aria-describedby="sort-dollars-hint"><span class="tag"><span data-icon="check" class="ic-on"></span><span aria-hidden="true">Most $ off</span><span class="visually-hidden">Most dollars off</span></span></label>
-          </div>
-          <p class="visually-hidden" id="sort-standard-hint">Nationwide deals first, then regional, then local, A to Z in each.</p>
-          <p class="visually-hidden" id="sort-az-hint">Every deal in alphabetical order.</p>
-          <p class="visually-hidden" id="sort-percent-hint">Percent off first, from most to least, then everything else.</p>
-          <p class="visually-hidden" id="sort-dollars-hint">Dollars off first, from most to least, then grants, aid, and payments, then everything else.</p>
-        </fieldset>
-
-        <noscript>
-          <div class="box"><p>The deal list needs JavaScript, which looks turned off in your browser. Turn it on and reload this page, or <a href="/contact.html">email me</a> if you need help.</p></div>
-        </noscript>
-        <div class="box" id="load-error" hidden>
-          <p><strong>The deal list didn’t load.</strong> Check your connection and reload the page. If it keeps happening, please <a href="/contact.html">let me know</a>.</p>
-        </div>
-
-        <div class="list-bar" id="list-bar" hidden></div>
-        <h2 class="visually-hidden" id="list-title" tabindex="-1">Deals</h2>
-        <ul class="deal-list" id="deal-list"></ul>
-        <div class="empty" id="empty" hidden></div>
-        <nav class="pager" id="pager" hidden></nav>
-        <p class="list-foot" id="view-foot" hidden></p>
-
-        <div class="deals-foot">
-          <h2>Before you buy</h2>
-          <p>Businesses can change or end offers at any time, and terms can vary by location. Each business decides who qualifies and how it checks. Always confirm the details with the business before you buy. Every deal shows when I last checked it against the business’s own page.</p>
-          <p>Something wrong, ended, or missing? <a href="/contact.html">Tell me</a> and I will fix it. Business owners can have a military discount listed for free.</p>
-        </div>
+      <h1 class="screen-title">The Deals page is now Home</h1>
+      <p>Every deal is now on the <a href="/">Home page</a>, under the search box. Your link should take you there by itself. If it doesn&rsquo;t, <a href="/">open the Home page</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <ul class="links">
-        <li><a href="/deals.html">Deals</a></li>
+        <li><a href="/">Home</a></li>
         <li><a href="/free.html">Free</a></li>
         <li><a href="/near.html">Near Me</a></li>
         <li><a href="/saved.html">Saved</a></li>

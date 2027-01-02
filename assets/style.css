@@ -298,7 +298,7 @@ p{margin:.75rem 0}
 .for-us{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 .65rem;padding:.22rem .8rem .22rem .5rem;border:1px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.3px;line-height:1.3}
 .for-us .star-ic{flex:none;width:18px;height:18px;fill:#fff}
 .promise{font-size:1.25rem;letter-spacing:.6px;line-height:1.3;margin:0 0 .5rem;color:var(--on-hero)}
-.hero-card h1{color:var(--on-hero);margin:0 0 .5rem;font-size:1.65rem;font-weight:800;line-height:1.2}
+.hero-card h1,.hero-card h2{color:var(--on-hero);margin:0 0 .5rem;font-size:1.65rem;font-weight:800;line-height:1.2}
 .hero-card .tagline{color:var(--on-hero-2);font-size:.94rem;line-height:1.45;margin:0 0 .5rem}
 .hero-card .no-catch{color:var(--on-hero);font-size:.94rem;font-weight:800;margin:0}
 
@@ -393,11 +393,11 @@ ol.steps li{margin:.6rem 0}
 .site-footer .links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0 0 1rem;padding:0;list-style:none}
 .site-footer .links a{font-weight:600}
 .site-footer p{margin:.45rem 0;max-width:80ch}
-/* A page whose list or map is built by a script (Deals, Free, Saved, Near me) starts with <main data-building>. Until the script has drawn the
-   first screen, the footer and the "Before you buy" box wait out of sight, so they don't sit in the middle of the screen and then jump far
+/* A page whose list or map is built by a script (Home, Free, Saved, Near me) starts with <main data-building>. Until the script has drawn the
+   first screen, the footer, the "Before you buy" box and (on Home) the intro and About sections wait out of sight, so they don't sit in the middle of the screen and then jump far
    down when the list arrives (Chrome's page-jump score). The script ends the wait (ui.js, pageReady). Without script nothing is hidden (the
    "js" class comes from look.js), and if the script never finishes the pause ends by itself after 20 seconds. */
-.js main[data-building] .deals-foot,.js main[data-building]~.site-footer{visibility:hidden;animation:afp-unhold 0s 20s forwards}
+.js main[data-building] .deals-foot,.js main[data-building] .below-list,.js main[data-building]~.site-footer{visibility:hidden;animation:afp-unhold 0s 20s forwards}
 @keyframes afp-unhold{to{visibility:visible}}
 
 /* Screen-reader-only text */
@@ -1000,20 +1000,11 @@ a.pg:hover{background:var(--surface-strong);color:var(--text)}
 .deals-foot{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
 .deals-foot h2{font-size:1.25rem;font-weight:800}
 
-/* ----- Home page: the app's Home and About screens, one after the other ----- */
-/* Home: the top of the page is the app's Home tab. Its pieces are links, so they work without a script. */
+/* ----- Home page: the app's Home tab (search, categories, Ending soon, every deal), then the intro and the About screen ----- */
 .home-wrap{padding-bottom:2.5rem}
 .search input:disabled{cursor:not-allowed}
-.search-go{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:0;border-radius:var(--r-sm);background:none;color:var(--link);font:inherit;font-size:.94rem;font-weight:800;cursor:pointer}
-.search-go:hover{color:var(--link-hover)}
-a.tile{text-decoration:none}
-a.tile:hover{color:var(--text)}
-/* The Ending soon row keeps one height whether it shows the plain link or the live cards, so nothing jumps. */
-.home-wrap .end-card{min-height:112px}
-.end-see{justify-content:center;gap:2px;border-color:var(--border-strong)}
-.home-browse{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.home-browse .updated{margin:0;min-height:1.6em;text-align:center}
-.home-app{margin:4px 0 0;color:var(--text-2);font-size:.94rem;line-height:1.5;text-align:center}
+.home-intro{display:flex;flex-direction:column;gap:12px;margin-top:2rem}
+.home-app{margin:0;color:var(--text-2);font-size:.94rem;line-height:1.5;text-align:center}
 
 /* About: the app's About tab. The email button, the one-line notice, five folded sections, the VA
    claims notice with its links, and the More list. */
@@ -1073,7 +1064,7 @@ a.tile:hover{color:var(--text)}
   .moments{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 6px}
   .chips{flex-wrap:wrap;overflow:visible}
   .hero-card{padding:1.25rem 1.4rem 1.35rem}
-  .hero-card h1{font-size:2rem}
+  .hero-card h1,.hero-card h2{font-size:2rem}
   .hero-card .tagline,.hero-card .no-catch{font-size:1rem}
   .hero-home{padding:2.75rem 2.75rem 3rem}
   .hero-home .promise{font-size:1.55rem}

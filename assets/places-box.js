@@ -472,7 +472,7 @@ export function createPlacesBox({ host, where, deals, today, onChange, onPick })
       'div',
       { class: 'pl-deals' },
       el('p', { class: 'pl-small', text: 'Related deals' }),
-      el('div', { class: 'wrap-chips' }, ...list.map((d) => el('a', { class: 'tag', href: `/deals.html#${d.id}` }, icon('deals'), el('span', { text: d.name })))),
+      el('div', { class: 'wrap-chips' }, ...list.map((d) => el('a', { class: 'tag', href: `/#${d.id}` }, icon('deals'), el('span', { text: d.name })))),
     );
   }
 

@@ -35,7 +35,7 @@ async function start() {
     if (!file) throw new Error('Deal list failed its checks');
   } catch (err) {
     console.error('Sources page:', err);
-    status.textContent = 'The list could not be loaded. Please try again later, or browse the programs on the Deals page.';
+    status.textContent = 'The list could not be loaded. Please try again later, or browse the programs on the Home page.';
     return;
   }
   const programs = file.deals
@@ -57,7 +57,7 @@ async function start() {
           el('span', { class: 'muted', text: ` (checked ${formatDate(d.lastConfirmed)}) ` }),
           // The spoken name starts with the visible word "Details" (WCAG 2.5.3, Label in Name), so
           // voice-control users can say "click Details" and screen reader users know which program it is.
-          el('a', { href: `/deals.html#${d.id}`, 'aria-label': `Details for ${d.name} on the Deals page` }, 'Details'),
+          el('a', { href: `/#${d.id}`, 'aria-label': `Details for ${d.name}` }, 'Details'),
         ),
       );
     }

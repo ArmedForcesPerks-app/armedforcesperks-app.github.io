@@ -9,7 +9,7 @@ import { checkPage, checkSecurityTxt, sitePages, TIP_PAGES } from './check.mjs';
 const root = new URL('../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const index = read('index.html');
-const deals = read('deals.html');
+const free = read('free.html'); // a page with a script, a worker and the deal list, for the tests that loosen a policy
 
 test('every page of the site passes', () => {
   const pages = sitePages(fileURLToPath(root));
@@ -26,10 +26,10 @@ test('a page without the security tags fails', () => {
 
 test('a policy that lets in outside or inline code fails', () => {
   for (const loose of ["script-src 'self' https://cdn.example.com", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "connect-src *"]) {
-    const page = deals.replace("script-src 'self'", loose.startsWith('script-src') ? loose : `script-src 'self'; ${loose}`);
+    const page = free.replace("script-src 'self'", loose.startsWith('script-src') ? loose : `script-src 'self'; ${loose}`);
     assert.match(checkPage(page).join('\n'), /Only the site's own files/, loose);
   }
-  assert.match(checkPage(deals.replace("script-src 'self';", "script-src 'self'; style-src 'self' 'unsafe-inline';")).join('\n'), /style-src twice/);
+  assert.match(checkPage(free.replace("script-src 'self';", "script-src 'self'; style-src 'self' 'unsafe-inline';")).join('\n'), /style-src twice/);
   assert.match(checkPage(index.replace("default-src 'none'", "default-src 'self'")).join('\n'), /default-src 'none'/);
   assert.match(checkPage(index.replace(" base-uri 'none';", '')).join('\n'), /base-uri 'none'/);
 });
@@ -41,8 +41,8 @@ test('only the Near me page may reach the map images, and only as data', () => {
   assert.deepEqual(checkPage(near, 'near.html'), []);
   // The same address anywhere else fails: another page, another directive, or a page with no name.
   assert.match(checkPage(near).join('\n'), /Only the site's own files/);
-  assert.match(checkPage(near, 'deals.html').join('\n'), /Only the site's own files/);
-  assert.match(checkPage(deals.replace("connect-src 'self'", `connect-src 'self' ${map}`), 'deals.html').join('\n'), /Only the site's own files/);
+  assert.match(checkPage(near, 'free.html').join('\n'), /Only the site's own files/);
+  assert.match(checkPage(free.replace("connect-src 'self'", `connect-src 'self' ${map}`), 'free.html').join('\n'), /Only the site's own files/);
   for (const directive of ['script-src', 'style-src', 'img-src', 'worker-src', 'font-src']) {
     assert.ok(near.includes(`${directive} 'self';`), directive);
     const page = near.replace(`${directive} 'self';`, `${directive} 'self' ${map};`);

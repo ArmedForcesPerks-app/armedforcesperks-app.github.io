@@ -26,26 +26,26 @@ The same contact is in [/.well-known/security.txt](https://armedforcesperks.com/
   in plain text is fine; don't link it.
 - GitHub Pages can't send security headers, so every page starts its `<head>` with a Content
   Security Policy tag and a referrer tag. Copy both from `index.html` for a new page (pages with a
-  script also need `script-src 'self'`, like `deals.html`). Inline scripts, `<style>` blocks,
+  script also need `script-src 'self'`, like `index.html`). Inline scripts, `<style>` blocks,
   `style=""` and `onclick=""` are blocked by the policy, so use files in `/assets/`.
 - `assets/deals-lib.js`, `assets/savings-lib.js`, `assets/locations-lib.js`, `assets/search.js`,
   `assets/moments-lib.js` and `assets/register-lib.js` are generated from the app's own rules (only
   the TypeScript types removed). Don't edit them by hand. `assets/moments.js` is the small
   hand-written wrapper around `moments-lib.js` (its `EXTRA_WORDS` can go once the deal list carries
   the new "Getting married" and "Starting a family" deals).
-- The pictures on the Deals and Free pages are Phosphor Icons (MIT license), kept as inline SVG
-  paths in `assets/phosphor.js`. The home page (`index.html`) carries the same drawings inline, so
-  they show before any script runs. The license text is `assets/Phosphor-Icons-LICENSE.txt`.
+- The pictures on the Home and Free pages are Phosphor Icons (MIT license), kept as inline SVG
+  paths in `assets/phosphor.js`. The license text is `assets/Phosphor-Icons-LICENSE.txt`.
 - Searching the deal list runs in a Web Worker (`assets/search-worker.js`, used through
   `assets/search-client.js`), so a slow phone doesn't freeze while the search index is built.
-  `deals.html` allows it with `worker-src 'self'`: files from this site only, never a `blob:` or
+  `index.html` allows it with `worker-src 'self'`: files from this site only, never a `blob:` or
   outside worker. The deal list is still downloaded by the page, and nothing typed leaves the browser.
-- The home page (`index.html`) works as plain links without a script. Its script (`assets/home.js`)
-  adds search (which opens the Deals page), the "Showing" box and the live Ending soon row. The
-  deal list for that row is downloaded and read in its own Web Worker (`assets/home-worker.js`),
-  only once Ending soon is on screen and never on a data saver or a very slow connection, so the
-  page needs `script-src`, `connect-src` and `worker-src` `'self'`, like `deals.html`. It keeps
-  nothing and sends nothing; the "who is it for" choices live only in the page address.
+- The home page (`index.html`) is also the deal list (the old Deals page, `deals.html`, now only
+  forwards here with `assets/deals-redirect.js`, keeping the whole `?` and `#` part of the address).
+  Its script (`assets/deals.js`) downloads the deal list, searches it (in the Web Worker above),
+  and draws the "Showing" box, the categories, Ending soon and the deals, so the page needs
+  `script-src`, `connect-src` and `worker-src` `'self'`. The intro and About sections below the list
+  are plain HTML. It keeps nothing and sends nothing; the "who is it for" choices live only in
+  the page address.
 - Looks: `assets/look.js` (a blocking script in every `<head>`) and `assets/site.js` (deferred, every
   page) apply and change the color scheme (Colorful, Navy and gold, Bright blue) and Light, Dark or
   Match my device. The choice lives only in `localStorage` under `afp.look.v1`: no cookie, nothing

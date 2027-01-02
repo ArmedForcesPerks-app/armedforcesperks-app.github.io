@@ -828,7 +828,7 @@ function renderSelected() {
       el(
         'div',
         { class: 'sel-buttons' },
-        deal ? el('a', { class: 'btn btn-secondary', href: `/deals.html#${deal.id}` }, icon('deals'), 'See deal') : null,
+        deal ? el('a', { class: 'btn btn-secondary', href: `/#${deal.id}` }, icon('deals'), 'See deal') : null,
         // Only the store's own position goes into the link, never yours.
         el(
           'a',
