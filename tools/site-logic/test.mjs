@@ -1040,7 +1040,8 @@ test('Deals: Nationwide first is the default, A to Z is its own choice, a search
 
 test('Free uses the same order and titles; Saved stays A to Z; the group words match the app', () => {
   const free = read('assets/free.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-  assert.match(free, /sortByReach\(filterDeals\(/);
+  assert.match(free, /filterDeals\(deals, \{ \.\.\.EMPTY_FILTERS, statuses: who\.statuses, freeOnly: true/);
+  assert.match(free, /sortByReach\(free, today\)/);
   assert.match(free, /groupStarts = reachTitles\(list\);/);
   assert.match(free, /level: groupStarts \? 4 : 3,/);
   const saved = read('assets/saved.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -1052,6 +1053,28 @@ test('Free uses the same order and titles; Saved stays A to Z; the group words m
   assert.deepEqual(Object.keys(words).sort(), Object.keys(REACH_TITLES).sort());
   for (const [group, title] of Object.entries(REACH_TITLES)) assert.equal(words[group].toUpperCase(), title);
   assert.match(read('assets/style.css'), /\.group-title[^{}]*\{[^}]*text-transform:uppercase/);
+});
+
+test('the Free page has a search box like Home\u2019s that searches only free perks and shows nothing loose', () => {
+  const html = read('free.html');
+  // At the top, above "Showing": the same box as Home's and the Deals page's.
+  assert.ok(html.indexOf('id="search-box"') > 0 && html.indexOf('id="search-box"') < html.indexOf('id="status-slot"'), 'the search box comes before "Showing"');
+  assert.match(html, /<div class="search" id="search-box" role="search">/);
+  assert.match(html, /<label for="q" class="visually-hidden">Search free perks<\/label>/);
+  assert.match(html, /placeholder="Search free perks, like museum"/);
+  // The search runs in the Deals page's worker, so the page's policy has to allow workers like the Deals page does.
+  assert.match(html, /worker-src 'self';/);
+  const free = read('assets/free.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  // The big search file loads only when the box is first used, so people who just browse never download it.
+  assert.match(free, /import\('\.\/search-client\.js'\)/);
+  assert.doesNotMatch(free, /^import [^\n]*search-client/m);
+  // The search only puts deals in order: its answer is matched against the free list, so nothing that is not free can show.
+  assert.match(free, /const ok = new Map\(free\.map\(\(d\) => \[d\.id, d\]\)\);/);
+  assert.match(free, /list = found\.ids\.map\(\(id\) => ok\.get\(id\)\)\.filter\(Boolean\);/);
+  // Nothing close: no deals and no suggestions, one line and a link that searches every deal for the same words and groups.
+  assert.match(free, /'No free perks match that\. ', el\('a', \{ href: pageLink\('\/deals\.html', who, \{ q \}\) \}, 'Search all deals'\)/);
+  // The words live in the page address, like the Deals page.
+  assert.match(free, /if \(query\.trim\(\)\) p\.set\('q', query\.trim\(\)\);/);
 });
 
 test('the life moment buttons on the home page say what the rules file says', () => {
